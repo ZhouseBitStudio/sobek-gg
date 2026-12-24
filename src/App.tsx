@@ -11,6 +11,8 @@ import {
   type DDragonSummonerSpell,
   type LiveTwitchStreamInfo,
   type ValorantApiAgent,
+  type ValorantApiMap,
+  type ValorantApiWeapon,
   fetchAllItems,
   fetchAllLolChampions,
   fetchAllSummonerSpells,
@@ -19,6 +21,8 @@ import {
   fetchKickLiveStreams,
   fetchYouTubeLiveStreams,
   fetchTwitchOpenLiveStreams,
+  fetchValorantMaps,
+  fetchValorantWeapons,
 } from './services/riotApi';
 import type { CreatorProfile, CrosshairPreset, Lang, MobaBuild, NavSection, TrickEntry, ValorantSetup } from './types';
 import { getRouteParts, navigateRoute, replaceRoute, toCleanPath } from './utils/navigation';
@@ -238,6 +242,13 @@ export function App() {
   const [valorantTricks, setValorantTricks] = useState<TrickEntry[]>([]);
   const [crosshairPresets, setCrosshairPresets] = useState<CrosshairPreset[]>([]);
   const [loadingAgents, setLoadingAgents] = useState(true);
+  const [allWeapons, setAllWeapons] = useState<ValorantApiWeapon[]>([]);
+  const [allMaps, setAllMaps] = useState<ValorantApiMap[]>([]);
+  // English champion names (en_US champion.json) are only needed to search by
+  // English name, so they are fetched on the first search instead of with the
+  // Arabic catalog; the cache lets a later catalog refresh re-apply them.
+  const enChampionNamesRef = useRef<Record<string, string>>({});
+  const enChampionNamesVersionRef = useRef('');
   const [liveTwitchMap, setLiveTwitchMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [liveKickMap, setLiveKickMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [liveYoutubeMap, setLiveYoutubeMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
@@ -465,50 +476,197 @@ export function App() {
     };
   }, [activeSection]);
 
+  // Catalog, agents, search data and live polling are separate effects with
+  // their own guards, so a section change (or a creators-list refresh) never
+  // refetches a catalog that is already loaded for this language.
+  const isChampionScreen =
+    activeSection === 'lol-pc' ||
+    activeSection === 'wild-rift' ||
+    activeSection === 'lore' ||
+    activeSection === 'search' ||
+    searchQuery.trim().length > 0;
+  const championCatalogKey = `${lang}:${syncNonce}`;
+  const championCatalogDoneRef = useRef('');
+
   useEffect(() => {
-    let active = true;
-    setLoadingChampions(true);
-    setLoadingAgents(true);
-
-    const runCatalogSync = () => {
-      if (!active) return;
-      fetchLatestDDragonVersion().then((ver) => {
-        if (!active) return;
+    if (championCatalogDoneRef.current === championCatalogKey) return;
+    let timer: number | undefined;
+    const run = () => {
+      if (championCatalogDoneRef.current === championCatalogKey) return;
+      championCatalogDoneRef.current = championCatalogKey;
+      setLoadingChampions(true);
+      fetchLatestDDragonVersion().then(async (ver) => {
         setLiveVersion(ver);
-        fetchAllLolChampions(ver, lang).then((champs) => {
-          if (!active) return;
-          const sorted = [...champs].sort((a, b) => Number(b.key) - Number(a.key));
-          setAllChampions(sorted);
-          setLoadingChampions(false);
-        });
-      });
-
-      fetchAllValorantAgents(lang).then((agents) => {
-        if (!active) return;
-        const sorted = [...agents].sort(
-          (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
-        );
-        setAllAgents(sorted);
-        setLoadingAgents(false);
+        let champs: DDragonChampionSummary[] = [];
+        if (lang === 'en') {
+          champs = await fetchAllLolChampions(ver, 'en');
+        } else {
+          // Arabic list only here: fetchAllLolChampions would also pull the
+          // English champion.json, which is deferred until the first search
+          // (see the effect below) and then merged in as nameEn.
+          try {
+            const res = await fetch(
+              `https://ddragon.leagueoflegends.com/cdn/${ver}/data/ar_AE/champion.json`
+            );
+            if (res.ok) {
+              const json = await res.json();
+              champs = Object.values(json.data || {}) as DDragonChampionSummary[];
+            }
+          } catch {
+            champs = [];
+          }
+          const enNames = enChampionNamesRef.current;
+          if (enChampionNamesVersionRef.current === ver && Object.keys(enNames).length > 0) {
+            champs = champs.map((c) => ({ ...c, nameEn: enNames[c.id] || c.nameEn }));
+          }
+        }
+        // A language/sync change superseded this run; its own effect owns state.
+        if (championCatalogDoneRef.current !== championCatalogKey) return;
+        if (champs.length === 0) championCatalogDoneRef.current = '';
+        const sorted = [...champs].sort((a, b) => Number(b.key) - Number(a.key));
+        setAllChampions(sorted);
+        setLoadingChampions(false);
       });
     };
+    if (isChampionScreen) {
+      run();
+    } else {
+      timer = window.setTimeout(run, 3500);
+    }
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [championCatalogKey, isChampionScreen, lang]);
 
-    const runLiveStreamsSync = () => {
-      if (!active) return;
-      // Kick channels are checked the same way, so a creator live on either platform lights up.
-      const kickSlugs = allCreators
-        .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
+  // First search only: pull the English champion names so searching "Wukong"
+  // works while the UI shows the Arabic name, then merge them into the
+  // already-loaded catalog without refetching it.
+  useEffect(() => {
+    if (lang === 'en' || !searchQuery.trim()) return;
+    const ver = liveVersion;
+    if (
+      enChampionNamesVersionRef.current === ver &&
+      Object.keys(enChampionNamesRef.current).length > 0
+    ) {
+      return;
+    }
+    let active = true;
+    fetch(`https://ddragon.leagueoflegends.com/cdn/${ver}/data/en_US/champion.json`)
+      .then(async (res) => {
+        if (!active || !res.ok) return;
+        const json = await res.json();
+        const data = (json.data || {}) as Record<string, { name?: string }>;
+        const names: Record<string, string> = {};
+        for (const [id, c] of Object.entries(data)) {
+          if (c?.name) names[id] = c.name;
+        }
+        if (!active || Object.keys(names).length === 0) return;
+        enChampionNamesRef.current = names;
+        enChampionNamesVersionRef.current = ver;
+        setAllChampions((prev) =>
+          prev.map((c) =>
+            names[c.id] && c.nameEn !== names[c.id] ? { ...c, nameEn: names[c.id] } : c
+          )
+        );
+      })
+      .catch(() => {
+        // English names only improve search; the Arabic catalog still works.
+      });
+    return () => {
+      active = false;
+    };
+  }, [lang, searchQuery, liveVersion]);
+
+  // VALORANT agents are only needed in the valorant section or for search, so
+  // they are not fetched on the home/esports first paint anymore.
+  const needsAgents =
+    activeSection === 'valorant' || activeSection === 'search' || searchQuery.trim().length > 0;
+  const agentsKey = `${lang}:${syncNonce}`;
+  const agentsDoneRef = useRef('');
+
+  useEffect(() => {
+    if (!needsAgents || agentsDoneRef.current === agentsKey) return;
+    agentsDoneRef.current = agentsKey;
+    setLoadingAgents(true);
+    fetchAllValorantAgents(lang).then((agents) => {
+      if (agentsDoneRef.current !== agentsKey) return;
+      if (agents.length === 0) agentsDoneRef.current = '';
+      const sorted = [...agents].sort(
+        (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
+      );
+      setAllAgents(sorted);
+      setLoadingAgents(false);
+    });
+  }, [needsAgents, agentsKey, lang]);
+
+  // Weapons/maps join global search lazily: fetched once per language when
+  // the search section opens or a query is typed, never on first paint.
+  const needsSearchCatalog = activeSection === 'search' || searchQuery.trim().length > 0;
+  const searchCatalogDoneRef = useRef('');
+
+  useEffect(() => {
+    if (!needsSearchCatalog || searchCatalogDoneRef.current === lang) return;
+    searchCatalogDoneRef.current = lang;
+    Promise.all([fetchValorantWeapons(lang), fetchValorantMaps(lang)]).then(
+      ([weapons, maps]) => {
+        if (searchCatalogDoneRef.current !== lang) return;
+        if (weapons.length === 0 || maps.length === 0) searchCatalogDoneRef.current = '';
+        if (weapons.length > 0) setAllWeapons(weapons);
+        if (maps.length > 0) setAllMaps(maps);
+      }
+    );
+  }, [needsSearchCatalog, lang]);
+
+  // Live polling is keyed by the actual channel slugs, not by the
+  // allCreators array identity: a creators refresh with the same channels
+  // (or moving between two polling sections) must not restart the timers.
+  const liveChannels = useMemo(() => {
+    const kickSlugs = allCreators
+      .flatMap((c) => c.platforms.filter((pl) => pl.platform === 'Kick').map((pl) => pl.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
+      .filter(Boolean);
+    const twitchLogins = allCreators
+      .flatMap((c) => c.platforms.filter((pl) => pl.platform === 'Twitch').map((pl) => pl.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0] || ''))
+      .filter(Boolean);
+    const ytHandleList = (c: { platforms: { platform: string; url: string }[] }) =>
+      c.platforms
+        .filter((pl) => pl.platform === 'YouTube' && pl.url.includes('@'))
+        .map((pl) => pl.url.split('@')[1]?.split(/[/?#]/)[0] || '')
         .filter(Boolean);
+    const ytHandles = allCreators.flatMap(ytHandleList);
+    const ytOfficialHandles = allCreators
+      .filter((c) => !c.platforms.some((pl) => pl.platform === 'Twitch' || pl.platform === 'Kick'))
+      .flatMap(ytHandleList);
+    const key = [twitchLogins, kickSlugs, ytHandles, ytOfficialHandles]
+      .map((list) => [...new Set(list)].sort().join(','))
+      .join('|');
+    return { twitchLogins, kickSlugs, ytHandles, ytOfficialHandles, key };
+  }, [allCreators]);
+  const liveChannelsRef = useRef(liveChannels);
+  useEffect(() => {
+    liveChannelsRef.current = liveChannels;
+  }, [liveChannels]);
+
+  const needsLivePoll =
+    activeSection === 'streamers' ||
+    activeSection === 'home' ||
+    activeSection === 'matches' ||
+    activeSection === 'esports';
+  const isStreamersSection = activeSection === 'streamers';
+  const liveChannelsKey = liveChannels.key;
+
+  useEffect(() => {
+    if (!needsLivePoll) return;
+    let active = true;
+    const runLiveStreamsSync = () => {
+      const { twitchLogins, kickSlugs, ytHandles, ytOfficialHandles } = liveChannelsRef.current;
       // The Twitch API route needs credentials that are not configured, so the
       // channel page is read directly as well; whichever answers lights the badge.
-      const twitchLogins = allCreators
-        .flatMap((c) => c.platforms.filter((p) => p.platform === 'Twitch').map((p) => p.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0] || ''))
-        .filter(Boolean);
       fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
         if (!active) return;
         setLiveTwitchMap(map);
       });
 
+      // Kick channels are checked the same way, so a creator live on either platform lights up.
       fetchKickLiveStreams(kickSlugs).then((map) => {
         if (!active) return;
         setLiveKickMap(map);
@@ -517,15 +675,6 @@ export function App() {
       const YT_SWEEP_MS = 8 * 60 * 60 * 1000;
       const lastYtSweep = Number(localStorage.getItem('horus_yt_sweep_at') || 0);
       const ytDue = Date.now() - lastYtSweep > YT_SWEEP_MS;
-      const ytHandleList = (c: { platforms: { platform: string; url: string }[] }) =>
-        c.platforms
-          .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
-          .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
-          .filter(Boolean);
-      const ytHandles = allCreators.flatMap(ytHandleList);
-      const ytOfficialHandles = allCreators
-        .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
-        .flatMap(ytHandleList);
 
       fetchYouTubeLiveStreams(ytHandles).then((map) => {
         if (!active) return;
@@ -542,43 +691,20 @@ export function App() {
       setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     };
 
-    const isCatalogScreen =
-      activeSection === 'lol-pc' ||
-      activeSection === 'wild-rift' ||
-      activeSection === 'valorant' ||
-      activeSection === 'search';
-
-    let catalogTimer: number | undefined;
-    if (isCatalogScreen) {
-      runCatalogSync();
-    } else {
-      catalogTimer = window.setTimeout(runCatalogSync, 3500);
-    }
-
-    const needsLivePoll =
-      activeSection === 'streamers' ||
-      activeSection === 'home' ||
-      activeSection === 'matches' ||
-      activeSection === 'esports';
     const guardedLiveSync = () => {
       if (document.visibilityState !== 'visible') return;
-      if (!needsLivePoll) return;
       runLiveStreamsSync();
     };
-    const streamTimer = needsLivePoll
-      ? window.setTimeout(guardedLiveSync, activeSection === 'streamers' ? 200 : 4500)
-      : undefined;
-    const streamInterval = needsLivePoll
-      ? window.setInterval(guardedLiveSync, 60000)
-      : undefined;
+    const streamTimer = window.setTimeout(guardedLiveSync, isStreamersSection ? 200 : 4500);
+    const streamInterval = window.setInterval(guardedLiveSync, 60000);
 
     return () => {
       active = false;
-      if (catalogTimer !== undefined) window.clearTimeout(catalogTimer);
-      if (streamTimer !== undefined) window.clearTimeout(streamTimer);
-      if (streamInterval !== undefined) window.clearInterval(streamInterval);
+      window.clearTimeout(streamTimer);
+      window.clearInterval(streamInterval);
     };
-  }, [allCreators, lang, syncNonce, activeSection]);
+    // liveChannelsKey restarts polling only when the channel set itself changes.
+  }, [liveChannelsKey, needsLivePoll, isStreamersSection]);
 
   type LiveToastItem = {
     id: string;
@@ -838,16 +964,20 @@ export function App() {
 
   useEffect(() => {
     const query = searchQuery.trim();
-    if (!query) return;
+    if (!query) {
+      // Clear stale suggestions instead of leaving the last query's results up.
+      setSearchSuggestions((prev) => (prev.length > 0 ? [] : prev));
+      return;
+    }
     let active = true;
     import('./components/GlobalSearchView').then(({ buildGlobalSearchMatches }) => {
       if (!active) return;
-      setSearchSuggestions(buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, allCreators, 8));
+      setSearchSuggestions(buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, allCreators, 8, allWeapons, allMaps));
     });
     return () => {
       active = false;
     };
-  }, [searchQuery, lang, allChampions, allItems, allAgents, allCreators]);
+  }, [searchQuery, lang, allChampions, allItems, allAgents, allCreators, allWeapons, allMaps]);
 
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
@@ -1192,6 +1322,8 @@ export function App() {
             allChampions={allChampions}
             allItems={allItems}
             allAgents={allAgents}
+            allWeapons={allWeapons}
+            allMaps={allMaps}
             creators={allCreators}
             onSearchChange={setSearchQuery}
             onNavigate={handleSelectSection}
@@ -1216,7 +1348,7 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('home');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
               >
                 {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
@@ -1248,7 +1380,7 @@ export function App() {
             >
               {lang !== 'en' ? '→ العودة للرئيسية' : '← Back to Home'}
             </a>
-            <div className="riot-panel p-6 sm:p-8 space-y-4">
+            <div className="riot-panel p-6 sm:p-8 space-y-4" style={{ color: 'var(--text-primary)' }}>
               <h1 className="font-black">
                 {activeSection === 'about'
                   ? lang !== 'en'
@@ -1290,7 +1422,7 @@ export function App() {
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] text-[#0b0e14] font-extrabold text-sm"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] text-[#0b0e14] font-extrabold text-sm"
                   >
                     {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -1612,17 +1744,17 @@ export function App() {
             </span>
             <span className="opacity-50">© 2026</span>
           </div>
-          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 -my-3">
+            <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
               {lang !== 'en' ? 'عن الموقع' : 'About'}
             </a>
-            <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
+            <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
               {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
             </a>
-            <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
               {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
             </a>
-            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
+            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[#22c55e] transition-colors">
               WhatsApp
             </a>
           </nav>
@@ -1640,3 +1772,4 @@ export function App() {
 }
 
 export default App;
+

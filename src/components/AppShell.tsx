@@ -790,11 +790,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                   boxShadow: '0 16px 40px rgba(0, 0, 0, 0.6)',
                 }}
               >
-                <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: 'var(--brand-gold)' }}>
+                <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: 'var(--brand-fill)' }}>
                   <Coffee className="w-3.5 h-3.5 shrink-0" />
                   <span>{lang !== 'en' ? 'ساعدنا نخلّي المنصة مجانية' : 'Help keep SOBEK GG free'}</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p className="mt-1 text-[11px] leading-relaxed" style={{ color: '#a1a1aa' }}>
                   {lang !== 'en'
                     ? 'المنصة مرفوعة على سيرفرات مدفوعة — دعمكم البسيط بيفرق معانا جدًا عشان نكمّل ونطوّر أكتر.'
                     : 'We run on paid servers — your support helps us keep building and improving.'}
@@ -1358,7 +1358,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPhone ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
@@ -1383,7 +1383,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>
@@ -2139,3 +2139,4 @@ export const AppShell: React.FC<AppShellProps> = ({
     </div>
   );
 };
+

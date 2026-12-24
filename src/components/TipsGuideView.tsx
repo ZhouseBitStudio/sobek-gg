@@ -248,7 +248,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                     key={tag}
                     type="button"
                     onClick={() => setQuery(tag)}
-                    className="cursor-pointer rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium transition-colors hover:border-[#d9a84e]/45 hover:text-[#f3cf7a]"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-white/10 bg-white/[0.04] px-3 py-0.5 text-[11px] font-medium transition-colors hover:border-[#d9a84e]/45 hover:text-[#f3cf7a]"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     <bdi dir={/^[a-z0-9\s'-]+$/i.test(tag) ? 'ltr' : 'rtl'}>#{tag}</bdi>
@@ -370,7 +370,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
           <button
             type="button"
             onClick={() => setCategory('all')}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
             style={{
               borderColor:
                 category === 'all' ? 'var(--accent-gold, #d9a84e)' : 'var(--border-subtle)',
@@ -390,7 +390,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
                 style={{
                   borderColor: active ? `${c.color}90` : 'var(--border-subtle)',
                   color: active ? c.color : 'var(--text-secondary)',
@@ -461,3 +461,4 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
     </div>
   );
 };
+

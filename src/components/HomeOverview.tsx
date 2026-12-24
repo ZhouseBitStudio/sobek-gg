@@ -1,4 +1,4 @@
-import { matchesSearch } from '../utils/searchMatch';
+import { matchesSearch, normalizeSearchQuery } from '../utils/searchMatch';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
@@ -256,7 +256,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
   const q = searchQuery.trim().toLowerCase();
   const quickMatches = useMemo(() => {
-    if (!q) return { creators: [], tournaments: [] };
+    // Symbol-only queries clean down to nothing and must match nothing
+    // (matchesSearch alone treats an empty cleaned query as match-all).
+    if (!q || !normalizeSearchQuery(q)) return { creators: [], tournaments: [] };
     return {
       creators: creators
         .filter(
@@ -341,7 +343,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <div className="relative">
                 <Search
                   className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
-                  style={{ color: theme === 'light' ? 'var(--text-secondary)' : '#cbd5e1' }}
+                  style={{ color: 'var(--text-secondary)' }}
                 />
                 <input
                   type="text"
@@ -354,18 +356,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     'دوّر على بطل، أداة، ستريمر، أو بطولة...',
                     'Search champion, item, creator, or tournament...'
                   )}
-                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md text-sm sm:text-base outline-none transition-colors"
-                  style={
-                    theme === 'light'
-                      ? {
-                          backgroundColor: '#ffffff',
-                          color: '#f1f5f9',
-                        }
-                      : {
-                          backgroundColor: '#0a0e15',
-                          color: '#ffffff',
-                        }
-                  }
+                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md text-sm sm:text-base outline-none transition-colors placeholder:text-[var(--text-secondary)]"
+                  style={{
+                    // Theme variables in both modes: the old light style put
+                    // near-white text/placeholder on a white field.
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
                 />
               </div>
 
@@ -1234,3 +1231,4 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     </div>
   );
 };
+

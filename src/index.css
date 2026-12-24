@@ -29,6 +29,9 @@
   --on-brand: #0a0a0a;
   /* Text-safe accents used on themed surfaces (light theme darkens them). */
   --amber-text: #d9a84e;
+  /* Filled brand background: light gold in both themes so dark text on it
+     stays readable (the light --amber-text is a dark text-safe gold). */
+  --brand-fill: #d9a84e;
   --amber-hover: #f3cc79;
   --gold-text: #d9a84e;
   --emerald-text: #34d399;
@@ -113,6 +116,7 @@
   --on-live: #ffffff;
   --on-brand: #0a0a0a;
   --amber-text: #92400e;
+  --brand-fill: #d9a84e;
   --amber-hover: #b45309;
   --gold-text: #8a5000;
   --emerald-text: #047857;
@@ -794,6 +798,12 @@ main img {
   contain-intrinsic-size: auto 240px;
 }
 
+[data-theme='light'] .riot-panel {
+  background-image: none;
+  border-color: var(--border-subtle);
+  border-top-color: var(--brand-gold);
+}
+
 .rounded-2xl.border:not([role="dialog"]) { border-radius: 8px !important; }
 .rounded-xl.border:not([role="dialog"]) { border-radius: 8px !important; }
 .rounded-lg.border:not([role="dialog"]) { border-radius: 6px !important; }
@@ -836,4 +846,10 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] #root {
   min-height: 100vh;
   background-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  body.has-lore-audio-player {
+    padding-bottom: calc(180px + env(safe-area-inset-bottom));
+  }
 }

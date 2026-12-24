@@ -260,6 +260,26 @@ function formatChampionId(id: string): string {
   return id.replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
+// Live stats may key these champions as "K'Sante" / "Kog'Maw" / "Rek'Sai"
+// (or lower-case) while the directory looks them up by DDragon id
+// (KSante / KogMaw / RekSai). Normalize those keys so the lookup hits.
+const CHAMPION_STAT_KEY_ALIASES: Record<string, string> = {
+  ksante: 'KSante',
+  kogmaw: 'KogMaw',
+  reksai: 'RekSai',
+};
+
+function normalizeChampionStatKeys(
+  stats: Record<string, ChampionLiveStat>
+): Record<string, ChampionLiveStat> {
+  const normalized: Record<string, ChampionLiveStat> = {};
+  for (const [key, value] of Object.entries(stats)) {
+    const alias = CHAMPION_STAT_KEY_ALIASES[key.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()];
+    normalized[alias || key] = value;
+  }
+  return normalized;
+}
+
 /** Arabic labels for MobaLane ids (used on build cards / modals). */
 function laneArLabel(lane: string): string {
   switch (lane.toLowerCase()) {
@@ -663,7 +683,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [roleFilter, setRoleFilter] = useState<string>('all');
   const [localChampSearch, setLocalChampSearch] = useState<string>('');
   const [champSort, setChampSort] = useState<'newest' | 'winrate' | 'az' | 'za' | 'difficulty' | 'attack'>('newest');
-  const [liveStatsMap, setLiveStatsMap] = useState<Record<string, ChampionLiveStat>>(WR_CHAMPION_STATS);
+  const [liveStatsMap, setLiveStatsMap] = useState<Record<string, ChampionLiveStat>>(() => normalizeChampionStatKeys(WR_CHAMPION_STATS));
   const [wildRiftBaseStats, setWildRiftBaseStats] = useState<Record<string, WildRiftChampionBaseStats>>({});
   const [activeChamp, setActiveChamp] = useState<DDragonChampionSummary | null>(() => {
     const parts = getRouteParts();
@@ -715,7 +735,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       5000
     ).then((d) => {
       if (mounted && d?.ok && d?.stats && Object.keys(d.stats).length > 0) {
-        setLiveStatsMap(d.stats);
+        // Merge live stats over the bundled ones: champions missing from
+        // the live payload keep their static numbers instead of losing them.
+        setLiveStatsMap((prev) => ({ ...prev, ...normalizeChampionStatKeys(d.stats!) }));
       }
     });
     return () => {
@@ -3163,9 +3185,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight" dir="ltr">
               {game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
             </h1>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-md border" style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
-              {filteredChampions.length}
-            </span>
+            {!loadingChampions && filteredChampions.length > 0 && (
+              <span className="text-xs font-bold px-2 py-0.5 rounded-md border" style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+                {filteredChampions.length}
+              </span>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-2.5 mt-3 text-xs sm:text-sm font-extrabold">
             <button
@@ -3208,7 +3232,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
         <DragScrollRow className="flex items-center gap-4 sm:gap-5 border-b w-full" style={{ borderColor: 'var(--border-subtle)' }}>
           {[
-            { id: 'all', ar: `الأبطال (${filteredChampions.length})`, en: `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'all', ar: loadingChampions || filteredChampions.length === 0 ? 'الأبطال' : `الأبطال (${filteredChampions.length})`, en: loadingChampions || filteredChampions.length === 0 ? 'Champions' : `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'builds', ar: t3(lang, `التجهيزات (${curatedBuilds.length})`, `البيلدات (${curatedBuilds.length})`, `Meta (${curatedBuilds.length})`), en: `Meta (${curatedBuilds.length})`, icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'runes', ar: 'الرونز', en: 'Runes', icon: <Gem className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'items', ar: 'الأدوات', en: 'All Items', icon: <Package className="w-3.5 h-3.5 shrink-0" /> },
@@ -3398,7 +3422,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <button
                   key={ln.id}
                   onClick={() => setBuildLaneFilter(ln.id)}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
+                  className="px-3.5 py-1.5 min-h-11 inline-flex items-center justify-center rounded-full text-xs font-bold cursor-pointer transition-colors"
                   style={{
                     backgroundColor: buildLaneFilter === ln.id ? accent : 'var(--bg-muted)',
                     color: buildLaneFilter === ln.id ? '#06080d' : 'var(--text-secondary)',
@@ -3824,7 +3848,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       key={pill.id}
                       type="button"
                       onClick={() => setTricksFilter(pill.id)}
-                      className="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 min-h-11 inline-flex items-center justify-center rounded-full text-xs font-extrabold border transition-colors cursor-pointer"
                       style={{
                         backgroundColor: active ? `${accent}22` : 'var(--bg-surface)',
                         borderColor: active ? accent : 'var(--border-subtle)',
@@ -3850,7 +3874,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       key={lvl.id}
                       type="button"
                       onClick={() => setTricksDiffFilter(lvl.id)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer"
+                      className="px-2.5 py-1 min-h-11 inline-flex items-center justify-center rounded-lg text-[11px] font-bold border transition-colors cursor-pointer"
                       style={{
                         backgroundColor: active ? `${lvl.color}18` : 'var(--bg-surface)',
                         borderColor: active ? lvl.color : 'var(--border-subtle)',
@@ -3993,3 +4017,4 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     </div>
   );
 };
+

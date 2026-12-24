@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Bookmark,
@@ -48,7 +48,11 @@ interface SyncPayload {
 
 const VOCAB_STORAGE_KEY = 'horus_saved_vocab_v1';
 const storyCache = new Map<string, FullLoreStoryPayload | null>();
-const syncCache = new Map<string, SyncSegment[] | null>();
+interface SyncData {
+  segments: SyncSegment[];
+  duration: number | null;
+}
+const syncCache = new Map<string, SyncData | null>();
 const translateCache = new Map<string, string>();
 
 function loadSavedVocab(): SavedVocabItem[] {
@@ -153,6 +157,20 @@ function splitSentences(text: string): string[] {
   return (parts || [text]).map((s) => s.trim()).filter(Boolean);
 }
 
+/**
+ * Normalize story/segment text for matching: lowercase, drop Arabic
+ * diacritics and punctuation, collapse whitespace. Segment text is only
+ * ever used for this matching — the displayed story always comes from the
+ * /lore-stories payload paragraphs.
+ */
+function normalizeForMatch(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u064b-\u065f\u0670]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
 function formatAudioTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
   const total = Math.floor(sec);
@@ -161,7 +179,7 @@ function formatAudioTime(sec: number): string {
   return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
 }
 
-const PLAYBACK_RATES = [1, 1.25, 1.5] as const;
+const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 
 interface ChampionFullStoryProps {
   championKey: string;
@@ -212,6 +230,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
   const [dragSeekTime, setDragSeekTime] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<(typeof PLAYBACK_RATES)[number]>(1);
   const [syncSegments, setSyncSegments] = useState<SyncSegment[] | null>(null);
+  const [syncPayloadDuration, setSyncPayloadDuration] = useState<number | null>(null);
   const [autoScroll, setAutoScroll] = useState(true);
 
   // Zero-AI interactive translation & vocabulary study state
@@ -236,24 +255,39 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     setStoryLang(lang === 'en' ? 'en' : 'ar');
   }, [lang, slug]);
 
-  // Load exact millisecond timestamps JSON for Spotify-style live sync
+  // Load exact millisecond timestamps JSON for Spotify-style live sync.
+  // Segments only drive highlighting/seeking; the story text itself always
+  // comes from the /lore-stories payload (see render below).
   useEffect(() => {
     const cacheKey = `${slug}-${storyLang}`;
     if (!slug) {
       setSyncSegments(null);
+      setSyncPayloadDuration(null);
       return;
     }
     if (syncCache.has(cacheKey)) {
-      setSyncSegments(syncCache.get(cacheKey) ?? null);
+      const cached = syncCache.get(cacheKey) ?? null;
+      setSyncSegments(cached?.segments ?? null);
+      setSyncPayloadDuration(cached?.duration ?? null);
       return;
     }
     let cancelled = false;
-    const loadSync = async () => {
+    const parseSync = (data: SyncPayload): SyncData | null =>
+      Array.isArray(data?.segments) && data.segments.length > 0
+        ? {
+            segments: data.segments,
+            duration:
+              typeof data.duration === 'number' && Number.isFinite(data.duration) && data.duration > 0
+                ? data.duration
+                : null,
+          }
+        : null;
+    const loadSync = async (): Promise<SyncData | null> => {
       try {
         const r2Res = await fetch(`https://audio.sobekgg.com/${slug}/${storyLang}.json`);
         if (r2Res.ok) {
-          const data = (await r2Res.json()) as SyncPayload;
-          if (Array.isArray(data?.segments) && data.segments.length > 0) return data.segments;
+          const parsed = parseSync((await r2Res.json()) as SyncPayload);
+          if (parsed) return parsed;
         }
       } catch {
         // Fallback to local static timestamps
@@ -261,17 +295,20 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
       try {
         const localRes = await fetch(`/lore-sync/${cacheKey}.json`);
         if (localRes.ok) {
-          const data = (await localRes.json()) as SyncPayload;
-          if (Array.isArray(data?.segments) && data.segments.length > 0) return data.segments;
+          const parsed = parseSync((await localRes.json()) as SyncPayload);
+          if (parsed) return parsed;
         }
       } catch {
         // No timestamps available
       }
       return null;
     };
-    loadSync().then((segs) => {
-      syncCache.set(cacheKey, segs);
-      if (!cancelled) setSyncSegments(segs);
+    loadSync().then((data) => {
+      syncCache.set(cacheKey, data);
+      if (!cancelled) {
+        setSyncSegments(data?.segments ?? null);
+        setSyncPayloadDuration(data?.duration ?? null);
+      }
     });
     return () => {
       cancelled = true;
@@ -543,30 +580,111 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
 
   const audioBarShowing = Boolean(story && audioSrc && audioAvailable);
 
+  // Some timestamp payloads were timed against a different audio render
+  // (duration off by far more than a breath). When the payload duration
+  // disagrees with the real audio duration by more than 2s, scale every
+  // segment start/end proportionally so highlighting and paragraph seeks
+  // land on the audio that is actually playing.
+  const scaledSegments = useMemo<SyncSegment[] | null>(() => {
+    if (!syncSegments || syncSegments.length === 0) return null;
+    if (
+      syncPayloadDuration &&
+      duration > 0 &&
+      Math.abs(duration - syncPayloadDuration) > 2
+    ) {
+      const factor = duration / syncPayloadDuration;
+      return syncSegments.map((seg) => ({
+        ...seg,
+        start: seg.start * factor,
+        end: seg.end * factor,
+      }));
+    }
+    return syncSegments;
+  }, [syncSegments, syncPayloadDuration, duration]);
+
+  // Bind segments to the displayed /lore-stories paragraphs. Matching is
+  // in-order: each segment is searched (normalized) in the paragraphs from
+  // the last matched paragraph onward; when text does not match (e.g. the
+  // German audio over English paragraphs), fall back to the segment's
+  // proportional position by character count. Segment text itself is
+  // never rendered as story text.
+  const storyParagraphsForSync = story ? (storyLang === 'ar' ? story.ar : story.en) : [];
+  const paragraphSync = useMemo(() => {
+    const segToPara: number[] = [];
+    const paraStart: Array<number | null> = storyParagraphsForSync.map(() => null);
+    if (!scaledSegments || storyParagraphsForSync.length === 0) {
+      return { segToPara, paraStart };
+    }
+    const normParas = storyParagraphsForSync.map((para) => normalizeForMatch(para));
+    const paraCharTotal = normParas.reduce((sum, para) => sum + para.length, 0) || 1;
+    const segNorm = scaledSegments.map((seg) => normalizeForMatch(seg.text || ''));
+    const segCharTotal = segNorm.reduce((sum, text) => sum + text.length, 0) || 1;
+    let lastPara = 0;
+    let segCharsBefore = 0;
+    scaledSegments.forEach((seg, segIdx) => {
+      const needle = segNorm[segIdx].slice(0, 60).trim();
+      let paraIdx = -1;
+      if (needle.length >= 8) {
+        for (let i = lastPara; i < normParas.length; i += 1) {
+          if (normParas[i].includes(needle)) {
+            paraIdx = i;
+            break;
+          }
+        }
+      }
+      if (paraIdx >= 0) {
+        lastPara = paraIdx;
+      } else {
+        // Proportional fallback by cumulative character position.
+        const target = (segCharsBefore / segCharTotal) * paraCharTotal;
+        let acc = 0;
+        paraIdx = normParas.length - 1;
+        for (let i = 0; i < normParas.length; i += 1) {
+          acc += normParas[i].length;
+          if (target < acc) {
+            paraIdx = i;
+            break;
+          }
+        }
+      }
+      segToPara[segIdx] = paraIdx;
+      if (paraStart[paraIdx] === null || seg.start < (paraStart[paraIdx] as number)) {
+        paraStart[paraIdx] = seg.start;
+      }
+      segCharsBefore += segNorm[segIdx].length;
+    });
+    return { segToPara, paraStart };
+    // storyParagraphsForSync is derived from story+storyLang each render;
+    // keying on those keeps the memo stable without a new array identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scaledSegments, story, storyLang]);
+
   const displayedTimeForSync = isDraggingSeek ? dragSeekTime : currentTime;
   const activeSegIdx =
-    syncSegments && syncSegments.length > 0 && (isPlaying || displayedTimeForSync > 0)
-      ? syncSegments.findIndex((s, i) => {
-          const nextStart = syncSegments[i + 1]?.start ?? Number.POSITIVE_INFINITY;
+    scaledSegments && scaledSegments.length > 0 && (isPlaying || displayedTimeForSync > 0)
+      ? scaledSegments.findIndex((s, i) => {
+          const nextStart = scaledSegments[i + 1]?.start ?? Number.POSITIVE_INFINITY;
           return displayedTimeForSync >= s.start - 0.15 && displayedTimeForSync < Math.max(s.end, nextStart - 0.05);
         })
       : -1;
+  const activeParaIdx = activeSegIdx >= 0 ? paragraphSync.segToPara[activeSegIdx] ?? -1 : -1;
 
-  // Smoothly scroll the currently spoken segment into view while audio plays
+  // Smoothly scroll the currently spoken paragraph into view while audio plays
   useEffect(() => {
-    if (!isPlaying || !autoScroll || activeSegIdx < 0) return;
-    const node = segmentRefs.current[activeSegIdx];
+    if (!isPlaying || !autoScroll || activeParaIdx < 0) return;
+    const node = segmentRefs.current[activeParaIdx];
     if (node) {
       node.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [activeSegIdx, isPlaying, autoScroll]);
+  }, [activeParaIdx, isPlaying, autoScroll]);
 
   const handleJumpToSegment = (startSec: number) => {
     const el = audioRef.current;
     if (!el || !audioAvailable) return;
+    const target = duration > 0 ? Math.min(duration, Math.max(0, startSec)) : Math.max(0, startSec);
     try {
-      el.currentTime = Math.max(0, startSec);
-      setCurrentTime(Math.max(0, startSec));
+      el.currentTime = target;
+      setCurrentTime(target);
       void el.play().catch(() => {
         // ignore autoplay block
       });
@@ -621,7 +739,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
 
   return (
     <article
-      className={`riot-panel relative rounded-xl px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-24 sm:pb-24' : ''}`}
+      className={`riot-panel relative rounded-xl px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-52 lg:pb-32' : ''}`}
       style={{
         borderTopColor: accentColor || 'rgba(217,168,78,0.55)',
         backgroundImage: `radial-gradient(ellipse 75% 40% at 50% 0%, ${accentColor || '#d9a84e'}1f, transparent 65%), linear-gradient(155deg, rgba(22, 30, 46, 0.92) 0%, rgba(11, 16, 28, 0.95) 55%, rgba(17, 24, 39, 0.94) 100%)`,
@@ -642,7 +760,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 setActiveWord(null);
               }}
               aria-pressed={activeIsAr}
-              className="pb-1 border-b-2 transition-colors cursor-pointer"
+              className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: activeIsAr ? '#d9a84e' : 'transparent',
                 color: activeIsAr ? '#f8fafc' : 'var(--text-secondary)',
@@ -657,7 +775,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 setActiveWord(null);
               }}
               aria-pressed={storyLang === 'en'}
-              className="pb-1 border-b-2 transition-colors cursor-pointer"
+              className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: storyLang === 'en' ? '#d9a84e' : 'transparent',
                 color: storyLang === 'en' ? '#f8fafc' : 'var(--text-secondary)',
@@ -672,7 +790,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 setActiveWord(null);
               }}
               aria-pressed={storyLang === 'de'}
-              className="pb-1 border-b-2 transition-colors cursor-pointer"
+              className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: storyLang === 'de' ? '#d9a84e' : 'transparent',
                 color: storyLang === 'de' ? '#f8fafc' : 'var(--text-secondary)',
@@ -824,145 +942,60 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
           dir={activeIsAr ? 'rtl' : 'ltr'}
           className={`space-y-2 ${activeIsAr ? 'text-right' : 'text-left'}`}
         >
-          {syncSegments && syncSegments.length > 0 ? (
-            syncSegments.map((seg, sIdx) => {
-              const isActive = sIdx === activeSegIdx;
-              const sentences = !activeIsAr ? splitSentences(seg.text) : [];
-              return (
-                <div
-                  key={`sync-${sIdx}`}
-                  ref={(el) => {
-                    segmentRefs.current[sIdx] = el;
-                  }}
-                  className="group relative ps-3 pe-1 py-1.5 transition-colors duration-300 border-s-2"
-                  style={{
-                    borderColor: isActive ? '#d9a84e' : 'transparent',
-                    backgroundColor: isActive ? 'rgba(217,168,78,0.07)' : 'transparent',
-                  }}
-                >
-                  {activeIsAr ? (
-                    <p
-                      className={`${bodyClass} max-w-none leading-relaxed cursor-pointer transition-colors duration-300`}
-                      onClick={() => handleJumpToSegment(seg.start)}
-                      title="اضغط لتشغيل الصوت من هنا"
-                      style={{
-                        color: isActive ? '#ffffff' : activeSegIdx >= 0 ? 'rgba(203,213,225,0.72)' : '#d8dde6',
-                        fontWeight: isActive ? 600 : 400,
-                      }}
-                    >
-                      {seg.text}
-                    </p>
-                  ) : (
-                    <div className="space-y-2">
-                      <p
-                        className={`${bodyClass} max-w-none leading-relaxed cursor-pointer transition-colors duration-300`}
-                        onClick={() => handleJumpToSegment(seg.start)}
-                        style={{
-                          color: isActive ? '#ffffff' : activeSegIdx >= 0 ? 'rgba(203,213,225,0.72)' : '#d8dde6',
-                          fontWeight: isActive ? 600 : 400,
-                        }}
-                      >
-                        {sentences.map((sentence, innerIdx) => {
-                          const sKey = `sync-${sIdx}-${innerIdx}`;
-                          const st = sentenceTrans[sKey];
-                          return (
-                            <React.Fragment key={sKey}>
-                              {sentence.split(/(\s+)/).map((tok, tIdx) => {
-                                if (/^\s+$/.test(tok)) return tok;
-                                return (
-                                  <button
-                                    key={tIdx}
-                                    type="button"
-                                    onClick={() => handleWordClick(tok)}
-                                    className="inline p-0 m-0 bg-transparent border-0 text-inherit font-inherit cursor-pointer rounded-sm transition-colors hover:text-[#f3cf7a] hover:bg-[#d9a84e]/15"
-                                  >
-                                    {tok}
-                                  </button>
-                                );
-                              })}
-                              <button
-                                type="button"
-                                onClick={() => handleToggleSentence(sKey, sentence)}
-                                title="ترجم الجملة للعربي"
-                                aria-label="Translate sentence to Arabic"
-                                className="inline-flex align-middle items-center justify-center mx-1 w-5 h-5 rounded-md border transition-colors cursor-pointer hover:bg-[#d9a84e]/20"
-                                style={{
-                                  borderColor: st?.open ? 'rgba(217,168,78,0.65)' : 'rgba(255,255,255,0.14)',
-                                  color: st?.open ? '#f3cf7a' : 'rgba(203,213,225,0.65)',
-                                  backgroundColor: st?.open ? 'rgba(217,168,78,0.14)' : 'transparent',
-                                }}
-                              >
-                                <Languages className="w-3 h-3" />
-                              </button>{' '}
-                            </React.Fragment>
-                          );
-                        })}
-                      </p>
-                      {sentences.map((_, innerIdx) => {
-                        const sKey = `sync-${sIdx}-${innerIdx}`;
-                        const st = sentenceTrans[sKey];
-                        if (!st?.open) return null;
-                        return (
-                          <div
-                            key={`tr-${sKey}`}
-                            dir="rtl"
-                            className="text-right rounded-lg border-s-2 px-3.5 py-2 text-[13.5px] leading-7"
-                            style={{
-                              borderColor: '#d9a84e',
-                              backgroundColor: 'rgba(217,168,78,0.08)',
-                              color: '#f1f5f9',
-                            }}
-                          >
-                            {st.loading ? (
-                              <span className="inline-flex items-center gap-1.5 text-xs text-zinc-300">
-                                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#d9a84e]" />
-                                جارٍ الترجمة...
-                              </span>
-                            ) : st.error ? (
-                              <span className="text-xs text-rose-300">تعذرت الترجمة الآن، جرّب تاني.</span>
-                            ) : (
-                              st.text
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })
-          ) : activeIsAr
-            ? visibleParagraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className={
-                    idx === 0
-                      ? 'text-[17.5px] sm:text-[19px] leading-[2.15] font-medium border-s-2 ps-4 sm:ps-5'
-                      : bodyClass
-                  }
-                  style={{
-                    color: idx === 0 ? '#f8fafc' : '#d8dde6',
-                    borderColor: idx === 0 ? '#d9a84e' : undefined,
-                  }}
-                >
-                  {paragraph}
-                </p>
-              ))
-            : visibleParagraphs.map((paragraph, pIdx) => {
-                const sentences = splitSentences(paragraph);
-                return (
-                  <div
-                    key={pIdx}
-                    className={`space-y-2.5 ${pIdx === 0 ? 'border-s-2 ps-4 sm:ps-5' : ''}`}
-                    style={{ borderColor: pIdx === 0 ? '#d9a84e' : undefined }}
+          {/* The story text always comes from the /lore-stories payload.
+              Timestamp segments only highlight/seek the paragraph they map
+              to; seg.text is never rendered as story text. */}
+          {visibleParagraphs.map((paragraph, pIdx) => {
+            const isActive = pIdx === activeParaIdx;
+            const paraStart = paragraphSync.paraStart[pIdx];
+            const canSeek = paraStart !== null && paraStart !== undefined && audioAvailable;
+            const sentences = !activeIsAr ? splitSentences(paragraph) : [];
+            const textColor = isActive
+              ? '#ffffff'
+              : activeParaIdx >= 0
+                ? 'rgba(203,213,225,0.72)'
+                : pIdx === 0
+                  ? '#f8fafc'
+                  : '#d8dde6';
+            return (
+              <div
+                key={pIdx}
+                ref={(el) => {
+                  segmentRefs.current[pIdx] = el;
+                }}
+                onClick={(e) => {
+                  if (!canSeek) return;
+                  // Word/translate buttons keep their own action.
+                  if ((e.target as HTMLElement).closest('button')) return;
+                  handleJumpToSegment(paraStart as number);
+                }}
+                title={canSeek ? (activeIsAr ? 'اضغط لتشغيل الصوت من هنا' : 'Play audio from here') : undefined}
+                className={`group relative space-y-2.5 ps-3 pe-1 py-1.5 transition-colors duration-300 border-s-2 ${canSeek ? 'cursor-pointer' : ''}`}
+                style={{
+                  borderColor: isActive || pIdx === 0 ? '#d9a84e' : 'transparent',
+                  backgroundColor: isActive ? 'rgba(217,168,78,0.07)' : 'transparent',
+                }}
+              >
+                {activeIsAr ? (
+                  <p
+                    className={
+                      pIdx === 0
+                        ? 'text-[17.5px] sm:text-[19px] leading-[2.15] font-medium transition-colors duration-300'
+                        : `${bodyClass} transition-colors duration-300`
+                    }
+                    style={{ color: textColor, fontWeight: isActive ? 600 : undefined }}
                   >
+                    {paragraph}
+                  </p>
+                ) : (
+                  <>
                     <p
                       className={
                         pIdx === 0
-                          ? 'text-[16.5px] sm:text-[18px] leading-[1.95] font-medium'
-                          : bodyClass
+                          ? 'text-[16.5px] sm:text-[18px] leading-[1.95] font-medium transition-colors duration-300'
+                          : `${bodyClass} transition-colors duration-300`
                       }
-                      style={{ color: pIdx === 0 ? '#f8fafc' : '#d8dde6' }}
+                      style={{ color: textColor, fontWeight: isActive ? 600 : undefined }}
                     >
                       {sentences.map((sentence, sIdx) => {
                         const sKey = `${pIdx}-${sIdx}`;
@@ -1030,12 +1063,14 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                         </div>
                       );
                     })}
-                  </div>
-                );
-              })}
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {!syncSegments && needsClamp && (
+        {needsClamp && (
           <div className="pt-8 text-center">
             <button
               type="button"
@@ -1359,3 +1394,4 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     </article>
   );
 };
+

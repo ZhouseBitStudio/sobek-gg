@@ -455,13 +455,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           {[
-            { id: 'agents', ar: `العملاء (${allAgents.length})`, en: `Agents (${allAgents.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'agents', ar: allAgents.length ? `العملاء (${allAgents.length})` : 'العملاء', en: allAgents.length ? `Agents (${allAgents.length})` : 'Agents', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
             // Counts appear once the lazy lists have loaded; "(0)" would read as
             // "no weapons/maps" while the request is still in flight.
             { id: 'weapons', ar: weapons.length ? `الأسلحة (${weapons.length})` : 'الأسلحة', en: weapons.length ? `Weapons (${weapons.length})` : 'Weapons', icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'maps', ar: maps.length ? `الخرائط (${maps.length})` : 'الخرائط', en: maps.length ? `Maps (${maps.length})` : 'Maps', icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'tricks', ar: `الحيل (${tricks.length})`, en: `Tricks (${tricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'crosshairs', ar: `التصويب (${crosshairs.length})`, en: `Crosshairs (${crosshairs.length})`, icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'tricks', ar: tricks.length ? `الحيل (${tricks.length})` : 'الحيل', en: tricks.length ? `Tricks (${tricks.length})` : 'Tricks', icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'crosshairs', ar: crosshairs.length ? `التصويب (${crosshairs.length})` : 'التصويب', en: crosshairs.length ? `Crosshairs (${crosshairs.length})` : 'Crosshairs', icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;
@@ -1177,12 +1177,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <code dir="ltr" className="flex-1 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code truncate text-left">
+                <code dir="ltr" className="flex-1 min-w-0 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code break-all sm:break-normal sm:truncate text-left">
                   {ch.code}
                 </code>
                 <button
                   onClick={() => handleCopy(ch.id, ch.code)}
-                  className="px-4 py-2.5 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 min-h-11 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   {copiedId === ch.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId === ch.id ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الكود' : 'Copy'}</span>
@@ -1541,3 +1541,4 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
     </section>
   );
 };
+

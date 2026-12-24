@@ -1,14 +1,15 @@
-import React, { useMemo } from 'react';
-import { ArrowLeft, ArrowRight, Crosshair, Package, Search, Shield, Trophy, Tv, Users } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, Crosshair, Globe2, Map as MapIcon, Package, Search, Shield, Swords, Trophy, Tv, Users } from 'lucide-react';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
-import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, getDDragonChampSquare } from '../services/riotApi';
+import { RUNETERRA_REGIONS } from '../data/championLoreData';
+import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, type ValorantApiMap, type ValorantApiWeapon, fetchValorantMaps, fetchValorantWeapons, getDDragonChampSquare } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
-import { matchesSearch } from '../utils/searchMatch';
+import { matchesSearch, normalizeSearchQuery, scoreSearchMatch } from '../utils/searchMatch';
 
 export interface SearchSuggestion {
   id: string;
-  category: 'champion' | 'agent' | 'item' | 'player' | 'page' | 'creator' | 'team' | 'tournament';
+  category: 'champion' | 'agent' | 'weapon' | 'map' | 'story' | 'region' | 'item' | 'player' | 'page' | 'creator' | 'team' | 'tournament';
   title: string;
   subtitle: string;
   href: string;
@@ -22,21 +23,45 @@ export function buildGlobalSearchMatches(
   allItems: Record<string, DDragonItemInfo>,
   allAgents: ValorantApiAgent[],
   creators: CreatorProfile[],
-  limitPerGroup = 12
+  limitPerGroup = 12,
+  allWeapons: ValorantApiWeapon[] = [],
+  allMaps: ValorantApiMap[] = []
 ): SearchSuggestion[] {
   const q = rawQuery.trim();
-  if (!q) return [];
+  // A query that cleans down to nothing ("!!!", "---", spaces) is zero
+  // results. matchesSearch alone would treat it as "match everything".
+  if (!q || !normalizeSearchQuery(q)) return [];
 
-  const results: SearchSuggestion[] = [];
+  type ScoredSuggestion = SearchSuggestion & { score: number };
+  const results: ScoredSuggestion[] = [];
+  const bestScore = (fields: Array<string | undefined | null>, query: string): number =>
+    fields.reduce((best, field) => (field ? Math.max(best, scoreSearchMatch(field, query)) : best), 0);
+  const pushScored = (score: number, suggestion: SearchSuggestion) => {
+    if (score > 0) results.push({ ...suggestion, score });
+  };
+  // Keep the strongest matches per group, exact before fuzzy.
+  const topScored = <T,>(items: T[], scoreOf: (item: T) => number): Array<{ item: T; score: number }> =>
+    items
+      .map((item, index) => ({ item, index, score: scoreOf(item) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .slice(0, limitPerGroup)
+      .map(({ item, score }) => ({ item, score }));
 
   // Exact intent pages should outrank fuzzy creator matches.
   const queryHasBuildIntent = /\b(build|builds)\b|بيلد|بناء/i.test(q);
   const queryWithoutBuildIntent = q.replace(/\b(build|builds)\b|بيلد|بناء/gi, ' ').trim();
   const queryHasWildRiftItemsIntent = /wild\s*rift\s*items|items\s*wild\s*rift|أدوات\s*وايلد\s*ريفت|ايتيمات\s*وايلد/i.test(q);
   const requestedYear = q.match(/\b(20\d{2})\b/)?.[1];
+  // Story intent: "قصة ياسو" / "Yasuo story" / "lore Yasuo" -> story cards.
+  const queryHasStoryIntent = /(^|\s)(قصة|قصه|حكاية|حكايه|story|lore)(\s|$)/i.test(q);
+  const queryWithoutStoryIntent = q
+    .replace(/(^|\s)(قصة|قصه|حكاية|حكايه|story|lore)(?=\s|$)/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
   if (queryHasWildRiftItemsIntent) {
-    results.push({ id: 'page-wild-rift-items', category: 'page', title: lang !== 'en' ? 'موسوعة أدوات وايلد ريفت' : 'Wild Rift Items Encyclopedia', subtitle: lang !== 'en' ? 'صفحة الأدوات' : 'Items page', href: '/items/wild-rift' });
+    results.push({ id: 'page-wild-rift-items', category: 'page', title: lang !== 'en' ? 'موسوعة أدوات وايلد ريفت' : 'Wild Rift Items Encyclopedia', subtitle: lang !== 'en' ? 'صفحة الأدوات' : 'Items page', href: '/items/wild-rift', score: 100 });
   }
 
   // "نصل اللانهاية (Infinity Edge)" must not become "... (Infinity Edge) (Infinity Edge)".
@@ -45,18 +70,16 @@ export function buildGlobalSearchMatches(
     return `${arName} (${enName})`;
   };
 
-  // 1. Champions
-  const champMatches = allChampions
-    .filter((c) =>
-      // nameEn covers "Wukong" while the Arabic UI shows "ووكونغ"; matchesSearch
-      // covers Arabic spelling variants like "وكونج" and small typos.
-      [c.name, c.nameEn, c.id, c.title]
-        .filter(Boolean)
-        .some((value) => matchesSearch(String(value), rawQuery))
-    )
-    .slice(0, limitPerGroup);
-  for (const c of champMatches) {
-    results.push({
+  // 1. Champions (nameEn covers "Wukong" while the Arabic UI shows "ووكونغ";
+  // scoreSearchMatch covers Arabic spelling variants and small typos).
+  // With story intent the champion name is what remains after removing
+  // قصة/story, so "قصة ياسو" still finds Yasuo.
+  const champQuery = queryHasStoryIntent && queryWithoutStoryIntent ? queryWithoutStoryIntent : rawQuery;
+  const champMatches = topScored(allChampions, (c) =>
+    bestScore([c.name, c.nameEn, c.id, c.title], champQuery)
+  );
+  for (const { item: c, score } of champMatches) {
+    pushScored(score, {
       id: `champ-${c.id}`,
       category: 'champion',
       title: c.name,
@@ -64,51 +87,104 @@ export function buildGlobalSearchMatches(
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
+    if (queryHasStoryIntent) {
+      pushScored(score, {
+        id: `story-${c.id}`,
+        category: 'story',
+        title: lang !== 'en' ? `قصة ${c.name}` : `${c.nameEn || c.name} Story`,
+        subtitle: lang !== 'en' ? 'قصة البطل في رونتيرا' : 'Champion story in Runeterra',
+        href: `/lore/champion/${encodeURIComponent(c.id)}`,
+        image: getDDragonChampSquare('16.24.1', c.id),
+      });
+    }
   }
 
   if (queryHasBuildIntent) {
     const ahri = allChampions.find((c) => /^(ahri|آري|أهري)$/i.test(c.nameEn || c.name || c.id));
     if (ahri && matchesSearch('Ahri آري أهري اهري', queryWithoutBuildIntent)) {
-      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id) });
+      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id), score: 100 });
     }
   }
 
-  // 2. VALORANT Agents
-  const agentMatches = allAgents
-    .filter(
-      (a) =>
-        matchesSearch(a.displayName, rawQuery) ||
-        matchesSearch(a.role?.displayName || '', rawQuery)
-    )
-    .slice(0, limitPerGroup);
-  for (const a of agentMatches) {
-    results.push({
+  // 1b. Runeterra regions ("أيونيا" / "Ionia" / "قصة أيونيا").
+  const regionQuery = queryHasStoryIntent && queryWithoutStoryIntent ? queryWithoutStoryIntent : rawQuery;
+  const regionMatches = topScored(Object.values(RUNETERRA_REGIONS), (region) =>
+    bestScore([region.nameAr, region.nameEn, region.id], regionQuery)
+  );
+  for (const { item: region, score } of regionMatches) {
+    pushScored(score, {
+      id: `region-${region.id}`,
+      category: 'region',
+      title: lang !== 'en' ? bilingualTitle(region.nameAr, region.nameEn) : region.nameEn,
+      subtitle: lang !== 'en' ? 'منطقة في رونتيرا' : 'Runeterra region',
+      href: `/lore/${region.id}`,
+      image: region.imageUrl,
+    });
+  }
+
+  // 2. VALORANT Agents (Arabic + English names; English slug, UUID fallback)
+  const agentSlug = (a: ValorantApiAgent): string => {
+    const slug = (a.displayNameEn || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return slug || a.uuid;
+  };
+  const agentMatches = topScored(allAgents, (a) =>
+    bestScore([a.displayName, a.displayNameEn, a.role?.displayName, a.role?.displayNameEn], rawQuery)
+  );
+  for (const { item: a, score } of agentMatches) {
+    pushScored(score, {
       id: `agent-${a.uuid}`,
       category: 'agent',
-      title: a.displayName,
+      title: lang !== 'en' ? bilingualTitle(a.displayName, a.displayNameEn) : a.displayName,
       subtitle: lang !== 'en' ? `عميل VALORANT • ${a.role?.displayName || ''}` : `VALORANT Agent • ${a.role?.displayName || ''}`,
-      // Every agent has its own page; the UUID resolves even when the API
-      // returns localized display names.
-      href: `/valorant/agents/${a.uuid}`,
+      href: `/valorant/agents/${agentSlug(a)}`,
       image: a.displayIcon,
+    });
+  }
+
+  // 2b. VALORANT weapons (link by name, like the weapons page itself)
+  const weaponMatches = topScored(allWeapons, (w) =>
+    bestScore([w.displayName, w.displayNameEn, w.shopData?.categoryText], rawQuery)
+  );
+  for (const { item: w, score } of weaponMatches) {
+    pushScored(score, {
+      id: `weapon-${w.uuid}`,
+      category: 'weapon',
+      title: lang !== 'en' ? bilingualTitle(w.displayName, w.displayNameEn) : w.displayName,
+      subtitle: lang !== 'en' ? 'سلاح VALORANT' : 'VALORANT Weapon',
+      href: `/valorant/weapons/${encodeURIComponent(w.displayNameEn || w.displayName)}`,
+      image: w.displayIcon,
+    });
+  }
+
+  // 2c. VALORANT maps (the maps page has no per-map route yet)
+  const mapMatches = topScored(allMaps, (m) =>
+    bestScore([m.displayName, m.displayNameEn], rawQuery)
+  );
+  for (const { item: m, score } of mapMatches) {
+    pushScored(score, {
+      id: `map-${m.uuid}`,
+      category: 'map',
+      title: lang !== 'en' ? bilingualTitle(m.displayName, m.displayNameEn) : m.displayName,
+      subtitle: lang !== 'en' ? 'خريطة VALORANT' : 'VALORANT Map',
+      href: '/valorant/maps',
+      image: m.listViewIcon || m.displayIcon || m.splash,
     });
   }
 
   // 3. Items (Wild Rift + LoL PC) — deduplicated across WR/LoL by normalized English name
   const seenWrItems = new Set<string>();
-  const wrMatches = Object.values(WILD_RIFT_ITEMS_DB)
-    .filter((it) => {
-      const k = (it.name || '').trim().toLowerCase();
-      if (!k || seenWrItems.has(k)) return false;
-      if (matchesSearch(it.name, rawQuery) || matchesSearch(it.nameAr, rawQuery)) {
-        seenWrItems.add(k);
-        return true;
-      }
-      return false;
-    })
-    .slice(0, limitPerGroup);
-  for (const it of wrMatches) {
-    results.push({
+  const wrCandidates = Object.values(WILD_RIFT_ITEMS_DB).filter((it) => {
+    const k = (it.name || '').trim().toLowerCase();
+    if (!k || seenWrItems.has(k)) return false;
+    seenWrItems.add(k);
+    return true;
+  });
+  const wrMatches = topScored(wrCandidates, (it) => bestScore([it.name, it.nameAr], rawQuery));
+  for (const { item: it, score } of wrMatches) {
+    pushScored(score, {
       id: `wr-item-${it.name}`,
       category: 'item',
       title: lang !== 'en' ? bilingualTitle(it.nameAr, it.name) : it.name,
@@ -118,40 +194,35 @@ export function buildGlobalSearchMatches(
   }
 
   const seenLolItems = new Set<string>();
-  let lolItemCount = 0;
+  const lolCandidates: Array<{ id: string; info: DDragonItemInfo }> = [];
   for (const [id, info] of Object.entries(allItems)) {
-    if (lolItemCount >= limitPerGroup) break;
     if (!info.name) continue;
     const dedupeKey = (info.nameEn || info.name).trim().toLowerCase();
     if (seenLolItems.has(dedupeKey)) continue;
-    if (matchesSearch(info.name, rawQuery) || matchesSearch(info.nameEn || '', rawQuery)) {
-      seenLolItems.add(dedupeKey);
-      lolItemCount++;
-      results.push({
-        id: `lol-item-${id}`,
-        category: 'item',
-        title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
-        subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
-        href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
-      });
-    }
+    seenLolItems.add(dedupeKey);
+    lolCandidates.push({ id, info });
+  }
+  const lolMatches = topScored(lolCandidates, ({ info }) =>
+    bestScore([info.name, info.nameEn], rawQuery)
+  );
+  for (const { item: { id, info }, score } of lolMatches) {
+    pushScored(score, {
+      id: `lol-item-${id}`,
+      category: 'item',
+      title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
+      subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
+      href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
+    });
   }
 
   // 4. Creators & Teams
-  const creatorMatches = creators
-    .filter(
-      (c) =>
-        matchesSearch(c.name, rawQuery) ||
-        matchesSearch(c.nameAr || '', rawQuery) ||
-        matchesSearch(c.handle, rawQuery) ||
-        matchesSearch(c.specialtyAr || '', rawQuery) ||
-        matchesSearch(c.specialtyEn || '', rawQuery)
-    )
-    .slice(0, limitPerGroup);
-  for (const c of creatorMatches) {
+  const creatorMatches = topScored(creators, (c) =>
+    bestScore([c.name, c.nameAr, c.handle, c.specialtyAr, c.specialtyEn], rawQuery)
+  );
+  for (const { item: c, score } of creatorMatches) {
     const g = c.games[0] || 'lol-pc';
     const isTeam = c.kind === 'team';
-    results.push({
+    pushScored(score, {
       id: `creator-${c.id}`,
       category: isTeam ? 'team' : 'creator',
       title: lang !== 'en' ? c.nameAr || c.name : c.name,
@@ -174,33 +245,32 @@ export function buildGlobalSearchMatches(
   const playerMatches = TOURNAMENTS_DATA
     .filter((t) => !requestedYear || t.year.includes(requestedYear))
     .flatMap((t) => t.roster.map((player) => ({ t, player })))
-    .filter(({ player }) => matchesSearch(player.ign, rawQuery) || matchesSearch(player.realName || '', rawQuery))
-    .sort((a, b) => Number(b.t.year.match(/20\d{2}/)?.[0] || 0) - Number(a.t.year.match(/20\d{2}/)?.[0] || 0));
+    .map((entry) => ({ ...entry, score: bestScore([entry.player.ign, entry.player.realName], rawQuery) }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) =>
+      b.score - a.score ||
+      Number(b.t.year.match(/20\d{2}/)?.[0] || 0) - Number(a.t.year.match(/20\d{2}/)?.[0] || 0)
+    );
   const seenPlayers = new Set<string>();
-  for (const { t, player } of playerMatches) {
+  for (const { t, player, score } of playerMatches) {
     const key = player.ign.toLowerCase();
     if (seenPlayers.has(key)) continue;
     seenPlayers.add(key);
-    results.push({ id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game} • ${t.year}` : `${t.game} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
+    pushScored(score, { id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game} • ${t.year}` : `${t.game} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
     const rosterTeam = creators.find((c) => c.kind === 'team' && c.games.includes(t.game) && matchesSearch(c.name, t.winner));
     if (rosterTeam) {
-      results.push({ id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
+      pushScored(score, { id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
     }
     if (seenPlayers.size >= limitPerGroup) break;
   }
 
   // 5. Tournaments
-  const tourneyMatches = TOURNAMENTS_DATA.filter(
-    (t) =>
-      (!requestedYear || t.year.includes(requestedYear)) &&
-      (matchesSearch(t.nameAr || '', rawQuery) ||
-        matchesSearch(t.nameEn || '', rawQuery) ||
-        matchesSearch(t.winner || '', rawQuery) ||
-        matchesSearch(t.location || '', rawQuery) ||
-        (t.participatingTeams || []).some((team) => matchesSearch(team, rawQuery)))
-  ).slice(0, limitPerGroup);
-  for (const t of tourneyMatches) {
-    results.push({
+  const tourneyMatches = topScored(
+    TOURNAMENTS_DATA.filter((t) => !requestedYear || t.year.includes(requestedYear)),
+    (t) => bestScore([t.nameAr, t.nameEn, t.winner, t.location, ...(t.participatingTeams || [])], rawQuery)
+  );
+  for (const { item: t, score } of tourneyMatches) {
+    pushScored(score, {
       id: `tourney-${t.id}`,
       category: 'tournament',
       title: lang !== 'en' ? t.nameAr : t.nameEn,
@@ -209,14 +279,28 @@ export function buildGlobalSearchMatches(
     });
   }
 
+  // Exact before fuzzy overall (the header/home suggestions take the first
+  // few), and when something matched exactly, fuzzy-only results are noise:
+  // drop them. Prefix/substring matches stay.
+  const hasExact = results.some((r) => r.score >= 100);
+  const ranked = results
+    .map((r, index) => ({ r, index }))
+    .filter(({ r }) => !hasExact || r.score >= 60)
+    .sort((a, b) => b.r.score - a.r.score || a.index - b.index)
+    .map(({ r }) => r);
+
   // De-duplicate by destination so the same Wild Rift item or page never shows
-  // up twice when two data sources share a name.
+  // up twice when two data sources share a name. Maps share one destination
+  // (/valorant/maps), so they dedupe by their own id instead.
   const seenHref = new Set<string>();
-  return results.filter((r) => {
-    if (seenHref.has(r.href)) return false;
-    seenHref.add(r.href);
-    return true;
-  });
+  return ranked
+    .filter((r) => {
+      const key = r.category === 'map' ? r.id : r.href;
+      if (seenHref.has(key)) return false;
+      seenHref.add(key);
+      return true;
+    })
+    .map(({ score: _score, ...suggestion }) => suggestion);
 }
 
 interface GlobalSearchViewProps {
@@ -226,6 +310,10 @@ interface GlobalSearchViewProps {
   allItems: Record<string, DDragonItemInfo>;
   allAgents: ValorantApiAgent[];
   creators: CreatorProfile[];
+  /** Optional: when App already has them. Otherwise the search page fetches
+      weapons/maps itself once, so weapon/map search works either way. */
+  allWeapons?: ValorantApiWeapon[];
+  allMaps?: ValorantApiMap[];
   onSearchChange: (q: string) => void;
   onNavigate: (section: NavSection) => void;
 }
@@ -237,20 +325,47 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
   allItems,
   allAgents,
   creators,
+  allWeapons,
+  allMaps,
   onSearchChange,
   onNavigate,
 }) => {
   const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
+  const [fetchedWeapons, setFetchedWeapons] = useState<ValorantApiWeapon[]>([]);
+  const [fetchedMaps, setFetchedMaps] = useState<ValorantApiMap[]>([]);
+  useEffect(() => {
+    if (allWeapons && allMaps) return;
+    let active = true;
+    if (!allWeapons) {
+      fetchValorantWeapons(lang).then((weapons) => {
+        if (active) setFetchedWeapons(weapons);
+      }).catch(() => {});
+    }
+    if (!allMaps) {
+      fetchValorantMaps(lang).then((maps) => {
+        if (active) setFetchedMaps(maps);
+      }).catch(() => {});
+    }
+    return () => {
+      active = false;
+    };
+  }, [allWeapons, allMaps, lang]);
+  const weapons = allWeapons ?? fetchedWeapons;
+  const maps = allMaps ?? fetchedMaps;
   const results = useMemo(
-    () => buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, creators, 24),
-    [query, lang, allChampions, allItems, allAgents, creators]
+    () => buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, creators, 24, weapons, maps),
+    [query, lang, allChampions, allItems, allAgents, creators, weapons, maps]
   );
 
   const grouped = useMemo(() => {
     return {
       champions: results.filter((r) => r.category === 'champion'),
+      stories: results.filter((r) => r.category === 'story'),
+      regions: results.filter((r) => r.category === 'region'),
       pages: results.filter((r) => r.category === 'page'),
       agents: results.filter((r) => r.category === 'agent'),
+      weapons: results.filter((r) => r.category === 'weapon'),
+      maps: results.filter((r) => r.category === 'map'),
       items: results.filter((r) => r.category === 'item'),
       players: results.filter((r) => r.category === 'player'),
       teams: results.filter((r) => r.category === 'team'),
@@ -266,8 +381,12 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     icon: React.ReactNode;
   }[] = [
     { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'stories', labelAr: 'القصص', labelEn: 'Stories', icon: <BookOpen className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'regions', labelAr: 'مناطق رونتيرا', labelEn: 'Runeterra Regions', icon: <Globe2 className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'pages', labelAr: 'الصفحات', labelEn: 'Pages', icon: <Search className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[var(--game-val-text)]" /> },
+    { key: 'weapons', labelAr: 'أسلحة فالورانت', labelEn: 'VALORANT Weapons', icon: <Swords className="w-4 h-4 text-[var(--game-val-text)]" /> },
+    { key: 'maps', labelAr: 'خرائط فالورانت', labelEn: 'VALORANT Maps', icon: <MapIcon className="w-4 h-4 text-[var(--game-val-text)]" /> },
     { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-amber-400" /> },
     { key: 'players', labelAr: 'اللاعبون', labelEn: 'Players', icon: <Users className="w-4 h-4 text-sky-400" /> },
     { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-violet-400" /> },
@@ -339,8 +458,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             </div>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أبطال، عملاء، أدوات، رونات، فرق، صنّاع محتوى، بطولات...'
-                : 'Champions, agents, items, runes, teams, creators, tournaments...'}
+                ? 'أبطال، قصص، مناطق، عملاء، أسلحة، خرائط، أدوات، فرق، صنّاع محتوى، بطولات...'
+                : 'Champions, stories, regions, agents, weapons, maps, items, teams, creators, tournaments...'}
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -440,3 +559,4 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     </div>
   );
 };
+

@@ -14,9 +14,9 @@
  * - Canonical redirects for the HORUS GG -> SOBEK GG rename and legacy paths.
  * - Honest 404 status for detail routes whose entity does not exist.
  *
- * There are no real language routes (/en, /de) in the app — language is a
- * client-side toggle — so no hreflang alternates are emitted. Add them only
- * when localized URLs actually exist.
+ * English lives under real /en URLs (the app strips the prefix and renders
+ * in English), so injectSeoMeta takes an isEn flag and both the meta block
+ * and the sitemap emit ar/en/x-default hreflang alternates server-side.
  */
 import { SEO_CATALOG, type SeoEntry } from './seoCatalog';
 
@@ -194,6 +194,9 @@ export async function fetchValorantNames(kind: 'agents' | 'weapons' | 'maps'): P
   }
 }
 
+/** English twin of an Arabic path: '/' -> '/en', '/lore' -> '/en/lore'. */
+const enPath = (p: string) => (p === '/' ? '/en' : `/en${p}`);
+
 const PRIORITY: Record<string, string> = {
   home: '1.0', hub: '0.9', tool: '0.8', page: '0.5',
   'lol-champion': '0.8', 'wr-champion': '0.8', 'lore-champion': '0.8',
@@ -219,13 +222,25 @@ export async function buildSitemapXml(): Promise<string> {
   // Maps have no detail route in the app, so only the /valorant/maps hub is
   // listed; inventing /valorant/maps/<name> URLs would be soft duplicates.
 
+  // Every URL is listed twice (Arabic + its /en twin), each carrying the
+  // full ar/en/x-default alternate set. No lastmod: we do not track a
+  // truthful per-page modification date, and a fabricated one hurts trust.
+  const urlXml = (loc: string, arPath: string, k: string) => {
+    const ar = esc(SITE_ORIGIN + arPath);
+    const en = esc(SITE_ORIGIN + enPath(arPath));
+    return (
+      `  <url><loc>${esc(loc)}</loc>` +
+      `<xhtml:link rel="alternate" hreflang="ar" href="${ar}"/>` +
+      `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>` +
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${ar}"/>` +
+      `<changefreq>${CHANGEFREQ[k] || 'weekly'}</changefreq><priority>${PRIORITY[k] || '0.6'}</priority></url>`
+    );
+  };
   const body = [...urls.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([p, k]) =>
-      `  <url><loc>${esc(SITE_ORIGIN + p)}</loc><changefreq>${CHANGEFREQ[k] || 'weekly'}</changefreq><priority>${PRIORITY[k] || '0.6'}</priority></url>`
-    )
+    .flatMap(([p, k]) => [urlXml(SITE_ORIGIN + p, p, k), urlXml(SITE_ORIGIN + enPath(p), p, k)])
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 }
 
 export const ROBOTS_TXT = `User-agent: *
@@ -236,40 +251,186 @@ Disallow: /settings
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
 
-/** Hub links shown in the crawlable fallback, by entry kind. */
-function fallbackLinks(entry: SeoEntry): Array<[string, string]> {
-  const base: Array<[string, string]> = [
-    ['/', 'الرئيسية'],
-    ['/lol-pc/all', 'أبطال LoL PC'],
-    ['/wild-rift/all', 'أبطال وايلد ريفت'],
-    ['/valorant', 'فالورانت'],
-    ['/lore', 'قصص رونتيرا'],
-    ['/esports/tournaments/all', 'البطولات'],
-    ['/esports/matches/all', 'المباريات'],
-    ['/streamers/all', 'صناع المحتوى'],
-    ['/sobek-ai', 'سوبك AI'],
-  ];
-  const extra: Record<string, Array<[string, string]>> = {
-    'lol-champion': [['/items/lol-pc', 'أدوات LoL PC'], ['/lol-pc/tricks', 'تريكات LoL PC']],
-    'wr-champion': [['/items/wild-rift', 'أدوات وايلد ريفت'], ['/wild-rift/tricks', 'تريكات وايلد ريفت']],
-    'lore-champion': [['/lore', 'كل قصص رونتيرا']],
-    'valorant-agent': [['/valorant/agents', 'كل العملاء'], ['/valorant/weapons', 'الأسلحة'], ['/valorant/crosshairs', 'إعدادات التصويب']],
-    'lol-item': [['/items/lol-pc', 'كل أدوات LoL PC']],
-    'wr-item': [['/items/wild-rift', 'كل أدوات وايلد ريفت']],
-    tournament: [['/esports/teams/all', 'الفرق'], ['/esports/matches/all', 'المباريات']],
-  };
-  return [...(extra[entry.k] || []), ...base];
+/**
+ * Catalog images are not all usable as og:image (inline data: URIs from
+ * team avatars, blanks, junk). Anything that is not an http(s) URL or a
+ * site-relative path falls back to the logo.
+ */
+function safeImageUrl(image: string): string {
+  const img = (image || '').trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(img)) return img;
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(img)) return SITE_ORIGIN + img;
+  return `${SITE_ORIGIN}/logo.png`;
 }
 
-function jsonLd(entry: SeoEntry, canonical: string): string {
+/** Entity display name taken from the path itself (never invented data). */
+function entityNameFromPath(pathname: string): string {
+  const seg = pathname.split('/').filter(Boolean).pop() || '';
+  let decoded = seg;
+  try {
+    decoded = decodeURIComponent(seg);
+  } catch {
+    // keep the raw segment
+  }
+  const spaced = decoded.replace(/[-_]+/g, ' ').trim();
+  return spaced ? spaced.charAt(0).toUpperCase() + spaced.slice(1) : SITE_NAME;
+}
+
+/**
+ * English title/description by entry kind, with the entity name read from
+ * the path. Templates only restate what the Arabic catalog entry already
+ * covers for that kind; no entity facts are invented.
+ */
+function englishMeta(entry: SeoEntry): { title: string; description: string } {
+  const name = entityNameFromPath(entry.p);
+  switch (entry.k) {
+    case 'home':
+      return {
+        title: 'SOBEK GG — League of Legends, Wild Rift and Valorant guides and stories',
+        description:
+          'SOBEK GG: champion guides, builds, runes and counters for LoL PC and Wild Rift, Valorant agents and weapons, esports tournaments, creators and Runeterra stories.',
+      };
+    case 'lol-champion':
+      return {
+        title: `${name} build, runes and counters — LoL PC | SOBEK GG`,
+        description: `${name} guide for LoL PC on SOBEK GG: best build, runes, skill order, counters, and tips for playing as and against ${name}.`,
+      };
+    case 'wr-champion':
+      return {
+        title: `${name} build and runes — Wild Rift | SOBEK GG`,
+        description: `${name} guide for Wild Rift on SOBEK GG: best build, runes, summoner spells, ability breakdown, and tips for playing as and against ${name}.`,
+      };
+    case 'lore-champion':
+      return {
+        title: `${name} full story | SOBEK GG`,
+        description: `Read and listen to the full story of ${name} in Runeterra on SOBEK GG.`,
+      };
+    case 'lore-region':
+      return {
+        title: `${name} — Runeterra region, story and champions | SOBEK GG`,
+        description: `The story of ${name} in Runeterra, its champions and their full stories on SOBEK GG.`,
+      };
+    case 'valorant-agent':
+      return {
+        title: `${name} — Valorant abilities and loadout | SOBEK GG`,
+        description: `${name} guide for Valorant on SOBEK GG: role and abilities, buy loadouts, best maps and playing tips.`,
+      };
+    case 'valorant-weapon':
+      return {
+        title: `${name} — Valorant weapon stats | SOBEK GG`,
+        description: `${name} stats in Valorant: damage, fire rate, price and usage tips on SOBEK GG.`,
+      };
+    case 'lol-item':
+      return {
+        title: `${name} — LoL PC item stats | SOBEK GG`,
+        description: `Stats, components and best champions for item ${name} in LoL PC on SOBEK GG.`,
+      };
+    case 'wr-item':
+      return {
+        title: `${name} — Wild Rift item | SOBEK GG`,
+        description: `Stats, price, components and best champions for ${name} in Wild Rift on SOBEK GG.`,
+      };
+    case 'tournament':
+      return {
+        title: `${name} tournament | SOBEK GG`,
+        description: `${name} esports tournament results, teams and champions on SOBEK GG.`,
+      };
+    case 'team':
+      return {
+        title: `${name} — team and organization | SOBEK GG`,
+        description: `${name} team page on SOBEK GG: roster, titles and tournaments.`,
+      };
+    case 'creator':
+      return {
+        title: `${name} — content creator | SOBEK GG`,
+        description: `${name} creator page on SOBEK GG: channels and live streams.`,
+      };
+    default:
+      return {
+        title: `${name} | SOBEK GG`,
+        description: `${name} on SOBEK GG: guides, builds, esports and Runeterra stories for LoL PC, Wild Rift and Valorant.`,
+      };
+  }
+}
+
+/** Hub links shown in the crawlable fallback, by entry kind. */
+function fallbackLinks(entry: SeoEntry, isEn: boolean): Array<[string, string]> {
+  const base: Array<[string, string, string]> = [
+    // [href, Arabic label, English label]
+    ['/', 'الرئيسية', 'Home'],
+    ['/lol-pc/all', 'أبطال LoL PC', 'LoL PC champions'],
+    ['/wild-rift/all', 'أبطال وايلد ريفت', 'Wild Rift champions'],
+    ['/valorant', 'فالورانت', 'Valorant'],
+    ['/lore', 'قصص رونتيرا', 'Runeterra stories'],
+    ['/esports/tournaments/all', 'البطولات', 'Tournaments'],
+    ['/esports/matches/all', 'المباريات', 'Matches'],
+    ['/streamers/all', 'صناع المحتوى', 'Creators'],
+    ['/sobek-ai', 'سوبك AI', 'Sobek AI'],
+  ];
+  const extra: Record<string, Array<[string, string, string]>> = {
+    'lol-champion': [
+      ['/items/lol-pc', 'أدوات LoL PC', 'LoL PC items'],
+      ['/lol-pc/tricks', 'تريكات LoL PC', 'LoL PC tricks'],
+    ],
+    'wr-champion': [
+      ['/items/wild-rift', 'أدوات وايلد ريفت', 'Wild Rift items'],
+      ['/wild-rift/tricks', 'تريكات وايلد ريفت', 'Wild Rift tricks'],
+    ],
+    'lore-champion': [['/lore', 'كل قصص رونتيرا', 'All Runeterra stories']],
+    'lore-region': [['/lore', 'كل قصص رونتيرا', 'All Runeterra stories']],
+    'valorant-agent': [
+      ['/valorant/agents', 'كل العملاء', 'All agents'],
+      ['/valorant/weapons', 'الأسلحة', 'Weapons'],
+      ['/valorant/crosshairs', 'إعدادات التصويب', 'Crosshair settings'],
+    ],
+    'valorant-weapon': [
+      ['/valorant/weapons', 'كل الأسلحة', 'All weapons'],
+      ['/valorant/agents', 'العملاء', 'Agents'],
+    ],
+    'lol-item': [['/items/lol-pc', 'كل أدوات LoL PC', 'All LoL PC items']],
+    'wr-item': [['/items/wild-rift', 'كل أدوات وايلد ريفت', 'All Wild Rift items']],
+    tournament: [
+      ['/esports/teams/all', 'الفرق', 'Teams'],
+      ['/esports/matches/all', 'المباريات', 'Matches'],
+    ],
+  };
+  const localize = (href: string) => (isEn ? enPath(href) : href);
+  const links: Array<[string, string]> = [...(extra[entry.k] || []), ...base].map(
+    ([href, ar, en]) => [localize(href), isEn ? en : ar] as [string, string]
+  );
+  // Sibling catalog pages of the same kind (neighbors in catalog order,
+  // wrapping around), capped so the fallback stays a nav, not a dump.
+  const siblings = SEO_CATALOG.filter((e) => e.k === entry.k && e.p !== entry.p);
+  if (siblings.length > 0) {
+    const selfIdx = SEO_CATALOG.findIndex((e) => e.p === entry.p);
+    const catalogIdx = new Map(SEO_CATALOG.map((e, i) => [e.p, i]));
+    const ordered =
+      selfIdx >= 0
+        ? [
+            ...siblings.filter((e) => (catalogIdx.get(e.p) ?? 0) > selfIdx),
+            ...siblings.filter((e) => (catalogIdx.get(e.p) ?? 0) < selfIdx),
+          ]
+        : siblings;
+    const seen = new Set(links.map(([href]) => href));
+    for (const sib of ordered.slice(0, 24)) {
+      const href = localize(sib.p);
+      if (seen.has(href)) continue;
+      seen.add(href);
+      links.push([href, isEn ? entityNameFromPath(sib.p) : sib.t.split('|')[0].trim()]);
+    }
+  }
+  return links;
+}
+
+function jsonLd(entry: SeoEntry, canonical: string, isEn: boolean, title: string, description: string, image: string): string {
   const graph: Array<Record<string, unknown>> = [
     {
       '@type': 'WebSite',
       '@id': `${SITE_ORIGIN}/#website`,
-      url: `${SITE_ORIGIN}/`,
+      url: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
       name: SITE_NAME,
       alternateName: SITE_NAME_AR,
-      inLanguage: 'ar',
+      inLanguage: isEn ? 'en' : 'ar',
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
     },
     {
@@ -284,11 +445,11 @@ function jsonLd(entry: SeoEntry, canonical: string): string {
       '@type': 'WebPage',
       '@id': canonical,
       url: canonical,
-      name: entry.t,
-      description: entry.d,
-      inLanguage: 'ar',
+      name: title,
+      description,
+      inLanguage: isEn ? 'en' : 'ar',
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-      primaryImageOfPage: `${SITE_ORIGIN}${entry.i.startsWith('/') ? entry.i : '/logo.png'}`,
+      primaryImageOfPage: image,
     },
   ];
   const segments = entry.p.split('/').filter(Boolean);
@@ -296,8 +457,13 @@ function jsonLd(entry: SeoEntry, canonical: string): string {
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: SITE_NAME_AR, item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: entry.t.split('|')[0].trim(), item: canonical },
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: isEn ? SITE_NAME : SITE_NAME_AR,
+          item: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
+        },
+        { '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: canonical },
       ],
     });
   }
@@ -311,11 +477,16 @@ const RIOT_NOTICE =
 /**
  * Inject per-route meta + crawlable fallback into the SPA shell HTML.
  * Returns the original HTML untouched when the route is unknown.
+ * `pathname` may be the effective (prefix-stripped) path with isEn set, or
+ * the raw /en-prefixed path; both resolve to the same entry.
  */
-export function injectSeoMeta(html: string, pathname: string): string {
-  let entry = seoEntryFor(pathname);
+export function injectSeoMeta(html: string, pathname: string, isEn = false): string {
+  const en = isEn || pathname === '/en' || pathname.startsWith('/en/');
+  const effectivePath =
+    pathname === '/en' ? '/' : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
+  let entry = seoEntryFor(effectivePath);
   if (!entry) {
-    const weaponMatch = /^\/valorant\/weapons\/([^/]+)\/?$/i.exec(pathname);
+    const weaponMatch = /^\/valorant\/weapons\/([^/]+)\/?$/i.exec(effectivePath);
     if (weaponMatch) {
       const weaponName = decodeURIComponent(weaponMatch[1]).replace(/[-_]+/g, ' ').trim();
       entry = {
@@ -329,49 +500,86 @@ export function injectSeoMeta(html: string, pathname: string): string {
     }
   }
   if (!entry) return html;
-  const canonical = SITE_ORIGIN + entry.p;
-  const image = entry.i.startsWith('http') ? entry.i : SITE_ORIGIN + entry.i;
+  const arCanonical = SITE_ORIGIN + entry.p;
+  const enCanonical = SITE_ORIGIN + enPath(entry.p);
+  const canonical = en ? enCanonical : arCanonical;
+  const image = safeImageUrl(entry.i);
+  const meta = en ? englishMeta(entry) : { title: entry.t, description: entry.d };
+  const heading = meta.title.split('|')[0].trim();
+  const bodyText = en ? meta.description : entry.b;
+  const isStory = entry.k === 'lore-champion' || entry.k === 'lore-region';
   let out = html;
-  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(entry.t)}</title>`);
+  // Document language/direction follows the URL language server-side, so
+  // crawlers and first paint agree with the rendered app.
+  out = out.replace(/<html([^>]*)>/i, (_m, attrs: string) => {
+    const lang = en ? 'en' : 'ar';
+    const dir = en ? 'ltr' : 'rtl';
+    let next = attrs;
+    next = /\blang="[^"]*"/i.test(next)
+      ? next.replace(/\blang="[^"]*"/i, `lang="${lang}"`)
+      : `${next} lang="${lang}"`;
+    next = /\bdir="[^"]*"/i.test(next)
+      ? next.replace(/\bdir="[^"]*"/i, `dir="${dir}"`)
+      : `${next} dir="${dir}"`;
+    return `<html${next}>`;
+  });
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   const setMeta = (attr: string, key: string, value: string) => {
     const re = new RegExp(`<meta\\s+${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`);
     const tag = `<meta ${attr}="${key}" content="${esc(value)}" />`;
     out = re.test(out) ? out.replace(re, tag) : out.replace('</head>', `    ${tag}\n  </head>`);
   };
-  setMeta('name', 'description', entry.d);
-  setMeta('property', 'og:title', entry.t);
-  setMeta('property', 'og:description', entry.d);
+  setMeta('name', 'description', meta.description);
+  setMeta('property', 'og:title', meta.title);
+  setMeta('property', 'og:description', meta.description);
   setMeta('property', 'og:url', canonical);
   setMeta('property', 'og:image', image);
-  setMeta('property', 'og:image:alt', entry.t);
+  setMeta('property', 'og:image:alt', meta.title);
   setMeta('property', 'og:site_name', SITE_NAME);
-  setMeta('property', 'og:type', 'website');
-  setMeta('property', 'og:locale', 'ar_AR');
+  setMeta('property', 'og:type', isStory ? 'article' : 'website');
+  setMeta('property', 'og:locale', en ? 'en_US' : 'ar_AR');
   setMeta('name', 'twitter:card', 'summary_large_image');
-  setMeta('name', 'twitter:title', entry.t);
-  setMeta('name', 'twitter:description', entry.d);
+  setMeta('name', 'twitter:title', meta.title);
+  setMeta('name', 'twitter:description', meta.description);
   setMeta('name', 'twitter:image', image);
   const canonicalTag = `<link rel="canonical" href="${esc(canonical)}" />`;
   out = /<link\s+rel="canonical"[^>]*>/.test(out)
     ? out.replace(/<link\s+rel="canonical"[^>]*>/, canonicalTag)
     : out.replace('</head>', `    ${canonicalTag}\n  </head>`);
+  // hreflang alternates, replacing any already present so re-injection
+  // never duplicates them.
+  out = out.replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>/gi, '');
+  const alternates =
+    `    <link rel="alternate" hreflang="ar" href="${esc(arCanonical)}" />\n` +
+    `    <link rel="alternate" hreflang="en" href="${esc(enCanonical)}" />\n` +
+    `    <link rel="alternate" hreflang="x-default" href="${esc(arCanonical)}" />\n`;
+  out = out.replace('</head>', `${alternates}  </head>`);
   out = out.replace(
     '</head>',
-    `    <script type="application/ld+json">${jsonLd(entry, canonical)}</script>\n  </head>`
+    `    <script type="application/ld+json">${jsonLd(entry, canonical, en, meta.title, meta.description, image)}</script>\n  </head>`
   );
-  const links = fallbackLinks(entry)
-    .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`)
+  const links = fallbackLinks(entry, en)
+    .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
     .join(' · ');
+  const dir = en ? 'ltr' : 'rtl';
+  const lang = en ? 'en' : 'ar';
+  // Exactly one <h1> in the served HTML: it lives in <noscript>. The hidden
+  // fallback (cleared by React on mount) carries the heading as plain text
+  // so JS and no-JS documents never present two h1s.
   const fallback =
-    `<div data-seo-fallback dir="rtl" lang="ar" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">` +
-    `<h1>${esc(entry.t.split('|')[0].trim())}</h1><p>${esc(entry.b)}</p>` +
+    `<div data-seo-fallback dir="${dir}" lang="${lang}" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">` +
+    `<p><strong>${esc(heading)}</strong></p><p>${esc(bodyText)}</p>` +
     `<nav>${links}</nav><p>${esc(RIOT_NOTICE)}</p></div>`;
   const noscriptFallback =
-    `<div dir="rtl" lang="ar" style="max-width:56rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.9">` +
-    `<h1>${esc(entry.t.split('|')[0].trim())}</h1><p>${esc(entry.b)}</p>` +
+    `<div dir="${dir}" lang="${lang}" style="max-width:56rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.9">` +
+    `<h1>${esc(heading)}</h1><p>${esc(bodyText)}</p>` +
     `<nav>${links}</nav><p>${esc(RIOT_NOTICE)}</p></div>`;
   // React's createRoot clears #root on mount, and sr-only prevents any unstyled
-  // Arabic flash on refresh while keeping crawler/no-JS content intact.
-  out = out.replace('<div id="root"></div>', `<div id="root">${fallback}</div><noscript>${noscriptFallback}</noscript>`);
+  // flash on refresh while keeping crawler/no-JS content intact.
+  out = out.replace(
+    '<div id="root"></div>',
+    `<div id="root">${fallback}</div><noscript>${noscriptFallback}</noscript>`
+  );
   return out;
 }
+

@@ -100,7 +100,12 @@ const archiveById = new Map();
 for (const story of Object.values(RUNETERRA_ARCHIVE_CHAMPIONS || {})) {
   if (story?.id) archiveById.set(story.id, story);
 }
-const regionAr = (regionId) => dedupeName(RUNETERRA_REGIONS?.[regionId]?.nameAr || regionId || '');
+// 'runeterrans' is the archive bucket for champions with no single region;
+// it has no RUNETERRA_REGIONS entry, so map it explicitly instead of leaking
+// the raw slug into titles/descriptions.
+const REGION_AR_OVERRIDES = { runeterrans: 'المستقلون' };
+const regionAr = (regionId) =>
+  REGION_AR_OVERRIDES[regionId] || dedupeName(RUNETERRA_REGIONS?.[regionId]?.nameAr || regionId || '');
 const champAr = (id) => dedupeName(archiveById.get(id)?.nameAr || id);
 
 // Lore story files on disk (ar/en/de) — page-backed lore champions.
@@ -114,6 +119,9 @@ const seen = new Set();
 function add(pathname, title, description, kind, image = '/logo.png', body = '') {
   if (seen.has(pathname)) return;
   seen.add(pathname);
+  // Inline data: URIs (e.g. some team avatarUrl values) are not usable as
+  // og:image and would bloat the catalog; fall back to the site logo.
+  if (typeof image !== 'string' || /^\s*data:/i.test(image) || !image.trim()) image = '/logo.png';
   entries.push({
     p: pathname,
     t: clip(title, 110),
@@ -236,6 +244,16 @@ for (const region of Object.values(RUNETERRA_REGIONS || {})) {
     'lore-region',
     region.imageUrl || '/logo.png',
     `${region.descAr || ''} تصفح أبطال ${nameAr} وقصصهم الكاملة بالعربي مع الصوت على SOBEK GG.`
+  );
+}
+if (!RUNETERRA_REGIONS?.runeterrans) {
+  add(
+    '/lore/runeterrans',
+    'المستقلون (Runeterrans) — أبطال رونتيرا بلا مملكة واحدة | SOBEK GG',
+    'حكايات أبطال لا تجمعهم مملكة واحدة: المستقلون والعابرون بين العوالم وقصصهم الكاملة بالعربي على SOBEK GG.',
+    'lore-region',
+    '/logo.png',
+    'قصص المستقلين والعابرين بين العوالم في رونتيرا، أبطال لا تجمعهم مملكة واحدة، مكتوبة بالعربي ومتاحة بصوت راوٍ على SOBEK GG.'
   );
 }
 const loreIds = [...new Set([...archiveById.keys(), ...storyIds])].filter((id) => lolIds.includes(id));
@@ -374,7 +392,10 @@ const entities = {
     ...(norraHasPage ? [] : [['Norra', 'نورا', '']]),
   ],
   valorantAgents: AGENT_SLUGS.map((slug) => [agentName(slug), slug, `/valorant/agents/${slug}`]),
-  loreRegions: Object.values(RUNETERRA_REGIONS || {}).map((r) => [r.id, dedupeName(r.nameAr || r.id), `/lore/${r.id}`]),
+  loreRegions: [
+    ...Object.values(RUNETERRA_REGIONS || {}).map((r) => [r.id, dedupeName(r.nameAr || r.id), `/lore/${r.id}`]),
+    ...(RUNETERRA_REGIONS?.runeterrans ? [] : [['runeterrans', 'المستقلون', '/lore/runeterrans']]),
+  ],
   wrRosterSize: WILD_RIFT_OFFICIAL_SLUGS?.size || wrIds.length,
   norraHasPage,
   valorantRosterTeams: (VALORANT_ROSTERS?.teams || []).map((t) => t.name),
@@ -401,3 +422,4 @@ export const SEO_ENTITIES = ${JSON.stringify(entities)} as {
 fs.writeFileSync(path.join(ROOT, 'worker/seoCatalog.ts'), out);
 console.log(`seoCatalog: ${entries.length} entries`, counts);
 console.log(`LoL ${lolIds.length} WR ${wrIds.length} lore ${loreIds.length} agents ${AGENT_SLUGS.length} unnamedLolItems ${unnamedLolItems} skippedTeamAchievements ${skippedTeamAchievements} norraHasPage ${norraHasPage}`);
+

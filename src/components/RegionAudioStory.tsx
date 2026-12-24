@@ -132,6 +132,7 @@ interface RegionAudioStoryProps {
   regionColor: string;
   lang: Lang;
   fallbackParagraphs: string[];
+  defaultExpanded?: boolean;
 }
 
 export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
@@ -140,11 +141,12 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   regionColor,
   lang,
   fallbackParagraphs,
+  defaultExpanded = false,
 }) => {
   const ar = lang !== 'en';
   const r2Slug = REGION_R2_SLUGS[regionId];
 
-  const [readerOpen, setReaderOpen] = useState(false);
+  const [readerOpen, setReaderOpen] = useState(defaultExpanded);
   const [storyLang, setStoryLang] = useState<'ar' | 'en' | 'de'>(lang === 'en' ? 'en' : 'ar');
   const [segments, setSegments] = useState<SyncSegment[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -845,3 +847,4 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     </>
   );
 };
+

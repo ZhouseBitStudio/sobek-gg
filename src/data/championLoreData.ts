@@ -46,7 +46,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
     nameEn: 'Freljord',
     color: '#0284c7',
     descAr: 'أرض الجليد الأبدي والقبائل المحاربة وأرواح الشمال الأسطورية.',
-    descEn: 'Harsh frozen tundra ruled by warring tribes and ancient demigods.',
+    descEn: 'Harsh frozen tundra ruled by warring tribes and ancient spirits.',
   },
   piltover: {
     id: 'piltover',
@@ -73,7 +73,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
     nameEn: 'Shurima',
     color: '#d97706',
     descAr: 'إمبراطورية الصحراء القديمة ومهد الصاعدين وقرص الشمس.',
-    descEn: 'Ancient desert empire of the Sun Disc and Ascended god-warriors.',
+    descEn: 'Ancient desert empire of the Sun Disc and Ascended warriors.',
   },
   void: {
     id: 'void',
@@ -146,6 +146,10 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Varus: 'ionia', MonkeyKing: 'ionia', Xayah: 'ionia', Rakan: 'ionia',
   Yasuo: 'ionia', Yone: 'ionia', Zed: 'ionia', Aurora: 'freljord', Yunara: 'ionia',
   Locke: 'demacia', Nami: 'runeterra', Zaahen: 'runeterra',
+  Aatrox: 'runeterra', Alistar: 'runeterra', Annie: 'runeterra', Bard: 'runeterra',
+  Brand: 'runeterra', Evelynn: 'runeterra', Fiddlesticks: 'runeterra', Kindred: 'runeterra',
+  Nocturne: 'runeterra', Ryze: 'runeterra', Shaco: 'runeterra', Smolder: 'runeterra',
+  Zilean: 'runeterra',
 
   Fiora: 'demacia', Galio: 'demacia', Garen: 'demacia', JarvanIV: 'demacia',
   Kayle: 'demacia', Lucian: 'demacia', Lux: 'demacia', Morgana: 'demacia',
@@ -292,7 +296,7 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; re
   },
   Vi: {
     allies: ['Caitlyn', 'Ekko'],
-    rivals: ['Jinx', 'Urgot', 'Sevika'],
+    rivals: ['Jinx', 'Urgot'],
     summaryAr: 'شرطية بيلتوفر السابقة من شوارع زون، تضرب بقفازيها الـ هيكستك لحماية المدينة وإيقاف جينكس.',
     summaryEn: 'Former Zaunite street tough turned Piltover Enforcer wielding massive Hextech gauntlets.',
     relationshipsAr: 'جينكس أخت في الصغرى؛ تحاول في إيقافها من غير أن تتخلى عن أمل استعادتها. كايتلين شريكتها في عملها كحامية لبيلتوفر، وعلاقتهما مبنية على الثقة رغم اختلاف خلفيتيهما. إيكو يعرف في من أيام شوارع زون، لكن واجبه في حماية المدينة يضعه في مواجهة جينكس.',
@@ -386,3 +390,4 @@ export function getChampionLoreProfile(champId: string, tags: string[], champNam
     relationshipsEn: conn?.relationshipsEn || '',
   };
 }
+

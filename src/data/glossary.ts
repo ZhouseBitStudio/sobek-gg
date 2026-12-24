@@ -1,3 +1,5 @@
+import { matchesSearch, normalizeSearchQuery, scoreSearchMatch } from '../utils/searchMatch';
+
 // Glossary of the terms an esports fan actually hits on this site.
 // The English term is the one people search for; the Arabic is the
 // explanation for Arabic readers, written to be read once and understood,
@@ -360,6 +362,17 @@ export const GLOSSARY: GlossaryTerm[] = [
     shortEn: 'A round a team plays with very little money to save up for the next one. Losing it is fine as long as the cash is kept.',
   },
 
+  {
+    id: 'gank',
+    term: 'Gank',
+    ar: 'جانك',
+    category: 'ingame',
+    short: 'هجوم مفاجئ على لين: لاعب من بره اللين (غالبًا الجانجلر) بييجي يساعد صاحبه يقتل اللي قدامه أو يطرده من اللين.',
+    shortEn: 'A surprise attack on a lane: a player from outside the lane (usually the jungler) comes to help kill the opponent or force them out.',
+    detail: 'الجانك الناجح مش لازم يقتل؛ لو خلّى الخصم يهرب ويخسر مينيونز أو يحرق فلاش، فهو كسبان. عشان كده الوردات ومتابعة مكان الجانجلر بيحموا من الجانك.',
+    detailEn: 'A good gank does not need a kill; forcing the enemy back to miss minions or burn Flash is already a win. That is why wards and tracking the jungler protect you from ganks.',
+  },
+
   // VALORANT
   {
     id: 'duelist',
@@ -396,24 +409,26 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
 ];
 
-/** Normalised search: lower case, and Arabic diacritics and alef variants folded. */
+/**
+ * Forgiving search (same matcher as champion/agent search): Arabic spelling
+ * variants and small typos match, exact term hits rank first. An empty query
+ * returns every term; a symbol-only query returns none.
+ */
 export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY): GlossaryTerm[] {
-  const q = String(query || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[\u064B-\u0652]/g, '')
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه');
+  const q = String(query || '').trim();
   if (!q) return terms;
-  return terms.filter((t) => {
-    const hay = [t.term, t.ar || '', t.short, t.detail || '', t.shortEn, t.detailEn || '']
-      .join(' ')
-      .toLowerCase()
-      .replace(/[\u064B-\u0652]/g, '')
-      .replace(/[أإآ]/g, 'ا')
-      .replace(/ى/g, 'ي')
-      .replace(/ة/g, 'ه');
-    return hay.includes(q);
-  });
+  if (!normalizeSearchQuery(q)) return [];
+  return terms
+    .map((t, index) => {
+      const fields = [t.term, t.ar || '', t.short, t.detail || '', t.shortEn, t.detailEn || ''];
+      const score = fields.reduce(
+        (best, field) => (matchesSearch(field, q) ? Math.max(best, scoreSearchMatch(field, q)) : best),
+        0
+      );
+      return { t, index, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((entry) => entry.t);
 }
+

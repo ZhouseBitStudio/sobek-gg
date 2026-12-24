@@ -881,10 +881,6 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     ar: 'تعطيك مقاومة سحر وصحة وتجديد صحة بعد تلقي الضرر السحري.',
     en: 'Grants MR, HP, and health regen after taking magic poke.',
   },
-  'bamicinder': {
-    ar: 'تحرق المينيونز والأعداء حولك تلقائياً وتسرّع الفارم والجنجل للتانكات.',
-    en: 'Passive AoE burn Aura speeds up tank waveclear and jungle clears.',
-  },
   'bamiscinder': {
     ar: 'تحرق المينيونز والأعداء حولك تلقائياً وتسرّع الفارم والجنجل للتانكات.',
     en: 'Passive AoE burn Aura speeds up tank waveclear and jungle clears.',
@@ -997,10 +993,6 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     ar: 'إكسير نهاية الجيم يرفع صحتك وحجمك ومقاومة الـ CC (Tenacity) لمدة 3 دقائق.',
     en: 'Late-game elixir granting Health, Size, and Tenacity for 3 minutes.',
   },
-  'elixirorsorcery': {
-    ar: 'إكسير نهاية الجيم يرفع القوى السحرية وتجديد المانا ويضيف ضرراً حقيقياً على الأبراج والأعداء.',
-    en: 'Late-game elixir boosting AP, Mana Regen, and True Damage to champions/turrets.',
-  },
   'elixirofsorcery': {
     ar: 'إكسير نهاية الجيم يرفع القوى السحرية وتجديد المانا ويضيف ضرراً حقيقياً على الأبراج والأعداء.',
     en: 'Late-game elixir boosting AP, Mana Regen, and True Damage to champions/turrets.',
@@ -1087,3 +1079,4 @@ export function getItemProTip(
     ? 'أداة قتالية متخصصة تُكمل بيلد بطلك حسب مجريات المباراة.'
     : 'Specialized item complementing your champion’s core build.';
 }
+

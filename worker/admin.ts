@@ -16,6 +16,13 @@ export async function handleAdminRequest(
     return json({ ok: false, error: 'Database not configured' }, 503);
   }
 
+  if (pathname === '/api/site-overrides' && request.method === 'HEAD') {
+    return new Response(null, {
+      status: 200,
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+    });
+  }
+
   if (pathname === '/api/site-overrides' && request.method === 'GET') {
     const [creatorsRes, championsRes] = await Promise.all([
       db.prepare('SELECT id, data_json FROM admin_creators ORDER BY created_at DESC LIMIT 200').all<{
@@ -478,3 +485,4 @@ export async function recordAiProviderUsage(
     // Non-fatal telemetry update
   }
 }
+

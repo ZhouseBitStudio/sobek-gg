@@ -142,8 +142,10 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       : 'ionia';
   });
   const [activeChampId, setActiveChampId] = useState<string | null>(() => {
+    // Mount the story straight from the URL slug; the champion's real
+    // name/region fill in once allChampions arrives (see sync effect).
     const storyId = typeof window !== 'undefined' ? stripEn(window.location.pathname).match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] : null;
-    return allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase())?.id || null;
+    return storyId || null;
   });
   const [storyReturnPath, setStoryReturnPath] = useState<string>(() => {
     const path = typeof window !== 'undefined' ? stripEn(window.location.pathname) : '/lore';
@@ -179,7 +181,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const detail = RUNETERRA_REGION_DETAILS[activeRegion];
   const world = RUNETERRA_WORLD[activeRegion];
   const regionChamps = championsByRegion[activeRegion] || [];
-  const activeChamp = activeChampId ? allChampions.find((c) => c.id === activeChampId) || null : null;
+  const activeChamp = activeChampId ? allChampions.find((c) => c.id.toLowerCase() === activeChampId.toLowerCase()) || null : null;
   const activeProfile = activeChamp
     ? getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name)
     : null;
@@ -252,12 +254,13 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
   const openChampionStory = (championId: string) => {
     const champion = allChampions.find((item) => item.id.toLowerCase() === championId.toLowerCase());
-    if (!champion) return;
     setStoryReturnPath(`/lore/${activeRegion}`);
-    setActiveRegion(getChampionLoreProfile(champion.id, champion.tags || [], champion.name).region.id);
-    setActiveChampId(champion.id);
+    if (champion) {
+      setActiveRegion(getChampionLoreProfile(champion.id, champion.tags || [], champion.name).region.id);
+    }
+    setActiveChampId(champion?.id || championId);
     storyOpenedFromPage.current = true;
-    navigateRoute(`/lore/champion/${encodeURIComponent(champion.id)}`);
+    navigateRoute(`/lore/champion/${encodeURIComponent(champion?.id || championId)}`);
   };
 
   const closeChampionStory = () => {
@@ -274,12 +277,16 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     const syncLoreRoute = () => {
       const path = stripEn(window.location.pathname);
       const storyId = path.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1];
-      const storyChampion = allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase());
-      if (storyChampion) {
-        const regionId = getChampionLoreProfile(storyChampion.id, storyChampion.tags || [], storyChampion.name).region.id;
-        setActiveChampId(storyChampion.id);
-        setActiveRegion(regionId);
-        setStoryReturnPath(`/lore/${regionId}`);
+      if (storyId) {
+        const storyChampion = allChampions.find((champ) => champ.id.toLowerCase() === storyId.toLowerCase());
+        // Keep the story mounted from the slug even before allChampions
+        // loads; canonical id/region complete when the champion arrives.
+        setActiveChampId(storyChampion?.id || storyId);
+        if (storyChampion) {
+          const regionId = getChampionLoreProfile(storyChampion.id, storyChampion.tags || [], storyChampion.name).region.id;
+          setActiveRegion(regionId);
+          setStoryReturnPath(`/lore/${regionId}`);
+        }
         return;
       }
       setActiveChampId(null);
@@ -382,29 +389,15 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       ]
     : [];
 
-  const urlStorySlug =
-    typeof window !== 'undefined'
-      ? stripEn(window.location.pathname).match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] || null
-      : null;
-
-  // Never flash the Runeterra map while waiting for allChampions on a /lore/champion/<key> refresh!
-  if (urlStorySlug && (!activeChamp || !activeProfile) && allChampions.length === 0) {
-    return (
-      <div className="page-wrap py-6 sm:py-8 pb-20 space-y-6">
-        <div className="h-9 w-40 rounded-lg bg-white/[0.06] animate-pulse" />
-        <div className="h-56 sm:h-72 lg:h-[360px] rounded-2xl border border-white/[0.08] bg-white/[0.04] animate-pulse" />
-        <div className="riot-panel rounded-xl px-5 py-8 sm:px-9 space-y-4">
-          <div className="h-5 w-48 rounded bg-white/[0.08] animate-pulse" />
-          <div className="h-4 w-full rounded bg-white/[0.05] animate-pulse" />
-          <div className="h-4 w-11/12 rounded bg-white/[0.05] animate-pulse" />
-          <div className="h-4 w-4/5 rounded bg-white/[0.05] animate-pulse" />
-        </div>
-      </div>
-    );
-  }
-
   // Dedicated calm full-page reading view (replaces the cramped popup modal)
-  if (activeChamp && activeProfile) {
+  if (activeChampId) {
+    // Story mounts from the slug alone; name/region/summary complete once
+    // allChampions arrives and the champion profile resolves.
+    const storySlug = activeChamp?.id || activeChampId;
+    const storyDisplayName =
+      activeChamp?.name || storySlug.charAt(0).toUpperCase() + storySlug.slice(1);
+    const storyRegion = activeProfile?.region || RUNETERRA_REGIONS.runeterra;
+    const storySummary = activeProfile ? (ar ? activeProfile.summaryAr : activeProfile.summaryEn) : '';
     return (
       <div className="page-wrap py-6 sm:py-8 pb-20 space-y-6">
         <div className="flex items-center justify-between gap-3">
@@ -418,22 +411,22 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </button>
           <span
             className="px-3 py-1 rounded-full text-[11px] font-bold border"
-            style={{ borderColor: `${activeProfile.region.color}55`, color: activeProfile.region.color, backgroundColor: `${activeProfile.region.color}14` }}
+            style={{ borderColor: `${storyRegion.color}55`, color: storyRegion.color, backgroundColor: `${storyRegion.color}14` }}
           >
-            {ar ? shortRegionName(activeProfile.region.nameAr) : activeProfile.region.nameEn}
+            {ar ? shortRegionName(storyRegion.nameAr) : storyRegion.nameEn}
           </span>
         </div>
 
         {/* Full-width cinematic splash banner */}
         <header
           className="relative h-56 sm:h-72 lg:h-[360px] rounded-2xl overflow-hidden border"
-          style={{ borderColor: `${activeProfile.region.color}45`, backgroundColor: '#05080d' }}
+          style={{ borderColor: `${storyRegion.color}45`, backgroundColor: '#05080d' }}
         >
           <LoreImage
-            src={getChampSplash(activeChamp.id)}
-            alt={activeChamp.name}
+            src={getChampSplash(storySlug)}
+            alt={storyDisplayName}
             className="absolute inset-0 w-full h-full object-cover object-top"
-            fallback={activeChamp.name.slice(0, 1)}
+            fallback={storyDisplayName.slice(0, 1)}
           />
           <div
             className="absolute inset-0"
@@ -441,33 +434,35 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end gap-4">
             <LoreImage
-              src={getChampIcon(activeChamp.id)}
+              src={getChampIcon(storySlug)}
               alt=""
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 object-cover shrink-0 shadow-xl"
-              style={{ borderColor: `${activeProfile.region.color}dd` }}
-              fallback={activeChamp.name.slice(0, 1)}
+              style={{ borderColor: `${storyRegion.color}dd` }}
+              fallback={storyDisplayName.slice(0, 1)}
             />
             <div className="min-w-0 space-y-1">
               <h1 className="text-3xl sm:text-4xl font-black leading-tight text-white">
-                {activeChamp.name}
+                {storyDisplayName}
               </h1>
-              <p className="text-xs sm:text-sm leading-relaxed max-w-2xl" style={{ color: 'rgba(241,245,249,0.85)' }}>
-                {ar ? activeProfile.summaryAr : activeProfile.summaryEn}
-              </p>
+              {storySummary && (
+                <p className="text-xs sm:text-sm leading-relaxed max-w-2xl" style={{ color: 'rgba(241,245,249,0.85)' }}>
+                  {storySummary}
+                </p>
+              )}
             </div>
           </div>
         </header>
 
         {/* Full story flowing comfortably down the page */}
         <ChampionFullStory
-          championKey={activeChamp.id}
-          championName={activeChamp.name}
-          accentColor={activeProfile.region.color}
+          championKey={storySlug}
+          championName={storyDisplayName}
+          accentColor={storyRegion.color}
           lang={ar ? 'ar' : 'en'}
           defaultExpanded
           fallback={
-            ar && activeArchiveStory && !CHAMPION_LORE_STORIES[activeChamp.id] ? (
-              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${activeProfile.region.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+            ar && activeArchiveStory && !CHAMPION_LORE_STORIES[storySlug] ? (
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
                 <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                   <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{activeArchiveStory.titleAr}</h4>
                   <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{activeArchiveStory.epithetAr}</p>
@@ -476,17 +471,17 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <p key={index} className="text-[15px] leading-[2.05] max-w-[72ch] mx-auto" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
                 ))}
               </article>
-            ) : CHAMPION_LORE_STORIES[activeChamp.id] ? (
-              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${activeProfile.region.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
-                <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${activeChamp.name}` : `${activeChamp.name}’s story`}</h4>
+            ) : CHAMPION_LORE_STORIES[storySlug] ? (
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+                <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${storyDisplayName}` : `${storyDisplayName}’s story`}</h4>
                 {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
-                  const story = CHAMPION_LORE_STORIES[activeChamp.id];
+                  const story = CHAMPION_LORE_STORIES[storySlug];
                   const copy = story[`${part}${ar ? 'Ar' : 'En'}`];
                   const labelsAr = ['البداية', 'اللحظة الفاصلة', 'حكايته الآن'];
                   const labelsEn = ['Where it begins', 'The turning point', 'Where the story stands'];
                   return (
                     <section key={part} className="space-y-2">
-                      <h5 className="text-xs font-black" style={{ color: activeProfile.region.color }}>{ar ? labelsAr[index] : labelsEn[index]}</h5>
+                      <h5 className="text-xs font-black" style={{ color: storyRegion.color }}>{ar ? labelsAr[index] : labelsEn[index]}</h5>
                       {copy.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
                         <p key={paragraphIndex} className="text-[15px] leading-[2.05] max-w-[72ch]" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
                       ))}
@@ -666,6 +661,14 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                       backgroundColor: active ? 'rgba(205,174,110,0.95)' : 'rgba(5,8,13,0.85)',
                       color: active ? '#0b0f14' : '#fff',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.45)',
+                      // Edge markers (e.g. Targon at x=7.2%) would push the
+                      // centered label off-map; nudge it back inside.
+                      transform:
+                        pos.x < 12
+                          ? 'translateX(30%)'
+                          : pos.x > 88
+                            ? 'translateX(-30%)'
+                            : undefined,
                     }}
                   >
                     {ar ? shortRegionName(meta.nameAr) : meta.nameEn}
@@ -821,6 +824,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 regionColor={region.color}
                 lang={lang}
                 fallbackParagraphs={(ar ? detail.summaryAr : detail.summaryEn).split(/\n\s*\n/).filter(Boolean)}
+                defaultExpanded
               />
 
               {false && world.gallery.length > 0 && (
@@ -1048,3 +1052,4 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     </div>
   );
 };
+

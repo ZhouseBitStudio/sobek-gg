@@ -788,6 +788,27 @@ const TournamentRosterPanel: React.FC<{ tournament: TournamentRecord; gameColor:
   );
 };
 
+// One formatter for match dates, so the list row and the match modal can
+// never show the same fixture in two different languages/formats.
+function formatMatchDate(startsAt: string | undefined, lang: string): string {
+  if (!startsAt || !Number.isFinite(Date.parse(startsAt))) return '';
+  return new Date(startsAt).toLocaleDateString(lang !== 'en' ? 'ar-EG' : 'en-US', {
+    timeZone: 'Africa/Cairo',
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
+function formatMatchTime(startsAt: string | undefined): string {
+  if (!startsAt || !Number.isFinite(Date.parse(startsAt))) return '';
+  return new Date(startsAt).toLocaleTimeString('en-US', {
+    timeZone: 'Africa/Cairo',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+}
+
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
@@ -1114,6 +1135,47 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       document.title = `${activeProfile.name} | SOBEK GG`;
     }
   }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange]);
+
+  // Match deep link: ?match=<id> mirrors the open match modal without
+  // touching the route path itself, and is restored once matches load.
+  const initialMatchIdRef = React.useRef(getRouteQueryParam('match'));
+  const matchLinkTouchedRef = React.useRef(false);
+  const matchLinkRestoredRef = React.useRef(false);
+  React.useEffect(() => {
+    if (selectedMatch) {
+      matchLinkTouchedRef.current = true;
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('match') !== selectedMatch.id) {
+        url.searchParams.set('match', selectedMatch.id);
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } else if (matchLinkTouchedRef.current) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('match')) {
+        url.searchParams.delete('match');
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    }
+  }, [selectedMatch]);
+  React.useEffect(() => {
+    const wanted = initialMatchIdRef.current;
+    if (!wanted || matchLinkRestoredRef.current || matchLinkTouchedRef.current || selectedMatch) return;
+    const buckets = [
+      ['live', matchCenter.live],
+      ['upcoming', matchCenter.upcoming],
+      ['results', matchCenter.results],
+    ] as const;
+    for (const [tab, list] of buckets) {
+      const found = list.find((m) => m.id === wanted);
+      if (found) {
+        matchLinkRestoredRef.current = true;
+        setMainTab('matches');
+        setMatchSubTab(tab);
+        setSelectedMatch(found);
+        return;
+      }
+    }
+  }, [matchCenter, selectedMatch]);
 
   // Sync profile / tournament from URL hash on mount & Back/Forward
   React.useEffect(() => {
@@ -3117,19 +3179,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 {m.status === 'upcoming' && m.startsAt && Number.isFinite(Date.parse(m.startsAt)) && (
                   <>
                     <bdi dir="auto" className="text-[10px] font-semibold tabular-nums leading-tight" style={{ color: 'var(--text-secondary)' }}>
-                      {new Date(m.startsAt).toLocaleDateString(lang !== 'en' ? 'ar-EG' : 'en-US', {
-                        timeZone: 'Africa/Cairo',
-                        day: 'numeric',
-                        month: 'short',
-                      })}
+                      {formatMatchDate(m.startsAt, lang)}
                     </bdi>
                     <bdi dir="ltr" className="text-[10px] font-bold tabular-nums leading-tight" style={{ color: 'var(--brand-gold)' }}>
-                      {new Date(m.startsAt).toLocaleTimeString('en-US', {
-                        timeZone: 'Africa/Cairo',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        hour12: true,
-                      })}
+                      {formatMatchTime(m.startsAt)}
                     </bdi>
                   </>
                 )}
@@ -3303,7 +3356,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             : 'bg-white/10'
                         }`}
                       >
-                        {selectedMatch.timeLabel}
+                        {formatMatchDate(selectedMatch.startsAt, lang)
+                          ? `${formatMatchDate(selectedMatch.startsAt, lang)} · ${formatMatchTime(selectedMatch.startsAt)}`
+                          : selectedMatch.timeLabel}
                       </span>
                     </div>
                     <button

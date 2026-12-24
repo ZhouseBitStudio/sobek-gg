@@ -97,6 +97,8 @@ export interface DDragonSummonerSpell {
 export interface ValorantApiAgent {
   uuid: string;
   displayName: string;
+  /** Canonical English name, kept when the UI is Arabic (for search/slug). */
+  displayNameEn?: string;
   description: string;
   developerName: string;
   releaseDate: string;
@@ -107,6 +109,8 @@ export interface ValorantApiAgent {
   role: {
     uuid: string;
     displayName: string;
+    /** Canonical English role name, kept when the UI is Arabic (for search). */
+    displayNameEn?: string;
     description: string;
     displayIcon: string;
   } | null;
@@ -120,26 +124,43 @@ export interface ValorantApiAgent {
 
 const FALLBACK_VERSION = '16.24.1';
 
-export async function fetchLatestDDragonVersion(): Promise<string> {
-  try {
-    const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { cache: 'no-store' });
-    if (!res.ok) return FALLBACK_VERSION;
-    const versions: string[] = await res.json();
-    return versions[0] || FALLBACK_VERSION;
-  } catch {
-    return FALLBACK_VERSION;
+const DDRAGON_VERSIONS_TTL_MS = 15 * 60 * 1000;
+let ddragonVersionsCache: { at: number; promise: Promise<string[]> } | null = null;
+
+// Latest + recent versions read the same versions.json. Share one in-flight
+// promise and reuse it for 15 minutes instead of refetching on every caller
+// (home, directory, items all ask on mount). A failed fetch resolves to the
+// fallback for current waiters but is not cached, so the next caller retries.
+function fetchDDragonVersions(): Promise<string[]> {
+  const now = Date.now();
+  if (ddragonVersionsCache && now - ddragonVersionsCache.at < DDRAGON_VERSIONS_TTL_MS) {
+    return ddragonVersionsCache.promise;
   }
+  let promise!: Promise<string[]>;
+  promise = (async (): Promise<string[]> => {
+    try {
+      const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`versions ${res.status}`);
+      const versions: string[] = await res.json();
+      if (!Array.isArray(versions) || versions.length === 0) throw new Error('versions empty');
+      return versions;
+    } catch {
+      if (ddragonVersionsCache?.promise === promise) ddragonVersionsCache = null;
+      return [FALLBACK_VERSION];
+    }
+  })();
+  ddragonVersionsCache = { at: now, promise };
+  return promise;
+}
+
+export async function fetchLatestDDragonVersion(): Promise<string> {
+  const versions = await fetchDDragonVersions();
+  return versions[0] || FALLBACK_VERSION;
 }
 
 export async function fetchRecentDDragonVersions(limit = 10): Promise<string[]> {
-  try {
-    const res = await fetch('https://ddragon.leagueoflegends.com/api/versions.json', { cache: 'no-store' });
-    if (!res.ok) return [FALLBACK_VERSION];
-    const versions: string[] = await res.json();
-    return versions.slice(0, limit);
-  } catch {
-    return [FALLBACK_VERSION];
-  }
+  const versions = await fetchDDragonVersions();
+  return versions.slice(0, limit);
 }
 
 export interface LiveTwitchStreamInfo {
@@ -364,19 +385,41 @@ export async function fetchUpcomingEsportsMatches(): Promise<UpcomingMatchItem[]
   }));
 }
 
+const LIVE_STREAMS_TTL_MS = 50 * 1000;
+const liveStreamsCache = new Map<string, { at: number; promise: Promise<unknown> }>();
+
+// Several components ask for the same live badges on mount and on every
+// poll tick. Dedupe identical in-flight requests and reuse the answer for
+// 50 seconds (polls run at ~60s, so badges still refresh each cycle).
+function cachedLiveStreams<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const now = Date.now();
+  const hit = liveStreamsCache.get(key);
+  if (hit && now - hit.at < LIVE_STREAMS_TTL_MS) return hit.promise as Promise<T>;
+  const promise = load().catch((err) => {
+    if (liveStreamsCache.get(key)?.promise === promise) liveStreamsCache.delete(key);
+    throw err;
+  });
+  liveStreamsCache.set(key, { at: now, promise });
+  return promise;
+}
+
 export async function fetchTwitchLiveStreams(): Promise<{
   configured: boolean;
   liveMap: Record<string, LiveTwitchStreamInfo>;
 }> {
-  const data = await fetchBootstrapSlice<{
-    configured?: boolean;
-    liveMap?: Record<string, LiveTwitchStreamInfo>;
-  }>('twitchLive', '/api/twitch-live', 90 * 1000, 5000);
-  if (!data) return { configured: false, liveMap: {} };
-  return {
-    configured: Boolean(data.configured),
-    liveMap: (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>,
-  };
+  const result = await cachedLiveStreams('twitch-bootstrap', async () => {
+    const data = await fetchBootstrapSlice<{
+      configured?: boolean;
+      liveMap?: Record<string, LiveTwitchStreamInfo>;
+    }>('twitchLive', '/api/twitch-live', 90 * 1000, 5000);
+    if (!data) return { configured: false, liveMap: {} as Record<string, LiveTwitchStreamInfo> };
+    return {
+      configured: Boolean(data.configured),
+      liveMap: (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>,
+    };
+  });
+  // Hand each caller its own map so one component cannot mutate another's.
+  return { configured: result.configured, liveMap: { ...result.liveMap } };
 }
 
 // Key-free Twitch live check: the channel page itself says whether it is live, so
@@ -386,6 +429,7 @@ export async function fetchTwitchOpenLiveStreams(
 ): Promise<Record<string, LiveTwitchStreamInfo>> {
   const list = [...new Set(logins.filter(Boolean).map((l) => l.toLowerCase()))];
   if (list.length === 0) return {};
+  const cached = await cachedLiveStreams(`twitch-open:${[...list].sort().join(',')}`, async () => {
   const out: Record<string, LiveTwitchStreamInfo> = {};
   for (let i = 0; i < list.length; i += 20) {
     const chunk = list.slice(i, i + 20);
@@ -401,6 +445,8 @@ export async function fetchTwitchOpenLiveStreams(
     }
   }
   return out;
+  });
+  return { ...cached };
 }
 
 // YouTube live status comes from the channel's own /live page, read server-side by
@@ -411,6 +457,9 @@ export async function fetchYouTubeLiveStreams(
 ): Promise<Record<string, LiveTwitchStreamInfo>> {
   const list = [...new Set(handles.filter(Boolean).map((h) => h.replace(/^@/, '').toLowerCase()))];
   if (list.length === 0) return {};
+  const cached = await cachedLiveStreams(
+    `youtube:${useOfficialApi ? 'api' : 'page'}:${[...list].sort().join(',')}`,
+    async () => {
   const out: Record<string, LiveTwitchStreamInfo> = {};
   for (let i = 0; i < list.length; i += 14) {
     const chunk = list.slice(i, i + 14);
@@ -428,6 +477,9 @@ export async function fetchYouTubeLiveStreams(
     }
   }
   return out;
+    }
+  );
+  return { ...cached };
 }
 
 // Kick has no public API key requirement for channel reads: the channel JSON
@@ -438,6 +490,7 @@ export async function fetchKickLiveStreams(
 ): Promise<Record<string, LiveTwitchStreamInfo>> {
   const list = [...new Set(slugs.filter(Boolean).map((s) => s.toLowerCase()))];
   if (list.length === 0) return {};
+  const cached = await cachedLiveStreams(`kick:${[...list].sort().join(',')}`, async () => {
   try {
     const res = await fetch(`/api/kick-live?slugs=${encodeURIComponent(list.join(','))}&v=2`);
     if (!res.ok) return {};
@@ -448,6 +501,8 @@ export async function fetchKickLiveStreams(
   } catch {
     return {};
   }
+  });
+  return { ...cached };
 }
 
 export async function fetchAllLolChampions(
@@ -456,22 +511,27 @@ export async function fetchAllLolChampions(
 ): Promise<DDragonChampionSummary[]> {
   const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
-    const res = await fetch(
-      `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/champion.json`
-    );
+    // Arabic + English in parallel (same pattern as items/weapons): the
+    // English list lets searching "Wukong" work while the UI shows "ووكونغ".
+    // English failures are non-fatal: the Arabic list still works.
+    const [res, enRes] = await Promise.all([
+      fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/champion.json`),
+      lang !== 'en'
+        ? fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`).catch(() => null)
+        : Promise.resolve(null),
+    ]);
     if (!res.ok) return [];
     const json = await res.json();
     const champions = Object.values(json.data) as DDragonChampionSummary[];
     if (locale === 'en_US') return champions.map((c) => ({ ...c, nameEn: c.name }));
-    // Also fetch the English list so searching "Wukong" works while the UI
-    // shows "ووكونغ". Failures are non-fatal: the Arabic list still works.
-    const enRes = await fetch(
-      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`
-    );
-    if (!enRes.ok) return champions;
-    const enJson = await enRes.json();
-    const enById = enJson.data as Record<string, { name?: string }>;
-    return champions.map((c) => ({ ...c, nameEn: enById[c.id]?.name || c.name }));
+    if (!enRes || !enRes.ok) return champions;
+    try {
+      const enJson = await enRes.json();
+      const enById = enJson.data as Record<string, { name?: string }>;
+      return champions.map((c) => ({ ...c, nameEn: enById[c.id]?.name || c.name }));
+    } catch {
+      return champions;
+    }
   } catch {
     return [];
   }
@@ -582,12 +642,39 @@ export async function fetchAllValorantAgents(
 ): Promise<ValorantApiAgent[]> {
   const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
-    const res = await fetch(
-      `https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=${locale}`
-    );
+    const [res, enRes] = await Promise.all([
+      fetch(`https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=${locale}`),
+      lang !== 'en'
+        ? fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=en-US').catch(() => null)
+        : Promise.resolve(null),
+    ]);
     if (!res.ok) return [];
     const json = await res.json();
-    return (json.data || []) as ValorantApiAgent[];
+    const data = (json.data || []) as ValorantApiAgent[];
+    if (lang === 'en') {
+      for (const a of data) {
+        a.displayNameEn = a.displayName;
+        if (a.role) a.role.displayNameEn = a.role.displayName;
+      }
+      return data;
+    }
+    if (enRes && enRes.ok) {
+      try {
+        const enJson = await enRes.json();
+        const enById = new Map(
+          ((enJson.data || []) as ValorantApiAgent[]).map((a) => [a.uuid, a])
+        );
+        for (const a of data) {
+          const en = enById.get(a.uuid);
+          if (!en) continue;
+          a.displayNameEn = en.displayName;
+          if (a.role && en.role) a.role.displayNameEn = en.role.displayName;
+        }
+      } catch {
+        // English names are only used for search/slugs; the page still works without them.
+      }
+    }
+    return data;
   } catch {
     return [];
   }
@@ -717,10 +804,15 @@ export async function fetchValorantMaps(
         // English names are only used for search; the page still works without them.
       }
     }
-    // The Range is localized ("ميدان الرماية") in Arabic, so filter on the
-    // canonical English name when we have it.
+    // Competitive maps only: callouts are the named locations a real match
+    // map has; training/TDM/deathmatch maps ship without them. The Range is
+    // localized ("ميدان الرماية") in Arabic, so filter on the canonical
+    // English name when we have it.
     return data.filter(
-      (m) => m.splash && !(m.displayNameEn || m.displayName).toLowerCase().includes('the range')
+      (m) =>
+        m.splash &&
+        (m.callouts?.length || 0) > 0 &&
+        !(m.displayNameEn || m.displayName).toLowerCase().includes('the range')
     );
   } catch {
     return [];
@@ -751,3 +843,4 @@ export function getDDragonLoadingPortrait(champId: string, num = 0): string {
 export function getDDragonLoadingPortraitRemote(champId: string, num = 0): string {
   return `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${champId}_${num}.jpg`;
 }
+

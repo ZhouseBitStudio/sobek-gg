@@ -20,5 +20,9 @@ export function seriesScore(m: ScoredMatch): SeriesScore | null {
   if (m.score2 === undefined || m.score2 === null || m.score2 === '') return null;
   const a = String(m.score1);
   const b = String(m.score2);
+  // A completed match whose scores add up to 0 has no recorded result;
+  // showing 0-0 would read as a real drawn series.
+  if (m.status === 'completed' && Number(a) + Number(b) === 0) return null;
   return { a, b };
 }
+

@@ -11,8 +11,10 @@ import {
   buildCoachContext,
   buildLiveCreatorsSummary,
   findMatchedCreators,
+  inferCoachGame,
   type CoachGameScope,
   type CoachMatchesSnapshot,
+  type CoachValorantCounts,
 } from '../utils/coachKnowledge';
 import { getPlayerProfileLine, learnFromUserMessage, recordCoachFeedback } from '../utils/coachMemory';
 import {
@@ -44,6 +46,9 @@ interface CoachModalProps {
   liveTwitchMap?: Record<string, LiveTwitchStreamInfo>;
   liveKickMap?: Record<string, LiveTwitchStreamInfo>;
   liveYoutubeMap?: Record<string, LiveTwitchStreamInfo>;
+  /** Optional live VALORANT roster sizes (agents/weapons/maps) for count
+      questions. Without them the coach says it does not know the counts. */
+  valorantCounts?: CoachValorantCounts;
 }
 
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
@@ -454,6 +459,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   liveTwitchMap,
   liveKickMap,
   liveYoutubeMap,
+  valorantCounts,
 }) => {
   const [game, setGame] = useState<CoachGameScope>(defaultGame);
   const [input, setInput] = useState('');
@@ -493,6 +499,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const [transcribing, setTranscribing] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, 'up' | 'down'>>({});
+  // After "new chat" the learned profile from older chats must not leak into
+  // the fresh thread. It stays suppressed until the user sends a message in
+  // the new thread and builds context there.
+  const profileSuppressedRef = useRef(false);
+  const [memoryCleared, setMemoryCleared] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const mediaRecRef = useRef<MediaRecorder | null>(null);
@@ -770,6 +781,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   }, [messages, activeThreadId, game, lang, activeMatchAnalysis, activeMatchNote]);
 
   const startNewChat = () => {
+    profileSuppressedRef.current = true;
     setActiveThreadId(`t-${Date.now()}`);
     setMessages([]);
     setActiveMatchAnalysis(null);
@@ -780,6 +792,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   };
 
   const selectThread = (thread: CoachThread) => {
+    profileSuppressedRef.current = false;
     setActiveThreadId(thread.id);
     setMessages(thread.messages);
     setActiveMatchAnalysis(thread.matchAnalysis || null);
@@ -807,12 +820,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     }
     if (threadId === activeThreadId) {
       if (remaining[0]) {
+        profileSuppressedRef.current = false;
         setActiveThreadId(remaining[0].id);
         setMessages(remaining[0].messages);
         setActiveMatchAnalysis(remaining[0].matchAnalysis || null);
         setActiveMatchNote(remaining[0].matchNote || '');
         setGame(remaining[0].game || defaultGame);
       } else {
+        profileSuppressedRef.current = true;
         setActiveThreadId(`t-${Date.now()}`);
         setMessages([]);
         setActiveMatchAnalysis(null);
@@ -820,6 +835,30 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }
     }
   };
+
+  const clearCoachMemory = () => {
+    try {
+      // Same key coachMemory.ts owns; that file is outside this change, so
+      // clear it directly and suppress profile injection for this thread.
+      localStorage.removeItem('horus_coach_memory_v1');
+      window.dispatchEvent(new Event('horus:cloud-sync-needed'));
+    } catch {
+      // ignore storage errors
+    }
+    profileSuppressedRef.current = true;
+    setMemoryCleared(true);
+  };
+
+  // Escape closes the small floating chat (the full page keeps its own
+  // close button / navigation).
+  useEffect(() => {
+    if (!open || isExpanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, isExpanded, onClose]);
 
   useEffect(() => {
     setGame(defaultGame);
@@ -875,6 +914,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       content: text,
     };
     setMessages((prev) => [...prev, userMsg]);
+    setMemoryCleared(false);
     setInput('');
     setLoading(true);
     learnFromUserMessage(text);
@@ -903,7 +943,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }
       let liveStreamStatus = '';
       if (/(live|stream|لايف|مباشر|بث|ستريم|فاتح|شغال|طالع|اوفلاين|أوفلاين|offline)/i.test(text)) {
-        const matched = findMatchedCreators(`${text} ${historyText}`);
+        const matchedCurrent = findMatchedCreators(text);
+        const matched = matchedCurrent.length > 0 ? matchedCurrent : findMatchedCreators(historyText);
         let twMap = liveTwitchMap || {};
         let kMap = liveKickMap || {};
         const ytMap = liveYoutubeMap || {};
@@ -937,8 +978,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         }
         liveStreamStatus = buildLiveCreatorsSummary(twMap, kMap, ytMap, matched);
       }
-      const baseContext = buildCoachContext(text, game, lang, activeMatches, historyText, liveStreamStatus);
-      const profileLine = getPlayerProfileLine();
+      const baseContext = buildCoachContext(text, game, lang, activeMatches, historyText, liveStreamStatus, {
+        valorantCounts,
+      });
+      const suppressProfile = profileSuppressedRef.current;
+      if (suppressProfile) profileSuppressedRef.current = false;
+      const profileLine = suppressProfile ? '' : getPlayerProfileLine();
       const currentPageLine = `[USER CURRENT PAGE]: path="${window.location.pathname}" title="${document.title}"`;
       let analyzedMatchBlock = '';
       const threadMatches = messages.filter((m) => Boolean(m.matchAnalysis)).slice(-3);
@@ -961,7 +1006,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          game,
+          game: game === 'all' ? inferCoachGame(text) || game : game,
           lang,
           context,
           history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
@@ -1302,6 +1347,24 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                 <span className="inline-flex items-center gap-2">
                   <Plus className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
                   <span>{lang === 'ar' ? 'محادثة جديدة' : 'New chat'}</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={clearCoachMemory}
+                title={lang === 'ar' ? 'مسح ذاكرة الكوتش' : 'Clear coach memory'}
+                className="mt-2 w-full h-8 px-3.5 rounded-xl hover:bg-white/[0.06] text-[12px] font-semibold flex items-center gap-2 cursor-pointer transition-colors"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>
+                  {memoryCleared
+                    ? lang === 'ar'
+                      ? 'اتمسحت الذاكرة'
+                      : 'Memory cleared'
+                    : lang === 'ar'
+                      ? 'مسح ذاكرة الكوتش'
+                      : 'Clear coach memory'}
                 </span>
               </button>
             </div>
@@ -1678,3 +1741,4 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     </div>
   );
 };
+

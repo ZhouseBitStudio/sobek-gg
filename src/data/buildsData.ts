@@ -190,7 +190,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     ],
     coreItems: [
       { name: 'Luden\'s Echo', nameAr: 'صدى لودن', itemId: '6655', tag: '1st' },
-      { name: 'Infinity Orb', nameAr: 'كرة اللانهاية', itemId: '4645', tag: '2nd' },
+      { name: 'Infinity Orb', nameAr: 'كرة اللانهاية', itemId: 'infinity-orb', tag: '2nd' },
       { name: 'Rabadon\'s Deathcap', nameAr: 'قبعة موت رابادون', itemId: '3089', tag: '3rd' },
       { name: 'Crown of the Shattered Queen', nameAr: 'تاج الملكة المحطَمة', itemId: '4644', tag: '4th' },
       { name: 'Void Staff', nameAr: 'صولجان الفويد', itemId: '3135', tag: '5th' },
@@ -249,7 +249,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
       { name: 'Sterak\'s Gage', nameAr: 'قفاز ستيراك', itemId: '3053', tag: '2nd' },
       { name: 'Dead Man\'s Plate', nameAr: 'درع صدر الرجل الميت', itemId: '3742', tag: '3rd' },
       { name: 'Force of Nature', nameAr: 'قوة الطبيعة', itemId: '4401', tag: '4th' },
-      { name: 'Amaranth\'s Twinguard', nameAr: 'درع أمارانث المزدوج', itemId: '3075', tag: '5th' },
+      { name: 'Amaranth\'s Twinguard', nameAr: 'درع أمارانث المزدوج', itemId: 'amaranths-twinguard', tag: '5th' },
     ],
     boots: { name: 'Plated Steelcaps (Glorious)', nameAr: 'أحذية فولاذية مصفحة + المجد', itemId: '3047' },
     situationalItems: [
@@ -584,7 +584,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     coreItems: [
       { name: 'Locket of the Iron Solari', nameAr: 'قلادة سولاري الحديدي', itemId: '3190', tag: '1st' },
       { name: 'Zeke\'s Convergence', nameAr: 'تحالف زيكي', itemId: '3050', tag: '2nd' },
-      { name: 'Knight\'s Vow', nameAr: 'عهد الفارس', itemId: '3109', tag: '3rd' },
+      { name: 'Knight\'s Vow', nameAr: 'عهد الفارس', itemId: 'knights-vow', tag: '3rd' },
       { name: 'Thornmail', nameAr: 'الدرع الشوكي', itemId: '3075', tag: '4th' },
       { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: '3110', tag: '5th' },
     ],
@@ -2312,3 +2312,4 @@ export const PRO_TRICKS: TrickEntry[] = [
   },
   ...LOL_PC_CONTROL_TRICKS
 ];
+
