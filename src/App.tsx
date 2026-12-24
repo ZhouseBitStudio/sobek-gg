@@ -300,13 +300,31 @@ export function App() {
     }
   };
 
+  // Ids the user explicitly un-favorited on this device. Cloud sync merges
+  // by union, so without this tombstone a removal made just before a
+  // refresh (before the debounced sync lands) resurrects from cloud data.
+  const readRemovedFavoriteIds = (): string[] => {
+    try {
+      const raw = localStorage.getItem('horus_favorites_removed_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+
   const applyCloudData = (data?: UserCloudData) => {
     if (!data) return;
+    const removed = new Set(readRemovedFavoriteIds());
     if (Array.isArray(data.favorites) && data.favorites.length > 0) {
-      setSavedIds((prev) => Array.from(new Set([...prev, ...data.favorites])).slice(0, 200));
+      setSavedIds((prev) =>
+        Array.from(new Set([...prev, ...data.favorites])).filter((id) => !removed.has(id)).slice(0, 200)
+      );
     }
     if (Array.isArray(data.notifyIds) && data.notifyIds.length > 0) {
-      setNotifyCreatorIds((prev) => Array.from(new Set([...prev, ...data.notifyIds])).slice(0, 200));
+      setNotifyCreatorIds((prev) =>
+        Array.from(new Set([...prev, ...data.notifyIds])).filter((id) => !removed.has(id)).slice(0, 200)
+      );
     }
     if (Array.isArray(data.coachThreads) && data.coachThreads.length > 0) {
       try {
@@ -922,7 +940,19 @@ export function App() {
 
   const toggleSave = (id: string) => {
     const removing = savedIds.includes(id);
-    setSavedIds((prev) => (removing ? prev.filter((x) => x !== id) : [...prev, id]));
+    // Persist the removal (or re-add) synchronously so a refresh right
+    // after toggling cannot resurrect it from cloud sync or stale state.
+    try {
+      const removed = new Set(readRemovedFavoriteIds());
+      if (removing) removed.add(id);
+      else removed.delete(id);
+      localStorage.setItem('horus_favorites_removed_v1', JSON.stringify([...removed].slice(0, 200)));
+      const nextSaved = removing ? savedIds.filter((x) => x !== id) : [...savedIds, id];
+      localStorage.setItem('rift_val_saved', JSON.stringify(nextSaved));
+    } catch {
+      // ignore storage errors; state update below still applies
+    }
+    setSavedIds((prev) => (removing ? prev.filter((x) => x !== id) : prev.includes(id) ? prev : [...prev, id]));
     if (removing) {
       setNotifyCreatorIds((prev) => prev.filter((x) => x !== id));
     }
