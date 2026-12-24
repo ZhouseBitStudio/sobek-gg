@@ -164,6 +164,14 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+html[dir='rtl'] {
+  direction: ltr;
+}
+
+html[dir='rtl'] body {
+  direction: rtl;
+}
+
 [dir='ltr'] body {
   font-family: 'Inter', Arial, system-ui, sans-serif;
 }

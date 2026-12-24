@@ -95,7 +95,8 @@ const VALID_SECTIONS: NavSection[] = [
   'settings',
 ];
 
-function resolveSectionFromParts(parts: string[]): NavSection {
+function resolveSectionFromParts(rawParts: string[]): NavSection {
+  const parts = (rawParts[0] || '').split('?')[0].toLowerCase() === 'en' ? rawParts.slice(1) : rawParts;
   if (parts.length === 0) return 'home';
   // A route can carry its parameters in the hash query, as the player page does,
   // so the first segment is compared without them.
@@ -191,6 +192,8 @@ export function App() {
   const [esportsGame, setEsportsGame] = useState<'all' | 'wild-rift' | 'lol-pc' | 'valorant'>('all');
   const [lang, setLang] = useState<Lang>(() => {
     try {
+      const p = (window.location.pathname || '/').toLowerCase();
+      if (p === '/en' || p.startsWith('/en/')) return 'en';
       const saved = localStorage.getItem('horus_lang');
       if (saved === 'en' || saved === 'ar') return saved;
       const browserLang = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
@@ -316,7 +319,16 @@ export function App() {
     }
     const prefs = data.prefs;
     if (prefs && typeof prefs === 'object') {
-      if (prefs.lang === 'ar' || prefs.lang === 'en') {
+      const p = (window.location.pathname || '/').toLowerCase();
+      const hasUrlLang = p === '/en' || p.startsWith('/en/');
+      let hasLocalLang = false;
+      try {
+        const saved = localStorage.getItem('horus_lang');
+        hasLocalLang = saved === 'ar' || saved === 'en';
+      } catch {
+        // ignore storage errors
+      }
+      if (!hasUrlLang && !hasLocalLang && (prefs.lang === 'ar' || prefs.lang === 'en')) {
         setLang(prefs.lang);
       }
       if (prefs.theme === 'dark' || prefs.theme === 'light') {
@@ -543,19 +555,30 @@ export function App() {
       catalogTimer = window.setTimeout(runCatalogSync, 3500);
     }
 
-    const streamTimer = window.setTimeout(
-      runLiveStreamsSync,
-      activeSection === 'streamers' ? 200 : 4500
-    );
-    const streamInterval = window.setInterval(runLiveStreamsSync, 60000);
+    const needsLivePoll =
+      activeSection === 'streamers' ||
+      activeSection === 'home' ||
+      activeSection === 'matches' ||
+      activeSection === 'esports';
+    const guardedLiveSync = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (!needsLivePoll) return;
+      runLiveStreamsSync();
+    };
+    const streamTimer = needsLivePoll
+      ? window.setTimeout(guardedLiveSync, activeSection === 'streamers' ? 200 : 4500)
+      : undefined;
+    const streamInterval = needsLivePoll
+      ? window.setInterval(guardedLiveSync, 60000)
+      : undefined;
 
     return () => {
       active = false;
       if (catalogTimer !== undefined) window.clearTimeout(catalogTimer);
-      window.clearTimeout(streamTimer);
-      window.clearInterval(streamInterval);
+      if (streamTimer !== undefined) window.clearTimeout(streamTimer);
+      if (streamInterval !== undefined) window.clearInterval(streamInterval);
     };
-  }, [allCreators, lang, syncNonce]);
+  }, [allCreators, lang, syncNonce, activeSection]);
 
   type LiveToastItem = {
     id: string;
@@ -708,6 +731,31 @@ export function App() {
     return () => window.clearInterval(id);
   }, []);
 
+  const handleToggleLang = () => {
+    setLang((prev) => {
+      const next: Lang = prev === 'ar' ? 'en' : 'ar';
+      try {
+        localStorage.setItem('horus_lang', next);
+        const p = window.location.pathname || '/';
+        const isEn = p.toLowerCase() === '/en' || p.toLowerCase().startsWith('/en/');
+        if (next === 'ar' && isEn) {
+          const stripped = p.slice(3) || '/';
+          window.history.replaceState({}, '', `${stripped}${window.location.search || ''}${window.location.hash || ''}`);
+        }
+      } catch {
+        // Ignore storage/history errors
+      }
+      if (authUser) {
+        const snap = buildCloudSnapshot();
+        void syncUserCloudData({
+          ...snap,
+          prefs: { ...(snap.prefs || {}), lang: next, theme },
+        });
+      }
+      return next;
+    });
+  };
+
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
@@ -825,9 +873,93 @@ export function App() {
       settings: { ar: 'الإعدادات والتحكم | SOBEK GG', en: 'Settings & Control Panel | SOBEK GG' },
       'not-found': { ar: 'الصفحة غير موجودة (404) | SOBEK GG', en: 'Page Not Found (404) | SOBEK GG' },
     };
-    const t = ['/sobek-ai', '/horus-ai'].includes(window.location.pathname.toLowerCase())
-      ? { ar: 'سوبك AI — كوتش الألعاب وتحليل الماتشات | SOBEK GG', en: 'Sobek AI — Coach & Match Analyzer | SOBEK GG' }
-      : (titles[activeSection] || titles.home);
+    const rawParts = window.location.pathname.split('/').filter(Boolean).map((p) => {
+      try { return decodeURIComponent(p); } catch { return p; }
+    });
+    const isEnRoute = (rawParts[0] || '').toLowerCase() === 'en';
+    const parts = isEnRoute ? rawParts.slice(1) : rawParts;
+    const basePath = parts.length ? `/${parts.map((s) => encodeURIComponent(s)).join('/')}` : '/';
+    const setHreflang = (hreflang: string, href: string) => {
+      let el = document.head.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`) as HTMLLinkElement | null;
+      if (!el) {
+        el = document.createElement('link');
+        el.rel = 'alternate';
+        el.hreflang = hreflang;
+        document.head.appendChild(el);
+      }
+      el.href = href;
+    };
+    const arUrl = `https://sobekgg.com${basePath}`;
+    const enUrl = `https://sobekgg.com/en${basePath === '/' ? '' : basePath}`;
+    setHreflang('ar', arUrl);
+    setHreflang('en', enUrl);
+    setHreflang('x-default', arUrl);
+    const prettySlug = (s: string) =>
+      s
+        .replace(/[-_]+/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+        .trim();
+    const head0 = (parts[0] || '').toLowerCase();
+    const head1 = (parts[1] || '').toLowerCase();
+    let dynamicTitle: { ar: string; en: string } | null = null;
+    let dynamicDesc: { ar: string; en: string } | null = null;
+    if (head0 === 'sobek-ai' || head0 === 'horus-ai') {
+      dynamicTitle = { ar: 'سوبك AI — كوتش الألعاب وتحليل الماتشات', en: 'Sobek AI — Coach & Match Analyzer' };
+    } else if ((head0 === 'wild-rift' || head0 === 'lol-pc') && parts[2]) {
+      const champName = prettySlug(parts[2]);
+      const gameAr = head0 === 'wild-rift' ? 'وايلد ريفت' : 'ليج أوف ليجيندز';
+      const gameEn = head0 === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+      dynamicTitle = {
+        ar: `${champName} — بيلد ورونز ومهارات ${gameAr}`,
+        en: `${champName} Build, Runes & Guide — ${gameEn}`,
+      };
+      dynamicDesc = {
+        ar: `أفضل بيلد ورونز ومهارات ونصائح احترافية لـ ${champName} في ${gameAr}.`,
+        en: `Best build, runes, abilities, counters, and pro tips for ${champName} in ${gameEn}.`,
+      };
+    } else if (head0 === 'lore' && head1 === 'champion' && parts[2]) {
+      const champName = prettySlug(parts[2]);
+      dynamicTitle = {
+        ar: `قصة ${champName} الكاملة بالصوت والنص`,
+        en: `${champName} Full Lore Story & Audio`,
+      };
+      dynamicDesc = {
+        ar: `اقرأ واستمع إلى قصة ${champName} الكاملة متزامنة مع الصوت والنص.`,
+        en: `Read and listen to the full synchronized lore story of ${champName}.`,
+      };
+    } else if (head0 === 'lore' && head1 === 'region' && parts[2]) {
+      const regionName = prettySlug(parts[2]);
+      dynamicTitle = {
+        ar: `منطقة ${regionName} — قصص رونتيرا`,
+        en: `${regionName} — Runeterra Region Lore`,
+      };
+    } else if (head0 === 'items' && parts[2]) {
+      const itemName = prettySlug(parts[2]);
+      dynamicTitle = {
+        ar: `${itemName} — شرح الأداة ومكوناتها`,
+        en: `${itemName} — Item Stats & Recipe`,
+      };
+    } else if (head0 === 'valorant' && parts[2]) {
+      const vName = prettySlug(parts[2]);
+      if (head1 === 'agents') {
+        dynamicTitle = { ar: `${vName} — دليل وقدرات عميل فالورانت`, en: `${vName} — VALORANT Agent Guide` };
+      } else if (head1 === 'weapons') {
+        dynamicTitle = { ar: `${vName} — مواصفات السلاح في فالورانت`, en: `${vName} — VALORANT Weapon Stats` };
+      } else if (head1 === 'maps') {
+        dynamicTitle = { ar: `${vName} — خريطة فالورانت`, en: `${vName} — VALORANT Map Guide` };
+      }
+    } else if (head0 === 'streamers' && parts[2]) {
+      const sName = prettySlug(parts[2]);
+      dynamicTitle = { ar: `${sName} — صانع محتوى`, en: `${sName} — Creator Profile` };
+    } else if (head0 === 'esports' && head1 === 'teams' && parts[3]) {
+      const tName = prettySlug(parts[3]);
+      dynamicTitle = { ar: `${tName} — تشكيلة ونتائج الفريق`, en: `${tName} — Esports Team & Roster` };
+    } else if (head0 === 'esports' && head1 === 'tournaments' && parts[3]) {
+      const trName = prettySlug(parts[3]);
+      dynamicTitle = { ar: `${trName} — تفاصيل البطولة`, en: `${trName} — Tournament Details` };
+    }
+    const t = dynamicTitle || titles[activeSection] || titles.home;
     document.title = lang !== 'en' ? t.ar : t.en;
 
     // Per-route social and search metadata. One sentence per page, the real
@@ -855,7 +987,7 @@ export function App() {
       'not-found': { dAr: 'الصفحة اللي بتدور عليها مش موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
     };
     const meta = META[activeSection] || META.home;
-    const desc = lang === 'en' ? meta.dEn : meta.dAr;
+    const desc = dynamicDesc ? (lang === 'en' ? dynamicDesc.en : dynamicDesc.ar) : (lang === 'en' ? meta.dEn : meta.dAr);
     const put = (attr: 'name' | 'property', key: string, value: string) => {
       let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
       if (!el) {
@@ -1006,7 +1138,7 @@ export function App() {
       onSubmitSearch={handleSubmitSearch}
       searchSuggestions={searchSuggestions}
       lang={lang}
-      onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+      onToggleLang={handleToggleLang}
       theme={theme}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       savedCount={savedIds.length}
@@ -1338,7 +1470,7 @@ export function App() {
           <SettingsAdminView
             lang={lang}
             theme={theme}
-            onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+            onToggleLang={handleToggleLang}
             onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             authUser={authUser}
             isAdmin={isAdmin}

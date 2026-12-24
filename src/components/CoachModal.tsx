@@ -1358,11 +1358,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {/* Messages */}
         <div
           ref={scrollRef}
-          dir={lang === 'ar' ? 'rtl' : 'ltr'}
+          dir="ltr"
           className="flex-1 min-w-0 overflow-y-auto overscroll-y-contain touch-pan-y px-3 sm:px-5 py-4"
           style={{ overscrollBehavior: 'contain' }}
         >
-        <div className={isExpanded ? 'max-w-3xl w-full mx-auto h-full flex flex-col gap-3.5' : 'h-full flex flex-col gap-2.5'}>
+        <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className={isExpanded ? 'max-w-3xl w-full mx-auto h-full flex flex-col gap-3.5' : 'h-full flex flex-col gap-2.5'}>
         {messages.length === 0 ? (
           <div className={`flex flex-col items-center justify-center text-center my-auto ${isExpanded ? 'py-10 gap-5' : 'py-4 gap-3.5'}`}>
             <div className="flex flex-col items-center gap-2">

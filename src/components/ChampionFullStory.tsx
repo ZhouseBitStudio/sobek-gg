@@ -248,17 +248,31 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
       return;
     }
     let cancelled = false;
-    fetch(`/lore-sync/${cacheKey}.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<SyncPayload>) : null))
-      .then((data) => {
-        const segs = Array.isArray(data?.segments) && data.segments.length > 0 ? data.segments : null;
-        syncCache.set(cacheKey, segs);
-        if (!cancelled) setSyncSegments(segs);
-      })
-      .catch(() => {
-        syncCache.set(cacheKey, null);
-        if (!cancelled) setSyncSegments(null);
-      });
+    const loadSync = async () => {
+      try {
+        const r2Res = await fetch(`https://audio.sobekgg.com/${slug}/${storyLang}.json`);
+        if (r2Res.ok) {
+          const data = (await r2Res.json()) as SyncPayload;
+          if (Array.isArray(data?.segments) && data.segments.length > 0) return data.segments;
+        }
+      } catch {
+        // Fallback to local static timestamps
+      }
+      try {
+        const localRes = await fetch(`/lore-sync/${cacheKey}.json`);
+        if (localRes.ok) {
+          const data = (await localRes.json()) as SyncPayload;
+          if (Array.isArray(data?.segments) && data.segments.length > 0) return data.segments;
+        }
+      } catch {
+        // No timestamps available
+      }
+      return null;
+    };
+    loadSync().then((segs) => {
+      syncCache.set(cacheKey, segs);
+      if (!cancelled) setSyncSegments(segs);
+    });
     return () => {
       cancelled = true;
     };

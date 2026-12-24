@@ -588,7 +588,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         className="fixed top-0 inset-x-0 z-40 border-b"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="page-wrap h-14 flex items-center justify-between gap-3">
+        <div className="page-wrap h-14 flex items-center justify-between gap-2 xl:gap-3">
           {/* Start Cluster: Menu + Brand */}
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -647,7 +647,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setCoachFullPage(false);
                     onSelectSection(item.id);
                   }}
-                  className={`${item.id === 'esports' ? 'hidden xl:inline-flex' : 'inline-flex'} relative h-full px-2.5 xl:px-3 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2`}
+                  className={`${item.id === 'esports' ? 'hidden' : 'inline-flex'} relative h-full px-2.5 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2`}
                   style={{
                     borderColor: active && !(showCoachModal && coachFullPage) ? 'var(--brand-gold)' : 'transparent',
                     color: active && !(showCoachModal && coachFullPage) ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -765,22 +765,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 BETA
               </span>
             </button>
-            {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
-              <button
-                type="button"
-                onClick={handleInstallApp}
-                aria-label={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
-                className="hidden sm:inline-flex h-9 px-2.5 rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-white/10 shrink-0"
-                style={{
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--text-primary)',
-                  backgroundColor: 'var(--bg-elevated)',
-                }}
-              >
-                <Download className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold)]" />
-                <span className="hidden xl:inline">{lang !== 'en' ? 'تثبيت' : 'Install'}</span>
-              </button>
-            )}
             <div className="relative group hidden sm:inline-flex shrink-0">
               <button
                 type="button"
@@ -825,7 +809,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               }}
               aria-label={authUser ? authUser.username : (lang !== 'en' ? 'الحساب والمزامنة' : 'Account & Sync')}
               title={authUser ? `${authUser.username} (${authUser.email})` : (lang !== 'en' ? 'تسجيل الدخول (اختياري)' : 'Login / Sync (Optional)')}
-              className="min-h-[38px] px-2 sm:px-2.5 flex items-center gap-1.5 rounded-md cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06] text-xs font-bold"
+              className="h-9 px-2 sm:px-2.5 flex items-center gap-1.5 rounded-md cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06] text-xs font-bold"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="relative flex items-center justify-center">

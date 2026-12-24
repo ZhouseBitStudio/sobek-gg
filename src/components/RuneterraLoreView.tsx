@@ -129,8 +129,9 @@ const RegionEmblem: React.FC<{
 
 export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allChampions }) => {
   const ar = lang !== 'en';
+  const stripEn = (p: string) => p.replace(/^\/en(?=\/|$)/i, '') || '/';
   const [activeRegion, setActiveRegion] = useState<string>(() => {
-    const path = typeof window !== 'undefined' ? window.location.pathname : '/lore';
+    const path = typeof window !== 'undefined' ? stripEn(window.location.pathname) : '/lore';
     const slug = path.match(/^\/lore\/(?:region\/)?([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase();
     const storyId = path.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1];
     const storyChampion = allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase());
@@ -141,11 +142,11 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       : 'ionia';
   });
   const [activeChampId, setActiveChampId] = useState<string | null>(() => {
-    const storyId = typeof window !== 'undefined' ? window.location.pathname.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] : null;
+    const storyId = typeof window !== 'undefined' ? stripEn(window.location.pathname).match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] : null;
     return allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase())?.id || null;
   });
   const [storyReturnPath, setStoryReturnPath] = useState<string>(() => {
-    const path = typeof window !== 'undefined' ? window.location.pathname : '/lore';
+    const path = typeof window !== 'undefined' ? stripEn(window.location.pathname) : '/lore';
     return /^\/lore\/(?:region\/)?[a-z0-9-]+\/?$/i.test(path) ? path : '/lore';
   });
   const [openEra, setOpenEra] = useState<number>(0);
@@ -271,7 +272,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
   useEffect(() => {
     const syncLoreRoute = () => {
-      const path = window.location.pathname;
+      const path = stripEn(window.location.pathname);
       const storyId = path.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1];
       const storyChampion = allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase());
       if (storyChampion) {
@@ -383,7 +384,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
   const urlStorySlug =
     typeof window !== 'undefined'
-      ? window.location.pathname.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] || null
+      ? stripEn(window.location.pathname).match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] || null
       : null;
 
   // Never flash the Runeterra map while waiting for allChampions on a /lore/champion/<key> refresh!

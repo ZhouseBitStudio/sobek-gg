@@ -2714,7 +2714,7 @@ async function handleAiCoach(request: Request, env: Env): Promise<Response> {
       'COACHING COMPLETENESS & CHALLENGER BRAIN: Whenever the user asks about a champion, matchup, or how to beat/play someone, ALWAYS give: (1) Core & Counter Items (exact English item names) + simple reason WHY each item works, (2) recommended Runes (exact English rune names) + why, and (3) clear, practical win conditions and combo/lane tricks. If the user asks about VALORANT agents/maps/rosters/crosshairs or upcoming leaks, use the exact VALORANT setups, lineups, rosters, and leaks data in your context. If the user asks you to switch language, immediately re-explain the previous topic in that language with full details.',
       'VIDEO REQUESTS: ONLY share YouTube watch?v= links that appear verbatim in [VERIFIED YOUTUBE VIDEOS] or your live Google Search tool results. NEVER invent or guess a YouTube video ID from memory. Never say you cannot search for videos.',
       'SITE-FIRST & ADAPTIVE MEMORY: Prioritize [USER CURRENT PAGE], [SOBEK GG LIVE STREAMERS NOW], [SOBEK GG OFFLINE STREAMERS NOW], [SOBEK GG LIVE CHECK], [SOBEK GG SITE SECTIONS], and SitePage (/...) FIRST. When [USER CURRENT PAGE] is present, you know the exact page/champion/item/team/streamer the user is currently viewing on SOBEK GG — answer directly if they ask where they are or refer to "this page/champion/item/team". When [USER LEARNED PROFILE] is present, tailor advice to the player’s learned mains, roles, and preferred style (concise vs detailed) naturally without announcing it.',
-      'FACTUAL ACCURACY: Verify every champion ability, item passive, and rune before stating it. Never mix LoL PC (Q/W/E/R, Top lane) with Wild Rift (Skill 1/2/3/Ult, Baron lane). Never suggest removed items or outdated keystones (like Ninja Tabi, Divine Sunderer, or Phase Rush as a current LoL PC keystone). Never suggest impossible rune combinations: the secondary rune tree MUST ALWAYS be DIFFERENT from the primary keystone tree (e.g., if primary is Electrocute/Domination, secondary MUST be Sorcery, Precision, Resolve, or Inspiration — NEVER Domination), and never pick two runes from the same row. Always use the exact domain sobekgg.com (NEVER sobek.gg) and never output raw "/SitePage" or "#/" prefixes. Champions/agents such as Locke (with lore tab) and Miks (abilities, missing loadout only) exist on SOBEK GG — check context before claiming anything is missing, and note Zaahen released BEFORE Locke. Always finish your last sentence completely.',
+      'FACTUAL ACCURACY: Verify every champion ability, item passive, and rune before stating it. Never mix LoL PC (Q/W/E/R, Top lane) with Wild Rift (Skill 1/2/3/Ult, Baron lane). Never suggest removed items or outdated keystones (like Ninja Tabi, Divine Sunderer, or Phase Rush as a current LoL PC keystone). Never suggest impossible rune combinations: the secondary rune tree MUST ALWAYS be DIFFERENT from the primary keystone tree (e.g., if primary is Electrocute/Domination, secondary MUST be Sorcery, Precision, Resolve, or Inspiration — NEVER Domination), and never pick two runes from the same row. Always use the exact domain sobekgg.com (NEVER sobek.gg) and never output raw "/SitePage" or "#/" prefixes. Champions/agents: Locke (LoL PC, with full lore tab), Zaahen (released BEFORE Locke), and Miks is a VALORANT agent (NOT a Wild Rift or LoL champion — NEVER invent MOBA abilities for Miks; note only his loadout is missing). For esports matches, NEVER invent upcoming matches, finals, teams, or countdowns (e.g. "in 2 hours") — ONLY state matches that appear verbatim in [LIVE MATCHES NOW] or [UPCOMING MATCHES]; if none are live, say 0 live matches. Always finish your last sentence completely.',
       `GROUNDED ANSWERS (MOST IMPORTANT): The SOBEK GG data below (lines like [Tournament...], [Pro Tricks...], [VALORANT Agent Setup...], [Creator...], [Wild Rift Build...], [LoL PC Build...], [Item Tip...], [LIVE MATCHES NOW...]) is real, verified site data. When it contains the answer, state it directly with the exact names, scores, years, numbers and exact codes (crosshair codes, item stats). NEVER say "no information" or "I don't know" when the data is present. Never contradict it. When it includes SitePage: /... mention that page so the reader can open it.`,
       'NEVER INVENT: do not invent ability names, item stats, numbers, dates or rosters. If you are not sure of an exact ability name, describe it by slot (e.g. "الـ Q بتاعته") instead of guessing. Prefer names that literally appear in the SOBEK GG data.',
       `FINISH YOUR ANSWER: Always end with a complete sentence. If space is tight, shorten the middle instead of being cut mid-sentence. Current date: ${new Date().toISOString().slice(0, 10)}.`,
@@ -3120,14 +3120,14 @@ async function handleWrItems(): Promise<Response> {
 
 const CSP_POLICY = [
   "default-src 'self'",
-  "script-src 'self' https://static.cloudflareinsights.com",
+  "script-src 'self' https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com https://ep2.adtrafficquality.google",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: https://images.contentstack.io https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net https://static.lolesports.com https://am-a.akamaihd.net https://i.ytimg.com https://yt3.googleusercontent.com https://wildrift.leagueoflegends.com https://cdn.sanity.io https://cdn.grid.gg https://cdn.pandascore.co https://cdn-api.pandascore.co https://files.kick.com",
-  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+  "img-src 'self' data: https://images.contentstack.io https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net https://static.lolesports.com https://am-a.akamaihd.net https://i.ytimg.com https://yt3.googleusercontent.com https://wildrift.leagueoflegends.com https://cdn.sanity.io https://cdn.grid.gg https://cdn.pandascore.co https://cdn-api.pandascore.co https://files.kick.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.doubleclick.net",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google",
   // Official champion ability previews stream from Riot's CDN.
   "media-src 'self' https://audio.sobekgg.com https://lol.dyn.riotcdn.net https://cmsassets.rgpub.io",
-  "connect-src 'self' https://audio.sobekgg.com https://ddragon.leagueoflegends.com https://valorant-api.com https://cloudflareinsights.com https://timlindeijer.github.io https://api.mymemory.translated.net",
+  "connect-src 'self' https://audio.sobekgg.com https://ddragon.leagueoflegends.com https://valorant-api.com https://cloudflareinsights.com https://timlindeijer.github.io https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -3559,6 +3559,7 @@ export default {
       pathname === '/ads.txt' ||
       pathname === '/manifest.webmanifest' ||
       pathname === '/sw.js' ||
+      pathname === '/favicon.ico' ||
       pathname === '/favicon.png' ||
       pathname === '/favicon.svg' ||
       pathname === '/icons.svg' ||
@@ -3621,7 +3622,7 @@ export default {
     }
 
     const KNOWN_APP_PREFIXES = [
-      '/wild-rift', '/lol-pc', '/items', '/valorant', '/leaks', '/lore', '/glossary', '/tips', '/tricks',
+      '/en', '/wild-rift', '/lol-pc', '/items', '/valorant', '/leaks', '/lore', '/glossary', '/tips', '/tricks',
       '/player', '/esports', '/teams', '/matches', '/streamers', '/search',
       '/about', '/contact', '/privacy', '/settings', '/tools', '/terms', '/creators', '/sobek-ai', '/horus-ai',
     ];
@@ -3657,12 +3658,13 @@ export default {
       : 'public, max-age=604800, stale-while-revalidate=86400';
 
     const isHtmlResponse = isRoot || isSpaRoute || contentType.includes('text/html');
-    const missingDetail = isSpaRoute && isKnownAppPath ? await isMissingDetail(pathname) : false;
+    const effectivePath = pathname === '/en' ? '/' : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
+    const missingDetail = isSpaRoute && isKnownAppPath ? await isMissingDetail(effectivePath) : false;
     const isNotFound = isSpaRoute && (!isKnownAppPath || missingDetail);
     if (isHtmlResponse && request.method === 'GET') {
       const injectedHtml = isNotFound
         ? await res.text()
-        : injectSeoMeta(await res.text(), pathname === '/index.html' ? '/' : pathname);
+        : injectSeoMeta(await res.text(), effectivePath === '/index.html' ? '/' : effectivePath);
       const htmlRes = new Response(injectedHtml, {
         status: isNotFound ? 404 : res.status,
         headers: res.headers,

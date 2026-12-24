@@ -313,7 +313,21 @@ const RIOT_NOTICE =
  * Returns the original HTML untouched when the route is unknown.
  */
 export function injectSeoMeta(html: string, pathname: string): string {
-  const entry = seoEntryFor(pathname);
+  let entry = seoEntryFor(pathname);
+  if (!entry) {
+    const weaponMatch = /^\/valorant\/weapons\/([^/]+)\/?$/i.exec(pathname);
+    if (weaponMatch) {
+      const weaponName = decodeURIComponent(weaponMatch[1]).replace(/[-_]+/g, ' ').trim();
+      entry = {
+        p: `/valorant/weapons/${encodeURIComponent(decodeURIComponent(weaponMatch[1]))}`,
+        k: 'valorant-weapon',
+        t: `${weaponName} — مواصفات السلاح في فالورانت`,
+        d: `مواصفات وإحصائيات سلاح ${weaponName} في فالورانت: الضرر، سرعة الإطلاق، السعر، ونصائح الاستخدام.`,
+        i: '/hero/valorant-card.webp',
+        b: '',
+      };
+    }
+  }
   if (!entry) return html;
   const canonical = SITE_ORIGIN + entry.p;
   const image = entry.i.startsWith('http') ? entry.i : SITE_ORIGIN + entry.i;

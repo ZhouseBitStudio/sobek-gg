@@ -12,11 +12,10 @@ export function toCleanPath(hashOrPath: string): string {
 
 export function getRouteParts(): string[] {
   if (typeof window === 'undefined') return [];
-  if (window.location.hash.startsWith('#/')) {
-    const hashPart = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-    return hashPart.split('/').filter(Boolean);
-  }
-  return window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  const raw = window.location.hash.startsWith('#/')
+    ? window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean)
+    : window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  return (raw[0] || '').toLowerCase() === 'en' ? raw.slice(1) : raw;
 }
 
 export function getRouteQueryParam(name: string): string {
