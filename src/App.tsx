@@ -523,6 +523,21 @@ export function App() {
         // A language/sync change superseded this run; its own effect owns state.
         if (championCatalogDoneRef.current !== championCatalogKey) return;
         if (champs.length === 0) championCatalogDoneRef.current = '';
+        // Norra is Wild Rift-only (not in DDragon/LoL PC): inject her summary
+        // so the Wild Rift directory/search can list her; LoL PC filters her out.
+        if (champs.length > 0 && !champs.some((c) => c.id === 'Norra')) {
+          champs = [...champs, {
+            id: 'Norra', key: '9999',
+            name: lang === 'en' ? 'Norra' : 'نورا', nameEn: 'Norra',
+            title: lang === 'en' ? 'the Portal Mistress' : 'سيدة البوابات',
+            blurb: lang === 'en'
+              ? 'A yordle enchantress from Bandle City and Yuumi\u2019s lost master, Norra opens portals through the Book of Thresholds.'
+              : 'ساحرة يوردل من باندل سيتي وسيدة يومي المفقودة، تفتح نورا البوابات عبر كتاب العتبات.',
+            tags: ['Mage'], partype: 'Mana',
+            info: { attack: 2, defense: 2, magic: 9, difficulty: 6 },
+            stats: { hp: 0, hpperlevel: 0, mp: 0, mpperlevel: 0, movespeed: 0, armor: 0, armorperlevel: 0, spellblock: 0, spellblockperlevel: 0, attackrange: 0, hpregen: 0, hpregenperlevel: 0, mpregen: 0, mpregenperlevel: 0, crit: 0, critperlevel: 0, attackdamage: 0, attackdamageperlevel: 0, attackspeedperlevel: 0, attackspeed: 0 },
+          } as DDragonChampionSummary];
+        }
         const sorted = [...champs].sort((a, b) => Number(b.key) - Number(a.key));
         setAllChampions(sorted);
         setLoadingChampions(false);

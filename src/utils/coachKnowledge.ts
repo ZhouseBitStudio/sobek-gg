@@ -408,16 +408,8 @@ export function buildCoachContext(
     chunks.push(liveStreamStatus);
   }
 
-  // Norra is not in the site's Wild Rift roster: no page, no build, no story
-  // on SOBEK GG. Say so explicitly instead of letting stray stats data for
-  // her invent a page. Roster size is computed from the profile data the
-  // site itself lists, never hardcoded.
   const wildRiftRosterCount = Object.keys(WILD_RIFT_PROFILES).length;
-  if (/\bnorra\b|نورا/i.test(qLower)) {
-    chunks.push(
-      `[NORRA — NOT ON SOBEK GG]: Norra (نورا) مش موجودة في قائمة أبطال Wild Rift على موقع SOBEK GG، ومفيش ليها صفحة ولا بيلد ولا قصة على الموقع. عدد أبطال Wild Rift في قائمة الموقع ${wildRiftRosterCount} بطل من غير Norra. متخترعش ليها بيلد أو أرقام أو رابط صفحة؛ قول صراحة إنها مش موجودة على الموقع لسه.`
-    );
-  } else if (
+  if (
     (game === 'wild-rift' || game === 'all') &&
     /(كام|عدد|how many|count)/i.test(qLower) &&
     /(بطل|أبطال|champion|roster|وايلد|wild)/i.test(qLower)
@@ -565,7 +557,6 @@ export function buildCoachContext(
     }
   }
 
-  matchedChamps.delete('Norra');
   for (const champId of game === 'valorant' ? [] : [...matchedChamps].slice(0, 3)) {
     const stat = WR_CHAMPION_STATS[champId];
     if (stat && (game === 'wild-rift' || game === 'all')) {
@@ -1005,7 +996,7 @@ export function buildCoachContext(
   // Rank by importance before spending the budget: explicit existence/count
   // answers and the asked-about entity's numbers first, generic tips last.
   const chunkPriority = (chunk: string): number => {
-    if (/^\[(NORRA|VALORANT Counts|Wild Rift Roster Count)/.test(chunk)) return 100;
+    if (/^\[(VALORANT Counts|Wild Rift Roster Count)/.test(chunk)) return 100;
     if (/^\[(LoL PC Stats|Wild Rift Stats|Wild Rift Matchups|VALORANT Agent Setup)/.test(chunk)) return 90;
     if (/^\[(LIVE MATCHES|UPCOMING MATCHES|RECENT RESULTS|SOBEK GG LIVE STREAMERS)/.test(chunk)) return 85;
     if (/^\[(Pro Tricks|Lore|Wild Rift Build|LoL PC Build|Wild Rift Abilities)/.test(chunk)) return 80;

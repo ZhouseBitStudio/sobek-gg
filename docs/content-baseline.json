@@ -1,10 +1,10 @@
 {
-  "generatedFromCommit": "3694747c80d7490a4e97c665e7aefd80f6733f9d",
+  "generatedFromCommit": "0b86377f39c20b01794d209e71b43271e7fc0f50",
   "counts": {
     "dataFiles": 44,
     "tournaments": 73,
     "championsLoL": 173,
-    "championsWildRift": 143,
+    "championsWildRift": 144,
     "builds": 11,
     "proTricks": 102,
     "creators": 96,
@@ -16,17 +16,17 @@
     "crosshairPresets": 4,
     "valorantTeams": 23,
     "wildRiftItems": 177,
-    "wildRiftChampionProfiles": 143,
+    "wildRiftChampionProfiles": 144,
     "lolSummonerSpells": 9,
     "patchTimelineEntries": 19,
-    "championHistoryEntries": 72,
+    "championHistoryEntries": 73,
     "valorantHistoryEntries": 10,
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 29,
     "smokeRoutes": 32,
-    "publicFiles": 1575,
-    "publicImages": 872,
-    "dataExternalLinks": 1473
+    "publicFiles": 1576,
+    "publicImages": 873,
+    "dataExternalLinks": 1478
   },
   "exports": {
     "tournamentsData": {
@@ -56,7 +56,7 @@
       "WILD_RIFT_ALL_ITEMS": 177
     },
     "wildRiftAbilities": {
-      "WILD_RIFT_PROFILES": 143
+      "WILD_RIFT_PROFILES": 144
     },
     "wildRiftItems": {
       "WILD_RIFT_ITEMS_DB": 207,
@@ -68,13 +68,13 @@
     "patchHistoryData": {
       "WILD_RIFT_OFFICIAL_SLUGS": 0,
       "PATCH_TIMELINE": 19,
-      "CHAMPION_HISTORY_META": 72,
+      "CHAMPION_HISTORY_META": 73,
       "VALORANT_HISTORY_META": 10
     },
     "championLiveData": {
       "CHAMPION_DATA_META": 3,
       "LOL_CHAMPION_DATA": 173,
-      "WR_CHAMPION_DATA": 143
+      "WR_CHAMPION_DATA": 144
     },
     "historicTeams": {},
     "teamCrests": {
@@ -118,12 +118,12 @@
   "dataFiles": {
     "src/data/buildsData.ts": "b2b57eb82bc04edffa1caae927f27bf09ec2cc9015f18761d4b8c146f6f9d928",
     "src/data/cdn.ts": "4214dae8623e3b7aa5881c5c768734984f0639d2740368037786a1a2cd9b6d1e",
-    "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
+    "src/data/championLiveData.ts": "db66ecb69e10bdf2b2166c888a49195b976321e3487339e83ae7f590dca7e7e6",
     "src/data/championLoreData.ts": "7baa6afc2cd6b8da5782cbc20c4e7c0c5cd58681fe21abb122ce84dce3f1c28a",
     "src/data/championLoreStories.ts": "02783b5fb06bb82f5b1956238af49a2deb0153ffd833443986380c7ed3e0f731",
     "src/data/championRelatedCharacters.ts": "b14f05aebdf1cca7ac9427c7630bb89ae9a428225aa6eaa5d46e745be224c6d9",
     "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
-    "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
+    "src/data/championTricksData.ts": "2f674f1969239bad875128365d7fc8ab90851fa8c33e9c060d43c3dbe7325d16",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
     "src/data/championTricksExtra2.ts": "5a82ddf5e2e7d5c344ee7a8df60c22cdd042fe0262965f2d12a401af46f29cbe",
     "src/data/championVsTips.ts": "a16b666561ba1d1680169b93315a0711dc7895154ff40b83de999f5d042dbf9f",
@@ -137,7 +137,7 @@
     "src/data/lolPcControlTricks.ts": "87174e3cdce09c9af3758f36226fa96b5bc01ea0bf4742c3bfbf52cc4ffa1047",
     "src/data/lolRunesData.ts": "9fa7983b7c2435e43335779045a9ac9e0ce8db30fd9b71a19da132a5a126eae9",
     "src/data/lolTipsGuideData.ts": "e47d7790f8145520d9881bfc50bf01a350de2489a52f6f7a5c166c9f2982de34",
-    "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
+    "src/data/patchHistoryData.ts": "b605ac43b251fde6e3963bd8bb545014fd780bdc5fd6d2dfd541a8d443d93579",
     "src/data/runeIcons.ts": "00ef64b6c85ef1754a98575b907a53b25e59de6385e48d01e72bce2e570e59ba",
     "src/data/runeterraArchive.ts": "432f5cfd595f9ca4185488709e5a9f738044ba33dccae64be828c5c634fce881",
     "src/data/runeterraRegionCopy.ts": "fb1d8b1820aa8b5a4c747bdc25731624cda581acf26a511e6b7d34154ba3309c",
@@ -151,7 +151,7 @@
     "src/data/tournamentsData.ts": "20d3db8a82cfa81b31256e724c124eaa07494620bfb49122a2d2c125fc870f1c",
     "src/data/valorantData.ts": "1d70344bc9ec8ed52d8631569a447863d8fdd69e0e5f23da3addc3fb2396f037",
     "src/data/videoGuidesData.ts": "d38b2e194d6fd0d82c1d46efe79a00d9a0ee8615889fdbed44d323afccf40b75",
-    "src/data/wildRiftAbilities.ts": "17a98548fd1eab7753fe748ec10e64cbb00708c172a7e33d58e44d528e13b1aa",
+    "src/data/wildRiftAbilities.ts": "c886608d1a85a4b9bcd9f337872810248e65e624905f192d0cc6965435f668cc",
     "src/data/wildRiftAbilityVideos.ts": "60e28ab7ac4152635281a0e889b0d3fa9825ada7051472784d12b8c8e948ecc8",
     "src/data/wildRiftAllItems.ts": "61b69a391c0d9c2e35cd46515148e4e823f99c99ca7fcb3f7b34bba4feedf683",
     "src/data/wildRiftBaseStats.ts": "8c50c8b6ab9d2d8bab01b3044c6bb04c9fa8aa690d77433b64dc2b00905fa3eb",
@@ -456,6 +456,7 @@
     "public/champs/Nidalee.webp": "30a14ec2e4487fd0a5b08acf1551be07ed6858da75377787dfc0fadba0e654ee",
     "public/champs/Nilah.webp": "0e005051f4ac7ce097b08c122e2d32a4c228b8167745b869764970d61b7b07c4",
     "public/champs/Nocturne.webp": "9e797808873284370b5baf9ca7c82465e8afe771e5fbc5e71e034d24b64fca88",
+    "public/champs/Norra.webp": "d1d130d85c478ad52478f3a7a75346b2c3303d83942eb8d37d8029a65aad4c30",
     "public/champs/Nunu.webp": "ca493e6853d3447f35a8c935ce5e752b5641e4f84a0df0ca3d57acec98cf9fc1",
     "public/champs/Olaf.webp": "2d0cd1b99318d92f853f5bf85eaab4f572f8ad896eed40e36a4e5091ff00f348",
     "public/champs/Orianna.webp": "df535c4e4b57bd8dfa22914c6809facf404e2851117a94419149ea51d0cfbb87",

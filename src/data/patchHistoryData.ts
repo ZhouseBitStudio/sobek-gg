@@ -420,6 +420,15 @@ export const PATCH_TIMELINE: PatchEvent[] = [
 ];
 
 export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
+  Norra: {
+    lolReleaseDate: '',
+    lolReleasePatch: '',
+    wrReleaseDate: 'Feb 4, 2026',
+    wrReleasePatch: '7.0b',
+    inWildRift: true,
+    recentPatchNoteAr: 'نزلت في وايلد ريفت في التحديث 7.0b، وهي مش موجودة في LoL PC.',
+    recentPatchNoteEn: 'Released in Wild Rift Patch 7.0b; she is not in LoL PC.',
+  },
   Locke: {
     lolReleaseDate: 'Jun 24, 2026',
     lolReleasePatch: '26.13',

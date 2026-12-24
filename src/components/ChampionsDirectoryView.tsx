@@ -958,6 +958,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
   const filteredChampions = useMemo(() => {
     const list = allChampions.filter((c) => {
+      if (game === 'lol-pc' && c.id === 'Norra') return false;
       if (game === 'wild-rift' && !isChampionInWildRift(c.id)) {
         return false;
       }
@@ -1410,7 +1411,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         {/* Clean Editorial Champion Hero */}
         <section className="relative min-h-[380px] sm:min-h-[440px] flex flex-col justify-between border-b overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
           <img loading="lazy" decoding="async"
-            src={getDDragonSplash(activeChamp.id, selectedSkinNum)}
+            src={activeChamp.id === 'Norra' ? 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d8d9c469381457eaf7387d10a79451bfd6b7a143-1280x720.jpg?accountingTag=WR' : getDDragonSplash(activeChamp.id, selectedSkinNum)}
             alt={activeChamp.name}
             className="absolute inset-0 w-full h-full object-cover object-[60%_20%] transition-all duration-500"
           />

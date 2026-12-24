@@ -13,6 +13,26 @@ export interface ChampionProTrick {
 }
 
 export const CURATED_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?: ChampionProTrick }> = {
+  Norra: {
+    lol: {
+      titleAr: 'الخيط الأول وبعدين الصاعقة المشحونة',
+      titleEn: 'Thread First, Then the Charged Bolt',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ابدأ بالمهارة 3 عشان تكبر حجم العدو وتبطأه، وبعدها صاعقة المهارة 1 المشحونة هتصيب أسهل وتعمل ضرر إضافي على الموسومين.', 'احفظ المهارة 2 للي بيقفز عليك: نفيه لعالم تاني بيوقف هجومه ويدي فريقك فرصة.', 'في القتال الجماعي اقف ورا فريقك واضرب مقذوفات القدرة الخارقة الأربعة على التجمع، والرابع ضرره أعلى.'],
+      tipsEn: ['Open with Skill 3 to enlarge and slow the target, then the charged Skill 1 bolt lands easier and hits marked enemies harder.', 'Save Skill 2 for divers: banishing them stops their engage and buys your team time.', 'In teamfights stay behind your frontline and fire all four ultimate bolts into the grouped enemies; the fourth hits hardest.'],
+      summaryAr: 'نورا ساحرة مدى طويل: كبّر الهدف بالخيط الأول وبعدين اضرب من بعيد.',
+      summaryEn: 'Norra is a long-range artillery mage: enlarge the target with Thread first, then strike from afar.'
+    },
+    wr: {
+      titleAr: 'الخيط الأول وبعدين الصاعقة المشحونة',
+      titleEn: 'Thread First, Then the Charged Bolt',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ابدأ بالمهارة 3 عشان تكبر حجم العدو وتبطأه، وبعدها صاعقة المهارة 1 المشحونة هتصيب أسهل وتعمل ضرر إضافي على الموسومين.', 'احفظ المهارة 2 للي بيقفز عليك: نفيه لعالم تاني بيوقف هجومه ويدي فريقك فرصة.', 'في القتال الجماعي اقف ورا فريقك واضرب مقذوفات القدرة الخارقة الأربعة على التجمع، والرابع ضرره أعلى.'],
+      tipsEn: ['Open with Skill 3 to enlarge and slow the target, then the charged Skill 1 bolt lands easier and hits marked enemies harder.', 'Save Skill 2 for divers: banishing them stops their engage and buys your team time.', 'In teamfights stay behind your frontline and fire all four ultimate bolts into the grouped enemies; the fourth hits hardest.'],
+      summaryAr: 'نورا ساحرة مدى طويل: كبّر الهدف بالخيط الأول وبعدين اضرب من بعيد.',
+      summaryEn: 'Norra is a long-range artillery mage: enlarge the target with Thread first, then strike from afar.'
+    }
+  },
   Ahri: {
     lol: {
       titleAr: 'إتقان الـ True Damage والـ Charm المفاجئ',

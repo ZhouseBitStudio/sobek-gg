@@ -83,11 +83,11 @@ export function buildGlobalSearchMatches(
       id: `champ-${c.id}`,
       category: 'champion',
       title: c.name,
-      subtitle: lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
-      href: `/lol-pc/all/${c.id}`,
+      subtitle: c.id === 'Norra' ? (lang !== 'en' ? 'بطلة وايلد ريفت' : 'Wild Rift champion') : lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
+      href: c.id === 'Norra' ? '/wild-rift/all/Norra' : `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
-    if (queryHasStoryIntent) {
+    if (queryHasStoryIntent && c.id !== 'Norra') {
       pushScored(score, {
         id: `story-${c.id}`,
         category: 'story',

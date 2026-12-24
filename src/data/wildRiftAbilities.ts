@@ -3670,6 +3670,52 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
       }
     ]
   },
+  "Norra": {
+    "wrDiffAr": "متوسطة",
+    "wrDiffEn": "Medium",
+    "skills": [
+      {
+        "slot": "Passive",
+        "nameEn": "BELOVED TRINKETS",
+        "nameAr": "الحلي المحبوبة",
+        "descAr": "تترك قدرة نورا التالية حليًا في ساحة المعركة. عند لمس عدو لإحدى الحلي، يتم تفعيلها وتطلق مقذوفًا باتجاه العدو الذي فعّلها. عند إصابة قدرات نورا لأبطال العدو، يتم تقليص فترة تبريد القدرة.",
+        "descEn": "Norra’s next ability leaves Trinkets on the battlefield. When an enemy touches a Trinket, it activates and fires a projectile at the triggering enemy. When Norra’s abilities hit enemy champions, the ability’s cooldown is reduced.",
+        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0401ca45fd76ab4f86346e040562ec04b0881f5c-512x512.png?accountingTag=WR"
+      },
+      {
+        "slot": "1",
+        "nameEn": "MEMORY SURGE",
+        "nameAr": "تدفق الذكريات",
+        "descAr": "تشحن نورا وتطلق صاعقة من الطاقة السحرية في الاتجاه المستهدف. تتعرض نورا للإبطاء أثناء الشحن. تتوقف صاعقة الطاقة عند إصابة أول بطل معادٍ، فتلحق ضرر السحر بالهدف والأعداء في الجوار. يتلقى الأعداء الموسومون بأختام الخيط ضرر سحر إضافيًا. عند الشحن الكامل، يتم تفعيل جميع الحلي ضمن المنطقة، ويُعتبر الهدف المصاب كأن حليةً تم تفعيلها عليه.",
+        "descEn": "Norra charges and fires a bolt of magical energy in target direction. She’s slowed while charging. The energy bolt stops upon hitting the first enemy champion, dealing magic damage to the target and nearby enemies. Enemies marked with Thread Sigils take bonus magic damage. At full charge, all Trinkets within the area are activated and the hit target is treated as Trinket-activated.",
+        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e158dca2ed7aa12a58a47ab48455fc16f16cf42c-512x512.png?accountingTag=WR"
+      },
+      {
+        "slot": "2",
+        "nameEn": "JOURNEY TO NOWHERE",
+        "nameAr": "رحلةٌ بلا وجهة",
+        "descAr": "تكشف نورا بوابة غامضة في منطقة دائرية مستهدفة، فتلحق ضرر السحر بجميع أبطال العدو داخل المنطقة وتنفيهم إلى عالم بديل. يصبح الأعداء المنفيون غير قابلين للاستهداف ويتم إبطاؤهم ولا يستطيعون إلقاء القدرات.",
+        "descEn": "Norra reveals a mystical portal in a target circular area, dealing magic damage to all enemy champions within the area and banishing them to an alternate realm. Banished enemies are untargetable, slowed, and can’t cast.",
+        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/572ca309e885bdb5503b9310e30f6519e44aa335-512x512.png?accountingTag=WR"
+      },
+      {
+        "slot": "3",
+        "nameEn": "THREADS OF HOMECOMING",
+        "nameAr": "خيوط العودة للديار",
+        "descAr": "تأثير كامن: تطبّق الحلي الملحقة للضرر ختم خيط على أهدافها. تستدعي نورا بوابات على جانبي منطقة مستهدفة. تطلق البوابات خيوطًا سحرية فيما بينها، فتلحق ضرر السحر بجميع الأعداء داخل المنطقة وتطبّق ختم الخيط. تتسبب أختام الخيط في إبطاء أهدافها وزيادة حجمهم ليسهل استهدافهم.",
+        "descEn": "Passive: Damage dealing Trinkets apply a Thread Sigil to their targets. Norra summons portals on both sides of a target area. The portals fire magical threads between each other, dealing magic damage to all enemies in the area and applying Thread Sigils. Thread Sigils slow their targets and increase their collision size.",
+        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/fe338abd6834c71b5b59404f765ae39de22fdb5d-512x512.png?accountingTag=WR"
+      },
+      {
+        "slot": "4",
+        "nameEn": "PORTALPALOOZA!",
+        "nameAr": "البوابة الصاخبة!",
+        "descAr": "تستحضر نورا بوابة ضخمة تحيط بكل الوحدات الموجودة داخل المنطقة. تنطلق المقذوفات السحرية أربع مرات، فتلحق ضرر السحر بجميع الأعداء في طريقها. يتم تحديد اتجاه المقذوف عبر التمرير. يلحق المقذوف الأخير ضررًا إضافيًا.",
+        "descEn": "Norra conjures a huge portal enveloping all units within the area. Magical projectiles will fire four times, dealing magic damage to all enemies along their path. The projectile direction is determined by swiping. The last projectile deals bonus damage.",
+        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b7cfcb0f9773a775d4830e0f44643bfbc93c3c54-512x512.png?accountingTag=WR"
+      }
+    ]
+  },
   "Nunu": {
     "wrDiffAr": "",
     "wrDiffEn": "",
