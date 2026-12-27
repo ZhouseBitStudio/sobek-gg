@@ -1115,7 +1115,9 @@ export function getChampionTricks(
   const verified = verifiedMap[cleanId] || (verifiedKey ? verifiedMap[verifiedKey] : undefined);
 
   if (game !== 'wild-rift') {
-    if (verified && verified.a.length > 0) {
+    if (lang === 'en') {
+      if (curated?.lol) return [curated.lol];
+    } else if (verified && verified.a.length > 0) {
       const base = curated?.lol;
       return [{
         titleAr: verified.t,
@@ -1123,14 +1125,17 @@ export function getChampionTricks(
         level: base?.level || 'متوسط',
         levelEn: base?.levelEn || 'Intermediate',
         tipsAr: verified.a,
-        tipsEn: base?.tipsEn || verified.a,
+        tipsEn: base?.tipsEn || [],
         summaryAr: verified.s || base?.summaryAr || '',
-        summaryEn: base?.summaryEn || verified.s || '',
+        summaryEn: base?.summaryEn || '',
       }];
+    } else if (curated?.lol) {
+      return [curated.lol];
     }
-    if (curated?.lol) return [curated.lol];
   } else {
-    if (verified && verified.a.length > 0) {
+    if (lang === 'en') {
+      if (curated?.wr) return [curated.wr];
+    } else if (verified && verified.a.length > 0) {
       const base = curated?.wr;
       return [{
         titleAr: verified.t,
@@ -1138,12 +1143,13 @@ export function getChampionTricks(
         level: base?.level || 'متوسط',
         levelEn: base?.levelEn || 'Intermediate',
         tipsAr: verified.a,
-        tipsEn: base?.tipsEn || verified.a,
+        tipsEn: base?.tipsEn || [],
         summaryAr: verified.s || base?.summaryAr || '',
-        summaryEn: base?.summaryEn || verified.s || '',
+        summaryEn: base?.summaryEn || '',
       }];
+    } else if (curated?.wr) {
+      return [curated.wr];
     }
-    if (curated?.wr) return [curated.wr];
   }
 
   const primaryTag = tags[0] || 'Fighter';

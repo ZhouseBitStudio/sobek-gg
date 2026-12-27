@@ -361,7 +361,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                   <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
                     {slot.items.map((r) => {
                       const isOpen = isSearching || openKeys.has(r.key);
-                      const desc = ar ? r.descAr || r.descEn : r.descEn || r.descAr;
+                      const desc = ar ? r.descAr || r.descEn : r.descEn || '';
                       const champs = r.champions || [];
                       return (
                         <div key={r.key}>

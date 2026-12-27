@@ -320,7 +320,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                     color: active ? (isWr ? '#ffffff' : '#090d14') : 'var(--text-secondary)',
                   }}
                 >
-                  {idx + 1}. {ar ? comp.titleAr : comp.styleEn || comp.titleAr}
+                  {idx + 1}. {ar ? comp.titleAr : enData?.[isWr ? 'wrComps' : 'lolComps']?.[comp.id]?.title || comp.styleEn || comp.id}
                 </button>
               );
             })}

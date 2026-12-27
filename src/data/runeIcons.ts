@@ -302,7 +302,7 @@ export function isCurrentLolRune(name: string): boolean {
 
 export function getSubRuneCountLabel(count: number, lang: 'ar' | 'en'): string {
   const copy = runeDisplayAndBuildOverrides.subRuneCount;
-  if (lang === 'en') return copy.en.replace('{count}', String(count));
+  if (lang === 'en') return count === 1 ? '1 sub-rune' : copy.en.replace('{count}', String(count));
   if (count <= 0) return copy.zero;
   if (count === 1) return `1 ${copy.one}`;
   if (count === 2) return copy.two;
