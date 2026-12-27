@@ -3135,7 +3135,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         {renderPathCard(secondaryPath, selectedSecondary, 'secondary')}
                         {!primaryPath && currentRunes.length > 0 && (
                           <div className="lg:col-span-2 flex flex-wrap gap-2">
-                            {currentRunes.map((rune) => <span key={rune} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{getWrRuneIcon(rune) && <img src={getWrRuneIcon(rune)} alt="" className="w-4 h-4 object-contain" />}{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}
+                            {currentRunes.map((rune) => <span key={rune} className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{getWrRuneIcon(rune) && <img src={getWrRuneIcon(rune)} alt="" className="w-4 h-4 object-contain" />}{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}
                           </div>
                         )}
                       </div>

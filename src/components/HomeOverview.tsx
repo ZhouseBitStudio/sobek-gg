@@ -1167,7 +1167,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   {selectedMatch.game === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : (lang !== 'en' ? 'رياضات لول' : 'LoL Esports')}
                 </span>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold ${
                     selectedMatch.status === 'live'
                       ? 'bg-red-500 text-white'
                       : selectedMatch.status === 'upcoming'
