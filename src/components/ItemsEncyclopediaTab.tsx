@@ -1168,7 +1168,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     }`}
                   >
                     <div
-                      className="relative p-[2px] rounded-[10px] transition-transform group-hover:-translate-y-0.5"
+                      className="relative p-[2px] rounded-md transition-transform group-hover:-translate-y-0.5"
                       style={{
                         border: `2px solid ${isSelected ? treeAccent : 'var(--border-subtle)'}`,
                         backgroundColor: 'var(--bg-muted)',

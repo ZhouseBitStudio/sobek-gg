@@ -534,7 +534,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   return (
     <div className="page-wrap flex flex-col py-6 sm:py-10 gap-7 sm:gap-10">
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <header className="relative order-0 rounded-[28px] border p-6 sm:p-9 space-y-3" style={{ borderColor: 'var(--border-strong)', background: 'linear-gradient(130deg, var(--bg-surface), var(--bg-muted))' }}>
+      <header className="riot-panel relative order-0 p-6 sm:p-9 space-y-3">
         <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
           {ar ? 'رونتيرا عالم تتقاطع فيه الممالك والسحر وأسرار لم تُحل.' : 'Runeterra is a world of kingdoms, magic and mysteries still unsolved.'}
         </h1>
@@ -738,7 +738,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       {world && detail && (
         <section id="region-detail" className="order-3 space-y-5 scroll-mt-24">
           {/* Region hero banner */}
-          <div className="relative overflow-hidden rounded-[28px] border" style={{ borderColor: `${region.color}66` }}>
+          <div className="riot-panel relative overflow-hidden">
             <div className="relative h-[280px] sm:h-[360px]">
               <LoreImage src={world.hero} alt={ar ? shortRegionName(region.nameAr) : region.nameEn} className="absolute inset-0 w-full h-full object-cover" fallback={ar ? shortRegionName(region.nameAr).slice(0, 1) : region.nameEn.slice(0, 1)} />
               <div

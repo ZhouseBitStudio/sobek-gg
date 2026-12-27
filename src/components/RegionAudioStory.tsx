@@ -138,7 +138,7 @@ interface RegionAudioStoryProps {
 export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   regionId,
   regionLabel,
-  regionColor,
+  regionColor: _regionColor,
   lang,
   fallbackParagraphs,
   defaultExpanded = false,
@@ -387,8 +387,8 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
             <button
               type="button"
               onClick={() => setReaderOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold text-white cursor-pointer transition-transform active:scale-95"
-              style={{ backgroundColor: regionColor }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold cursor-pointer transition-transform active:scale-95"
+              style={{ backgroundColor: 'var(--brand-fill)', color: 'var(--on-brand)' }}
             >
               <Headphones className="w-4 h-4" />
               <span>{ar ? 'افتح القصة الصوتية كاملة' : 'Open full audio story'}</span>
