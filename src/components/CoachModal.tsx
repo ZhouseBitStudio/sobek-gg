@@ -196,7 +196,8 @@ function renderPlainWithItems(
         >
           <img
             src={seg.item.icon}
-            alt={seg.item.name}
+            alt=""
+            aria-hidden="true"
             width={15}
             height={15}
             loading="lazy"
@@ -227,7 +228,8 @@ function renderPlainWithItems(
         >
           <img
             src={seg.champ.icon}
-            alt={seg.champ.name}
+            alt=""
+            aria-hidden="true"
             width={16}
             height={16}
             loading="lazy"
@@ -258,7 +260,8 @@ function renderPlainWithItems(
         >
           <img
             src={seg.rune.icon}
-            alt={seg.rune.name}
+            alt=""
+            aria-hidden="true"
             width={15}
             height={15}
             loading="lazy"
@@ -323,7 +326,8 @@ function renderPlainWithItems(
           {seg.creator.avatar && (
             <img
               src={seg.creator.avatar}
-              alt={seg.creator.name}
+              alt=""
+              aria-hidden="true"
               width={16}
               height={16}
               loading="lazy"
@@ -1229,11 +1233,17 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       // fresh localStorage read), send EVERY chat message directly to Google from the
       // browser — including live/match/follow-up questions (context already includes
       // matchesSnapshot, liveStreamStatus, currentPageLine, and analyzedMatchBlock).
+      // Filter out synthetic daily-limit/error bubbles so the AI never loses track
+      // of the real conversation history.
+      const cleanHistoryForAi = messages
+        .filter((m) => !/^خلصت الـ 15 سؤال|^You've used your 15 free questions/.test(m.content.trim()) && !m.id.startsWith('e-'))
+        .slice(-12)
+        .map((m) => ({ role: m.role, content: m.content }));
+
       const activeUserKey = (userGeminiKey || getSavedUserGeminiKey(accountId)).trim();
       const tryDirectWithKey = async (keyToUse: string): Promise<boolean> => {
         const directSys = buildDirectSystemPrompt(inferredGame, effectiveLang, context, 'auto');
-        const hist = messages.slice(-6).map((m) => ({ role: m.role, content: m.content }));
-        const gRes = await callUserGeminiDirect(keyToUse, directSys, hist, text, effectiveLang, 'auto');
+        const gRes = await callUserGeminiDirect(keyToUse, directSys, cleanHistoryForAi, text, effectiveLang, 'auto');
         if (gRes.ok) {
           const cleanReply = sanitizeReply(gRes.reply);
           saveClientCache(cleanReply);
@@ -1262,7 +1272,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           game: inferredGame,
           lang: effectiveLang,
           context,
-          history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
+          history: cleanHistoryForAi.slice(-10),
         }),
         // Generous enough for the provider fallback chain, which now keeps
         // itself under a 20s server-side budget.
