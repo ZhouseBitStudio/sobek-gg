@@ -194,9 +194,11 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    {champ.reason}
-                  </p>
+                  {ar && (
+                    <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {champ.reason}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2.5 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -313,15 +315,15 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div>
                   <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--text-primary)' }}>
-                    {comp.titleAr}
-                    {comp.styleEn && (
+                    {ar ? comp.titleAr : comp.styleEn || comp.id}
+                    {ar && comp.styleEn && (
                       <span dir="ltr" className="ms-2 text-xs font-bold" style={{ color: accentText }}>
                         ({comp.styleEn})
                       </span>
                     )}
                   </h3>
                 </div>
-                {comp.difficulty && (
+                {ar && comp.difficulty && (
                   <span
                     className="px-2.5 py-1 rounded-full text-[11px] font-bold border"
                     style={{
@@ -378,73 +380,81 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                 ))}
               </div>
 
-              {/* Synergy & Win Condition */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {comp.synergy && (
-                  <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                    <div className="text-xs font-black flex items-center gap-1.5" style={{ color: accentText }}>
-                      <Swords className="w-3.5 h-3.5" />
-                      {ar ? 'ليه بيشتغلوا مع بعض؟' : 'Why it works'}
-                    </div>
-                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                      {comp.synergy}
-                    </p>
-                  </div>
-                )}
-                {comp.winCondition && (
-                  <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                    <div className="text-xs font-black flex items-center gap-1.5" style={{ color: '#059669' }}>
-                      <Trophy className="w-3.5 h-3.5" />
-                      {ar ? 'تكسب إزاي؟' : 'Win Condition'}
-                    </div>
-                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                      {comp.winCondition}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Game Phase Plan */}
-              {(comp.plan.early || comp.plan.mid || comp.plan.late) && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                  {[
-                    { label: ar ? 'بدري (Early)' : 'Early', text: comp.plan.early },
-                    { label: ar ? 'نص الجيم (Mid)' : 'Mid', text: comp.plan.mid },
-                    { label: ar ? 'آخر الجيم (Late)' : 'Late', text: comp.plan.late },
-                  ].map((phase) =>
-                    phase.text ? (
-                      <div
-                        key={phase.label}
-                        className="rounded-xl p-3 border space-y-1"
-                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                      >
-                        <div className="text-[11px] font-black" style={{ color: accentText }}>
-                          {phase.label}
+              {/* Synergy & Win Condition (Arabic-only prose hidden in English mode) */}
+              {ar ? (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {comp.synergy && (
+                      <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                        <div className="text-xs font-black flex items-center gap-1.5" style={{ color: accentText }}>
+                          <Swords className="w-3.5 h-3.5" />
+                          ليه بيشتغلوا مع بعض؟
                         </div>
-                        <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          {phase.text}
+                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                          {comp.synergy}
                         </p>
                       </div>
-                    ) : null
-                  )}
-                </div>
-              )}
+                    )}
+                    {comp.winCondition && (
+                      <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                        <div className="text-xs font-black flex items-center gap-1.5" style={{ color: '#059669' }}>
+                          <Trophy className="w-3.5 h-3.5" />
+                          تكسب إزاي؟
+                        </div>
+                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                          {comp.winCondition}
+                        </p>
+                      </div>
+                    )}
+                  </div>
 
-              {/* Weakness */}
-              {comp.weakness && (
-                <div
-                  className="rounded-xl p-3 border flex items-start gap-2"
-                  style={{
-                    backgroundColor: 'rgba(244, 63, 94, 0.08)',
-                    borderColor: 'rgba(244, 63, 94, 0.3)',
-                  }}
-                >
-                  <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
-                  <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                    <strong className="font-black text-rose-500">{ar ? 'بتتعب قدام إيه؟ ' : 'Weakness: '}</strong>
-                    {comp.weakness}
-                  </p>
-                </div>
+                  {/* Game Phase Plan */}
+                  {(comp.plan.early || comp.plan.mid || comp.plan.late) && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                      {[
+                        { label: 'بدري (Early)', text: comp.plan.early },
+                        { label: 'نص الجيم (Mid)', text: comp.plan.mid },
+                        { label: 'آخر الجيم (Late)', text: comp.plan.late },
+                      ].map((phase) =>
+                        phase.text ? (
+                          <div
+                            key={phase.label}
+                            className="rounded-xl p-3 border space-y-1"
+                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                          >
+                            <div className="text-[11px] font-black" style={{ color: accentText }}>
+                              {phase.label}
+                            </div>
+                            <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              {phase.text}
+                            </p>
+                          </div>
+                        ) : null
+                      )}
+                    </div>
+                  )}
+
+                  {/* Weakness */}
+                  {comp.weakness && (
+                    <div
+                      className="rounded-xl p-3 border flex items-start gap-2"
+                      style={{
+                        backgroundColor: 'rgba(244, 63, 94, 0.08)',
+                        borderColor: 'rgba(244, 63, 94, 0.3)',
+                      }}
+                    >
+                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                        <strong className="font-black text-rose-500">بتتعب قدام إيه؟ </strong>
+                        {comp.weakness}
+                      </p>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <p className="text-xs leading-relaxed pt-1" style={{ color: 'var(--text-secondary)' }}>
+                  Detailed matchup commentary for this composition is currently available in Arabic. Click any champion above to view their full English build, runes, and combos.
+                </p>
               )}
             </article>
           ))}

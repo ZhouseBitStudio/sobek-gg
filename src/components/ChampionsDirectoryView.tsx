@@ -2119,7 +2119,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <ShieldAlert className="w-4 h-4" />
                         <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
                       </h3>
-                      {customVsTips?.length ? (
+                      {lang !== 'en' && customVsTips?.length ? (
                         <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                           الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
                         </p>

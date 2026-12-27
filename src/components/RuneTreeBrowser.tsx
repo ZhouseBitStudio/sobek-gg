@@ -335,9 +335,11 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                   <h3 className="text-sm font-black" style={{ color: tree.color }}>
                     {ar ? tree.nameAr : tree.nameEn}
                   </h3>
-                  <bdi dir="ltr" className="text-[11px] opacity-60" style={{ color: 'var(--text-secondary)' }}>
-                    {ar ? tree.nameEn : tree.nameAr}
-                  </bdi>
+                  {ar && (
+                    <bdi dir="ltr" className="text-[11px] opacity-60" style={{ color: 'var(--text-secondary)' }}>
+                      {tree.nameEn}
+                    </bdi>
+                  )}
                 </div>
               )}
 
@@ -395,13 +397,13 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 >
                                   {ar ? r.nameAr : r.nameEn}
                                 </span>
-                                {!(ar ? r.nameAr.toLowerCase().includes(r.nameEn.toLowerCase()) : r.nameEn.toLowerCase().includes(r.nameAr.toLowerCase())) && (
+                                {ar && !r.nameAr.toLowerCase().includes(r.nameEn.toLowerCase()) && (
                                   <bdi
                                     dir="ltr"
                                     className="text-[11px] font-medium"
                                     style={{ color: 'var(--text-secondary)' }}
                                   >
-                                    {ar ? r.nameEn : r.nameAr}
+                                    {r.nameEn}
                                   </bdi>
                                 )}
                               </div>

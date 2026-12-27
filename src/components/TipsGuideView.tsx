@@ -262,6 +262,40 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
     );
   };
 
+  if (!ar) {
+    return (
+      <div className="page-wrap page-stack pb-16 pt-6 sm:pt-8">
+        <div className="riot-panel rounded-xl p-6 sm:p-8 max-w-2xl space-y-3">
+          <div className="flex items-center gap-2">
+            <Lightbulb className="h-5 w-5 text-[#d9a84e]" />
+            <h1 className="text-xl sm:text-2xl font-black" style={{ color: 'var(--text-primary)' }}>
+              Tips &amp; Tricks Guide
+            </h1>
+          </div>
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            This curated long-form tips library ({LOL_TIPS_GUIDE.length} tips) is currently written in Arabic only. Switch the site language to Arabic to read every tip, or explore the full English Tricks sections under LoL PC and Wild Rift.
+          </p>
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            <a
+              href="/en/lol-pc/tricks"
+              className="inline-flex items-center rounded-lg border px-4 py-2 text-xs font-bold"
+              style={{ borderColor: 'rgba(217,168,78,0.45)', color: '#d9a84e' }}
+            >
+              LoL PC Tricks (English)
+            </a>
+            <a
+              href="/en/wild-rift/tricks"
+              className="inline-flex items-center rounded-lg border px-4 py-2 text-xs font-bold"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+            >
+              Wild Rift Tricks (English)
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page-wrap page-stack pb-16">
       <header className="riot-panel rounded-xl px-5 py-6 sm:px-6 sm:py-7 mt-5">

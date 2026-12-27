@@ -578,7 +578,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 return (
                   <button key={`${story.regionId}-${story.id}`} type="button" onClick={() => { setStoryQuery(''); openChampionStory(champion.id); }} className="w-full text-start flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 cursor-pointer">
                     <LoreImage src={getChampIcon(champion.id)} alt="" className="w-10 h-10 rounded-xl object-cover shrink-0 border" style={{ borderColor: 'var(--border-subtle)' }} fallback={champion.name.slice(0, 1)} />
-                    <span className="min-w-0 flex-1"><span className="block text-sm font-black truncate">{story.nameAr}</span><span className="block text-[10px] truncate" style={{ color: 'var(--text-secondary)' }}>{story.titleAr} · {storyRegion ? (ar ? shortRegionName(storyRegion.nameAr) : storyRegion.nameEn) : (ar ? 'المستقلون' : 'Runeterrans')}</span></span>
+                    <span className="min-w-0 flex-1"><span className="block text-sm font-black truncate">{ar ? story.nameAr : champion.name}</span><span className="block text-[10px] truncate" style={{ color: 'var(--text-secondary)' }}>{ar ? `${story.titleAr} · ` : ''}{storyRegion ? (ar ? shortRegionName(storyRegion.nameAr) : storyRegion.nameEn) : (ar ? 'المستقلون' : 'Runeterrans')}</span></span>
                     <BookOpen className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
                   </button>
                 );

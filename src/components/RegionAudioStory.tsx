@@ -597,7 +597,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                     {selectedWord.loading ? (
                       <Loader2 className="w-4 h-4 animate-spin text-[#d9a84e]" />
                     ) : selectedWord.error ? (
-                      <span className="text-xs text-red-300">تعذرت الترجمة</span>
+                      <span className="text-xs text-red-300">{ar ? 'تعذرت الترجمة' : 'Translation failed'}</span>
                     ) : (
                       <span className="font-bold text-[#f3cf7a]" dir="rtl">
                         {selectedWord.translation}
@@ -614,7 +614,9 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                         style={{ backgroundColor: '#d9a84e', color: '#090d16' }}
                       >
                         <Bookmark className="w-3.5 h-3.5" />
-                        {isWordSaved(selectedWord.word) ? 'محفوظة ✓' : 'احفظ الكلمة'}
+                        {isWordSaved(selectedWord.word)
+                          ? ar ? 'محفوظة ✓' : 'Saved ✓'
+                          : ar ? 'احفظ الكلمة' : 'Save word'}
                       </button>
                     )}
                     <button
@@ -692,7 +694,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                             <button
                               type="button"
                               onClick={(e) => handleTranslateSegment(i, seg.text, e)}
-                              title="ترجم الجملة"
+                              title={ar ? 'ترجم الجملة' : 'Translate sentence'}
                               className="inline-flex align-middle ms-1 p-0.5 rounded opacity-60 hover:opacity-100 hover:bg-white/10 text-[#d9a84e] cursor-pointer"
                             >
                               {translatingSeg === i ? (

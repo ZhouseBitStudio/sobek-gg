@@ -892,7 +892,15 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
           <p className="text-[11.5px] mb-5 flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
             <Languages className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
             <span>
-              اضغط على <strong className="text-zinc-200">{storyLang === 'de' && hasGermanText ? 'أي كلمة ألمانية' : 'أي كلمة إنجليزية'}</strong> لمعرفة معناها ونطقها وحفظها، أو اضغط أيقونة <strong className="text-zinc-200">الترجمة</strong> جنب أي جملة لترجمتها تحتها.
+              {lang !== 'en' ? (
+                <>
+                  اضغط على <strong className="text-zinc-200">{storyLang === 'de' && hasGermanText ? 'أي كلمة ألمانية' : 'أي كلمة إنجليزية'}</strong> لمعرفة معناها ونطقها وحفظها، أو اضغط أيقونة <strong className="text-zinc-200">الترجمة</strong> جنب أي جملة لترجمتها تحتها.
+                </>
+              ) : (
+                <>
+                  Click any <strong className="text-zinc-200">{storyLang === 'de' && hasGermanText ? 'German word' : 'English word'}</strong> for pronunciation &amp; quick Arabic glossary lookup, or use the <strong className="text-zinc-200">translate</strong> icon beside any sentence.
+                </>
+              )}
               {showingEnglishForGerman && (
                 <span className="block mt-1 text-amber-300/90">
                   {lang !== 'en'
@@ -954,7 +962,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                       <button
                         type="button"
                         onClick={() => speakWord(item.word, item.sourceLang || 'en')}
-                        title="نطق الكلمة"
+                        title={lang !== 'en' ? 'نطق الكلمة' : 'Pronounce word'}
                         className="p-1.5 rounded-md hover:bg-white/10 cursor-pointer text-zinc-300"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
@@ -962,7 +970,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                       <button
                         type="button"
                         onClick={() => toggleSaveWord(item.word, item.meaning)}
-                        title="حذف"
+                        title={lang !== 'en' ? 'حذف' : 'Remove'}
                         className="p-1.5 rounded-md hover:bg-rose-500/20 cursor-pointer text-zinc-400 hover:text-rose-400"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1054,7 +1062,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                             <button
                               type="button"
                               onClick={() => handleToggleSentence(sKey, sentence)}
-                              title="ترجم الجملة للعربي"
+                              title={lang !== 'en' ? 'ترجم الجملة للعربي' : 'Translate sentence'}
                               aria-label="Translate sentence to Arabic"
                               className="inline-flex align-middle items-center justify-center mx-1 w-5 h-5 rounded-md border transition-colors cursor-pointer hover:bg-[#d9a84e]/20"
                               style={{
@@ -1089,10 +1097,10 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                           {st.loading ? (
                             <span className="inline-flex items-center gap-1.5 text-xs text-zinc-300">
                               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#d9a84e]" />
-                              جارٍ الترجمة...
+                              {lang !== 'en' ? 'جارٍ الترجمة...' : 'Translating...'}
                             </span>
                           ) : st.error ? (
-                            <span className="text-xs text-rose-300">تعذرت الترجمة الآن، جرّب تاني.</span>
+                            <span className="text-xs text-rose-300">{lang !== 'en' ? 'تعذرت الترجمة الآن، جرّب تاني.' : 'Translation failed. Please try again.'}</span>
                           ) : (
                             st.text
                           )}
@@ -1160,7 +1168,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                   <button
                     type="button"
                     onClick={() => speakWord(activeWord.word, activeWord.sourceLang)}
-                    title="اسمع نطق الكلمة"
+                    title={lang !== 'en' ? 'اسمع نطق الكلمة' : 'Pronounce word'}
                     className="p-1.5 rounded-lg border border-white/10 hover:bg-white/10 cursor-pointer text-[#f3cf7a]"
                   >
                     <Volume2 className="w-4 h-4" />
@@ -1179,10 +1187,10 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 {activeWord.loading ? (
                   <span className="inline-flex items-center gap-1.5 text-xs text-zinc-300">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#d9a84e]" />
-                    جارٍ الترجمة...
+                    {lang !== 'en' ? 'جارٍ الترجمة...' : 'Translating...'}
                   </span>
                 ) : activeWord.error ? (
-                  <span className="text-xs text-rose-300">تعذر جلب المعنى الآن.</span>
+                  <span className="text-xs text-rose-300">{lang !== 'en' ? 'تعذر جلب المعنى الآن.' : 'Could not fetch meaning right now.'}</span>
                 ) : (
                   activeWord.meaning
                 )}
@@ -1205,7 +1213,9 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 >
                   <Bookmark className="w-3.5 h-3.5" />
                   <span>
-                    {isWordSaved(activeWord.word) ? 'محفوظة في كلماتي ✓' : 'حفظ في كلماتي'}
+                    {isWordSaved(activeWord.word)
+                      ? lang !== 'en' ? 'محفوظة في كلماتي ✓' : 'Saved ✓'
+                      : lang !== 'en' ? 'حفظ في كلماتي' : 'Save word'}
                   </span>
                 </button>
               )}

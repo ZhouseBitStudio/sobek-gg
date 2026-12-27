@@ -1145,9 +1145,10 @@ function jsonLd(entry: SeoEntry, canonical: string, isEn: boolean, title: string
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
-const RIOT_NOTICE =
-  'SOBEK GG موقع معجبين غير رسمي وغير تابع لـ Riot Games. League of Legends وWild Rift وVALORANT علامات تجارية مملوكة لـ Riot Games, Inc. ' +
-  'SOBEK GG is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.';
+const RIOT_NOTICE_AR =
+  'SOBEK GG موقع معجبين غير رسمي وغير تابع لـ Riot Games. League of Legends وWild Rift وVALORANT علامات تجارية مملوكة لـ Riot Games, Inc.';
+const RIOT_NOTICE_EN =
+  'SOBEK GG is an unofficial fan site not endorsed by Riot Games. League of Legends, Wild Rift, and VALORANT are trademarks of Riot Games, Inc.';
 
 /**
  * Inject per-route meta + crawlable fallback into the SPA shell HTML.
@@ -1573,7 +1574,7 @@ export function injectSeoMeta(
     `<main data-seo-fallback dir="${dir}" lang="${lang}" style="max-width:56rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.9;color:#e2e8f0;background:#0a0e1a;min-height:100vh">` +
     `<h1>${esc(heading)}</h1>${bodyHtml}` +
     `<nav style="margin-top:1.5rem;opacity:.85">${links}</nav>` +
-    `<p style="margin-top:1rem;font-size:.85rem;opacity:.65">${esc(RIOT_NOTICE)}</p></main>`;
+    `<p style="margin-top:1rem;font-size:.85rem;opacity:.65">${esc(en ? RIOT_NOTICE_EN : RIOT_NOTICE_AR)}</p></main>`;
   out = out.replace('<div id="root"></div>', `<div id="root">${ssrShell}</div>`);
   return out;
 }
