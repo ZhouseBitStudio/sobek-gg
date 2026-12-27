@@ -126,47 +126,118 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
   lang,
   color,
 }) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hiddenFor, setHiddenFor] = useState('');
   const [failedUrl, setFailedUrl] = useState('');
   const [loadedUrl, setLoadedUrl] = useState('');
   const [deferredUrl, setDeferredUrl] = useState('');
+  const [releasedUrl, setReleasedUrl] = useState('');
   const open = hiddenFor !== abilityKey;
   const ready = loadedUrl === url;
   const failed = failedUrl === url;
-  const activeSrc = open && deferredUrl === url ? url : undefined;
+  const released = releasedUrl === url;
+  const activeSrc = open && !released && deferredUrl === url ? url : undefined;
+
+  const releaseVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    try {
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+    } catch {
+      // ignore media teardown errors
+    }
+  };
 
   // Let the champion hero, text, and combos paint first on mobile before
   // starting the single active ability video (Passive on initial open).
   useEffect(() => {
-    if (!open || !url) return;
+    if (!open || !url || released) return;
     const t = window.setTimeout(() => setDeferredUrl(url), 250);
     return () => window.clearTimeout(t);
-  }, [open, url]);
+  }, [open, url, released]);
+
+  // Immediately abort & free the previous ability's video stream when
+  // switching abilities or unmounting so decoders never pile up.
+  useEffect(() => {
+    return () => {
+      releaseVideo();
+    };
+  }, [url, abilityKey]);
+
+  // Smart viewport pause & release: pause immediately when scrolled off-screen,
+  // and release the MP4 buffer after 1.8s off-screen to save CPU/RAM/bandwidth.
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || !open || !url || released || typeof IntersectionObserver === 'undefined') return;
+    let releaseTimer: number | undefined;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting;
+        if (visible) {
+          if (releaseTimer) {
+            window.clearTimeout(releaseTimer);
+            releaseTimer = undefined;
+          }
+        } else {
+          videoRef.current?.pause();
+          if (!releaseTimer) {
+            releaseTimer = window.setTimeout(() => {
+              releaseVideo();
+              setReleasedUrl(url);
+            }, 1800);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(node);
+    return () => {
+      if (releaseTimer) window.clearTimeout(releaseTimer);
+      obs.disconnect();
+    };
+  }, [open, url, released]);
+
+  // Pause automatically when switching away to another browser tab.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden) videoRef.current?.pause();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   return (
-    <div className="space-y-2">
+    <div ref={containerRef} className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => {
-            if (open) {
-              videoRef.current?.pause();
+            if (open && !released) {
+              releaseVideo();
               setHiddenFor(abilityKey);
             } else {
               setHiddenFor('');
+              setReleasedUrl('');
+              setFailedUrl('');
               setDeferredUrl(url);
             }
           }}
-          aria-expanded={open}
+          aria-expanded={open && !released}
           className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-85 cursor-pointer"
           style={{ borderColor: color, color }}
         >
           <Play className="w-3 h-3" />
-          {open
+          {open && !released
             ? lang !== 'en'
               ? 'إخفاء الفيديو'
               : 'Hide video'
+            : released
+            ? lang !== 'en'
+              ? 'تشغيل الفيديو تاني'
+              : 'Resume video'
             : lang !== 'en'
             ? 'فيديو رسمي'
             : 'Official video'}
@@ -177,43 +248,70 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
           className="relative w-full aspect-video rounded-xl border overflow-hidden"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
         >
-          {!ready && !failed && (
-            <div
-              className="absolute inset-0 flex items-center justify-center text-[11px] pointer-events-none"
-              role="status"
-              style={{ color: '#cbd5e1' }}
+          {released ? (
+            <button
+              type="button"
+              onClick={() => {
+                setReleasedUrl('');
+                setDeferredUrl(url);
+              }}
+              className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center cursor-pointer transition-opacity hover:opacity-90"
+              style={{ color: '#e2e8f0', backgroundColor: '#090d16' }}
             >
-              {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
-            </div>
+              <span
+                className="w-11 h-11 rounded-full border flex items-center justify-center"
+                style={{ borderColor: color, color }}
+              >
+                <Play className="w-5 h-5" />
+              </span>
+              <span className="text-xs font-bold">
+                {lang !== 'en'
+                  ? 'تم إيقاف الفيديو تلقائيًا لتخفيف الجهاز — اضغط للتشغيل'
+                  : 'Video paused off-screen to save resources — tap to play'}
+              </span>
+            </button>
+          ) : (
+            <>
+              {!ready && !failed && (
+                <div
+                  className="absolute inset-0 flex items-center justify-center text-[11px] pointer-events-none"
+                  role="status"
+                  style={{ color: '#cbd5e1' }}
+                >
+                  {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
+                </div>
+              )}
+              {failed && (
+                <div
+                  className="absolute inset-0 flex items-center justify-center text-[11px] px-3 text-center"
+                  role="status"
+                  style={{ color: '#cbd5e1' }}
+                >
+                  {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
+                </div>
+              )}
+              <video
+                ref={videoRef}
+                key={url}
+                src={activeSrc}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                dir="ltr"
+                muted
+                onLoadedMetadata={(event) => {
+                  if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
+                  setLoadedUrl(url);
+                  event.currentTarget.play().catch(() => {});
+                }}
+                onError={(event) => {
+                  if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
+                }}
+                className={`w-full h-full object-contain ${failed ? 'hidden' : 'block'}`}
+              />
+            </>
           )}
-          {failed && (
-            <div
-              className="absolute inset-0 flex items-center justify-center text-[11px] px-3 text-center"
-              role="status"
-              style={{ color: '#cbd5e1' }}
-            >
-              {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
-            </div>
-          )}
-          <video
-            ref={videoRef}
-            src={activeSrc}
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            dir="ltr"
-            muted
-            onLoadedMetadata={(event) => {
-              if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
-              setLoadedUrl(url);
-              event.currentTarget.play().catch(() => {});
-            }}
-            onError={(event) => {
-              if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
-            }}
-            className={`w-full h-full object-contain ${failed ? 'hidden' : 'block'}`}
-          />
         </div>
       )}
     </div>
@@ -867,14 +965,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [championGuide, setChampionGuide] = useState<ChampionGuideEntry | null>(null);
   const [altBuild, setAltBuild] = useState<AltBuildEntry | null>(null);
   const [showAltBuild, setShowAltBuild] = useState(false);
-  const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
+  const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(0);
 
   useEffect(() => {
     setExpandedPrimaryRunes(false);
     setExpandedSecondaryRunes(false);
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
-    setExpandedComboIdx(null);
+    setExpandedComboIdx(0);
     setShowAltBuild(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 
