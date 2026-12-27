@@ -715,7 +715,7 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       summaryEn: 'Weaving an Airblade (E+Q) before R deals extra burst and grants an instant Q stack on landing.'
     },
     wr: {
-      titleAr: 'تريكات المحترفين: E+Q+Flash ومراوغة المينيونز',
+      titleAr: 'تريكات المحترفين: 3+1+Flash ومراوغة المينيونز',
       titleEn: 'Beyblade (3+1+Flash), Airblade & Wave Dashing',
       level: 'احترافي',
       levelEn: 'Pro',
@@ -982,7 +982,7 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
     },
     wr: {
       titleAr: 'تريكات الرامي: تفجير (2)+(1) وتقليل الكولداون',
-      titleEn: 'Skill 2+1 Detonation & E Hook Buffering',
+      titleEn: 'Skill 2+1 Detonation & Skill 3 Hook Buffering',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
@@ -1057,7 +1057,7 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       summaryEn: 'Holding your R threat forces enemy carries to play far back, giving your team free space.'
     },
     wr: {
-      titleAr: 'تريكات التانك: انتظار درع الـ Passive و R+Flash',
+      titleAr: 'تريكات التانك: انتظار درع الـ Passive و Ult+Flash',
       titleEn: 'Passive Shield Pacing & Patient Ult Engages',
       level: 'أساسي',
       levelEn: 'Basic',

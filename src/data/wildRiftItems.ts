@@ -317,7 +317,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
 };
 
 export const WR_ITEM_AR_NAMES: Record<string, string> = {
-  'abyssal-mask': 'قناع الهاوية (Abyssal Mask)',
+  'abyssal-mask': 'قناع الهوة',
   'amaranths-twinguard': 'حارس أمارانث المزدوج',
   'archangels-staff': 'عصا رئيس الملائكة',
   'ardent-censer': 'المبخرة المتوهجة (Ardent Censer)',

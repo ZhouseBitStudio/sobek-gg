@@ -65,7 +65,7 @@ export interface MobaBuild {
   situationalItems: ItemSlot[];
   runes: RuneSetup;
   spells: { name: string; spellKey: string }[];
-  skillPriority: ('Q' | 'W' | 'E' | 'R')[];
+  skillPriority: ('Q' | 'W' | 'E' | 'R' | '1' | '2' | '3' | 'Ult')[];
   skillOrder15Or18: ('Q' | 'W' | 'E' | 'R')[];
   counters: string[];
   strongAgainst: string[];

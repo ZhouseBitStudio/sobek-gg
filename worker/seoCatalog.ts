@@ -384,15 +384,15 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أتروكس (Aatrox) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. بيلد Eclipse + Sundered Sky خلاه يرجع يكتسح التوب لين.",
     "k": "lol-champion",
     "i": "/champs/Aatrox.webp",
-    "b": "صفحة البطل أتروكس (Aatrox) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Aurora، Warwick، Maokai، Fiora. يتفوق على: Udyr، DrMundo، Sylas، Chogath. اقرأ قصة أتروكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أتروكس (Aatrox) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Aurora، Warwick، Maokai، Fiora. يتفوق على: Udyr، Dr. Mundo، Sylas، Cho'Gath. اقرأ قصة أتروكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ahri",
-    "t": "آهري (Ahri) بيلد ورونز وكاونترز LoL PC | SOBEK GG",
-    "d": "دليل آهري (Ahri) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. ممتازة مع Malignance في الميد لين وعملية جداً في الـ Roaming.",
+    "t": "آري (Ahri) بيلد ورونز وكاونترز LoL PC | SOBEK GG",
+    "d": "دليل آري (Ahri) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. ممتازة مع Malignance في الميد لين وعملية جداً في الـ Roaming.",
     "k": "lol-champion",
     "i": "/champs/Ahri.webp",
-    "b": "صفحة البطل آهري (Ahri) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Nunu، Lucian، Ambessa، Gangplank. يتفوق على: Sion، Nasus، Ezreal، Pantheon. اقرأ قصة آهري الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل آري (Ahri) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Nunu، Lucian، Ambessa، Gangplank. يتفوق على: Sion، Nasus، Ezreal، Pantheon. اقرأ قصة آري الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Akali",
@@ -424,7 +424,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أمبيسا (Ambessa) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. صدرت في League of Legends PC ووايلد ريفت في نوفمبر 2024.",
     "k": "lol-champion",
     "i": "/champs/Ambessa.webp",
-    "b": "صفحة البطل أمبيسا (Ambessa) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zac، Zed، Warwick، Irelia. يتفوق على: Chogath، Gnar، Sylas، Akali. اقرأ قصة أمبيسا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أمبيسا (Ambessa) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zac، Zed، Warwick، Irelia. يتفوق على: Cho'Gath، Gnar، Sylas، Akali. اقرأ قصة أمبيسا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Amumu",
@@ -432,7 +432,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أمومو (Amumu) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Amumu.webp",
-    "b": "صفحة البطل أمومو (Amumu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Sunfire Aegis، Abyssal Mask، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Sion، Naafiri، Zyra، MonkeyKing. يتفوق على: Jayce، Graves، Zed، Vi. اقرأ قصة أمومو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أمومو (Amumu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Sunfire Aegis، Abyssal Mask، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Sion، Naafiri، Zyra، Wukong. يتفوق على: Jayce، Graves، Zed، Vi. اقرأ قصة أمومو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Anivia",
@@ -448,7 +448,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آني (Annie) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Annie.webp",
-    "b": "صفحة البطل آني (Annie) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: AurelionSol، Kassadin، Talon. يتفوق على: Ezreal، Taliyah، Cassiopeia، Zoe. اقرأ قصة آني الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل آني (Annie) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Aurelion Sol، Kassadin، Talon. يتفوق على: Ezreal، Taliyah، Cassiopeia، Zoe. اقرأ قصة آني الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Aphelios",
@@ -456,7 +456,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أفيليوس (Aphelios) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Aphelios.webp",
-    "b": "صفحة البطل أفيليوس (Aphelios) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Runaan's Hurricane، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Lux، Nilah، AurelionSol، Ziggs. يتفوق على: Kalista، Kaisa، Lucian، Ezreal. اقرأ قصة أفيليوس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أفيليوس (Aphelios) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Runaan's Hurricane، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Lux، Nilah، Aurelion Sol، Ziggs. يتفوق على: Kalista، Kai'Sa، Lucian، Ezreal. اقرأ قصة أفيليوس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ashe",
@@ -464,7 +464,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آش (Ashe) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Ashe.webp",
-    "b": "صفحة البطل آش (Ashe) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Karthus، KogMaw، Xerath، Viktor. يتفوق على: Kennen، Sivir، Aphelios، Caitlyn. اقرأ قصة آش الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل آش (Ashe) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Karthus، Kog'Maw، Xerath، Viktor. يتفوق على: Kennen، Sivir، Aphelios، Caitlyn. اقرأ قصة آش الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/AurelionSol",
@@ -472,7 +472,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أوريليون سول (Aurelion Sol) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/AurelionSol.webp",
-    "b": "صفحة البطل AurelionSol (AurelionSol) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yone، Galio، Malzahar، Diana. يتفوق على: Ryze، Azir، Orianna، Viktor. اقرأ قصة AurelionSol الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أوريليون سول (Aurelion Sol) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yone، Galio، Malzahar، Diana. يتفوق على: Ryze، Azir، Orianna، Viktor. اقرأ قصة Aurelion Sol الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Aurora",
@@ -488,7 +488,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أزير (Azir) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Azir.webp",
-    "b": "صفحة البطل أزير (Azir) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Hwei، AurelionSol، Zoe، Yone. يتفوق على: Yasuo، Diana، Lissandra، Locke. اقرأ قصة أزير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أزير (Azir) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Hwei، Aurelion Sol، Zoe، Yone. يتفوق على: Yasuo، Diana، Lissandra، Locke. اقرأ قصة أزير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Bard",
@@ -496,7 +496,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بارد (Bard) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Bard.webp",
-    "b": "صفحة البطل بارد (Bard) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Dead Man's Plate، Locket of the Iron Solari، Bandlepipes، Redemption. الحذاء: Boots of Swiftness. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Shen، Poppy، Leblanc، Senna. يتفوق على: Ezreal، Sylas، Leona، Xerath. اقرأ قصة بارد الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بارد (Bard) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Dead Man's Plate، Locket of the Iron Solari، Bandlepipes، Redemption. الحذاء: Boots of Swiftness. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Shen، Poppy، LeBlanc، Senna. يتفوق على: Ezreal، Sylas، Leona، Xerath. اقرأ قصة بارد الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Belveth",
@@ -504,7 +504,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بيلفيث (Bel'Veth) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Belveth.webp",
-    "b": "صفحة البطل Belveth (Belveth) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of The Ruined King، Death's Dance، Terminus، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Taliyah، Rammus، Amumu، MonkeyKing. يتفوق على: Skarner، Aatrox، Vi، Nunu. اقرأ قصة Belveth الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بيلفيث (Bel'Veth) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of The Ruined King، Death's Dance، Terminus، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Taliyah، Rammus، Amumu، Wukong. يتفوق على: Skarner، Aatrox، Vi، Nunu. اقرأ قصة Bel'Veth الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Blitzcrank",
@@ -520,7 +520,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل براند (Brand) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Brand.webp",
-    "b": "صفحة البطل براند (Brand) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Rylai's Crystal Scepter، Liandry's Torment، Morellonomicon، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Maokai، Camille، Nami، Velkoz. يتفوق على: Swain، Renata، Neeko، Lulu. اقرأ قصة براند الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل براند (Brand) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Rylai's Crystal Scepter، Liandry's Torment، Morellonomicon، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Maokai، Camille، Nami، Vel'Koz. يتفوق على: Swain، Renata، Neeko، Lulu. اقرأ قصة براند الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Braum",
@@ -528,7 +528,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بروم (Braum) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Braum.webp",
-    "b": "صفحة البطل بروم (Braum) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Bandlepipes، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Velkoz، Zilean، Swain، Rell. يتفوق على: Ashe، Shen، Camille، Leblanc. اقرأ قصة بروم الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بروم (Braum) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Bandlepipes، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Vel'Koz، Zilean، Swain، Rell. يتفوق على: Ashe، Shen، Camille، LeBlanc. اقرأ قصة بروم الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Briar",
@@ -536,7 +536,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل برير (Briar) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Briar.webp",
-    "b": "صفحة البطل برير (Briar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Titanic Hydra، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Rammus، Sion، Chogath، Jax. يتفوق على: Udyr، Rengar، Zed، Nidalee. اقرأ قصة برير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل برير (Briar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Titanic Hydra، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Rammus، Sion، Cho'Gath، Jax. يتفوق على: Udyr، Rengar، Zed، Nidalee. اقرأ قصة برير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Caitlyn",
@@ -544,7 +544,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايتلين (Caitlyn) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Caitlyn.webp",
-    "b": "صفحة البطل كايتلين (Caitlyn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Infinity Edge، Lord Dominik's Regards، Rapid Firecannon، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Velkoz، Lux، Viktor. يتفوق على: Senna، Kennen، Kaisa، Tristana. اقرأ قصة كايتلين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كايتلين (Caitlyn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Infinity Edge، Lord Dominik's Regards، Rapid Firecannon، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Vel'Koz، Lux، Viktor. يتفوق على: Senna، Kennen، Kai'Sa، Tristana. اقرأ قصة كايتلين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Camille",
@@ -552,15 +552,15 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاميل (Camille) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Camille.webp",
-    "b": "صفحة البطل كاميل (Camille) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Ravenous Hydra، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Vayne، TahmKench، Jax، Trundle. يتفوق على: Udyr، Maokai، MonkeyKing، Yone. اقرأ قصة كاميل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاميل (Camille) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Ravenous Hydra، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Vayne، Tahm Kench، Jax، Trundle. يتفوق على: Udyr، Maokai، Wukong، Yone. اقرأ قصة كاميل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Cassiopeia",
     "t": "كاسيوبيا (Cassiopeia) بيلد ورونز وكاونترز LoL PC | SOBEK GG",
-    "d": "دليل كاسيوبيا (Cassiopeia) في LoL PC: أفضل بيلد من 6 أدوات بدون حذاء، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
+    "d": "دليل كاسيوبيا (Cassiopeia) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Cassiopeia.webp",
-    "b": "صفحة البطل كاسيوبيا (Cassiopeia) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Archangel's Staff، Rylai's Crystal Scepter، Zhonya's Hourglass، Rabadon's Deathcap، Liandry's Torment (بدون حذاء — لا تشتري أحذية). الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Annie، Malzahar، Ekko، Diana. يتفوق على: Katarina، Azir، Yone، Taliyah. اقرأ قصة كاسيوبيا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاسيوبيا (Cassiopeia) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Archangel's Staff، Rylai's Crystal Scepter، Liandry's Torment، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Annie، Malzahar، Ekko، Diana. يتفوق على: Katarina، Azir، Yone، Taliyah. اقرأ قصة كاسيوبيا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Chogath",
@@ -568,7 +568,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تشوغاث (Cho'Gath) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Chogath.webp",
-    "b": "صفحة البطل Chogath (Chogath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Dead Man's Plate، Force of Nature، Thornmail، Jak'Sho, The Protean. الحذاء: Boots of Swiftness. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: RekSai، Ivern، Sion، Fizz. يتفوق على: Pantheon، Karthus، Teemo، Jayce. اقرأ قصة Chogath الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تشوغاث (Cho'Gath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Dead Man's Plate، Force of Nature، Thornmail، Jak'Sho, The Protean. الحذاء: Boots of Swiftness. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Rek'Sai، Ivern، Sion، Fizz. يتفوق على: Pantheon، Karthus، Teemo، Jayce. اقرأ قصة Cho'Gath الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Corki",
@@ -584,7 +584,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل داريوس (Darius) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Darius.webp",
-    "b": "صفحة البطل داريوس (Darius) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Youmuu's Ghostblade، Dead Man's Plate، Death's Dance، Force of Nature، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Swain، DrMundo، Warwick، Zed. يتفوق على: Sylas، Malzahar، Rumble، Lissandra. اقرأ قصة داريوس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل داريوس (Darius) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Youmuu's Ghostblade، Dead Man's Plate، Death's Dance، Force of Nature، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Swain، Dr. Mundo، Warwick، Zed. يتفوق على: Sylas، Malzahar، Rumble، Lissandra. اقرأ قصة داريوس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Diana",
@@ -592,7 +592,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ديانا (Diana) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Diana.webp",
-    "b": "صفحة البطل ديانا (Diana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stormsurge، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vex، Veigar، Galio، Akali. يتفوق على: Ezreal، Cassiopeia، Naafiri، Velkoz. اقرأ قصة ديانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ديانا (Diana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stormsurge، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vex، Veigar، Galio، Akali. يتفوق على: Ezreal، Cassiopeia، Naafiri، Vel'Koz. اقرأ قصة ديانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/DrMundo",
@@ -600,7 +600,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل دكتور موندو (Dr. Mundo) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/DrMundo.webp",
-    "b": "صفحة البطل DrMundo (DrMundo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Warmog's Armor، Heartsteel، Spirit Visage، Randuin's Omen، Overlord's Bloodmail. الحذاء: Boots of Swiftness. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Kled، Zed، Aatrox، Yorick. يتفوق على: Quinn، Darius، Malphite، Anivia. اقرأ قصة DrMundo الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل دكتور موندو (Dr. Mundo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Warmog's Armor، Heartsteel، Spirit Visage، Randuin's Omen، Overlord's Bloodmail. الحذاء: Boots of Swiftness. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Kled، Zed، Aatrox، Yorick. يتفوق على: Quinn، Darius، Malphite، Anivia. اقرأ قصة Dr. Mundo الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Draven",
@@ -608,7 +608,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل دريفن (Draven) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Draven.webp",
-    "b": "صفحة البطل دريفن (Draven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodthirster، Hexoptics C44، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Velkoz، Kennen، Nilah، Hwei. يتفوق على: Syndra، Lucian، Kaisa، Kalista. اقرأ قصة دريفن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل دريفن (Draven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodthirster، Hexoptics C44، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Vel'Koz، Kennen، Nilah، Hwei. يتفوق على: Syndra، Lucian، Kai'Sa، Kalista. اقرأ قصة دريفن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ekko",
@@ -624,7 +624,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إليس (Elise) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Elise.webp",
-    "b": "صفحة البطل إليس (Elise) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Zyra، Sejuani، Rammus، Sion. يتفوق على: MasterYi، Sylas، Evelynn، Zed. اقرأ قصة إليس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إليس (Elise) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Zyra، Sejuani، Rammus، Sion. يتفوق على: Master Yi، Sylas، Evelynn، Zed. اقرأ قصة إليس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Evelynn",
@@ -632,7 +632,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيفيلين (Evelynn) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Evelynn.webp",
-    "b": "صفحة البطل إيفيلين (Evelynn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Shadowflame، Void Staff، Banshee's Veil. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: DrMundo، Rammus، Skarner، Elise. يتفوق على: Pantheon، Jayce، Qiyana، Graves. اقرأ قصة إيفيلين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إيفيلين (Evelynn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Shadowflame، Void Staff، Banshee's Veil. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Dr. Mundo، Rammus، Skarner، Elise. يتفوق على: Pantheon، Jayce، Qiyana، Graves. اقرأ قصة إيفيلين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ezreal",
@@ -640,7 +640,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إزريال (Ezreal) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ezreal.webp",
-    "b": "صفحة البطل إزريال (Ezreal) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Manamune، Spear of Shojin، Serylda's Grudge، Endless Hunger. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Vladimir، Yasuo، Hwei، Velkoz. يتفوق على: Teemo، Caitlyn، Viktor، Senna. اقرأ قصة إزريال الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إزريال (Ezreal) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Manamune، Spear of Shojin، Serylda's Grudge، Endless Hunger. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Vladimir، Yasuo، Hwei، Vel'Koz. يتفوق على: Teemo، Caitlyn، Viktor، Senna. اقرأ قصة إزريال الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Fiddlesticks",
@@ -648,7 +648,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيدلستيكس (Fiddlesticks) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Fiddlesticks.webp",
-    "b": "صفحة البطل فيدلستيكس (Fiddlesticks) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Karthus، Briar، Ivern، Belveth. يتفوق على: Khazix، Viego، Shaco، XinZhao. اقرأ قصة فيدلستيكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيدلستيكس (Fiddlesticks) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Karthus، Briar، Ivern، Bel'Veth. يتفوق على: Kha'Zix، Viego، Shaco، Xin Zhao. اقرأ قصة فيدلستيكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Fiora",
@@ -656,7 +656,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيورا (Fiora) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Fiora.webp",
-    "b": "صفحة البطل فيورا (Fiora) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Trinity Force، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Heimerdinger، Vladimir، Aurora، Quinn. يتفوق على: Ryze، Yasuo، Gwen، KSante. اقرأ قصة فيورا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيورا (Fiora) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Trinity Force، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Heimerdinger، Vladimir، Aurora، Quinn. يتفوق على: Ryze، Yasuo، Gwen، K'Sante. اقرأ قصة فيورا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Fizz",
@@ -664,7 +664,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيز (Fizz) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Fizz.webp",
-    "b": "صفحة البطل فيز (Fizz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Zhonya's Hourglass، Shadowflame، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Chogath، Talon، Gragas، Vladimir. يتفوق على: Swain، Ezreal، Velkoz، Mel. اقرأ قصة فيز الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيز (Fizz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Zhonya's Hourglass، Shadowflame، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Cho'Gath، Talon، Gragas، Vladimir. يتفوق على: Swain، Ezreal، Vel'Koz، Mel. اقرأ قصة فيز الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Galio",
@@ -672,7 +672,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غاليو (Galio) في LoL PC: أفضل بيلد مع حذاء Mercury's Treads، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Galio.webp",
-    "b": "صفحة البطل غاليو (Galio) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hollow Radiance، Imperial Mandate، Zhonya's Hourglass، Thornmail، Rabadon's Deathcap. الحذاء: Mercury's Treads. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Talon، Velkoz، Hwei، Ahri. يتفوق على: Brand، Irelia، Azir، Mel. اقرأ قصة غاليو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غاليو (Galio) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hollow Radiance، Imperial Mandate، Zhonya's Hourglass، Thornmail، Rabadon's Deathcap. الحذاء: Mercury's Treads. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Talon، Vel'Koz، Hwei، Ahri. يتفوق على: Brand، Irelia، Azir، Mel. اقرأ قصة غاليو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Gangplank",
@@ -688,7 +688,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غارين (Garen) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Garen.webp",
-    "b": "صفحة البطل غارين (Garen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Phantom Dancer، Mortal Reminder، Dead Man's Plate، Force of Nature. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Swain، Ryze، Vayne، Kayle. يتفوق على: Smolder، Sylas، KSante، Riven. اقرأ قصة غارين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غارين (Garen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Phantom Dancer، Mortal Reminder، Dead Man's Plate، Force of Nature. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Swain، Ryze، Vayne، Kayle. يتفوق على: Smolder، Sylas، K'Sante، Riven. اقرأ قصة غارين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Gnar",
@@ -704,7 +704,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غراغاس (Gragas) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Gragas.webp",
-    "b": "صفحة البطل غراغاس (Gragas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Cosmic Drive، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yorick، Olaf، Yasuo، DrMundo. يتفوق على: Poppy، Trundle، Gwen، Jayce. اقرأ قصة غراغاس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غراغاس (Gragas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Cosmic Drive، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yorick، Olaf، Yasuo، Dr. Mundo. يتفوق على: Poppy، Trundle، Gwen، Jayce. اقرأ قصة غراغاس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Graves",
@@ -712,7 +712,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غريفز (Graves) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Graves.webp",
-    "b": "صفحة البطل غريفز (Graves) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Youmuu's Ghostblade، The Collector، Lord Dominik's Regards، Immortal Shieldbow، Infinity Edge. الحذاء: Plated Steelcaps. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Sion، Zyra، DrMundo، Amumu. يتفوق على: Ambessa، Jayce، Warwick، Jax. اقرأ قصة غريفز الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غريفز (Graves) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Youmuu's Ghostblade، The Collector، Lord Dominik's Regards، Immortal Shieldbow، Infinity Edge. الحذاء: Plated Steelcaps. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Sion، Zyra، Dr. Mundo، Amumu. يتفوق على: Ambessa، Jayce، Warwick، Jax. اقرأ قصة غريفز الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Gwen",
@@ -720,7 +720,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غوين (Gwen) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Gwen.webp",
-    "b": "صفحة البطل غوين (Gwen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dusk and Dawn، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Singed، Vayne، Gragas، Fiora. يتفوق على: Poppy، Kayle، DrMundo، Olaf. اقرأ قصة غوين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غوين (Gwen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dusk and Dawn، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Singed، Vayne، Gragas، Fiora. يتفوق على: Poppy، Kayle، Dr. Mundo، Olaf. اقرأ قصة غوين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Hecarim",
@@ -728,7 +728,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل هيكاريم (Hecarim) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Hecarim.webp",
-    "b": "صفحة البطل هيكاريم (Hecarim) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Spear of Shojin، Death's Dance، Endless Hunger، Maw of Malmortius، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Darius، Volibear، Sion، Pantheon. يتفوق على: Gragas، Jayce، Zed، XinZhao. اقرأ قصة هيكاريم الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل هيكاريم (Hecarim) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Spear of Shojin، Death's Dance، Endless Hunger، Maw of Malmortius، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Darius، Volibear، Sion، Pantheon. يتفوق على: Gragas، Jayce، Zed، Xin Zhao. اقرأ قصة هيكاريم الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Heimerdinger",
@@ -752,7 +752,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيلاوي (Illaoi) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Illaoi.webp",
-    "b": "صفحة البطل إيلاوي (Illaoi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Iceborn Gauntlet، Sterak's Gage، Spirit Visage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Trundle، Teemo، Poppy، Gangplank. يتفوق على: Jayce، KSante، Kled، Jax. اقرأ قصة إيلاوي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إيلاوي (Illaoi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Iceborn Gauntlet، Sterak's Gage، Spirit Visage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Trundle، Teemo، Poppy، Gangplank. يتفوق على: Jayce، K'Sante، Kled، Jax. اقرأ قصة إيلاوي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Irelia",
@@ -768,7 +768,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آيفرن (Ivern) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ivern.webp",
-    "b": "صفحة البطل آيفرن (Ivern) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Redemption، Moonstone Renewer، Ardent Censer، Dawncore، Mejai's Soulstealer. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Zyra، Sion، Udyr، Diana. يتفوق على: Jayce، Kindred، MonkeyKing، Zed. اقرأ قصة آيفرن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل آيفرن (Ivern) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Redemption، Moonstone Renewer، Ardent Censer، Dawncore، Mejai's Soulstealer. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Zyra، Sion، Udyr، Diana. يتفوق على: Jayce، Kindred، Wukong، Zed. اقرأ قصة آيفرن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Janna",
@@ -784,7 +784,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جارڤان الرابع (Jarvan IV) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/JarvanIV.webp",
-    "b": "صفحة البطل JarvanIV (JarvanIV) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius، Frozen Heart. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zaahen، Taliyah، Sion، RekSai. يتفوق على: Locke، Pantheon، Zed، Malphite. اقرأ قصة JarvanIV الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل جارفان الرابع (Jarvan IV) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius، Frozen Heart. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zaahen، Taliyah، Sion، Rek'Sai. يتفوق على: Locke، Pantheon، Zed، Malphite. اقرأ قصة Jarvan IV الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Jax",
@@ -792,7 +792,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جاكس (Jax) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Jax.webp",
-    "b": "صفحة البطل جاكس (Jax) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Zhonya's Hourglass، Death's Dance، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Ryze، Aurora، Swain، Singed. يتفوق على: MasterYi، Volibear، Irelia، Maokai. اقرأ قصة جاكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل جاكس (Jax) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Zhonya's Hourglass، Death's Dance، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Ryze، Aurora، Swain، Singed. يتفوق على: Master Yi، Volibear، Irelia، Maokai. اقرأ قصة جاكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Jayce",
@@ -808,7 +808,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جين (Jhin) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Jhin.webp",
-    "b": "صفحة البطل جين (Jhin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Rapid Firecannon. الحذاء: Boots of Swiftness. الرون الأساسي: Fleet Footwork. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: TahmKench، Cassiopeia، AurelionSol، Teemo. يتفوق على: Yone، Caitlyn، Brand، Ezreal. اقرأ قصة جين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل جين (Jhin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Rapid Firecannon. الحذاء: Boots of Swiftness. الرون الأساسي: Fleet Footwork. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Tahm Kench، Cassiopeia، Aurelion Sol، Teemo. يتفوق على: Yone، Caitlyn، Brand، Ezreal. اقرأ قصة جين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Jinx",
@@ -816,7 +816,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جينكس (Jinx) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. أعلى Winrate في البوت لين بفضل سكينات Arcane وبيلد Yun Tal.",
     "k": "lol-champion",
     "i": "/champs/Jinx.webp",
-    "b": "صفحة البطل جينكس (Jinx) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vladimir، Taliyah، Viktor، Twitch. يتفوق على: Senna، Kaisa، Katarina، Caitlyn. اقرأ قصة جينكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل جينكس (Jinx) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hexoptics C44، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vladimir، Taliyah، Viktor، Twitch. يتفوق على: Senna، Kai'Sa، Katarina، Caitlyn. اقرأ قصة جينكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/KSante",
@@ -824,7 +824,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كسانتي (K'Sante) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/KSante.webp",
-    "b": "صفحة البطل KSante (KSante) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Jak'Sho, The Protean، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Poppy، Singed، Kayle، Teemo. يتفوق على: Trundle، Anivia، Aatrox، Urgot. اقرأ قصة KSante الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كيسانتي (K'Sante) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Jak'Sho, The Protean، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Poppy، Singed، Kayle، Teemo. يتفوق على: Trundle، Anivia، Aatrox، Urgot. اقرأ قصة K'Sante الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kaisa",
@@ -832,7 +832,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايسا (Kai'Sa) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. من أقوى الـ ADCs في وايلد ريفت ولول بفضل الـ Hybrid Burst.",
     "k": "lol-champion",
     "i": "/champs/Kaisa.webp",
-    "b": "صفحة البطل Kaisa (Kaisa) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Guinsoo's Rageblade، Terminus، Zhonya's Hourglass، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: TwistedFate، Karthus، KogMaw، Swain. يتفوق على: TahmKench، Yone، Akshan، Ezreal. اقرأ قصة Kaisa الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كايسا (Kai'Sa) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Guinsoo's Rageblade، Terminus، Zhonya's Hourglass، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Twisted Fate، Karthus، Kog'Maw، Swain. يتفوق على: Tahm Kench، Yone، Akshan، Ezreal. اقرأ قصة Kai'Sa الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kalista",
@@ -840,7 +840,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاليستا (Kalista) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Kalista.webp",
-    "b": "صفحة البطل كاليستا (Kalista) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Katarina، KogMaw، Varus، Viktor. يتفوق على: Yasuo، Nilah، Velkoz، Ezreal. اقرأ قصة كاليستا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاليستا (Kalista) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Katarina، Kog'Maw، Varus، Viktor. يتفوق على: Yasuo، Nilah، Vel'Koz، Ezreal. اقرأ قصة كاليستا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Karma",
@@ -856,7 +856,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كارثوس (Karthus) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Karthus.webp",
-    "b": "صفحة البطل كارثوس (Karthus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Lillia، Chogath، Zyra، Rengar. يتفوق على: Fiddlesticks، Diana، Sylas، Shaco. اقرأ قصة كارثوس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كارثوس (Karthus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Lillia، Cho'Gath، Zyra، Rengar. يتفوق على: Fiddlesticks، Diana، Sylas، Shaco. اقرأ قصة كارثوس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kassadin",
@@ -880,7 +880,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايل (Kayle) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Kayle.webp",
-    "b": "صفحة البطل كايل (Kayle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Dusk and Dawn، Rabadon's Deathcap، Shadowflame، Void Staff. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Poppy، Gragas، Riven، Vladimir. يتفوق على: Rumble، Volibear، Singed، KSante. اقرأ قصة كايل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كايل (Kayle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Dusk and Dawn، Rabadon's Deathcap، Shadowflame، Void Staff. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Poppy، Gragas، Riven، Vladimir. يتفوق على: Rumble، Volibear، Singed، K'Sante. اقرأ قصة كايل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kayn",
@@ -888,7 +888,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاين (Kayn) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Kayn.webp",
-    "b": "صفحة البطل كاين (Kayn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Voltaic Cyclosword، Death's Dance، Edge of Night، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Pantheon، Maokai، MonkeyKing، Aatrox. يتفوق على: Locke، Naafiri، Zed، DrMundo. اقرأ قصة كاين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاين (Kayn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Voltaic Cyclosword، Death's Dance، Edge of Night، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Pantheon، Maokai، Wukong، Aatrox. يتفوق على: Locke، Naafiri، Zed، Dr. Mundo. اقرأ قصة كاين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kennen",
@@ -896,7 +896,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كينين (Kennen) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Kennen.webp",
-    "b": "صفحة البطل كينين (Kennen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Rumble، DrMundo، Galio، Camille. يتفوق على: Vayne، Pantheon، Jax، Quinn. اقرأ قصة كينين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كينين (Kennen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Rumble، Dr. Mundo، Galio، Camille. يتفوق على: Vayne، Pantheon، Jax، Quinn. اقرأ قصة كينين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Khazix",
@@ -904,7 +904,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل خازيكس (Kha'Zix) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Khazix.webp",
-    "b": "صفحة البطل Khazix (Khazix) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Voltaic Cyclosword، Edge of Night، Serylda's Grudge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Ivern، Fiddlesticks، Naafiri. يتفوق على: Fizz، Jax، Locke، Gwen. اقرأ قصة Khazix الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل خازيكس (Kha'Zix) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Voltaic Cyclosword، Edge of Night، Serylda's Grudge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Ivern، Fiddlesticks، Naafiri. يتفوق على: Fizz، Jax، Locke، Gwen. اقرأ قصة Kha'Zix الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kindred",
@@ -920,7 +920,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كليد (Kled) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Kled.webp",
-    "b": "صفحة البطل كليد (Kled) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Black Cleaver، Overlord's Bloodmail، Sterak's Gage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Urgot، Fiora، Zaahen، Gwen. يتفوق على: DrMundo، Olaf، Tryndamere، Irelia. اقرأ قصة كليد الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كليد (Kled) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Black Cleaver، Overlord's Bloodmail، Sterak's Gage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Urgot، Fiora، Zaahen، Gwen. يتفوق على: Dr. Mundo، Olaf، Tryndamere، Irelia. اقرأ قصة كليد الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/KogMaw",
@@ -928,7 +928,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كوغ ماو (Kog'Maw) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/KogMaw.webp",
-    "b": "صفحة البطل KogMaw (KogMaw) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Guinsoo's Rageblade، Navori Flickerblade، Terminus، Jak'Sho, The Protean، Blade of The Ruined King. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Hwei، Yasuo، Viktor. يتفوق على: Ashe، Nilah، Kalista، Kaisa. اقرأ قصة KogMaw الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كوغ ماو (Kog'Maw) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Guinsoo's Rageblade، Navori Flickerblade، Terminus، Jak'Sho, The Protean، Blade of The Ruined King. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Hwei، Yasuo، Viktor. يتفوق على: Ashe، Nilah، Kalista، Kai'Sa. اقرأ قصة Kog'Maw الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Leblanc",
@@ -936,7 +936,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لو بلانك (LeBlanc) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Leblanc.webp",
-    "b": "صفحة البطل Leblanc (Leblanc) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Naafiri، Vex، Diana، Malzahar. يتفوق على: Jayce، Pantheon، Orianna، Azir. اقرأ قصة Leblanc الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لي بلانك (LeBlanc) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Naafiri، Vex، Diana، Malzahar. يتفوق على: Jayce، Pantheon، Orianna، Azir. اقرأ قصة LeBlanc الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/LeeSin",
@@ -944,7 +944,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لي سين (Lee Sin) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. تحصل على ASU (تحديث شكل وأنيميشن كامل) في 2024 ومسيطر على الجانجل.",
     "k": "lol-champion",
     "i": "/champs/LeeSin.webp",
-    "b": "صفحة البطل LeeSin (LeeSin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Zyra، Ivern، Fiddlesticks، Sion. يتفوق على: Teemo، Locke، Shen، Karthus. اقرأ قصة LeeSin الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لي سين (Lee Sin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Zyra، Ivern، Fiddlesticks، Sion. يتفوق على: Teemo، Locke، Shen، Karthus. اقرأ قصة Lee Sin الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Leona",
@@ -960,7 +960,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ليليا (Lillia) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Lillia.webp",
-    "b": "صفحة البطل ليليا (Lillia) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Riftmaker، Zhonya's Hourglass، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Gragas، Nunu، Fiddlesticks، Elise. يتفوق على: Malphite، Karthus، DrMundo، Zed. اقرأ قصة ليليا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ليليا (Lillia) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Riftmaker، Zhonya's Hourglass، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Gragas، Nunu، Fiddlesticks، Elise. يتفوق على: Malphite، Karthus، Dr. Mundo، Zed. اقرأ قصة ليليا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lissandra",
@@ -968,7 +968,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ليساندرا (Lissandra) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Lissandra.webp",
-    "b": "صفحة البطل ليساندرا (Lissandra) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Swain، Hwei، AurelionSol. يتفوق على: Qiyana، Pantheon، Ezreal، Malzahar. اقرأ قصة ليساندرا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ليساندرا (Lissandra) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Swain، Hwei، Aurelion Sol. يتفوق على: Qiyana، Pantheon، Ezreal، Malzahar. اقرأ قصة ليساندرا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Locke",
@@ -976,7 +976,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوك (Locke) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. أحدث بطل في LoL PC (نزل في يونيو 2026 — التحديث 26.13).",
     "k": "lol-champion",
     "i": "/champs/Locke.webp",
-    "b": "صفحة البطل لوك (Locke) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Gwen، Garen، Kassadin، Galio. يتفوق على: Ezreal، Malzahar، Taliyah، Velkoz. اقرأ قصة لوك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لوك (Locke) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Gwen، Garen، Kassadin، Galio. يتفوق على: Ezreal، Malzahar، Taliyah، Vel'Koz. اقرأ قصة لوك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lucian",
@@ -984,7 +984,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوسيان (Lucian) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Lucian.webp",
-    "b": "صفحة البطل لوسيان (Lucian) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Katarina، Vladimir، Taliyah، Senna. يتفوق على: Ezreal، Syndra، MissFortune، Tristana. اقرأ قصة لوسيان الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لوسيان (Lucian) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Katarina، Vladimir، Taliyah، Senna. يتفوق على: Ezreal، Syndra، Miss Fortune، Tristana. اقرأ قصة لوسيان الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lulu",
@@ -1016,7 +1016,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مالزاهار (Malzahar) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Malzahar.webp",
-    "b": "صفحة البطل مالزاهار (Malzahar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Rylai's Crystal Scepter، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Sion، Ziggs، Gwen، Swain. يتفوق على: Ezreal، Cassiopeia، Leblanc، Vladimir. اقرأ قصة مالزاهار الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل مالزاهار (Malzahar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Rylai's Crystal Scepter، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Sion، Ziggs، Gwen، Swain. يتفوق على: Ezreal، Cassiopeia، LeBlanc، Vladimir. اقرأ قصة مالزاهار الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Maokai",
@@ -1024,7 +1024,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماوكاي (Maokai) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Maokai.webp",
-    "b": "صفحة البطل ماوكاي (Maokai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Bandlepipes، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Morgana، Seraphine، Alistar، Velkoz. يتفوق على: Poppy، Lux، Pantheon، Brand. اقرأ قصة ماوكاي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ماوكاي (Maokai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Bandlepipes، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Morgana، Seraphine، Alistar، Vel'Koz. يتفوق على: Poppy، Lux، Pantheon، Brand. اقرأ قصة ماوكاي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/MasterYi",
@@ -1032,7 +1032,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماستر يي (Master Yi) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/MasterYi.webp",
-    "b": "صفحة البطل MasterYi (MasterYi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of the Ruined King، Guinsoo's Rageblade، Experimental Hexplate، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Elise، Sion، Zac، RekSai. يتفوق على: Zed، Malphite، Rengar، Jayce. اقرأ قصة MasterYi الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ماستر يي (Master Yi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of the Ruined King، Guinsoo's Rageblade، Experimental Hexplate، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Elise، Sion، Zac، Rek'Sai. يتفوق على: Zed، Malphite، Rengar، Jayce. اقرأ قصة Master Yi الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Mel",
@@ -1040,7 +1040,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ميل (Mel) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. نزلت وايلد ريفت في التحديث 7.0D (مارس 2026).",
     "k": "lol-champion",
     "i": "/champs/Mel.webp",
-    "b": "صفحة البطل ميل (Mel) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Fizz، Irelia، Orianna، AurelionSol. يتفوق على: Ezreal، Akshan، Ryze، Malzahar. اقرأ قصة ميل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ميل (Mel) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Fizz، Irelia، Orianna، Aurelion Sol. يتفوق على: Ezreal، Akshan، Ryze، Malzahar. اقرأ قصة ميل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Milio",
@@ -1056,7 +1056,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ميس فورتشن (Miss Fortune) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/MissFortune.webp",
-    "b": "صفحة البطل MissFortune (MissFortune) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodthirster، The Collector، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: AurelionSol، Velkoz، Swain، Lux. يتفوق على: Varus، Caitlyn، Aphelios، Syndra. اقرأ قصة MissFortune الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ميس فورتشن (Miss Fortune) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodthirster، The Collector، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Aurelion Sol، Vel'Koz، Swain، Lux. يتفوق على: Varus، Caitlyn، Aphelios، Syndra. اقرأ قصة Miss Fortune الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/MonkeyKing",
@@ -1064,7 +1064,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ووكونغ (Wukong) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/MonkeyKing.webp",
-    "b": "صفحة البطل ووكونغ (Wukong) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zyra، Gragas، Sion، Shyvana. يتفوق على: Zed، Jax، Aatrox، Pantheon. اقرأ قصة MonkeyKing الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ووكونغ (Wukong) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Death's Dance، Guardian Angel، Maw of Malmortius. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zyra، Gragas، Sion، Shyvana. يتفوق على: Zed، Jax، Aatrox، Pantheon. اقرأ قصة Wukong الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Mordekaiser",
@@ -1072,7 +1072,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مورديكايزر (Mordekaiser) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. انضم لوايلد ريفت في التحديث 5.2 وبقى صعب جداً في الـ 1v1.",
     "k": "lol-champion",
     "i": "/champs/Mordekaiser.webp",
-    "b": "صفحة البطل مورديكايزر (Mordekaiser) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Riftmaker، Liandry's Torment، Spirit Visage، Jak'Sho, The Protean. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zed، Anivia، Heimerdinger، Kled. يتفوق على: MonkeyKing، Rumble، Vladimir، Trundle. اقرأ قصة مورديكايزر الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل مورديكايزر (Mordekaiser) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Riftmaker، Liandry's Torment، Spirit Visage، Jak'Sho, The Protean. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zed، Anivia، Heimerdinger، Kled. يتفوق على: Wukong، Rumble، Vladimir، Trundle. اقرأ قصة مورديكايزر الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Morgana",
@@ -1088,7 +1088,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نافري (Naafiri) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. متاحة في LoL PC فقط — لم تنزل وايلد ريفت حتى الآن.",
     "k": "lol-champion",
     "i": "/champs/Naafiri.webp",
-    "b": "صفحة البطل نافري (Naafiri) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Voltaic Cyclosword، Black Cleaver، Death's Dance، Guardian Angel، Edge of Night. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Sion، Udyr، Malphite، XinZhao. يتفوق على: Jax، Amumu، Darius، Ambessa. اقرأ قصة نافري الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نافري (Naafiri) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Voltaic Cyclosword، Black Cleaver، Death's Dance، Guardian Angel، Edge of Night. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Sion، Udyr، Malphite، Xin Zhao. يتفوق على: Jax، Amumu، Darius، Ambessa. اقرأ قصة نافري الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nami",
@@ -1128,7 +1128,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نيدالي (Nidalee) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Nidalee.webp",
-    "b": "صفحة البطل نيدالي (Nidalee) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Hextech Rocketbelt، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Diana، Belveth، Nunu، Lillia. يتفوق على: Jayce، Zaahen، Zed، Graves. اقرأ قصة نيدالي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نيدالي (Nidalee) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Hextech Rocketbelt، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Diana، Bel'Veth، Nunu، Lillia. يتفوق على: Jayce، Zaahen، Zed، Graves. اقرأ قصة نيدالي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nilah",
@@ -1136,7 +1136,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نيلا (Nilah) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Nilah.webp",
-    "b": "صفحة البطل نيلا (Nilah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: KogMaw، Smolder، Kalista، Xayah. يتفوق على: Twitch، Yasuo، Varus، Aphelios. اقرأ قصة نيلا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نيلا (Nilah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Kog'Maw، Smolder، Kalista، Xayah. يتفوق على: Twitch، Yasuo، Varus، Aphelios. اقرأ قصة نيلا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nocturne",
@@ -1144,7 +1144,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نوكتورن (Nocturne) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Nocturne.webp",
-    "b": "صفحة البطل نوكتورن (Nocturne) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Experimental Hexplate، Stridebreaker، Voltaic Cyclosword، Guardian Angel، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: DrMundo، Sion، Zaahen، Udyr. يتفوق على: Malphite، Naafiri، Volibear، Shaco. اقرأ قصة نوكتورن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نوكتورن (Nocturne) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Experimental Hexplate، Stridebreaker، Voltaic Cyclosword، Guardian Angel، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Dr. Mundo، Sion، Zaahen، Udyr. يتفوق على: Malphite، Naafiri، Volibear، Shaco. اقرأ قصة نوكتورن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nunu",
@@ -1152,7 +1152,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نونو وويلومب (Nunu & Willump) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Nunu.webp",
-    "b": "صفحة البطل Nunu (Nunu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Dead Man's Plate، Spirit Visage، Zhonya's Hourglass، Mejai's Soulstealer. الحذاء: Plated Steelcaps. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zaahen، Zyra، Sejuani، Belveth. يتفوق على: Jayce، Shyvana، Nidalee، Ekko. اقرأ قصة Nunu الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل Nunu (Nunu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Dead Man's Plate، Spirit Visage، Zhonya's Hourglass، Mejai's Soulstealer. الحذاء: Plated Steelcaps. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zaahen، Zyra، Sejuani، Bel'Veth. يتفوق على: Jayce، Shyvana، Nidalee، Ekko. اقرأ قصة Nunu الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Olaf",
@@ -1160,7 +1160,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أولاف (Olaf) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Olaf.webp",
-    "b": "صفحة البطل أولاف (Olaf) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Experimental Hexplate، Death's Dance، Sterak's Gage، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kled، Ryze، Poppy، Illaoi. يتفوق على: Riven، MonkeyKing، Yasuo، Quinn. اقرأ قصة أولاف الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أولاف (Olaf) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Experimental Hexplate، Death's Dance، Sterak's Gage، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kled، Ryze، Poppy، Illaoi. يتفوق على: Riven، Wukong، Yasuo، Quinn. اقرأ قصة أولاف الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Orianna",
@@ -1168,7 +1168,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أوريانا (Orianna) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Orianna.webp",
-    "b": "صفحة البطل أوريانا (Orianna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: AurelionSol، Katarina، Kassadin، Leblanc. يتفوق على: Azir، Ezreal، Mel، Ryze. اقرأ قصة أوريانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أوريانا (Orianna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Aurelion Sol، Katarina، Kassadin، LeBlanc. يتفوق على: Azir، Ezreal، Mel، Ryze. اقرأ قصة أوريانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ornn",
@@ -1176,7 +1176,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أورن (Ornn) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ornn.webp",
-    "b": "صفحة البطل أورن (Ornn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Jak'Sho, The Protean، Randuin's Omen، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Quinn، Shen، Camille، Illaoi. يتفوق على: Heimerdinger، Riven، Chogath، Rumble. اقرأ قصة أورن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أورن (Ornn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Jak'Sho, The Protean، Randuin's Omen، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Quinn، Shen، Camille، Illaoi. يتفوق على: Heimerdinger، Riven، Cho'Gath، Rumble. اقرأ قصة أورن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Pantheon",
@@ -1184,7 +1184,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بانثيون (Pantheon) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Pantheon.webp",
-    "b": "صفحة البطل Pantheon (Pantheon) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Umbral Glaive، Black Cleaver، Voltaic Cyclosword، Serpent's Fang. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Leblanc، Taric، Nami، Soraka. يتفوق على: Zilean، Zoe، Neeko، Yuumi. اقرأ قصة Pantheon الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل Pantheon (Pantheon) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Umbral Glaive، Black Cleaver، Voltaic Cyclosword، Serpent's Fang. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: LeBlanc، Taric، Nami، Soraka. يتفوق على: Zilean، Zoe، Neeko، Yuumi. اقرأ قصة Pantheon الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Poppy",
@@ -1208,7 +1208,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كيانا (Qiyana) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Qiyana.webp",
-    "b": "صفحة البطل كيانا (Qiyana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Voltaic Cyclosword، Bastionbreaker، Edge of Night، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Sion، Zyra، Skarner، Warwick. يتفوق على: Jax، Ivern، Vi، XinZhao. اقرأ قصة كيانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كيانا (Qiyana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Voltaic Cyclosword، Bastionbreaker، Edge of Night، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Sion، Zyra، Skarner، Warwick. يتفوق على: Jax، Ivern، Vi، Xin Zhao. اقرأ قصة كيانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Quinn",
@@ -1224,7 +1224,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل راكان (Rakan) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Rakan.webp",
-    "b": "صفحة البطل راكان (Rakan) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Locket of the Iron Solari، Knight's Vow، Shurelya's Battlesong. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Guardian. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Taric، Rell، Senna، Galio. يتفوق على: Brand، Leblanc، Sylas، Pantheon. اقرأ قصة راكان الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل راكان (Rakan) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Locket of the Iron Solari، Knight's Vow، Shurelya's Battlesong. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Guardian. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Taric، Rell، Senna، Galio. يتفوق على: Brand، LeBlanc، Sylas، Pantheon. اقرأ قصة راكان الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rammus",
@@ -1232,7 +1232,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل راموس (Rammus) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Rammus.webp",
-    "b": "صفحة البطل راموس (Rammus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Thornmail، Sunfire Aegis، Jak'Sho, The Protean، Protoplasm Harness، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Sion، Sejuani، MonkeyKing، JarvanIV. يتفوق على: Zed، Evelynn، Nocturne، Elise. اقرأ قصة راموس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل راموس (Rammus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Thornmail، Sunfire Aegis، Jak'Sho, The Protean، Protoplasm Harness، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Sion، Sejuani، Wukong، Jarvan IV. يتفوق على: Zed، Evelynn، Nocturne، Elise. اقرأ قصة راموس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/RekSai",
@@ -1240,7 +1240,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريكساي (Rek'Sai) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/RekSai.webp",
-    "b": "صفحة البطل RekSai (RekSai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Lillia، Shaco، MonkeyKing، Zyra. يتفوق على: Zed، Rengar، Jayce، Vi. اقرأ قصة RekSai الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ريكساي (Rek'Sai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Lillia، Shaco، Wukong، Zyra. يتفوق على: Zed، Rengar، Jayce، Vi. اقرأ قصة Rek'Sai الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rell",
@@ -1256,7 +1256,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريناتا غلاسك (Renata Glasc) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Renata.webp",
-    "b": "صفحة البطل Renata (Renata) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Locket of the Iron Solari، Knight's Vow، Shurelya's Battlesong، Bandlepipes. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Guardian. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Poppy، Velkoz، Brand، Neeko. يتفوق على: Xerath، TahmKench، Pyke، Yuumi. اقرأ قصة Renata الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل Renata (Renata) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Locket of the Iron Solari، Knight's Vow، Shurelya's Battlesong، Bandlepipes. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Guardian. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Poppy، Vel'Koz، Brand، Neeko. يتفوق على: Xerath، Tahm Kench، Pyke، Yuumi. اقرأ قصة Renata الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Renekton",
@@ -1272,7 +1272,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رينغار (Rengar) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Rengar.webp",
-    "b": "صفحة البطل رينغار (Rengar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Profane Hydra، Lord Dominik's Regards، Edge of Night، Infinity Edge. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Fleet Footwork. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: RekSai، Quinn، Rammus، Sion. يتفوق على: Fizz، Zed، Karthus، Shaco. اقرأ قصة رينغار الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل رينغار (Rengar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Profane Hydra، Lord Dominik's Regards، Edge of Night، Infinity Edge. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Fleet Footwork. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Rek'Sai، Quinn، Rammus، Sion. يتفوق على: Fizz، Zed، Karthus، Shaco. اقرأ قصة رينغار الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Riven",
@@ -1280,7 +1280,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريفن (Riven) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Riven.webp",
-    "b": "صفحة البطل ريفن (Riven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Axiom Arc، Endless Hunger، Death's Dance، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Olaf، Garen، Zaahen، Ornn. يتفوق على: Yasuo، Sion، Gwen، KSante. اقرأ قصة ريفن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ريفن (Riven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Axiom Arc، Endless Hunger، Death's Dance، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Olaf، Garen، Zaahen، Ornn. يتفوق على: Yasuo، Sion، Gwen، K'Sante. اقرأ قصة ريفن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rumble",
@@ -1288,7 +1288,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رامبل (Rumble) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Rumble.webp",
-    "b": "صفحة البطل رامبل (Rumble) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Bloodletter's Curse، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Warwick، Kayle، Nasus، Akali. يتفوق على: KSante، Kennen، Yasuo، Illaoi. اقرأ قصة رامبل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل رامبل (Rumble) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Bloodletter's Curse، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Warwick، Kayle، Nasus، Akali. يتفوق على: K'Sante، Kennen، Yasuo، Illaoi. اقرأ قصة رامبل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ryze",
@@ -1296,7 +1296,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رايز (Ryze) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ryze.webp",
-    "b": "صفحة البطل رايز (Ryze) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Archangel's Staff، Actualizer، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: AurelionSol، Velkoz، Annie، Diana. يتفوق على: Ezreal، Taliyah، Sylas، Akali. اقرأ قصة رايز الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل رايز (Ryze) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Archangel's Staff، Actualizer، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Aurelion Sol، Vel'Koz، Annie، Diana. يتفوق على: Ezreal، Taliyah، Sylas، Akali. اقرأ قصة رايز الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Samira",
@@ -1320,7 +1320,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سينا (Senna) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Senna.webp",
-    "b": "صفحة البطل سينا (Senna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Black Cleaver، Statikk Shiv، Rapid Firecannon، Chempunk Chainsword. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Zoe، Elise، Leblanc. يتفوق على: Ezreal، Shen، Swain، Morgana. اقرأ قصة سينا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سينا (Senna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Black Cleaver، Statikk Shiv، Rapid Firecannon، Chempunk Chainsword. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Zoe، Elise، LeBlanc. يتفوق على: Ezreal، Shen، Swain، Morgana. اقرأ قصة سينا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Seraphine",
@@ -1328,7 +1328,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيرافين (Seraphine) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Seraphine.webp",
-    "b": "صفحة البطل سيرافين (Seraphine) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Morellonomicon. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Hwei، Elise، Anivia، Zilean. يتفوق على: Ezreal، Leblanc، Ashe، Mel. اقرأ قصة سيرافين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سيرافين (Seraphine) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Morellonomicon. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Hwei، Elise، Anivia، Zilean. يتفوق على: Ezreal، LeBlanc، Ashe، Mel. اقرأ قصة سيرافين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sett",
@@ -1344,7 +1344,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شاكو (Shaco) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Shaco.webp",
-    "b": "صفحة البطل شاكو (Shaco) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Fizz، Gragas، Jax، Fiddlesticks. يتفوق على: Jayce، Quinn، Darius، LeeSin. اقرأ قصة شاكو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل شاكو (Shaco) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Fizz، Gragas، Jax، Fiddlesticks. يتفوق على: Jayce، Quinn، Darius، Lee Sin. اقرأ قصة شاكو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Shen",
@@ -1352,7 +1352,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شين (Shen) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Shen.webp",
-    "b": "صفحة البطل شين (Shen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Dusk and Dawn، Thornmail، Kaenic Rookern، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Illaoi، Quinn، Poppy، Sett. يتفوق على: Renekton، Ornn، Kled، Chogath. اقرأ قصة شين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل شين (Shen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Dusk and Dawn، Thornmail، Kaenic Rookern، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Illaoi، Quinn، Poppy، Sett. يتفوق على: Renekton، Ornn، Kled، Cho'Gath. اقرأ قصة شين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Shyvana",
@@ -1360,7 +1360,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شيفانا (Shyvana) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Shyvana.webp",
-    "b": "صفحة البطل شيفانا (Shyvana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Spear of Shojin، Death's Dance، Jak'Sho, The Protean، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Sylas، Darius، RekSai، Sion. يتفوق على: Skarner، MonkeyKing، Rengar، Kindred. اقرأ قصة شيفانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل شيفانا (Shyvana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Spear of Shojin، Death's Dance، Jak'Sho, The Protean، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Sylas، Darius، Rek'Sai، Sion. يتفوق على: Skarner، Wukong، Rengar، Kindred. اقرأ قصة شيفانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Singed",
@@ -1368,7 +1368,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سينجد (Singed) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Singed.webp",
-    "b": "صفحة البطل سينجد (Singed) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Protoplasm Harness، Jak'Sho, The Protean، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Urgot، Kayle، Teemo، Kennen. يتفوق على: TahmKench، Yasuo، KSante، Gwen. اقرأ قصة سينجد الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سينجد (Singed) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Protoplasm Harness، Jak'Sho, The Protean، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Urgot، Kayle، Teemo، Kennen. يتفوق على: Tahm Kench، Yasuo، K'Sante، Gwen. اقرأ قصة سينجد الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sion",
@@ -1384,7 +1384,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيفير (Sivir) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Sivir.webp",
-    "b": "صفحة البطل سيفير (Sivir) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Yun Tal Wildarrows، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Viktor، AurelionSol، Nilah، KogMaw. يتفوق على: Ezreal، Varus، Kennen، Lux. اقرأ قصة سيفير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سيفير (Sivir) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Yun Tal Wildarrows، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Viktor، Aurelion Sol، Nilah، Kog'Maw. يتفوق على: Ezreal، Varus، Kennen، Lux. اقرأ قصة سيفير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Skarner",
@@ -1392,7 +1392,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سكارنر (Skarner) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Skarner.webp",
-    "b": "صفحة البطل سكارنر (Skarner) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Unending Despair، Spirit Visage، Jak'Sho, The Protean، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Shyvana، Zac، Belveth، Kindred. يتفوق على: Jayce، Qiyana، Talon، Evelynn. اقرأ قصة سكارنر الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سكارنر (Skarner) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Unending Despair، Spirit Visage، Jak'Sho, The Protean، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Shyvana، Zac، Bel'Veth، Kindred. يتفوق على: Jayce، Qiyana، Talon، Evelynn. اقرأ قصة سكارنر الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Smolder",
@@ -1400,7 +1400,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سمولدر (Smolder) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. نزل وايلد ريفت في 2026، وإضعاف بسيط للـ Stacks في المراحل المتأخرة.",
     "k": "lol-champion",
     "i": "/champs/Smolder.webp",
-    "b": "صفحة البطل سمولدر (Smolder) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Black Cleaver، Rapid Firecannon، Infinity Edge، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Velkoz، Varus. يتفوق على: Nilah، Kennen، Senna، Ezreal. اقرأ قصة سمولدر الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سمولدر (Smolder) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Black Cleaver، Rapid Firecannon، Infinity Edge، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Vel'Koz، Varus. يتفوق على: Nilah، Kennen، Senna، Ezreal. اقرأ قصة سمولدر الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sona",
@@ -1424,15 +1424,15 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سواين (Swain) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Swain.webp",
-    "b": "صفحة البطل سواين (Swain) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Rylai's Crystal Scepter، Zhonya's Hourglass، Spirit Visage، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Milio، Senna، Yuumi، Brand. يتفوق على: Taric، Braum، TahmKench، Camille. اقرأ قصة سواين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سواين (Swain) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Rylai's Crystal Scepter، Zhonya's Hourglass، Spirit Visage، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Milio، Senna، Yuumi، Brand. يتفوق على: Taric، Braum، Tahm Kench، Camille. اقرأ قصة سواين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sylas",
-    "t": "سيلارس (Sylas) بيلد ورونز وكاونترز LoL PC | SOBEK GG",
-    "d": "دليل سيلارس (Sylas) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
+    "t": "سايلاس (Sylas) بيلد ورونز وكاونترز LoL PC | SOBEK GG",
+    "d": "دليل سايلاس (Sylas) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Sylas.webp",
-    "b": "صفحة البطل سيلارس (Sylas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Mejai's Soulstealer. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Neeko، Riven، Swain، Gwen. يتفوق على: Malphite، Nunu، Tristana، Nasus. اقرأ قصة سيلارس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سايلاس (Sylas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Mejai's Soulstealer. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Neeko، Riven، Swain، Gwen. يتفوق على: Malphite، Nunu، Tristana، Nasus. اقرأ قصة سايلاس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Syndra",
@@ -1440,7 +1440,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيندرا (Syndra) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Syndra.webp",
-    "b": "صفحة البطل سيندرا (Syndra) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Katarina، Gwen، KogMaw، Fizz. يتفوق على: Riven، Mel، Ezreal، Jayce. اقرأ قصة سيندرا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سيندرا (Syndra) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Katarina، Gwen، Kog'Maw، Fizz. يتفوق على: Riven، Mel، Ezreal، Jayce. اقرأ قصة سيندرا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/TahmKench",
@@ -1448,7 +1448,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تام كينش (Tahm Kench) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/TahmKench.webp",
-    "b": "صفحة البطل TahmKench (TahmKench) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Heartsteel، Thornmail، Spirit Visage، Unending Despair. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Renata، Rakan، Soraka، Poppy. يتفوق على: Shaco، Brand، Karma، Lux. اقرأ قصة TahmKench الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تام كينش (Tahm Kench) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Heartsteel، Thornmail، Spirit Visage، Unending Despair. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Renata، Rakan، Soraka، Poppy. يتفوق على: Shaco، Brand، Karma، Lux. اقرأ قصة Tahm Kench الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Taliyah",
@@ -1456,7 +1456,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تاليا (Taliyah) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Taliyah.webp",
-    "b": "صفحة البطل تاليا (Taliyah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Ivern، Zyra، Skarner، Zed. يتفوق على: Zaahen، Nunu، Pantheon، Belveth. اقرأ قصة تاليا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تاليا (Taliyah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Ivern، Zyra، Skarner، Zed. يتفوق على: Zaahen، Nunu، Pantheon، Bel'Veth. اقرأ قصة تاليا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Talon",
@@ -1480,7 +1480,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تيمو (Teemo) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Teemo.webp",
-    "b": "صفحة البطل تيمو (Teemo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Liandry's Torment، Malignance، Shadowflame، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Galio، Ryze، Quinn، Malphite. يتفوق على: Singed، Illaoi، Renekton، KSante. اقرأ قصة تيمو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تيمو (Teemo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Liandry's Torment، Malignance، Shadowflame، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Galio، Ryze، Quinn، Malphite. يتفوق على: Singed، Illaoi، Renekton، K'Sante. اقرأ قصة تيمو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Thresh",
@@ -1488,7 +1488,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ثريش (Thresh) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Thresh.webp",
-    "b": "صفحة البطل ثريش (Thresh) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Zeke's Convergence، Thornmail. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Taric، Leblanc، Zac، Braum. يتفوق على: Ashe، LeeSin، Sett، Ezreal. اقرأ قصة ثريش الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ثريش (Thresh) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Zeke's Convergence، Thornmail. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Taric، LeBlanc، Zac، Braum. يتفوق على: Ashe، Lee Sin، Sett، Ezreal. اقرأ قصة ثريش الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Tristana",
@@ -1496,7 +1496,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تريستانا (Tristana) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Tristana.webp",
-    "b": "صفحة البطل تريستانا (Tristana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Yun Tal Wildarrows، Infinity Edge، Navori Flickerblade، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Karthus، Viktor، Mel، Xayah. يتفوق على: Yasuo، Katarina، MissFortune، Aphelios. اقرأ قصة تريستانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تريستانا (Tristana) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Yun Tal Wildarrows، Infinity Edge، Navori Flickerblade، Lord Dominik's Regards، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Karthus، Viktor، Mel، Xayah. يتفوق على: Yasuo، Katarina، Miss Fortune، Aphelios. اقرأ قصة تريستانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Trundle",
@@ -1512,7 +1512,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تريندامير (Tryndamere) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Tryndamere.webp",
-    "b": "صفحة البطل تريندامير (Tryndamere) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Endless Hunger. الحذاء: Berserker's Greaves. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Vayne، Poppy، Kled، Warwick. يتفوق على: Trundle، Yorick، Riven، DrMundo. اقرأ قصة تريندامير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تريندامير (Tryndamere) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Phantom Dancer، Infinity Edge، Lord Dominik's Regards، Endless Hunger. الحذاء: Berserker's Greaves. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Vayne، Poppy، Kled، Warwick. يتفوق على: Trundle، Yorick، Riven، Dr. Mundo. اقرأ قصة تريندامير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/TwistedFate",
@@ -1520,7 +1520,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تويستد فيت (Twisted Fate) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/TwistedFate.webp",
-    "b": "صفحة البطل TwistedFate (TwistedFate) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Lich Bane، Rapid Firecannon، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Naafiri، Ziggs، AurelionSol، Riven. يتفوق على: Brand، Corki، Tristana، Akali. اقرأ قصة TwistedFate الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تويستد فيت (Twisted Fate) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rod of Ages، Lich Bane، Rapid Firecannon، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Naafiri، Ziggs، Aurelion Sol، Riven. يتفوق على: Brand، Corki، Tristana، Akali. اقرأ قصة Twisted Fate الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Twitch",
@@ -1536,7 +1536,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أودير (Udyr) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Udyr.webp",
-    "b": "صفحة البطل أودير (Udyr) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Spear of Shojin، Experimental Hexplate، Death's Dance، Spirit Visage، Randuin's Omen. الحذاء: Boots of Swiftness. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: RekSai، Briar، Kindred، Belveth. يتفوق على: Jayce، Ivern، Nidalee، Naafiri. اقرأ قصة أودير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أودير (Udyr) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Spear of Shojin، Experimental Hexplate، Death's Dance، Spirit Visage، Randuin's Omen. الحذاء: Boots of Swiftness. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Rek'Sai، Briar، Kindred، Bel'Veth. يتفوق على: Jayce، Ivern، Nidalee، Naafiri. اقرأ قصة أودير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Urgot",
@@ -1560,7 +1560,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاين (Vayne) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Vayne.webp",
-    "b": "صفحة البطل فاين (Vayne) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blade of The Ruined King، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Experimental Hexplate. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Hwei، AurelionSol، Corki. يتفوق على: Ziggs، Ezreal، Velkoz، Jhin. اقرأ قصة فاين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فاين (Vayne) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blade of The Ruined King، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Experimental Hexplate. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Brand، Hwei، Aurelion Sol، Corki. يتفوق على: Ziggs، Ezreal، Vel'Koz، Jhin. اقرأ قصة فاين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Veigar",
@@ -1576,7 +1576,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيلكوز (Vel'Koz) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Velkoz.webp",
-    "b": "صفحة البطل Velkoz (Velkoz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Luden's Echo، Shadowflame، Zhonya's Hourglass، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Janna، Sona، Blitzcrank، Shaco. يتفوق على: Renata، Braum، Lux، Maokai. اقرأ قصة Velkoz الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيلكوز (Vel'Koz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Luden's Echo، Shadowflame، Zhonya's Hourglass، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Janna، Sona، Blitzcrank، Shaco. يتفوق على: Renata، Braum، Lux، Maokai. اقرأ قصة Vel'Koz الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Vex",
@@ -1584,7 +1584,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيكس (Vex) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Vex.webp",
-    "b": "صفحة البطل فيكس (Vex) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vladimir، Mel، Velkoz، Talon. يتفوق على: Kassadin، Akali، Leblanc، Ezreal. اقرأ قصة فيكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيكس (Vex) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vladimir، Mel، Vel'Koz، Talon. يتفوق على: Kassadin، Akali، LeBlanc، Ezreal. اقرأ قصة فيكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Vi",
@@ -1592,7 +1592,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاي (Vi) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Vi.webp",
-    "b": "صفحة البطل فاي (Vi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Death's Dance، Guardian Angel، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Gragas، Sion، Darius، Belveth. يتفوق على: Karthus، Jax، Ambessa، Nunu. اقرأ قصة فاي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فاي (Vi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Death's Dance، Guardian Angel، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Gragas، Sion، Darius، Bel'Veth. يتفوق على: Karthus، Jax، Ambessa، Nunu. اقرأ قصة فاي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Viego",
@@ -1600,7 +1600,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فييجو (Viego) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. نزل وايلد ريفت في التحديث 5.1 وبقى من أخطر أبطال الجانجل.",
     "k": "lol-champion",
     "i": "/champs/Viego.webp",
-    "b": "صفحة البطل فييجو (Viego) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Immortal Shieldbow، Lord Dominik's Regards، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Fiddlesticks، Sion، Belveth، Nidalee. يتفوق على: Locke، Mordekaiser، Jayce، Poppy. اقرأ قصة فييجو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فييجو (Viego) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Immortal Shieldbow، Lord Dominik's Regards، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Fiddlesticks، Sion، Bel'Veth، Nidalee. يتفوق على: Locke، Mordekaiser، Jayce، Poppy. اقرأ قصة فييجو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Viktor",
@@ -1608,7 +1608,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيكتور (Viktor) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. حصل على Rework كامل للشكل والمهارات (Arcane Herald) في اللعبتين.",
     "k": "lol-champion",
     "i": "/champs/Viktor.webp",
-    "b": "صفحة البطل فيكتور (Viktor) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Garen، Naafiri، Velkoz، Kassadin. يتفوق على: Smolder، Ezreal، Kayle، KogMaw. اقرأ قصة فيكتور الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيكتور (Viktor) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Garen، Naafiri، Vel'Koz، Kassadin. يتفوق على: Smolder، Ezreal، Kayle، Kog'Maw. اقرأ قصة فيكتور الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Vladimir",
@@ -1632,7 +1632,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل وارويك (Warwick) في LoL PC: أفضل بيلد مع حذاء Mercury's Treads، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Warwick.webp",
-    "b": "صفحة البطل وارويك (Warwick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Blade of The Ruined King، Death's Dance، Spirit Visage، Sterak's Gage. الحذاء: Mercury's Treads. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Fiddlesticks، Aatrox، Ivern. يتفوق على: Gwen، Qiyana، XinZhao، Zed. اقرأ قصة وارويك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل وارويك (Warwick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Blade of The Ruined King، Death's Dance، Spirit Visage، Sterak's Gage. الحذاء: Mercury's Treads. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Fiddlesticks، Aatrox، Ivern. يتفوق على: Gwen، Qiyana، Xin Zhao، Zed. اقرأ قصة وارويك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Xayah",
@@ -1648,7 +1648,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيراث (Xerath) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Xerath.webp",
-    "b": "صفحة البطل زيراث (Xerath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Galio، Talon، Irelia، AurelionSol. يتفوق على: Ezreal، Qiyana، Mel، Azir. اقرأ قصة زيراث الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زيراث (Xerath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Galio، Talon، Irelia، Aurelion Sol. يتفوق على: Ezreal، Qiyana، Mel، Azir. اقرأ قصة زيراث الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/XinZhao",
@@ -1656,7 +1656,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شين جاو (Xin Zhao) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/XinZhao.webp",
-    "b": "صفحة البطل XinZhao (XinZhao) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Black Cleaver، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Sion، Udyr، Warwick، Viego. يتفوق على: MasterYi، Zaahen، Diana، Zed. اقرأ قصة XinZhao الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل شين زاو (Xin Zhao) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Titanic Hydra، Black Cleaver، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Sion، Udyr، Warwick، Viego. يتفوق على: Master Yi، Zaahen، Diana، Zed. اقرأ قصة Xin Zhao الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yasuo",
@@ -1664,7 +1664,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ياسو (Yasuo) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. دايماً في الميتا مع تعديلات أدوات الضربة الحرجة (Yun Tal / IE).",
     "k": "lol-champion",
     "i": "/champs/Yasuo.webp",
-    "b": "صفحة البطل ياسو (Yasuo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Immortal Shieldbow، Infinity Edge، Death's Dance، Guardian Angel، Lord Dominik's Regards. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Kennen، Renekton، Riven، Volibear. يتفوق على: Ezreal، Tristana، Corki، Akshan. اقرأ قصة ياسو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ياسو (Yasuo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Immortal Shieldbow، Infinity Edge، Death's Dance، Guardian Angel، Lord Dominik's Regards. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kennen، Renekton، Riven، Volibear. يتفوق على: Ezreal، Tristana، Corki، Akshan. اقرأ قصة ياسو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yone",
@@ -1672,7 +1672,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يوني (Yone) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Yone.webp",
-    "b": "صفحة البطل يوني (Yone) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Immortal Shieldbow، Infinity Edge، Death's Dance، Guardian Angel، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kennen، Neeko، Chogath، Vex. يتفوق على: Naafiri، KogMaw، AurelionSol، Corki. اقرأ قصة يوني الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل يوني (Yone) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Immortal Shieldbow، Infinity Edge، Death's Dance، Guardian Angel، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kennen، Neeko، Cho'Gath، Vex. يتفوق على: Naafiri، Kog'Maw، Aurelion Sol، Corki. اقرأ قصة يوني الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yorick",
@@ -1680,7 +1680,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يوريك (Yorick) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Yorick.webp",
-    "b": "صفحة البطل يوريك (Yorick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Spear of Shojin، Serylda's Grudge، Sterak's Gage، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Warwick، Kayle، Yone، Tryndamere. يتفوق على: Vladimir، Pantheon، Gnar، DrMundo. اقرأ قصة يوريك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل يوريك (Yorick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Spear of Shojin، Serylda's Grudge، Sterak's Gage، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Warwick، Kayle، Yone، Tryndamere. يتفوق على: Vladimir، Pantheon، Gnar، Dr. Mundo. اقرأ قصة يوريك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yunara",
@@ -1688,7 +1688,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يونارا (Yunara) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. نزلت LoL PC في يوليو 2025 ووايلد ريفت في التحديث 7.2 (يوليو 2026).",
     "k": "lol-champion",
     "i": "/champs/Yunara.webp",
-    "b": "صفحة البطل يونارا (Yunara) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Velkoz، Seraphine، Cassiopeia، Karthus. يتفوق على: Senna، Xerath، Kaisa، Yasuo. اقرأ قصة يونارا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل يونارا (Yunara) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vel'Koz، Seraphine، Cassiopeia، Karthus. يتفوق على: Senna، Xerath، Kai'Sa، Yasuo. اقرأ قصة يونارا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yuumi",
@@ -1704,7 +1704,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زاهين (Zaahen) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. متاح في LoL PC فقط (نزل في نوفمبر 2025) — لم ينزل وايلد ريفت حتى الآن.",
     "k": "lol-champion",
     "i": "/champs/Zaahen.webp",
-    "b": "صفحة البطل زاهين (Zaahen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Stridebreaker، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zed، Illaoi، Teemo، Camille. يتفوق على: MonkeyKing، Trundle، Yasuo، Kled. اقرأ قصة زاهين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زاهين (Zaahen) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Trinity Force، Stridebreaker، Death's Dance، Endless Hunger، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Zed، Illaoi، Teemo، Camille. يتفوق على: Wukong، Trundle، Yasuo، Kled. اقرأ قصة زاهين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zac",
@@ -1712,7 +1712,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زاك (Zac) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Zac.webp",
-    "b": "صفحة البطل زاك (Zac) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Sunfire Aegis، Spirit Visage، Thornmail، Jak'Sho, The Protean. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Chogath، Taliyah، Lillia، Diana. يتفوق على: Skarner، MasterYi، Nocturne، Kindred. اقرأ قصة زاك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زاك (Zac) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Sunfire Aegis، Spirit Visage، Thornmail، Jak'Sho, The Protean. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Cho'Gath، Taliyah، Lillia، Diana. يتفوق على: Skarner، Master Yi، Nocturne، Kindred. اقرأ قصة زاك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zed",
@@ -1752,7 +1752,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زوي (Zoe) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Zoe.webp",
-    "b": "صفحة البطل زوي (Zoe) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Lich Bane، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Annie، Malzahar، Locke، Naafiri. يتفوق على: Velkoz، Azir، Taliyah، Ezreal. اقرأ قصة زوي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زوي (Zoe) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Lich Bane، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Annie، Malzahar، Locke، Naafiri. يتفوق على: Vel'Koz، Azir، Taliyah، Ezreal. اقرأ قصة زوي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zyra",
@@ -1768,15 +1768,15 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أتروكس (Aatrox) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Aatrox.webp",
-    "b": "صفحة البطل أتروكس (Aatrox) في وايلد ريفت على SOBEK GG. مهاراته: وضعية حامل الموت، نصل الداركن، القيود الجهنمية، اندفاع الظل، مدمر العالم. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل أتروكس (Aatrox) في وايلد ريفت على SOBEK GG. مهاراته: Passive: وضعية حامل الموت • 1: نصل الداركن • 2: القيود الجهنمية • 3: اندفاع الظل • Ult: مدمر العالم. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Ahri",
-    "t": "آهري (Ahri) بيلد ورونز وايلد ريفت | SOBEK GG",
-    "d": "دليل آهري (Ahri) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
+    "t": "آري (Ahri) بيلد ورونز وايلد ريفت | SOBEK GG",
+    "d": "دليل آري (Ahri) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Ahri.webp",
-    "b": "صفحة البطل آهري (Ahri) في وايلد ريفت على SOBEK GG. مهاراته: سرقة الجوهر، بلورة الخداع، لهب الثعلب، سحر، اندفاع الروح. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل آري (Ahri) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: سرقة الجوهر • 1: بلورة الخداع • 2: لهب الثعلب • 3: سحر • Ult: اندفاع الروح. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Akali",
@@ -1784,7 +1784,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أكالي (Akali) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Akali.webp",
-    "b": "صفحة البطل أكالي (Akali) في وايلد ريفت على SOBEK GG. مهاراته: علامة القاتل، ضربة الخمس نقاط، ستار الغسق، شقلبة الشوريكن، الإعدام المثالي. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Hextech Rocketbelt، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل أكالي (Akali) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: علامة القاتل • 1: ضربة الخمس نقاط • 2: ستار الغسق • 3: شقلبة الشوريكن • Ult: الإعدام المثالي. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Hextech Rocketbelt، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Akshan",
@@ -1792,7 +1792,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أكشان (Akshan) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده.",
     "k": "wr-champion",
     "i": "/champs/Akshan.webp",
-    "b": "صفحة البطل أكشان (Akshan) في وايلد ريفت على SOBEK GG. مهاراته: القتال الشرس، البومرانغ المنتقم، التهوّر، التأرجح البطولي، القصاص العادل. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon، mercurial-scimitar. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل أكشان (Akshan) في وايلد ريفت على SOBEK GG. مهاراته: Passive: القتال الشرس • 1: البومرانغ المنتقم • 2: التهوّر • 3: التأرجح البطولي • Ult: القصاص العادل. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon، mercurial-scimitar. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Alistar",
@@ -1800,7 +1800,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أليستار (Alistar) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Alistar.webp",
-    "b": "صفحة البطل أليستار (Alistar) في وايلد ريفت على SOBEK GG. مهاراته: زئير المنتصر، سحق، النطحة، الدهس، إرادة لا تنكسر. أدوات البيلد الأساسية: Yordle Trap، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل أليستار (Alistar) في وايلد ريفت على SOBEK GG. مهاراته: Passive: زئير المنتصر • 1: سحق • 2: النطحة • 3: الدهس • Ult: إرادة لا تنكسر. أدوات البيلد الأساسية: Yordle Trap، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Ambessa",
@@ -1808,7 +1808,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أمبيسا (Ambessa) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Ambessa.webp",
-    "b": "صفحة البطل أمبيسا (Ambessa) في وايلد ريفت على SOBEK GG. مهاراته: خطوة الكلب التنيني، الاكتساح الماكر \\ اللطمة الممزقة، التنصل، التقطيع، الإجهاز العلني. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل أمبيسا (Ambessa) في وايلد ريفت على SOBEK GG. مهاراته: Passive: خطوة الكلب التنيني • 1: الاكتساح الماكر \\ اللطمة الممزقة • 2: التنصل • 3: التقطيع • Ult: الإجهاز العلني. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Amumu",
@@ -1816,7 +1816,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أمومو (Amumu) في وايلد ريفت: أفضل بيلد مع حذاء Mercury's Treads، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Amumu.webp",
-    "b": "صفحة البطل أمومو (Amumu) في وايلد ريفت على SOBEK GG. مهاراته: اللمسة الملعونة، رمي اللفافة، اليأس، نوبة الغضب، لعنة المومياء الحزينة. أدوات البيلد الأساسية: Sunfire Aegis، Liandry's Torment، Thornmail، Amaranth's Twinguard، Mantle of the Twelfth Hour. الحذاء: Mercury's Treads. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل أمومو (Amumu) في وايلد ريفت على SOBEK GG. مهاراته: Passive: اللمسة الملعونة • 1: رمي اللفافة • 2: اليأس • 3: نوبة الغضب • Ult: لعنة المومياء الحزينة. أدوات البيلد الأساسية: Sunfire Aegis، Liandry's Torment، Thornmail، Amaranth's Twinguard، Mantle of the Twelfth Hour. الحذاء: Mercury's Treads. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Annie",
@@ -1824,7 +1824,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آني (Annie) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Annie.webp",
-    "b": "صفحة البطل آني (Annie) في وايلد ريفت على SOBEK GG. مهاراته: هوس الحرائق، انهيار، حرق، الدرع المنصهر، استدعاء: تيبرز. أدوات البيلد الأساسية: Malignance، Infinity Orb، Hextech Rocketbelt، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل آني (Annie) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: هوس الحرائق • 1: انهيار • 2: حرق • 3: الدرع المنصهر • Ult: استدعاء: تيبرز. أدوات البيلد الأساسية: Malignance، Infinity Orb، Hextech Rocketbelt، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Ashe",
@@ -1832,7 +1832,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آش (Ashe) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Ashe.webp",
-    "b": "صفحة البطل آش (Ashe) في وايلد ريفت على SOBEK GG. مهاراته: رمية الصقيع، تركيز الحارس، وابل، رمية الصقر، سهم الكريستال المسحور. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل آش (Ashe) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: رمية الصقيع • 1: تركيز الحارس • 2: وابل • 3: رمية الصقر • Ult: سهم الكريستال المسحور. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/AurelionSol",
@@ -1840,7 +1840,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أوريليون سول (Aurelion Sol) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/AurelionSol.webp",
-    "b": "صفحة البطل AurelionSol (AurelionSol) في وايلد ريفت على SOBEK GG. مهاراته: المنشئ الكوني، نفحة النور، التحليق النجمي، نقطة التفرد، تهاوي النجوم / انطباق السماء. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل أوريليون سول (Aurelion Sol) في وايلد ريفت على SOBEK GG. مهاراته: Passive: المنشئ الكوني • 1: نفحة النور • 2: التحليق النجمي • 3: نقطة التفرد • Ult: تهاوي النجوم / انطباق السماء. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Aurora",
@@ -1848,7 +1848,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أورورا (Aurora) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Aurora.webp",
-    "b": "صفحة البطل أورورا (Aurora) في وايلد ريفت على SOBEK GG. مهاراته: نداء الروح، النقمة المزدوجة، عبر الحجاب، الغرابة، بين العوالم. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل أورورا (Aurora) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: نداء الروح • 1: النقمة المزدوجة • 2: عبر الحجاب • 3: الغرابة • Ult: بين العوالم. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Bard",
@@ -1856,7 +1856,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بارد (Bard) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده.",
     "k": "wr-champion",
     "i": "/champs/Bard.webp",
-    "b": "صفحة البطل بارد (Bard) في وايلد ريفت على SOBEK GG. مهاراته: نداء المسافر، التكبيل الكوني، عطية الراعي، الرحلة السحرية، القدر المخفف. أدوات البيلد الأساسية: Lich Bane، Oceanid's Trident، Banshee's Veil، Amaranth's Twinguard. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل بارد (Bard) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نداء المسافر • 1: التكبيل الكوني • 2: عطية الراعي • 3: الرحلة السحرية • Ult: القدر المخفف. أدوات البيلد الأساسية: Lich Bane، Oceanid's Trident، Banshee's Veil، Amaranth's Twinguard. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Blitzcrank",
@@ -1864,7 +1864,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بليتزكرانك (Blitzcrank) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Blitzcrank.webp",
-    "b": "صفحة البطل بليتزكرانك (Blitzcrank) في وايلد ريفت على SOBEK GG. مهاراته: حاجز المانا، القبضة الصاروخية، تسارع، قبضة القوة، حقل ساكن. أدوات البيلد الأساسية: Yordle Trap، Locket of the Iron Solari، Zeke's Convergence، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل بليتزكرانك (Blitzcrank) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حاجز المانا • 1: القبضة الصاروخية • 2: تسارع • 3: قبضة القوة • Ult: حقل ساكن. أدوات البيلد الأساسية: Yordle Trap، Locket of the Iron Solari، Zeke's Convergence، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Brand",
@@ -1872,7 +1872,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل براند (Brand) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Brand.webp",
-    "b": "صفحة البطل براند (Brand) في وايلد ريفت على SOBEK GG. مهاراته: اللهيب، الحرق، عمود النار، الحريق الكبير، كارثة الحريق. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Cryptbloom. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل براند (Brand) في وايلد ريفت على SOBEK GG. مهاراته: Passive: اللهيب • 1: الحرق • 2: عمود النار • 3: الحريق الكبير • Ult: كارثة الحريق. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Cryptbloom. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Braum",
@@ -1880,7 +1880,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بروم (Braum) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Braum.webp",
-    "b": "صفحة البطل بروم (Braum) في وايلد ريفت على SOBEK GG. مهاراته: ضربات ارتجاجية، عضة الشتاء، قف خلفي، مضاد للكسر، الصدع الجليدي. أدوات البيلد الأساسية: Locket of the Iron Solari، Amaranth's Twinguard، Kaenic Rookern. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian."
+    "b": "صفحة البطل بروم (Braum) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ضربات ارتجاجية • 1: عضة الشتاء • 2: قف خلفي • 3: مضاد للكسر • Ult: الصدع الجليدي. أدوات البيلد الأساسية: Locket of the Iron Solari، Amaranth's Twinguard، Kaenic Rookern. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian."
   },
   {
     "p": "/wild-rift/all/Caitlyn",
@@ -1888,7 +1888,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايتلين (Caitlyn) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Caitlyn.webp",
-    "b": "صفحة البطل كايتلين (Caitlyn) في وايلد ريفت على SOBEK GG. مهاراته: إصابة في الرأس، صانعة سلام بيلتوفر، مصيدة اليوردل، شبكة عيار 90، الإبادة الحتمية. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل كايتلين (Caitlyn) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: إصابة في الرأس • 1: صانعة سلام بيلتوفر • 2: مصيدة اليوردل • 3: شبكة عيار 90 • Ult: الإبادة الحتمية. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Camille",
@@ -1896,7 +1896,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاميل (Camille) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Camille.webp",
-    "b": "صفحة البطل كاميل (Camille) في وايلد ريفت على SOBEK GG. مهاراته: دفاعات مكيفة، بروتوكول الدقة، المسح التكتيكي، الضربة الخطافية، إنذار الهيكستيك النهائي. أدوات البيلد الأساسية: Death's Dance، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل كاميل (Camille) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: دفاعات مكيفة • 1: بروتوكول الدقة • 2: المسح التكتيكي • 3: الضربة الخطافية • Ult: إنذار الهيكستيك النهائي. أدوات البيلد الأساسية: Death's Dance، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Chogath",
@@ -1904,7 +1904,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تشوغاث (Cho'Gath) في وايلد ريفت: أفضل بيلد مع حذاء Mercury's Treads، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Chogath.webp",
-    "b": "صفحة البطل Chogath (Chogath) في وايلد ريفت على SOBEK GG. مهاراته: آكل اللحوم، التصدع، الصرخة المتوحشة، الأشواك الحادة، الوليمة. أدوات البيلد الأساسية: Heartsteel، Hollow Radiance، Thornmail، Force of Nature، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل تشوغاث (Cho'Gath) في وايلد ريفت على SOBEK GG. مهاراته: Passive: آكل اللحوم • 1: التصدع • 2: الصرخة المتوحشة • 3: الأشواك الحادة • Ult: الوليمة. أدوات البيلد الأساسية: Heartsteel، Hollow Radiance، Thornmail، Force of Nature، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Corki",
@@ -1912,7 +1912,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كوركي (Corki) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Corki.webp",
-    "b": "صفحة البطل كوركي (Corki) في وايلد ريفت على SOBEK GG. مهاراته: ذخائر الهيكستيك، القنبلة الفسفورية، فالكيري، بندقية غاتلينغ، وابل الصواريخ. أدوات البيلد الأساسية: Essence Reaver، The Collector، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل كوركي (Corki) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ذخائر الهيكستيك • 1: القنبلة الفسفورية • 2: فالكيري • 3: بندقية غاتلينغ • Ult: وابل الصواريخ. أدوات البيلد الأساسية: Essence Reaver، The Collector، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Darius",
@@ -1920,7 +1920,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل داريوس (Darius) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Darius.webp",
-    "b": "صفحة البطل داريوس (Darius) في وايلد ريفت على SOBEK GG. مهاراته: نزيف، الهلاك الكبير، ضربة الإعاقة، الاعتقال، مقصلة نوكسوس. أدوات البيلد الأساسية: Spear of Shojin، Sterak's Gage، Dead Man's Plate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل داريوس (Darius) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نزيف • 1: الهلاك الكبير • 2: ضربة الإعاقة • 3: الاعتقال • Ult: مقصلة نوكسوس. أدوات البيلد الأساسية: Spear of Shojin، Sterak's Gage، Dead Man's Plate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Diana",
@@ -1928,7 +1928,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ديانا (Diana) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها.",
     "k": "wr-champion",
     "i": "/champs/Diana.webp",
-    "b": "صفحة البطل ديانا (Diana) في وايلد ريفت على SOBEK GG. مهاراته: نصل القمر الفضي، ضربة الهلال، الشلال الشاحب، اندفاع قمري، سقوط القمر. أدوات البيلد الأساسية: Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل ديانا (Diana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: نصل القمر الفضي • 1: ضربة الهلال • 2: الشلال الشاحب • 3: اندفاع قمري • Ult: سقوط القمر. أدوات البيلد الأساسية: Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/DrMundo",
@@ -1936,7 +1936,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل دكتور موندو (Dr. Mundo) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/DrMundo.webp",
-    "b": "صفحة البطل DrMundo (DrMundo) في وايلد ريفت على SOBEK GG. مهاراته: يذهب حيث يشاء، منشار العظم الملوث، صاعق القلب، إصابة القوة الغاشمة، الجرعة القصوى. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، titanic-hydra، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل دكتور موندو (Dr. Mundo) في وايلد ريفت على SOBEK GG. مهاراته: Passive: يذهب حيث يشاء • 1: منشار العظم الملوث • 2: صاعق القلب • 3: إصابة القوة الغاشمة • Ult: الجرعة القصوى. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، titanic-hydra، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Draven",
@@ -1944,7 +1944,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل دريفن (Draven) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Draven.webp",
-    "b": "صفحة البطل دريفن (Draven) في وايلد ريفت على SOBEK GG. مهاراته: حلف درافن، الفأس الدوار، حرارة الدم، قف جانبًا، زوبعة الموت. أدوات البيلد الأساسية: Bloodthirster، The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل دريفن (Draven) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حلف درافن • 1: الفأس الدوار • 2: حرارة الدم • 3: قف جانبًا • Ult: زوبعة الموت. أدوات البيلد الأساسية: Bloodthirster، The Collector، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Ekko",
@@ -1952,7 +1952,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيكو (Ekko) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Ekko.webp",
-    "b": "صفحة البطل إيكو (Ekko) في وايلد ريفت على SOBEK GG. مهاراته: رنين الدافع الصفري، معيد الزمن، التوافق الموازي، الغوص الطوري، كسر الزمن. أدوات البيلد الأساسية: Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل إيكو (Ekko) في وايلد ريفت على SOBEK GG. مهاراته: Passive: رنين الدافع الصفري • 1: معيد الزمن • 2: التوافق الموازي • 3: الغوص الطوري • Ult: كسر الزمن. أدوات البيلد الأساسية: Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Evelynn",
@@ -1960,7 +1960,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيفيلين (Evelynn) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Evelynn.webp",
-    "b": "صفحة البطل إيفيلين (Evelynn) في وايلد ريفت على SOBEK GG. مهاراته: ظل الشيطان، شوكة الكراهية، الجاذبية، لسعة السوط، اللمسة الأخيرة. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل إيفيلين (Evelynn) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: ظل الشيطان • 1: شوكة الكراهية • 2: الجاذبية • 3: لسعة السوط • Ult: اللمسة الأخيرة. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Ezreal",
@@ -1968,7 +1968,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إزريال (Ezreal) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Ezreal.webp",
-    "b": "صفحة البطل إزريال (Ezreal) في وايلد ريفت على SOBEK GG. مهاراته: قوة التعويذة الصاعدة، الرمية الغامضة، دفقة الجوهر، الانزياح الخفي، وابل الرميات الحقيقية. أدوات البيلد الأساسية: Trinity Force، Muramana، Serylda's Grudge، Riftmaker، Blade of the Ruined King. الحذاء: Gluttonous Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل إزريال (Ezreal) في وايلد ريفت على SOBEK GG. مهاراته: Passive: قوة التعويذة الصاعدة • 1: الرمية الغامضة • 2: دفقة الجوهر • 3: الانزياح الخفي • Ult: وابل الرميات الحقيقية. أدوات البيلد الأساسية: Trinity Force، Muramana، Serylda's Grudge، Riftmaker، Blade of the Ruined King. الحذاء: Gluttonous Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Fiddlesticks",
@@ -1976,7 +1976,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيدلستيكس (Fiddlesticks) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Fiddlesticks.webp",
-    "b": "صفحة البطل فيدلستيكس (Fiddlesticks) في وايلد ريفت على SOBEK GG. مهاراته: فزاعة مسالمة، ترويع، حصاد وافر، حصد، عاصفة الغربان. أدوات البيلد الأساسية: Malignance، Liandry's Torment، Zhonya's Hourglass، Infinity Orb، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل فيدلستيكس (Fiddlesticks) في وايلد ريفت على SOBEK GG. مهاراته: Passive: فزاعة مسالمة • 1: ترويع • 2: حصاد وافر • 3: حصد • Ult: عاصفة الغربان. أدوات البيلد الأساسية: Malignance، Liandry's Torment، Zhonya's Hourglass، Infinity Orb، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Fiora",
@@ -1984,7 +1984,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيورا (Fiora) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Fiora.webp",
-    "b": "صفحة البطل فيورا (Fiora) في وايلد ريفت على SOBEK GG. مهاراته: رقصة المبارز، الاندفاع، الهجوم المضاد، مهارة المبارزة، التحدي الأكبر. أدوات البيلد الأساسية: Trinity Force، Death's Dance، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل فيورا (Fiora) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: رقصة المبارز • 1: الاندفاع • 2: الهجوم المضاد • 3: مهارة المبارزة • Ult: التحدي الأكبر. أدوات البيلد الأساسية: Trinity Force، Death's Dance، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Fizz",
@@ -1992,7 +1992,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيز (Fizz) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Fizz.webp",
-    "b": "صفحة البطل فيز (Fizz) في وايلد ريفت على SOBEK GG. مهاراته: رمح صخر البحر الثلاثي، ضربة القنفذ، موجة التمزيق، لعوب / محتال، مصاحبة المياه. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل فيز (Fizz) في وايلد ريفت على SOBEK GG. مهاراته: Passive: رمح صخر البحر الثلاثي • 1: ضربة القنفذ • 2: موجة التمزيق • 3: لعوب / محتال • Ult: مصاحبة المياه. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Galio",
@@ -2000,7 +2000,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غاليو (Galio) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Galio.webp",
-    "b": "صفحة البطل غاليو (Galio) في وايلد ريفت على SOBEK GG. مهاراته: التحطيم الهائل، رياح الحرب، درع دوراند، لكمة العدالة، دخول الأبطال. أدوات البيلد الأساسية: Rod of Ages، Infinity Orb، Rabadon's Deathcap، Lich Bane، Banshee's Veil. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل غاليو (Galio) في وايلد ريفت على SOBEK GG. مهاراته: Passive: التحطيم الهائل • 1: رياح الحرب • 2: درع دوراند • 3: لكمة العدالة • Ult: دخول الأبطال. أدوات البيلد الأساسية: Rod of Ages، Infinity Orb، Rabadon's Deathcap، Lich Bane، Banshee's Veil. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Garen",
@@ -2008,7 +2008,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غارين (Garen) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Garen.webp",
-    "b": "صفحة البطل غارين (Garen) في وايلد ريفت على SOBEK GG. مهاراته: مثابرة، ضربة حاسمة، شجاعة، الحساب، عدالة ديماسية. أدوات البيلد الأساسية: Black Cleaver، Stridebreaker، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل غارين (Garen) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مثابرة • 1: ضربة حاسمة • 2: شجاعة • 3: الحساب • Ult: عدالة ديماسية. أدوات البيلد الأساسية: Black Cleaver، Stridebreaker، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Gnar",
@@ -2016,7 +2016,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نار (Gnar) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Gnar.webp",
-    "b": "صفحة البطل نار (Gnar) في وايلد ريفت على SOBEK GG. مهاراته: RAGE GENE، BOOMERANG THROW / BOULDER TOSS، HYPER / WALLOP، HOP / CRUNCH، GNAR!. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Sterak's Gage، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل نار (Gnar) في وايلد ريفت على SOBEK GG. مهاراته: Passive: RAGE GENE • 1: BOOMERANG THROW / BOULDER TOSS • 2: HYPER / WALLOP • 3: HOP / CRUNCH • Ult: GNAR!. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Sterak's Gage، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Gragas",
@@ -2024,7 +2024,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غراغاس (Gragas) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده.",
     "k": "wr-champion",
     "i": "/champs/Gragas.webp",
-    "b": "صفحة البطل غراغاس (Gragas) في وايلد ريفت على SOBEK GG. مهاراته: ساعة التخفيضات، دحرجة البرميل، غضب مخمور، الضربة الجسدية، برميل متفجر. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل غراغاس (Gragas) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ساعة التخفيضات • 1: دحرجة البرميل • 2: غضب مخمور • 3: الضربة الجسدية • Ult: برميل متفجر. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Graves",
@@ -2032,7 +2032,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غريفز (Graves) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Graves.webp",
-    "b": "صفحة البطل غريفز (Graves) في وايلد ريفت على SOBEK GG. مهاراته: قدر جديد، نهاية الخط، الستار الدخاني، السحب السريع، الأضرار الجانبية. أدوات البيلد الأساسية: The Collector، Essence Reaver، Mortal Reminder، Infinity Edge، Black Cleaver. الحذاء: Plated Steelcaps. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل غريفز (Graves) في وايلد ريفت على SOBEK GG. مهاراته: Passive: قدر جديد • 1: نهاية الخط • 2: الستار الدخاني • 3: السحب السريع • Ult: الأضرار الجانبية. أدوات البيلد الأساسية: The Collector، Essence Reaver، Mortal Reminder، Infinity Edge، Black Cleaver. الحذاء: Plated Steelcaps. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Gwen",
@@ -2040,7 +2040,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غوين (Gwen) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Gwen.webp",
-    "b": "صفحة البطل غوين (Gwen) في وايلد ريفت على SOBEK GG. مهاراته: الألف جرح، القص!، الضباب المُقدّس، التخطي والقطع، الإبر. أدوات البيلد الأساسية: Nashor's Tooth، Riftmaker، Rabadon's Deathcap، Zhonya's Hourglass. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل غوين (Gwen) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الألف جرح • 1: القص! • 2: الضباب المُقدّس • 3: التخطي والقطع • Ult: الإبر. أدوات البيلد الأساسية: Nashor's Tooth، Riftmaker، Rabadon's Deathcap، Zhonya's Hourglass. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Hecarim",
@@ -2048,7 +2048,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل هيكاريم (Hecarim) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Hecarim.webp",
-    "b": "صفحة البطل هيكاريم (Hecarim) في وايلد ريفت على SOBEK GG. مهاراته: طريق الحرب، اهتياج، روح الفزع، اندفاع مدمر، انقضاض الأشباح. أدوات البيلد الأساسية: Trinity Force، Muramana، Spear of Shojin، Serylda's Grudge، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل هيكاريم (Hecarim) في وايلد ريفت على SOBEK GG. مهاراته: Passive: طريق الحرب • 1: اهتياج • 2: روح الفزع • 3: اندفاع مدمر • Ult: انقضاض الأشباح. أدوات البيلد الأساسية: Trinity Force، Muramana، Spear of Shojin، Serylda's Grudge، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Heimerdinger",
@@ -2056,7 +2056,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل هايمردينغر (Heimerdinger) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Heimerdinger.webp",
-    "b": "صفحة البطل هايمردينغر (Heimerdinger) في وايلد ريفت على SOBEK GG. مهاراته: تقارب الهيكستيك، برج الحماية المتطور إتش-28 جي، صواريخ الهيكستيك المصغرة، قنبلة عاصفة الإلكترونات سي إتش-2، ترقية!!!. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل هايمردينغر (Heimerdinger) في وايلد ريفت على SOBEK GG. مهاراته: Passive: تقارب الهيكستيك • 1: برج الحماية المتطور إتش-28 جي • 2: صواريخ الهيكستيك المصغرة • 3: قنبلة عاصفة الإلكترونات سي إتش-2 • Ult: ترقية!!!. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Hwei",
@@ -2064,7 +2064,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل هوي (Hwei) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Hwei.webp",
-    "b": "صفحة البطل هوي (Hwei) في وايلد ريفت على SOBEK GG. مهاراته: بصمة صاحب الرؤية المميزة، موضوع الرسم: الكارثة، موضوع الرسم: السكينة، موضوع الرسم: العذاب، اليأس المتفاقم. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل هوي (Hwei) في وايلد ريفت على SOBEK GG. مهاراته: Passive: بصمة صاحب الرؤية المميزة • 1: موضوع الرسم: الكارثة • 2: موضوع الرسم: السكينة • 3: موضوع الرسم: العذاب • Ult: اليأس المتفاقم. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Irelia",
@@ -2072,7 +2072,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيريليا (Irelia) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Irelia.webp",
-    "b": "صفحة البطل إيريليا (Irelia) في وايلد ريفت على SOBEK GG. مهاراته: الحماس الأيوني، إشهار النصل، رقصة التحدي، ثنائي بلا عيوب، النصل الحارس. أدوات البيلد الأساسية: Blade of the Ruined King، Wit's End، Death's Dance، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل إيريليا (Irelia) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الحماس الأيوني • 1: إشهار النصل • 2: رقصة التحدي • 3: ثنائي بلا عيوب • Ult: النصل الحارس. أدوات البيلد الأساسية: Blade of the Ruined King، Wit's End، Death's Dance، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Janna",
@@ -2080,7 +2080,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جانا (Janna) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Janna.webp",
-    "b": "صفحة البطل جانا (Janna) في وايلد ريفت على SOBEK GG. مهاراته: الرياح الدافعة، عاصفة العواء، نسيم عليل، عين العاصفة، الرياح الموسمية. أدوات البيلد الأساسية: Harmonic Echo، Redemption، Ardent Censer، Echoes of Helia. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل جانا (Janna) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الرياح الدافعة • 1: عاصفة العواء • 2: نسيم عليل • 3: عين العاصفة • Ult: الرياح الموسمية. أدوات البيلد الأساسية: Harmonic Echo، Redemption، Ardent Censer، Echoes of Helia. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/JarvanIV",
@@ -2088,7 +2088,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جارڤان الرابع (Jarvan IV) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/JarvanIV.webp",
-    "b": "صفحة البطل JarvanIV (JarvanIV) في وايلد ريفت على SOBEK GG. مهاراته: إيقاع عسكري، ضربة التنين، الدرع الذهبي، المعيار الديماسي، الكارثة. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Sterak's Gage، Frozen Heart، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل جارفان الرابع (Jarvan IV) في وايلد ريفت على SOBEK GG. مهاراته: Passive: إيقاع عسكري • 1: ضربة التنين • 2: الدرع الذهبي • 3: المعيار الديماسي • Ult: الكارثة. أدوات البيلد الأساسية: Trinity Force، Black Cleaver، Sterak's Gage، Frozen Heart، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Jax",
@@ -2096,7 +2096,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جاكس (Jax) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Jax.webp",
-    "b": "صفحة البطل جاكس (Jax) في وايلد ريفت على SOBEK GG. مهاراته: اعتداء بلا هوادة، ضربة قافزة، تعزيز، الضربة المضادة، جبروت الأستاذ الأعظم. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Zhonya's Hourglass، Death's Dance، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل جاكس (Jax) في وايلد ريفت على SOBEK GG. مهاراته: Passive: اعتداء بلا هوادة • 1: ضربة قافزة • 2: تعزيز • 3: الضربة المضادة • Ult: جبروت الأستاذ الأعظم. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Zhonya's Hourglass، Death's Dance، Sterak's Gage. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Jayce",
@@ -2104,7 +2104,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جايس (Jayce) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Jayce.webp",
-    "b": "صفحة البطل جايس (Jayce) في وايلد ريفت على SOBEK GG. مهاراته: مكثف الهيكستيك، إلى السماء! / الانفجار الصادم، حقل الصواعق / الاندفاع المفرط، ضربة الرعد / بوابة التسارع، المدفع الزئبقي / المطرقة الزئبقية. أدوات البيلد الأساسية: Youmuu's Ghostblade، Muramana، Serylda's Grudge، Serpent's Fang، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل جايس (Jayce) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مكثف الهيكستيك • 1: إلى السماء! / الانفجار الصادم • 2: حقل الصواعق / الاندفاع المفرط • 3: ضربة الرعد / بوابة التسارع • Ult: المدفع الزئبقي / المطرقة الزئبقية. أدوات البيلد الأساسية: Youmuu's Ghostblade، Muramana، Serylda's Grudge، Serpent's Fang، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Jhin",
@@ -2112,7 +2112,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جين (Jhin) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Jhin.webp",
-    "b": "صفحة البطل جين (Jhin) في وايلد ريفت على SOBEK GG. مهاراته: همسة، قنبلة الرقص، ازدهار مميت، جمهور مفتون، نداء الستارة. أدوات البيلد الأساسية: The Collector، Infinity Edge، Rapid Firecannon، Lord Dominik's Regard. الحذاء: Berserker's Greaves. الرون الأساسي: Dark Harvest."
+    "b": "صفحة البطل جين (Jhin) في وايلد ريفت على SOBEK GG. مهاراته: Passive: همسة • 1: قنبلة الرقص • 2: ازدهار مميت • 3: جمهور مفتون • Ult: نداء الستارة. أدوات البيلد الأساسية: The Collector، Infinity Edge، Rapid Firecannon، Lord Dominik's Regard. الحذاء: Berserker's Greaves. الرون الأساسي: Dark Harvest."
   },
   {
     "p": "/wild-rift/all/Jinx",
@@ -2120,7 +2120,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جينكس (Jinx) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Jinx.webp",
-    "b": "صفحة البطل جينكس (Jinx) في وايلد ريفت على SOBEK GG. مهاراته: ليشتعل حماسك!، تبديل مفاجئ!، صعق!، قواضم اللهب!، صاروخ الموت العملاق الخارق!. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل جينكس (Jinx) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: ليشتعل حماسك! • 1: تبديل مفاجئ! • 2: صعق! • 3: قواضم اللهب! • Ult: صاروخ الموت العملاق الخارق!. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/KSante",
@@ -2128,7 +2128,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كسانتي (K'Sante) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/KSante.webp",
-    "b": "صفحة البطل KSante (KSante) في وايلد ريفت على SOBEK GG. مهاراته: فطرة البواسل، ضربات سلاح إنتوفو، صانع الدروب، حركة القدمين، القوة الجامحة. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Amaranth's Twinguard، Thornmail، Kaenic Rookern. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل كيسانتي (K'Sante) في وايلد ريفت على SOBEK GG. مهاراته: Passive: فطرة البواسل • 1: ضربات سلاح إنتوفو • 2: صانع الدروب • 3: حركة القدمين • Ult: القوة الجامحة. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Amaranth's Twinguard، Thornmail، Kaenic Rookern. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Kaisa",
@@ -2136,7 +2136,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايسا (Kai'Sa) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Kaisa.webp",
-    "b": "صفحة البطل Kaisa (Kaisa) في وايلد ريفت على SOBEK GG. مهاراته: جلد ثانٍ، المطر الإيكاثي، الباحث عن الفويد، الشحنة الخارقة، غريزة القاتل. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Nashor's Tooth، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل كايسا (Kai'Sa) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: جلد ثانٍ • 1: المطر الإيكاثي • 2: الباحث عن الفويد • 3: الشحنة الخارقة • Ult: غريزة القاتل. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Nashor's Tooth، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Kalista",
@@ -2144,7 +2144,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاليستا (Kalista) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Kalista.webp",
-    "b": "صفحة البطل كاليستا (Kalista) في وايلد ريفت على SOBEK GG. مهاراته: الوقار العسكري، الاختراق، الحارس، التمزيق، نداء القدر. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Runaan's Hurricane، Wit's End. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل كاليستا (Kalista) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الوقار العسكري • 1: الاختراق • 2: الحارس • 3: التمزيق • Ult: نداء القدر. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Runaan's Hurricane، Wit's End. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Karma",
@@ -2152,7 +2152,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كارما (Karma) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Karma.webp",
-    "b": "صفحة البطل كارما (Karma) في وايلد ريفت على SOBEK GG. مهاراته: مانترا، الشعلة الداخلية، عزم مركز، الإلهام، عناق المتسامي. أدوات البيلد الأساسية: Luden's Echo، Malignance، Infinity Orb، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل كارما (Karma) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: مانترا • 1: الشعلة الداخلية • 2: عزم مركز • 3: الإلهام • Ult: عناق المتسامي. أدوات البيلد الأساسية: Luden's Echo، Malignance، Infinity Orb، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Kassadin",
@@ -2160,7 +2160,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاسادين (Kassadin) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Kassadin.webp",
-    "b": "صفحة البطل كاسادين (Kassadin) في وايلد ريفت على SOBEK GG. مهاراته: حجر الفويد، كرة العدم، نصل العدم، نبضة القوة، جولة الأخدود. أدوات البيلد الأساسية: Rod of Ages، Seraph's Embrace، Rabadon's Deathcap، Malignance، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل كاسادين (Kassadin) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حجر الفويد • 1: كرة العدم • 2: نصل العدم • 3: نبضة القوة • Ult: جولة الأخدود. أدوات البيلد الأساسية: Rod of Ages، Seraph's Embrace، Rabadon's Deathcap، Malignance، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Katarina",
@@ -2168,7 +2168,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاتارينا (Katarina) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Katarina.webp",
-    "b": "صفحة البطل كاتارينا (Katarina) في وايلد ريفت على SOBEK GG. مهاراته: الشراهة، النصل المرتد، التحضير، شونبو، لوتس الموت. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل كاتارينا (Katarina) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الشراهة • 1: النصل المرتد • 2: التحضير • 3: شونبو • Ult: لوتس الموت. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Kayle",
@@ -2176,7 +2176,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايل (Kayle) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Kayle.webp",
-    "b": "صفحة البطل كايل (Kayle) في وايلد ريفت على SOBEK GG. مهاراته: ارتقاء سماوي، الانفجار المشع، بركة سماوية، نصل تعويذة لهب النجوم، الحساب السماوي. أدوات البيلد الأساسية: Nashor's Tooth، Rabadon's Deathcap، Infinity Orb، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل كايل (Kayle) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: ارتقاء سماوي • 1: الانفجار المشع • 2: بركة سماوية • 3: نصل تعويذة لهب النجوم • Ult: الحساب السماوي. أدوات البيلد الأساسية: Nashor's Tooth، Rabadon's Deathcap، Infinity Orb، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Kayn",
@@ -2184,7 +2184,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاين (Kayn) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Kayn.webp",
-    "b": "صفحة البطل كاين (Kayn) في وايلد ريفت على SOBEK GG. مهاراته: منجل الداركن، الضربة الحاصدة، مدى النصل، خطوة الشبح، انتهاك الظل. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Edge of Night. الحذاء: Berserker's Greaves. الرون الأساسي: First Strike."
+    "b": "صفحة البطل كاين (Kayn) في وايلد ريفت على SOBEK GG. مهاراته: Passive: منجل الداركن • 1: الضربة الحاصدة • 2: مدى النصل • 3: خطوة الشبح • Ult: انتهاك الظل. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Edge of Night. الحذاء: Berserker's Greaves. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Kennen",
@@ -2192,7 +2192,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كينين (Kennen) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Kennen.webp",
-    "b": "صفحة البطل كينين (Kennen) في وايلد ريفت على SOBEK GG. مهاراته: علامة العاصفة، الشوريكن الهادر، العاصفة الكهربائية، انقضاض البرق، دوامة التمزيق. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل كينين (Kennen) في وايلد ريفت على SOBEK GG. مهاراته: Passive: علامة العاصفة • 1: الشوريكن الهادر • 2: العاصفة الكهربائية • 3: انقضاض البرق • Ult: دوامة التمزيق. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Khazix",
@@ -2200,7 +2200,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل خازيكس (Kha'Zix) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Khazix.webp",
-    "b": "صفحة البطل Khazix (Khazix) في وايلد ريفت على SOBEK GG. مهاراته: خطر كامن، تذوق طعم خوفهم، مسمار الفويد، الوثبة، هجوم الفويد. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Edge of Night. الحذاء: Gluttonous Greaves. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل خازيكس (Kha'Zix) في وايلد ريفت على SOBEK GG. مهاراته: Passive: خطر كامن • 1: تذوق طعم خوفهم • 2: مسمار الفويد • 3: الوثبة • Ult: هجوم الفويد. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Edge of Night. الحذاء: Gluttonous Greaves. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Kindred",
@@ -2208,7 +2208,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كيندريد (Kindred) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Kindred.webp",
-    "b": "صفحة البطل كيندريد (Kindred) في وايلد ريفت على SOBEK GG. مهاراته: علامة كيندريد، رقصة السهام، جنون وولف، الرهبة المتزايدة، استراحة لامب. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Lord Dominik's Regard، Infinity Edge، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل كيندريد (Kindred) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: علامة كيندريد • 1: رقصة السهام • 2: جنون وولف • 3: الرهبة المتزايدة • Ult: استراحة لامب. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Lord Dominik's Regard، Infinity Edge، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/KogMaw",
@@ -2216,7 +2216,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كوغ ماو (Kog'Maw) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/KogMaw.webp",
-    "b": "صفحة البطل KogMaw (KogMaw) في وايلد ريفت على SOBEK GG. مهاراته: مفاجأة إيكاثيا، البصقة الكاوية، الوابل الغامض الحيوي، وحل الفويد، المدفعية الحية. أدوات البيلد الأساسية: Blade of the Ruined King، Guinsoo's Rageblade، Runaan's Hurricane، Terminus، Wit's End. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل كوغ ماو (Kog'Maw) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مفاجأة إيكاثيا • 1: البصقة الكاوية • 2: الوابل الغامض الحيوي • 3: وحل الفويد • Ult: المدفعية الحية. أدوات البيلد الأساسية: Blade of the Ruined King، Guinsoo's Rageblade، Runaan's Hurricane، Terminus، Wit's End. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/LeeSin",
@@ -2224,7 +2224,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لي سين (Lee Sin) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/LeeSin.webp",
-    "b": "صفحة البطل LeeSin (LeeSin) في وايلد ريفت على SOBEK GG. مهاراته: فورة، الموجة الصوتية / الضربة الرنانة، الحماية / الإرادة الحديدية، عاصفة / إعاقة، غضب التنين. أدوات البيلد الأساسية: Youmuu's Ghostblade، Trinity Force، Serylda's Grudge، Death's Dance، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل لي سين (Lee Sin) في وايلد ريفت على SOBEK GG. مهاراته: Passive: فورة • 1: الموجة الصوتية / الضربة الرنانة • 2: الحماية / الإرادة الحديدية • 3: عاصفة / إعاقة • Ult: غضب التنين. أدوات البيلد الأساسية: Youmuu's Ghostblade، Trinity Force، Serylda's Grudge، Death's Dance، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Leona",
@@ -2232,7 +2232,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ليونا (Leona) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Leona.webp",
-    "b": "صفحة البطل ليونا (Leona) في وايلد ريفت على SOBEK GG. مهاراته: ضوء الشمس، درع بزوغ الفجر، الكسوف، نصل الفلك، الوهج الشمسي. أدوات البيلد الأساسية: Locket of the Iron Solari، Dawnshroud، Warmog's Armor، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل ليونا (Leona) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: ضوء الشمس • 1: درع بزوغ الفجر • 2: الكسوف • 3: نصل الفلك • Ult: الوهج الشمسي. أدوات البيلد الأساسية: Locket of the Iron Solari، Dawnshroud، Warmog's Armor، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Lillia",
@@ -2240,7 +2240,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ليليا (Lillia) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Lillia.webp",
-    "b": "صفحة البطل ليليا (Lillia) في وايلد ريفت على SOBEK GG. مهاراته: الغصن المثقل بالأحلام، الضربات المزهرة، انتبهوا! مفاجأة!، البذرة الدوارة، التهويدة المرحة. أدوات البيلد الأساسية: Liandry's Torment، Riftmaker، Zhonya's Hourglass، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل ليليا (Lillia) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الغصن المثقل بالأحلام • 1: الضربات المزهرة • 2: انتبهوا! مفاجأة! • 3: البذرة الدوارة • Ult: التهويدة المرحة. أدوات البيلد الأساسية: Liandry's Torment، Riftmaker، Zhonya's Hourglass، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Lissandra",
@@ -2248,7 +2248,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ليساندرا (Lissandra) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Lissandra.webp",
-    "b": "صفحة البطل ليساندرا (Lissandra) في وايلد ريفت على SOBEK GG. مهاراته: إخضاع مخلوقات الجليد، شظية الجليد، حلقة الصقيع، الدرب الجليدي، القبر المتجمد. أدوات البيلد الأساسية: Malignance، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل ليساندرا (Lissandra) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: إخضاع مخلوقات الجليد • 1: شظية الجليد • 2: حلقة الصقيع • 3: الدرب الجليدي • Ult: القبر المتجمد. أدوات البيلد الأساسية: Malignance، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Lucian",
@@ -2256,7 +2256,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوسيان (Lucian) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Lucian.webp",
-    "b": "صفحة البطل لوسيان (Lucian) في وايلد ريفت على SOBEK GG. مهاراته: مقلاع الضوء، الضوء النافذ، اللهيب المتأجج، مطاردة بلا هوادة، الغربلة. أدوات البيلد الأساسية: Essence Reaver، Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل لوسيان (Lucian) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مقلاع الضوء • 1: الضوء النافذ • 2: اللهيب المتأجج • 3: مطاردة بلا هوادة • Ult: الغربلة. أدوات البيلد الأساسية: Essence Reaver، Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Lulu",
@@ -2264,7 +2264,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لولو (Lulu) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Lulu.webp",
-    "b": "صفحة البطل لولو (Lulu) في وايلد ريفت على SOBEK GG. مهاراته: بيكس، رفيق من الجن، الرمح اللامع، النزوة، النجدة يا بيكس!، النمو المفرط. أدوات البيلد الأساسية: Ardent Censer، Redemption، Harmonic Echo، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل لولو (Lulu) في وايلد ريفت على SOBEK GG. مهاراتها: بيكس، رفيق من الجن، الرمح اللامع، النزوة، النجدة يا بيكس!، النمو المفرط. أدوات البيلد الأساسية: Ardent Censer، Redemption، Harmonic Echo، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Lux",
@@ -2272,7 +2272,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوكس (Lux) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Lux.webp",
-    "b": "صفحة البطل لوكس (Lux) في وايلد ريفت على SOBEK GG. مهاراته: تنوير، غلاف الضوء، الحاجز الموشوري، التفرد المشرق، الشرارة الأخيرة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل لوكس (Lux) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: تنوير • 1: غلاف الضوء • 2: الحاجز الموشوري • 3: التفرد المشرق • Ult: الشرارة الأخيرة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Malphite",
@@ -2280,7 +2280,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مالفايت (Malphite) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Malphite.webp",
-    "b": "صفحة البطل مالفايت (Malphite) في وايلد ريفت على SOBEK GG. مهاراته: درع الجرانيت، الشظية المزلزلة، قصف الرعد، ضربة الأرض، قوة لا تقهر. أدوات البيلد الأساسية: Iceborn Gauntlet، Thornmail، Zeke's Convergence، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل مالفايت (Malphite) في وايلد ريفت على SOBEK GG. مهاراته: Passive: درع الجرانيت • 1: الشظية المزلزلة • 2: قصف الرعد • 3: ضربة الأرض • Ult: قوة لا تقهر. أدوات البيلد الأساسية: Iceborn Gauntlet، Thornmail، Zeke's Convergence، Gargoyle Stoneplate، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Maokai",
@@ -2288,7 +2288,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماوكاي (Maokai) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Maokai.webp",
-    "b": "صفحة البطل ماوكاي (Maokai) في وايلد ريفت على SOBEK GG. مهاراته: سحر عصارة النبات، ضربة الأشواك، التقدم الملتوي، رمية الشجيرة، قبضة الطبيعة. أدوات البيلد الأساسية: Liandry's Torment، Imperial Mandate، Unending Despair، Zhonya's Hourglass. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل ماوكاي (Maokai) في وايلد ريفت على SOBEK GG. مهاراته: Passive: سحر عصارة النبات • 1: ضربة الأشواك • 2: التقدم الملتوي • 3: رمية الشجيرة • Ult: قبضة الطبيعة. أدوات البيلد الأساسية: Liandry's Torment، Imperial Mandate، Unending Despair، Zhonya's Hourglass. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/MasterYi",
@@ -2296,7 +2296,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماستر يي (Master Yi) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/MasterYi.webp",
-    "b": "صفحة البطل MasterYi (MasterYi) في وايلد ريفت على SOBEK GG. مهاراته: الضربة المزدوجة، ضربة ألفا، التأمل، نمط الووجو، ساكن المرتفعات. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Lord Dominik's Regard، Infinity Edge، Immortal Shieldbow. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل ماستر يي (Master Yi) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الضربة المزدوجة • 1: ضربة ألفا • 2: التأمل • 3: نمط الووجو • Ult: ساكن المرتفعات. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Lord Dominik's Regard، Infinity Edge، Immortal Shieldbow. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Mel",
@@ -2304,7 +2304,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ميل (Mel) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Mel.webp",
-    "b": "صفحة البطل ميل (Mel) في وايلد ريفت على SOBEK GG. مهاراته: التألق المحموم، الوابل المشع، رد الاعتداء، الكمين الشمسي، الكسوف الذهبي. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل ميل (Mel) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: التألق المحموم • 1: الوابل المشع • 2: رد الاعتداء • 3: الكمين الشمسي • Ult: الكسوف الذهبي. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Milio",
@@ -2312,7 +2312,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ميليو (Milio) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Milio.webp",
-    "b": "صفحة البطل ميليو (Milio) في وايلد ريفت على SOBEK GG. مهاراته: متقد الحماس!، التسديدة النارية الحارقة الخارقة، نيران التخييم الدافئة، عناق حار، نفحة الحياة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Harmonic Echo. الحذاء: Boots of Mana. الرون الأساسي: Aery."
+    "b": "صفحة البطل ميليو (Milio) في وايلد ريفت على SOBEK GG. مهاراته: Passive: متقد الحماس! • 1: التسديدة النارية الحارقة الخارقة • 2: نيران التخييم الدافئة • 3: عناق حار • Ult: نفحة الحياة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Harmonic Echo. الحذاء: Boots of Mana. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/MissFortune",
@@ -2320,7 +2320,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ميس فورتشن (Miss Fortune) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/MissFortune.webp",
-    "b": "صفحة البطل MissFortune (MissFortune) في وايلد ريفت على SOBEK GG. مهاراته: تربيتة حب، مضاعفة، بخترة، فلتمطر السماء، وقت الرصاص. أدوات البيلد الأساسية: The Collector، Bloodthirster، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل ميس فورتشن (Miss Fortune) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: تربيتة حب • 1: مضاعفة • 2: بخترة • 3: فلتمطر السماء • Ult: وقت الرصاص. أدوات البيلد الأساسية: The Collector، Bloodthirster، Infinity Edge، Lord Dominik's Regard، Rapid Firecannon. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/MonkeyKing",
@@ -2328,7 +2328,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ووكونغ (Wukong) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/MonkeyKing.webp",
-    "b": "صفحة البطل ووكونغ (Wukong) في وايلد ريفت على SOBEK GG. مهاراته: الضربات الساحقة، العصا الذهبية، محتال محارب، ضربة السحاب القاتم، الإعصار. أدوات البيلد الأساسية: Sundered Sky، Black Cleaver، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل ووكونغ (Wukong) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الضربات الساحقة • 1: العصا الذهبية • 2: محتال محارب • 3: ضربة السحاب القاتم • Ult: الإعصار. أدوات البيلد الأساسية: Sundered Sky، Black Cleaver، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Mordekaiser",
@@ -2336,7 +2336,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مورديكايزر (Mordekaiser) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Mordekaiser.webp",
-    "b": "صفحة البطل مورديكايزر (Mordekaiser) في وايلد ريفت على SOBEK GG. مهاراته: نهوض الظلام، الإبادة، المنيع، قبضة الموت، مملكة الموت. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Riftmaker، Liandry's Torment، Banshee's Veil، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل مورديكايزر (Mordekaiser) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نهوض الظلام • 1: الإبادة • 2: المنيع • 3: قبضة الموت • Ult: مملكة الموت. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Riftmaker، Liandry's Torment، Banshee's Veil، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Morgana",
@@ -2344,7 +2344,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مورغانا (Morgana) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Morgana.webp",
-    "b": "صفحة البطل مورغانا (Morgana) في وايلد ريفت على SOBEK GG. مهاراته: مصاص الأرواح، غلاف الظلام، الظل المعذب، الدرع الأسود، أغلال الروح. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rylai's Crystal Scepter. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل مورغانا (Morgana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: مصاص الأرواح • 1: غلاف الظلام • 2: الظل المعذب • 3: الدرع الأسود • Ult: أغلال الروح. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rylai's Crystal Scepter. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Nami",
@@ -2352,7 +2352,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نامي (Nami) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Nami.webp",
-    "b": "صفحة البطل نامي (Nami) في وايلد ريفت على SOBEK GG. مهاراته: أمواج متصاعدة، السجن المائي، المد والجزر، نعمة منادي المد، الموجة العارمة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل نامي (Nami) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: أمواج متصاعدة • 1: السجن المائي • 2: المد والجزر • 3: نعمة منادي المد • Ult: الموجة العارمة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Nasus",
@@ -2360,7 +2360,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ناسوس (Nasus) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Nasus.webp",
-    "b": "صفحة البطل ناسوس (Nasus) في وايلد ريفت على SOBEK GG. مهاراته: آكل الروح، الضربة الماصة، ذبول، نار الروح، اهتياج الرمال. أدوات البيلد الأساسية: Sundered Sky، Frozen Heart، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل ناسوس (Nasus) في وايلد ريفت على SOBEK GG. مهاراته: Passive: آكل الروح • 1: الضربة الماصة • 2: ذبول • 3: نار الروح • Ult: اهتياج الرمال. أدوات البيلد الأساسية: Sundered Sky، Frozen Heart، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Nautilus",
@@ -2368,7 +2368,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نوتيلوس (Nautilus) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Nautilus.webp",
-    "b": "صفحة البطل نوتيلوس (Nautilus) في وايلد ريفت على SOBEK GG. مهاراته: الضربة الصاعقة، خط الجرافة، غضب العملاق، عكس التيار، شحنة الأعماق. أدوات البيلد الأساسية: Locket of the Iron Solari، Warmog's Armor، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل نوتيلوس (Nautilus) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الضربة الصاعقة • 1: خط الجرافة • 2: غضب العملاق • 3: عكس التيار • Ult: شحنة الأعماق. أدوات البيلد الأساسية: Locket of the Iron Solari، Warmog's Armor، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Nidalee",
@@ -2376,7 +2376,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نيدالي (Nidalee) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Nidalee.webp",
-    "b": "صفحة البطل نيدالي (Nidalee) في وايلد ريفت على SOBEK GG. مهاراته: التصيّد، رمية الرمح \\ الإطاحة، فخ الأدغال \\ الانقضاض، الاندفاع البدائي \\ انقضاض المخالب، هيئة أنثى أسد الجبال. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Infinity Orb، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Dark Harvest."
+    "b": "صفحة البطل نيدالي (Nidalee) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: التصيّد • 1: رمية الرمح \\ الإطاحة • 2: فخ الأدغال \\ الانقضاض • 3: الاندفاع البدائي \\ انقضاض المخالب • Ult: هيئة أنثى أسد الجبال. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Infinity Orb، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Dark Harvest."
   },
   {
     "p": "/wild-rift/all/Nilah",
@@ -2384,7 +2384,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نيلا (Nilah) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها.",
     "k": "wr-champion",
     "i": "/champs/Nilah.webp",
-    "b": "صفحة البطل نيلا (Nilah) في وايلد ريفت على SOBEK GG. مهاراته: بهجة بلا نهاية، السيف عديم الشكل، ستار البهجة، المجرى المائي، التمجيد. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل نيلا (Nilah) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: بهجة بلا نهاية • 1: السيف عديم الشكل • 2: ستار البهجة • 3: المجرى المائي • Ult: التمجيد. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Nocturne",
@@ -2392,7 +2392,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نوكتورن (Nocturne) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Nocturne.webp",
-    "b": "صفحة البطل نوكتورن (Nocturne) في وايلد ريفت على SOBEK GG. مهاراته: نصال الظل، حامل الغسق، ستار الظلام، رعب لا يوصف، بارانويا. أدوات البيلد الأساسية: Trinity Force، Serylda's Grudge، Serpent's Fang، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل نوكتورن (Nocturne) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نصال الظل • 1: حامل الغسق • 2: ستار الظلام • 3: رعب لا يوصف • Ult: بارانويا. أدوات البيلد الأساسية: Trinity Force، Serylda's Grudge، Serpent's Fang، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Norra",
@@ -2400,7 +2400,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نورا (Norra) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها.",
     "k": "wr-champion",
     "i": "/champs/Norra.webp",
-    "b": "صفحة البطل نورا (Norra) في وايلد ريفت على SOBEK GG. مهاراته: الحلي المحبوبة، تدفق الذكريات، رحلةٌ بلا وجهة، خيوط العودة للديار، البوابة الصاخبة!. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Horizon Focus، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل نورا (Norra) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الحلي المحبوبة • 1: تدفق الذكريات • 2: رحلةٌ بلا وجهة • 3: خيوط العودة للديار • Ult: البوابة الصاخبة!. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Horizon Focus، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Nunu",
@@ -2408,7 +2408,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نونو وويلومب (Nunu & Willump) في وايلد ريفت: أفضل بيلد مع حذاء Mercury's Treads، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Nunu.webp",
-    "b": "صفحة البطل Nunu (Nunu) في وايلد ريفت على SOBEK GG. مهاراته: نداء الفريليورد، استهلاك، أكبر كرة ثلج على الإطلاق!، وابل كرات الثلج، الصفر المطلق. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Hollow Radiance، Dead Man's Plate، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل Nunu (Nunu) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نداء الفريليورد • 1: استهلاك • 2: أكبر كرة ثلج على الإطلاق! • 3: وابل كرات الثلج • Ult: الصفر المطلق. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Hollow Radiance، Dead Man's Plate، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Olaf",
@@ -2416,7 +2416,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أولاف (Olaf) في وايلد ريفت: أفضل بيلد مع حذاء Mercury's Treads، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Olaf.webp",
-    "b": "صفحة البطل أولاف (Olaf) في وايلد ريفت على SOBEK GG. مهاراته: غضب الهائج، تيار سفلي، الضربات العنيفة، الضربة المتهورة، راغناروك. أدوات البيلد الأساسية: Stridebreaker، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل أولاف (Olaf) في وايلد ريفت على SOBEK GG. مهاراته: Passive: غضب الهائج • 1: تيار سفلي • 2: الضربات العنيفة • 3: الضربة المتهورة • Ult: راغناروك. أدوات البيلد الأساسية: Stridebreaker، Sterak's Gage، Death's Dance، Amaranth's Twinguard. الحذاء: Mercury's Treads. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Orianna",
@@ -2424,7 +2424,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أوريانا (Orianna) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Orianna.webp",
-    "b": "صفحة البطل أوريانا (Orianna) في وايلد ريفت على SOBEK GG. مهاراته: انتهاء التناغم، أمر: هجوم، أمر: التنافر، أمر: حماية، أمر: موجة ارتجاجية. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل أوريانا (Orianna) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: انتهاء التناغم • 1: أمر: هجوم • 2: أمر: التنافر • 3: أمر: حماية • Ult: أمر: موجة ارتجاجية. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Ornn",
@@ -2432,7 +2432,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أورن (Ornn) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Ornn.webp",
-    "b": "صفحة البطل أورن (Ornn) في وايلد ريفت على SOBEK GG. مهاراته: المصهر الحي، الصدع البركاني، النفس الناري، الاندفاع الحارق، نداء سيد المصهر. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Warmog's Armor، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل أورن (Ornn) في وايلد ريفت على SOBEK GG. مهاراته: Passive: المصهر الحي • 1: الصدع البركاني • 2: النفس الناري • 3: الاندفاع الحارق • Ult: نداء سيد المصهر. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Warmog's Armor، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Pantheon",
@@ -2440,7 +2440,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بانثيون (Pantheon) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Pantheon.webp",
-    "b": "صفحة البطل Pantheon (Pantheon) في وايلد ريفت على SOBEK GG. مهاراته: إرادة فانية، رمح المذنّب، قفزة الدرع، هجوم إيجيس، سقوط النجوم العظيم. أدوات البيلد الأساسية: Blade of the Ruined King، Serylda's Grudge، The Collector، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل Pantheon (Pantheon) في وايلد ريفت على SOBEK GG. مهاراته: Passive: إرادة فانية • 1: رمح المذنّب • 2: قفزة الدرع • 3: هجوم إيجيس • Ult: سقوط النجوم العظيم. أدوات البيلد الأساسية: Blade of the Ruined King، Serylda's Grudge، The Collector، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Poppy",
@@ -2448,7 +2448,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بوبي (Poppy) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Poppy.webp",
-    "b": "صفحة البطل بوبي (Poppy) في وايلد ريفت على SOBEK GG. مهاراته: سفيرة الحديد، صدمة المطرقة، الحضور الراسخ، الاندفاع البطولي، حكم الحارسة. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Kaenic Rookern، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل بوبي (Poppy) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: سفيرة الحديد • 1: صدمة المطرقة • 2: الحضور الراسخ • 3: الاندفاع البطولي • Ult: حكم الحارسة. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Kaenic Rookern، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Pyke",
@@ -2456,7 +2456,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بايك (Pyke) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Pyke.webp",
-    "b": "صفحة البطل بايك (Pyke) في وايلد ريفت على SOBEK GG. مهاراته: هدية الغارقين، السيخ العظمي، هجمة الشبح المائي، التيار السفلي الشبحي، الموت القادم من الأسفل. أدوات البيلد الأساسية: Youmuu's Ghostblade، Serpent's Fang، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل بايك (Pyke) في وايلد ريفت على SOBEK GG. مهاراته: Passive: هدية الغارقين • 1: السيخ العظمي • 2: هجمة الشبح المائي • 3: التيار السفلي الشبحي • Ult: الموت القادم من الأسفل. أدوات البيلد الأساسية: Youmuu's Ghostblade، Serpent's Fang، Edge of Night. الحذاء: Boots of Dynamism. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Rakan",
@@ -2464,7 +2464,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل راكان (Rakan) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Rakan.webp",
-    "b": "صفحة البطل راكان (Rakan) في وايلد ريفت على SOBEK GG. مهاراته: ريش الفطنة، الريشة اللامعة، الدخول المهيب، رقصة القتال، السرعة. أدوات البيلد الأساسية: Zeke's Convergence، Locket of the Iron Solari، Imperial Mandate، Oceanid's Trident. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل راكان (Rakan) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ريش الفطنة • 1: الريشة اللامعة • 2: الدخول المهيب • 3: رقصة القتال • Ult: السرعة. أدوات البيلد الأساسية: Zeke's Convergence، Locket of the Iron Solari، Imperial Mandate، Oceanid's Trident. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Rammus",
@@ -2472,7 +2472,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل راموس (Rammus) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Rammus.webp",
-    "b": "صفحة البطل راموس (Rammus) في وايلد ريفت على SOBEK GG. مهاراته: دحرجة المدرع، كرة القوة، دحرجة الكرة الدفاعية، الاستهزاء المثير للجنون، الضربة المحلقة. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Iceborn Gauntlet، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل راموس (Rammus) في وايلد ريفت على SOBEK GG. مهاراته: Passive: دحرجة المدرع • 1: كرة القوة • 2: دحرجة الكرة الدفاعية • 3: الاستهزاء المثير للجنون • Ult: الضربة المحلقة. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Iceborn Gauntlet، Unending Despair، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/RekSai",
@@ -2480,7 +2480,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريكساي (Rek'Sai) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/RekSai.webp",
-    "b": "صفحة البطل RekSai (RekSai) في وايلد ريفت على SOBEK GG. مهاراته: فورة الزيرساي، غضب الملكة / البحث عن الفريسة، الدخول في الجحر / الخروج من الجحر، عضة الغضب / النفق، اندفاع الفويد. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Maw of Malmortius، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل ريكساي (Rek'Sai) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: فورة الزيرساي • 1: غضب الملكة / البحث عن الفريسة • 2: الدخول في الجحر / الخروج من الجحر • 3: عضة الغضب / النفق • Ult: اندفاع الفويد. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Maw of Malmortius، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Rell",
@@ -2488,7 +2488,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريل (Rell) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Rell.webp",
-    "b": "صفحة البطل ريل (Rell) في وايلد ريفت على SOBEK GG. مهاراته: سلب المقاومة، الضربة المحطِّمة، السحر المعدني: الهبوط المدمر، السرعة القصوى، العاصفة المغناطيسية. أدوات البيلد الأساسية: Zeke's Convergence، Knight's Vow، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل ريل (Rell) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: سلب المقاومة • 1: الضربة المحطِّمة • 2: السحر المعدني: الهبوط المدمر • 3: السرعة القصوى • Ult: العاصفة المغناطيسية. أدوات البيلد الأساسية: Zeke's Convergence، Knight's Vow، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Renekton",
@@ -2496,7 +2496,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رينيكتون (Renekton) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Renekton.webp",
-    "b": "صفحة البطل رينيكتون (Renekton) في وايلد ريفت على SOBEK GG. مهاراته: حكم الغضب، ذبح الوديع، مفترس بلا هوادة، تقطيع وتشريح، السيد. أدوات البيلد الأساسية: Blade of the Ruined King، Trinity Force، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل رينيكتون (Renekton) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حكم الغضب • 1: ذبح الوديع • 2: مفترس بلا هوادة • 3: تقطيع وتشريح • Ult: السيد. أدوات البيلد الأساسية: Blade of the Ruined King، Trinity Force، Sterak's Gage، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Rengar",
@@ -2504,7 +2504,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رينغار (Rengar) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Rengar.webp",
-    "b": "صفحة البطل رينغار (Rengar) في وايلد ريفت على SOBEK GG. مهاراته: مفترس غير مرئي، الوحشية، صيحة المعركة، ضربة كرة الحبل، إثارة الصيد. أدوات البيلد الأساسية: Essence Reaver، Bloodthirster، Mortal Reminder، Infinity Edge، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: First Strike."
+    "b": "صفحة البطل رينغار (Rengar) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مفترس غير مرئي • 1: الوحشية • 2: صيحة المعركة • 3: ضربة كرة الحبل • Ult: إثارة الصيد. أدوات البيلد الأساسية: Essence Reaver، Bloodthirster، Mortal Reminder، Infinity Edge، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Riven",
@@ -2512,7 +2512,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريفن (Riven) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Riven.webp",
-    "b": "صفحة البطل ريفن (Riven) في وايلد ريفت على SOBEK GG. مهاراته: نصل الرون، الأجنحة المكسورة، دفقة كي، البسالة، نصل المنفى. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Serylda's Grudge، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل ريفن (Riven) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: نصل الرون • 1: الأجنحة المكسورة • 2: دفقة كي • 3: البسالة • Ult: نصل المنفى. أدوات البيلد الأساسية: Eclipse، Sundered Sky، Serylda's Grudge، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Rumble",
@@ -2520,7 +2520,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رامبل (Rumble) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Rumble.webp",
-    "b": "صفحة البطل رامبل (Rumble) في وايلد ريفت على SOBEK GG. مهاراته: عملاق ساحة الخردة، باصق اللهب، درع الخردة، الحربة المكهربة، الموازن. أدوات البيلد الأساسية: Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Riftmaker. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل رامبل (Rumble) في وايلد ريفت على SOBEK GG. مهاراته: Passive: عملاق ساحة الخردة • 1: باصق اللهب • 2: درع الخردة • 3: الحربة المكهربة • Ult: الموازن. أدوات البيلد الأساسية: Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Riftmaker. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Ryze",
@@ -2528,7 +2528,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رايز (Ryze) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Ryze.webp",
-    "b": "صفحة البطل رايز (Ryze) في وايلد ريفت على SOBEK GG. مهاراته: ARCANE MASTERY، OVERLOAD، RUNE PRISON، SPELL FLUX، REALM WARP. أدوات البيلد الأساسية: Rod of Ages، Seraph's Embrace، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل رايز (Ryze) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ARCANE MASTERY • 1: OVERLOAD • 2: RUNE PRISON • 3: SPELL FLUX • Ult: REALM WARP. أدوات البيلد الأساسية: Rod of Ages، Seraph's Embrace، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Samira",
@@ -2536,7 +2536,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سميرة (Samira) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Samira.webp",
-    "b": "صفحة البطل سميرة (Samira) في وايلد ريفت على SOBEK GG. مهاراته: دفعة الجسور، الذوق، دوامة النصال، الاندفاع الجامح، زناد الجحيم. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل سميرة (Samira) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: دفعة الجسور • 1: الذوق • 2: دوامة النصال • 3: الاندفاع الجامح • Ult: زناد الجحيم. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Senna",
@@ -2544,7 +2544,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سينا (Senna) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Senna.webp",
-    "b": "صفحة البطل سينا (Senna) في وايلد ريفت على SOBEK GG. مهاراته: الغفران، الظلمة النافذة، العناق الأخير، لعنة الضباب الأسود، ظل الفجر. أدوات البيلد الأساسية: Black Cleaver، Statikk Shiv، Rapid Firecannon، Chempunk Chainsword. الحذاء: Boots of Dynamism. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل سينا (Senna) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الغفران • 1: الظلمة النافذة • 2: العناق الأخير • 3: لعنة الضباب الأسود • Ult: ظل الفجر. أدوات البيلد الأساسية: Black Cleaver، Statikk Shiv، Rapid Firecannon، Chempunk Chainsword. الحذاء: Boots of Dynamism. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Seraphine",
@@ -2552,7 +2552,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيرافين (Seraphine) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Seraphine.webp",
-    "b": "صفحة البطل سيرافين (Seraphine) في وايلد ريفت على SOBEK GG. مهاراته: الحضور المسرحي، النغمة المرتفعة، الصوت المحيطي، النبضات الموسيقية، الإعادة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل سيرافين (Seraphine) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الحضور المسرحي • 1: النغمة المرتفعة • 2: الصوت المحيطي • 3: النبضات الموسيقية • Ult: الإعادة. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Sett",
@@ -2560,7 +2560,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيت (Sett) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Sett.webp",
-    "b": "صفحة البطل سيت (Sett) في وايلد ريفت على SOBEK GG. مهاراته: جسارة القتال، تركيز القوة، الضربة القاضية، مهشم الوجه، المهلكة. أدوات البيلد الأساسية: Stridebreaker، Black Cleaver، Spear of Shojin، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل سيت (Sett) في وايلد ريفت على SOBEK GG. مهاراته: Passive: جسارة القتال • 1: تركيز القوة • 2: الضربة القاضية • 3: مهشم الوجه • Ult: المهلكة. أدوات البيلد الأساسية: Stridebreaker، Black Cleaver، Spear of Shojin، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Shen",
@@ -2568,7 +2568,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شين (Shen) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Shen.webp",
-    "b": "صفحة البطل شين (Shen) في وايلد ريفت على SOBEK GG. مهاراته: حاجز كي، هجوم الغروب، ملجأ الروح، اندفاع الظل، في الاتحاد قوة. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Force of Nature، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل شين (Shen) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حاجز كي • 1: هجوم الغروب • 2: ملجأ الروح • 3: اندفاع الظل • Ult: في الاتحاد قوة. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Force of Nature، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Shyvana",
@@ -2576,7 +2576,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شيفانا (Shyvana) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Shyvana.webp",
-    "b": "صفحة البطل شيفانا (Shyvana) في وايلد ريفت على SOBEK GG. مهاراته: فورة التنين، العضة المزدوجة، الحرق، نفخة اللهب، أصول التنين. أدوات البيلد الأساسية: Trinity Force، Blade of the Ruined King، Wit's End، Sterak's Gage، Amaranth's Twinguard. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل شيفانا (Shyvana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: فورة التنين • 1: العضة المزدوجة • 2: الحرق • 3: نفخة اللهب • Ult: أصول التنين. أدوات البيلد الأساسية: Trinity Force، Blade of the Ruined King، Wit's End، Sterak's Gage، Amaranth's Twinguard. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Singed",
@@ -2584,7 +2584,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سينجد (Singed) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده.",
     "k": "wr-champion",
     "i": "/champs/Singed.webp",
-    "b": "صفحة البطل سينجد (Singed) في وايلد ريفت على SOBEK GG. مهاراته: مسار نوكسوس الانزلاقي، الأثر المسموم، اللاصق الشديد، الرمي، ترياق الجنون. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Dead Man's Plate، Zhonya's Hourglass، Riftmaker. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل سينجد (Singed) في وايلد ريفت على SOBEK GG. مهاراته: Passive: مسار نوكسوس الانزلاقي • 1: الأثر المسموم • 2: اللاصق الشديد • 3: الرمي • Ult: ترياق الجنون. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Dead Man's Plate، Zhonya's Hourglass، Riftmaker. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Sion",
@@ -2592,7 +2592,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سايون (Sion) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Sion.webp",
-    "b": "صفحة البطل سايون (Sion) في وايلد ريفت على SOBEK GG. مهاراته: المجد في الموت، التحطيم الفتاك، فرن الروح، زئير القاتل، الانقضاض الذي لا يصد. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Mantle of the Twelfth Hour، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل سايون (Sion) في وايلد ريفت على SOBEK GG. مهاراته: Passive: المجد في الموت • 1: التحطيم الفتاك • 2: فرن الروح • 3: زئير القاتل • Ult: الانقضاض الذي لا يصد. أدوات البيلد الأساسية: Heartsteel، Sunfire Aegis، Thornmail، Mantle of the Twelfth Hour، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Sivir",
@@ -2600,7 +2600,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيفير (Sivir) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Sivir.webp",
-    "b": "صفحة البطل سيفير (Sivir) في وايلد ريفت على SOBEK GG. مهاراته: على قدم السرعة، نصل البومرانغ، الارتداد، درع التعويذة، في المطاردة. أدوات البيلد الأساسية: Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل سيفير (Sivir) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: على قدم السرعة • 1: نصل البومرانغ • 2: الارتداد • 3: درع التعويذة • Ult: في المطاردة. أدوات البيلد الأساسية: Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Skarner",
@@ -2608,7 +2608,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سكارنر (Skarner) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Skarner.webp",
-    "b": "صفحة البطل سكارنر (Skarner) في وايلد ريفت على SOBEK GG. مهاراته: خسف الأرض، الأرض المحطمة/الثوران، الحصن الزلزالي، صدمة إشتال، الاختراق. أدوات البيلد الأساسية: Sunfire Aegis، Dead Man's Plate، Unending Despair، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل سكارنر (Skarner) في وايلد ريفت على SOBEK GG. مهاراته: Passive: خسف الأرض • 1: الأرض المحطمة/الثوران • 2: الحصن الزلزالي • 3: صدمة إشتال • Ult: الاختراق. أدوات البيلد الأساسية: Sunfire Aegis، Dead Man's Plate، Unending Despair، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Smolder",
@@ -2616,7 +2616,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سمولدر (Smolder) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Smolder.webp",
-    "b": "صفحة البطل سمولدر (Smolder) في وايلد ريفت على SOBEK GG. مهاراته: تدريبات التنين، النَفَس الحارق الخارق، هاتشووو!، خفقات أجنحة التنين، مامااااااا!. أدوات البيلد الأساسية: Essence Reaver، Black Cleaver، Spear of Shojin، Rapid Firecannon، Infinity Edge. الحذاء: Gluttonous Greaves. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل سمولدر (Smolder) في وايلد ريفت على SOBEK GG. مهاراته: Passive: تدريبات التنين • 1: النَفَس الحارق الخارق • 2: هاتشووو! • 3: خفقات أجنحة التنين • Ult: مامااااااا!. أدوات البيلد الأساسية: Essence Reaver، Black Cleaver، Spear of Shojin، Rapid Firecannon، Infinity Edge. الحذاء: Gluttonous Greaves. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Sona",
@@ -2624,7 +2624,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سونا (Sona) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Sona.webp",
-    "b": "صفحة البطل سونا (Sona) في وايلد ريفت على SOBEK GG. مهاراته: وتر القوة، نشيد البسالة، لحن المثابرة، ترنيمة السرعة، نغمة تصاعدية. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Harmonic Echo. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل سونا (Sona) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: وتر القوة • 1: نشيد البسالة • 2: لحن المثابرة • 3: ترنيمة السرعة • Ult: نغمة تصاعدية. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Harmonic Echo. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Soraka",
@@ -2632,7 +2632,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سوراكا (Soraka) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Soraka.webp",
-    "b": "صفحة البطل سوراكا (Soraka) في وايلد ريفت على SOBEK GG. مهاراته: خلاص، نداء النجوم، تسريب نجمي، الاعتدال الفصلي، الأمنية. أدوات البيلد الأساسية: Harmonic Echo، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل سوراكا (Soraka) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: خلاص • 1: نداء النجوم • 2: تسريب نجمي • 3: الاعتدال الفصلي • Ult: الأمنية. أدوات البيلد الأساسية: Harmonic Echo، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Swain",
@@ -2640,15 +2640,15 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سواين (Swain) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Swain.webp",
-    "b": "صفحة البطل سواين (Swain) في وايلد ريفت على SOBEK GG. مهاراته: السرب المفترس، يد الموت، الرؤية الإمبراطورية، الحركة ممنوعة، الارتقاء الشيطاني. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Zhonya's Hourglass، Liandry's Torment. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل سواين (Swain) في وايلد ريفت على SOBEK GG. مهاراته: Passive: السرب المفترس • 1: يد الموت • 2: الرؤية الإمبراطورية • 3: الحركة ممنوعة • Ult: الارتقاء الشيطاني. أدوات البيلد الأساسية: Blackfire Torch، Rylai's Crystal Scepter، Zhonya's Hourglass، Liandry's Torment. الحذاء: Boots of Mana. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Sylas",
-    "t": "سيلارس (Sylas) بيلد ورونز وايلد ريفت | SOBEK GG",
-    "d": "دليل سيلارس (Sylas) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
+    "t": "سايلاس (Sylas) بيلد ورونز وايلد ريفت | SOBEK GG",
+    "d": "دليل سايلاس (Sylas) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Sylas.webp",
-    "b": "صفحة البطل سيلارس (Sylas) في وايلد ريفت على SOBEK GG. مهاراته: الدفقة المتحجرة، لسعة السلاسل، قاتل الملوك، الفرار / الاختطاف، السرقة. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل سايلاس (Sylas) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الدفقة المتحجرة • 1: لسعة السلاسل • 2: قاتل الملوك • 3: الفرار / الاختطاف • Ult: السرقة. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Syndra",
@@ -2656,7 +2656,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيندرا (Syndra) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Syndra.webp",
-    "b": "صفحة البطل سيندرا (Syndra) في وايلد ريفت على SOBEK GG. مهاراته: متسامي، الكرة المظلمة، قوة الإرادة، تفريق الضعفاء، القوة المنفلتة. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل سيندرا (Syndra) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: متسامي • 1: الكرة المظلمة • 2: قوة الإرادة • 3: تفريق الضعفاء • Ult: القوة المنفلتة. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Taliyah",
@@ -2664,7 +2664,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تاليا (Taliyah) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Taliyah.webp",
-    "b": "صفحة البطل تاليا (Taliyah) في وايلد ريفت على SOBEK GG. مهاراته: التزلج على الصخور، الوابل اللولبي، الدفعة الزلزالية، الأرض المفككة، جدار النسّاجة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل تاليا (Taliyah) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: التزلج على الصخور • 1: الوابل اللولبي • 2: الدفعة الزلزالية • 3: الأرض المفككة • Ult: جدار النسّاجة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Talon",
@@ -2672,7 +2672,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تالون (Talon) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Dynamism، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Talon.webp",
-    "b": "صفحة البطل تالون (Talon) في وايلد ريفت على SOBEK GG. مهاراته: نهاية النصل، دبلوماسية نوكسوس، كنس، درب القاتل، هجوم الشبح. أدوات البيلد الأساسية: Youmuu's Ghostblade، Serylda's Grudge، Edge of Night، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل تالون (Talon) في وايلد ريفت على SOBEK GG. مهاراته: Passive: نهاية النصل • 1: دبلوماسية نوكسوس • 2: كنس • 3: درب القاتل • Ult: هجوم الشبح. أدوات البيلد الأساسية: Youmuu's Ghostblade، Serylda's Grudge، Edge of Night، Guardian Angel. الحذاء: Boots of Dynamism. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Teemo",
@@ -2680,7 +2680,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تيمو (Teemo) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Teemo.webp",
-    "b": "صفحة البطل تيمو (Teemo) في وايلد ريفت على SOBEK GG. مهاراته: الرمية السامة، سهم العمى، تحرك بسرعة، حرب العصابات، فخ نوكسوس. أدوات البيلد الأساسية: Nashor's Tooth، Liandry's Torment، Malignance، Infinity Orb، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل تيمو (Teemo) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الرمية السامة • 1: سهم العمى • 2: تحرك بسرعة • 3: حرب العصابات • Ult: فخ نوكسوس. أدوات البيلد الأساسية: Nashor's Tooth، Liandry's Torment، Malignance، Infinity Orb، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Thresh",
@@ -2688,7 +2688,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ثريش (Thresh) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Thresh.webp",
-    "b": "صفحة البطل ثريش (Thresh) في وايلد ريفت على SOBEK GG. مهاراته: لعنة، حكم الإعدام، ممر الظلام، سلخ، الصندوق. أدوات البيلد الأساسية: Locket of the Iron Solari، Warmog's Armor، Frozen Heart، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل ثريش (Thresh) في وايلد ريفت على SOBEK GG. مهاراته: Passive: لعنة • 1: حكم الإعدام • 2: ممر الظلام • 3: سلخ • Ult: الصندوق. أدوات البيلد الأساسية: Locket of the Iron Solari، Warmog's Armor، Frozen Heart، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/Tristana",
@@ -2696,7 +2696,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تريستانا (Tristana) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Tristana.webp",
-    "b": "صفحة البطل تريستانا (Tristana) في وايلد ريفت على SOBEK GG. مهاراته: تصويب دقيق، إطلاق نار سريع، القفزة الصاروخية، العبوة الناسفة، الطلقة الساحقة. أدوات البيلد الأساسية: Infinity Edge، Navori Quickblades، Lord Dominik's Regard، Bloodthirster. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل تريستانا (Tristana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: تصويب دقيق • 1: إطلاق نار سريع • 2: القفزة الصاروخية • 3: العبوة الناسفة • Ult: الطلقة الساحقة. أدوات البيلد الأساسية: Infinity Edge، Navori Quickblades، Lord Dominik's Regard، Bloodthirster. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Tryndamere",
@@ -2704,7 +2704,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تريندامير (Tryndamere) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Tryndamere.webp",
-    "b": "صفحة البطل تريندامير (Tryndamere) في وايلد ريفت على SOBEK GG. مهاراته: حمية القتال، تعطش للدماء، صيحة ساخرة، الحزة الدوارة، غضب لا يموت. أدوات البيلد الأساسية: Blade of the Ruined King، Lord Dominik's Regard، Infinity Edge، mercurial-scimitar. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل تريندامير (Tryndamere) في وايلد ريفت على SOBEK GG. مهاراته: Passive: حمية القتال • 1: تعطش للدماء • 2: صيحة ساخرة • 3: الحزة الدوارة • Ult: غضب لا يموت. أدوات البيلد الأساسية: Blade of the Ruined King، Lord Dominik's Regard، Infinity Edge، mercurial-scimitar. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/TwistedFate",
@@ -2712,7 +2712,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تويستد فيت (Twisted Fate) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/TwistedFate.webp",
-    "b": "صفحة البطل TwistedFate (TwistedFate) في وايلد ريفت على SOBEK GG. مهاراته: النرد المشحون، أوراق رابحة، اختر بطاقة، مناورة مخادعة، المصير. أدوات البيلد الأساسية: Rod of Ages، Lich Bane، Rapid Firecannon، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
+    "b": "صفحة البطل تويستد فيت (Twisted Fate) في وايلد ريفت على SOBEK GG. مهاراته: Passive: النرد المشحون • 1: أوراق رابحة • 2: اختر بطاقة • 3: مناورة مخادعة • Ult: المصير. أدوات البيلد الأساسية: Rod of Ages، Lich Bane، Rapid Firecannon، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Fleet Footwork."
   },
   {
     "p": "/wild-rift/all/Twitch",
@@ -2720,7 +2720,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تويتش (Twitch) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Twitch.webp",
-    "b": "صفحة البطل تويتش (Twitch) في وايلد ريفت على SOBEK GG. مهاراته: السم المُميت، الكمين، برميل السم، التلويث، إطلاق بلا توقف. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل تويتش (Twitch) في وايلد ريفت على SOBEK GG. مهاراته: Passive: السم المُميت • 1: الكمين • 2: برميل السم • 3: التلويث • Ult: إطلاق بلا توقف. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regard، Bloodthirster. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Urgot",
@@ -2728,7 +2728,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أورغوت (Urgot) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Urgot.webp",
-    "b": "صفحة البطل أورغوت (Urgot) في وايلد ريفت على SOBEK GG. مهاراته: صدى ألسنة اللهب، الشحنة المدمرة، التطهير، الازدراء، خوف ما بعد الموت. أدوات البيلد الأساسية: Black Cleaver، Sterak's Gage، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل أورغوت (Urgot) في وايلد ريفت على SOBEK GG. مهاراته: Passive: صدى ألسنة اللهب • 1: الشحنة المدمرة • 2: التطهير • 3: الازدراء • Ult: خوف ما بعد الموت. أدوات البيلد الأساسية: Black Cleaver، Sterak's Gage، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Varus",
@@ -2736,7 +2736,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاروس (Varus) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Varus.webp",
-    "b": "صفحة البطل فاروس (Varus) في وايلد ريفت على SOBEK GG. مهاراته: الانتقام الحي، سهم نافذ، الجعبة التالفة، وابل سهام، سلسلة الفساد. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Zhonya's Hourglass. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل فاروس (Varus) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الانتقام الحي • 1: سهم نافذ • 2: الجعبة التالفة • 3: وابل سهام • Ult: سلسلة الفساد. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Zhonya's Hourglass. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Vayne",
@@ -2744,7 +2744,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاين (Vayne) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Vayne.webp",
-    "b": "صفحة البطل فاين (Vayne) في وايلد ريفت على SOBEK GG. مهاراته: صيادة الليل، السقطة، سهام فضية، إدانة، الساعة الأخيرة. أدوات البيلد الأساسية: Kraken Slayer، Guinsoo's Rageblade، Terminus، Blade of the Ruined King. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل فاين (Vayne) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: صيادة الليل • 1: السقطة • 2: سهام فضية • 3: إدانة • Ult: الساعة الأخيرة. أدوات البيلد الأساسية: Kraken Slayer، Guinsoo's Rageblade، Terminus، Blade of the Ruined King. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Veigar",
@@ -2752,7 +2752,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيغار (Veigar) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Veigar.webp",
-    "b": "صفحة البطل فيغار (Veigar) في وايلد ريفت على SOBEK GG. مهاراته: قوة الشر الهائل، الضربة المشؤومة، المادة المظلمة، أفق الحدث، انفجار بدائي. أدوات البيلد الأساسية: Luden's Echo، Stormsurge، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل فيغار (Veigar) في وايلد ريفت على SOBEK GG. مهاراته: Passive: قوة الشر الهائل • 1: الضربة المشؤومة • 2: المادة المظلمة • 3: أفق الحدث • Ult: انفجار بدائي. أدوات البيلد الأساسية: Luden's Echo، Stormsurge، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Velkoz",
@@ -2760,7 +2760,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيلكوز (Vel'Koz) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Velkoz.webp",
-    "b": "صفحة البطل Velkoz (Velkoz) في وايلد ريفت على SOBEK GG. مهاراته: ORGANIC DECONSTRUCTION، PLASMA FISSION، VOID RIFT، TECTONIC DISRUPTION، LIFE FORM DISINTEGRATION RAY. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل فيلكوز (Vel'Koz) في وايلد ريفت على SOBEK GG. مهاراته: Passive: ORGANIC DECONSTRUCTION • 1: PLASMA FISSION • 2: VOID RIFT • 3: TECTONIC DISRUPTION • Ult: LIFE FORM DISINTEGRATION RAY. أدوات البيلد الأساسية: Blackfire Torch، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Vex",
@@ -2768,7 +2768,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيكس (Vex) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Vex.webp",
-    "b": "صفحة البطل فيكس (Vex) في وايلد ريفت على SOBEK GG. مهاراته: هلاك وظلام، رياح صاعقة، مساحة شخصية، ظلمة وشيكة، اندفاع الظل. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل فيكس (Vex) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: هلاك وظلام • 1: رياح صاعقة • 2: مساحة شخصية • 3: ظلمة وشيكة • Ult: اندفاع الظل. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/Vi",
@@ -2776,7 +2776,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاي (Vi) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Vi.webp",
-    "b": "صفحة البطل فاي (Vi) في وايلد ريفت على SOBEK GG. مهاراته: ضربات انبعاجية، كاسر الباب المدرع، درع مصفح، قوة جبارة، الملاحقة القانونية. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Sterak's Gage، Death's Dance، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل فاي (Vi) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: ضربات انبعاجية • 1: كاسر الباب المدرع • 2: درع مصفح • 3: قوة جبارة • Ult: الملاحقة القانونية. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Sterak's Gage، Death's Dance، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Viego",
@@ -2784,7 +2784,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فييجو (Viego) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Viego.webp",
-    "b": "صفحة البطل فييجو (Viego) في وايلد ريفت على SOBEK GG. مهاراته: سيطرة المتسيد، نصل الملك المحطَم، الفك الطيفي، المسار المروع، محطم القلوب. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Immortal Shieldbow، Lord Dominik's Regard، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل فييجو (Viego) في وايلد ريفت على SOBEK GG. مهاراته: Passive: سيطرة المتسيد • 1: نصل الملك المحطَم • 2: الفك الطيفي • 3: المسار المروع • Ult: محطم القلوب. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Immortal Shieldbow، Lord Dominik's Regard، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Viktor",
@@ -2792,7 +2792,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيكتور (Viktor) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Viktor.webp",
-    "b": "صفحة البطل فيكتور (Viktor) في وايلد ريفت على SOBEK GG. مهاراته: التطور المجيد، القوة الماصة، حقل الجاذبية، شعاع الهيكستيك، عاصفة الآركين. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل فيكتور (Viktor) في وايلد ريفت على SOBEK GG. مهاراته: Passive: التطور المجيد • 1: القوة الماصة • 2: حقل الجاذبية • 3: شعاع الهيكستيك • Ult: عاصفة الآركين. أدوات البيلد الأساسية: Blackfire Torch، Lich Bane، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Vladimir",
@@ -2800,7 +2800,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فلاديمير (Vladimir) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Vladimir.webp",
-    "b": "صفحة البطل فلاديمير (Vladimir) في وايلد ريفت على SOBEK GG. مهاراته: الميثاق القرمزي، نقل الدم، حوض الدماء، أمواج الدم، طاعون الدم. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
+    "b": "صفحة البطل فلاديمير (Vladimir) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الميثاق القرمزي • 1: نقل الدم • 2: حوض الدماء • 3: أمواج الدم • Ult: طاعون الدم. أدوات البيلد الأساسية: Stormsurge، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Phase Rush."
   },
   {
     "p": "/wild-rift/all/Volibear",
@@ -2808,7 +2808,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فوليبير (Volibear) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Volibear.webp",
-    "b": "صفحة البطل فوليبير (Volibear) في وايلد ريفت على SOBEK GG. مهاراته: عاصفة بلا هوادة، الرعد الهادر، الهجوم الهائج، قاسم السماء، حامل العواصف. أدوات البيلد الأساسية: Navori Quickblades، Unending Despair، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
+    "b": "صفحة البطل فوليبير (Volibear) في وايلد ريفت على SOBEK GG. مهاراته: Passive: عاصفة بلا هوادة • 1: الرعد الهادر • 2: الهجوم الهائج • 3: قاسم السماء • Ult: حامل العواصف. أدوات البيلد الأساسية: Navori Quickblades، Unending Despair، Thornmail، Amaranth's Twinguard. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of Undying."
   },
   {
     "p": "/wild-rift/all/Warwick",
@@ -2816,7 +2816,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل وارويك (Warwick) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/Warwick.webp",
-    "b": "صفحة البطل وارويك (Warwick) في وايلد ريفت على SOBEK GG. مهاراته: الجوع الأزلي، الفك المفترس، صيد الدم، عواء بدائي، إجبار بلا نهاية. أدوات البيلد الأساسية: Stridebreaker، Blade of the Ruined King، Death's Dance، Maw of Malmortius، Amaranth's Twinguard. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
+    "b": "صفحة البطل وارويك (Warwick) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الجوع الأزلي • 1: الفك المفترس • 2: صيد الدم • 3: عواء بدائي • Ult: إجبار بلا نهاية. أدوات البيلد الأساسية: Stridebreaker، Blade of the Ruined King، Death's Dance، Maw of Malmortius، Amaranth's Twinguard. الحذاء: Berserker's Greaves. الرون الأساسي: Empowerment."
   },
   {
     "p": "/wild-rift/all/Xayah",
@@ -2824,7 +2824,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زايا (Xayah) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Xayah.webp",
-    "b": "صفحة البطل زايا (Xayah) في وايلد ريفت على SOBEK GG. مهاراته: الجروح العميقة، الخنجران المزدوجان، الريش المميت، نداء النصل، عاصفة الريش. أدوات البيلد الأساسية: Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل زايا (Xayah) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: الجروح العميقة • 1: الخنجران المزدوجان • 2: الريش المميت • 3: نداء النصل • Ult: عاصفة الريش. أدوات البيلد الأساسية: Navori Quickblades، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/XinZhao",
@@ -2832,7 +2832,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شين جاو (Xin Zhao) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/XinZhao.webp",
-    "b": "صفحة البطل XinZhao (XinZhao) في وايلد ريفت على SOBEK GG. مهاراته: العزيمة، ضربة المخالب الثلاثة، تحول الرياح إلى برق، اندفاع جريء، حارس الهلال. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Black Cleaver، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل شين زاو (Xin Zhao) في وايلد ريفت على SOBEK GG. مهاراته: Passive: العزيمة • 1: ضربة المخالب الثلاثة • 2: تحول الرياح إلى برق • 3: اندفاع جريء • Ult: حارس الهلال. أدوات البيلد الأساسية: Trinity Force، Sundered Sky، Black Cleaver، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Yasuo",
@@ -2840,7 +2840,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ياسو (Yasuo) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Yasuo.webp",
-    "b": "صفحة البطل ياسو (Yasuo) في وايلد ريفت على SOBEK GG. مهاراته: طريق الهائم، عاصفة الفولاذ، جدار الرياح، النصل الكاسح، النفس الأخير. أدوات البيلد الأساسية: Blade of the Ruined King، Immortal Shieldbow، Lord Dominik's Regard، Infinity Edge، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل ياسو (Yasuo) في وايلد ريفت على SOBEK GG. مهاراته: Passive: طريق الهائم • 1: عاصفة الفولاذ • 2: جدار الرياح • 3: النصل الكاسح • Ult: النفس الأخير. أدوات البيلد الأساسية: Blade of the Ruined King، Immortal Shieldbow، Lord Dominik's Regard، Infinity Edge، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Yone",
@@ -2848,7 +2848,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يوني (Yone) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Baron (Top).",
     "k": "wr-champion",
     "i": "/champs/Yone.webp",
-    "b": "صفحة البطل يوني (Yone) في وايلد ريفت على SOBEK GG. مهاراته: طريق الصائد، فولاذ فتاك، ساطور الأرواح، انفصال الروح، مصير محتوم. أدوات البيلد الأساسية: Blade of the Ruined King، Immortal Shieldbow، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل يوني (Yone) في وايلد ريفت على SOBEK GG. مهاراته: Passive: طريق الصائد • 1: فولاذ فتاك • 2: ساطور الأرواح • 3: انفصال الروح • Ult: مصير محتوم. أدوات البيلد الأساسية: Blade of the Ruined King، Immortal Shieldbow، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Yunara",
@@ -2856,7 +2856,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يونارا (Yunara) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Yunara.webp",
-    "b": "صفحة البطل يونارا (Yunara) في وايلد ريفت على SOBEK GG. مهاراته: عهد الأراضي الأولى، تنمية الروح، درب الحساب | درب الخراب، خطوات كانمي | ظل لا يمس، تسامي الذات. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل يونارا (Yunara) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: عهد الأراضي الأولى • 1: تنمية الروح • 2: درب الحساب | درب الخراب • 3: خطوات كانمي | ظل لا يمس • Ult: تسامي الذات. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Immortal Shieldbow. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Yuumi",
@@ -2864,7 +2864,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يومي (Yuumi) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Yuumi.webp",
-    "b": "صفحة البطل يومي (Yuumi) في وايلد ريفت على SOBEK GG. مهاراته: صداقة القطط، القذيفة الطوافة، أنا وأنت!، زوميز، الفصل الأخير. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل يومي (Yuumi) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: صداقة القطط • 1: القذيفة الطوافة • 2: أنا وأنت! • 3: زوميز • Ult: الفصل الأخير. أدوات البيلد الأساسية: Echoes of Helia، Ardent Censer، Redemption، Staff of Flowing Waters. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Zed",
@@ -2872,7 +2872,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيد (Zed) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Zed.webp",
-    "b": "صفحة البطل زيد (Zed) في وايلد ريفت على SOBEK GG. مهاراته: احتقار الضعفاء، نجمة الشوريكن القاطعة، الظل الحي، جرح الظل، علامة الموت. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Serpent's Fang، Edge of Night. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل زيد (Zed) في وايلد ريفت على SOBEK GG. مهاراته: Passive: احتقار الضعفاء • 1: نجمة الشوريكن القاطعة • 2: الظل الحي • 3: جرح الظل • Ult: علامة الموت. أدوات البيلد الأساسية: Youmuu's Ghostblade، Eclipse، Serylda's Grudge، Serpent's Fang، Edge of Night. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Zeri",
@@ -2880,7 +2880,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيري (Zeri) في وايلد ريفت: أفضل بيلد مع حذاء Berserker's Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Dragon (ADC).",
     "k": "wr-champion",
     "i": "/champs/Zeri.webp",
-    "b": "صفحة البطل زيري (Zeri) في وايلد ريفت على SOBEK GG. مهاراته: البطارية الحية، دفقة الطلقات، ليزر الصعقة الكبرى، اندفاع الشرارة، سقوط الصاعقة. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
+    "b": "صفحة البطل زيري (Zeri) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: البطارية الحية • 1: دفقة الطلقات • 2: ليزر الصعقة الكبرى • 3: اندفاع الشرارة • Ult: سقوط الصاعقة. أدوات البيلد الأساسية: Runaan's Hurricane، Infinity Edge، Lord Dominik's Regard، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Conqueror."
   },
   {
     "p": "/wild-rift/all/Ziggs",
@@ -2888,7 +2888,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيغز (Ziggs) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Mid.",
     "k": "wr-champion",
     "i": "/champs/Ziggs.webp",
-    "b": "صفحة البطل زيغز (Ziggs) في وايلد ريفت على SOBEK GG. مهاراته: فتيل قصير، قنبلة وثابة، عبوة الحقيبة، حقل ألغام الهيكستك، قنبلة جهنمية ضخمة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل زيغز (Ziggs) في وايلد ريفت على SOBEK GG. مهاراته: Passive: فتيل قصير • 1: قنبلة وثابة • 2: عبوة الحقيبة • 3: حقل ألغام الهيكستك • Ult: قنبلة جهنمية ضخمة. أدوات البيلد الأساسية: Luden's Echo، Infinity Orb، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/wild-rift/all/Zilean",
@@ -2896,7 +2896,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيليان (Zilean) في وايلد ريفت: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Zilean.webp",
-    "b": "صفحة البطل زيليان (Zilean) في وايلد ريفت على SOBEK GG. مهاراته: قارورة الزمن، القنبلة الزمنية، التدفق الزمني الملتوي، السراب الزمني، النقلة الزمنية. أدوات البيلد الأساسية: Harmonic Echo، Ardent Censer، Redemption، Oceanid's Trident. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
+    "b": "صفحة البطل زيليان (Zilean) في وايلد ريفت على SOBEK GG. مهاراته: Passive: قارورة الزمن • 1: القنبلة الزمنية • 2: التدفق الزمني الملتوي • 3: السراب الزمني • Ult: النقلة الزمنية. أدوات البيلد الأساسية: Harmonic Echo، Ardent Censer، Redemption، Oceanid's Trident. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Aery."
   },
   {
     "p": "/wild-rift/all/Zoe",
@@ -2904,7 +2904,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زوي (Zoe) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها.",
     "k": "wr-champion",
     "i": "/champs/Zoe.webp",
-    "b": "صفحة البطل زوي (Zoe) في وايلد ريفت على SOBEK GG. مهاراته: شرارات إضافية!، نجمة المجذاف!، لصة التعويذة، فقاعة اضطرابات النوم، قفزة البوابة. أدوات البيلد الأساسية: Luden's Echo، Lich Bane، Rabadon's Deathcap، Infinity Orb، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
+    "b": "صفحة البطل زوي (Zoe) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: شرارات إضافية! • 1: نجمة المجذاف! • 2: لصة التعويذة • 3: فقاعة اضطرابات النوم • Ult: قفزة البوابة. أدوات البيلد الأساسية: Luden's Echo، Lich Bane، Rabadon's Deathcap، Infinity Orb، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: First Strike."
   },
   {
     "p": "/wild-rift/all/Zyra",
@@ -2912,7 +2912,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زايرا (Zyra) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Zyra.webp",
-    "b": "صفحة البطل زايرا (Zyra) في وايلد ريفت على SOBEK GG. مهاراته: حديقة الأشواك، الأشواك المميتة، النمو المستفحل، الجذور القابضة، الأشواك الخانقة. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
+    "b": "صفحة البطل زايرا (Zyra) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: حديقة الأشواك • 1: الأشواك المميتة • 2: النمو المستفحل • 3: الجذور القابضة • Ult: الأشواك الخانقة. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Rylai's Crystal Scepter، Rabadon's Deathcap. الحذاء: Boots of Mana. الرون الأساسي: Arcane Comet."
   },
   {
     "p": "/lore/ionia",
@@ -3044,11 +3044,11 @@ export const SEO_CATALOG: SeoEntry[] = [
   },
   {
     "p": "/lore/champion/Sylas",
-    "t": "قصة سيلارس (Sylas) الكاملة بالعربي | SOBEK GG",
-    "d": "اقرأ واسمع قصة سيلارس (Sylas)، المنعتق من القيود (The Unshackled) من ديماسيا، كاملة بالعربي على SOBEK GG.",
+    "t": "قصة سايلاس (Sylas) الكاملة بالعربي | SOBEK GG",
+    "d": "اقرأ واسمع قصة سايلاس (Sylas)، المنعتق من القيود (The Unshackled) من ديماسيا، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Sylas.webp",
-    "b": "القصة الكاملة للبطل سيلارس (Sylas) من منطقة ديماسيا في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل سايلاس (Sylas) من منطقة ديماسيا في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Kayle",
@@ -3316,11 +3316,11 @@ export const SEO_CATALOG: SeoEntry[] = [
   },
   {
     "p": "/lore/champion/Ahri",
-    "t": "قصة آهري (Ahri) الكاملة بالعربي | SOBEK GG",
-    "d": "اقرأ واسمع قصة آهري (Ahri)، الثعلبة ذات الذيول التسعة (The Nine-Tailed Fox) من أيونيا، كاملة بالعربي على SOBEK GG.",
+    "t": "قصة آري (Ahri) الكاملة بالعربي | SOBEK GG",
+    "d": "اقرأ واسمع قصة آري (Ahri)، الثعلبة ذات الذيول التسعة (The Nine-Tailed Fox) من أيونيا، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Ahri.webp",
-    "b": "القصة الكاملة للبطل آهري (Ahri) من منطقة أيونيا في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل آري (Ahri) من منطقة أيونيا في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Jhin",
@@ -4240,7 +4240,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة أوريليون سول (Aurelion Sol)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/AurelionSol.webp",
-    "b": "القصة الكاملة للبطل AurelionSol (AurelionSol) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل أوريليون سول (Aurelion Sol) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Belveth",
@@ -4248,7 +4248,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة بيلفيث (Bel'Veth)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Belveth.webp",
-    "b": "القصة الكاملة للبطل Belveth (Belveth) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل بيلفيث (Bel'Veth) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Chogath",
@@ -4256,7 +4256,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة تشوغاث (Cho'Gath)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Chogath.webp",
-    "b": "القصة الكاملة للبطل Chogath (Chogath) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل تشوغاث (Cho'Gath) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/DrMundo",
@@ -4264,7 +4264,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة دكتور موندو (Dr. Mundo)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/DrMundo.webp",
-    "b": "القصة الكاملة للبطل DrMundo (DrMundo) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل دكتور موندو (Dr. Mundo) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/JarvanIV",
@@ -4272,7 +4272,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة جارڤان الرابع (Jarvan IV)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/JarvanIV.webp",
-    "b": "القصة الكاملة للبطل JarvanIV (JarvanIV) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل جارفان الرابع (Jarvan IV) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/KSante",
@@ -4280,7 +4280,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة كسانتي (K'Sante)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/KSante.webp",
-    "b": "القصة الكاملة للبطل KSante (KSante) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل كيسانتي (K'Sante) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Kaisa",
@@ -4288,7 +4288,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة كايسا (Kai'Sa)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Kaisa.webp",
-    "b": "القصة الكاملة للبطل Kaisa (Kaisa) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل كايسا (Kai'Sa) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Khazix",
@@ -4296,7 +4296,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة خازيكس (Kha'Zix)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Khazix.webp",
-    "b": "القصة الكاملة للبطل Khazix (Khazix) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل خازيكس (Kha'Zix) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/KogMaw",
@@ -4304,7 +4304,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة كوغ ماو (Kog'Maw)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/KogMaw.webp",
-    "b": "القصة الكاملة للبطل KogMaw (KogMaw) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل كوغ ماو (Kog'Maw) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Leblanc",
@@ -4312,7 +4312,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة لو بلانك (LeBlanc)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Leblanc.webp",
-    "b": "القصة الكاملة للبطل Leblanc (Leblanc) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل لي بلانك (LeBlanc) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/LeeSin",
@@ -4320,7 +4320,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة لي سين (Lee Sin)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/LeeSin.webp",
-    "b": "القصة الكاملة للبطل LeeSin (LeeSin) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل لي سين (Lee Sin) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/MasterYi",
@@ -4328,7 +4328,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة ماستر يي (Master Yi)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/MasterYi.webp",
-    "b": "القصة الكاملة للبطل MasterYi (MasterYi) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل ماستر يي (Master Yi) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/MissFortune",
@@ -4336,7 +4336,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة ميس فورتشن (Miss Fortune)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/MissFortune.webp",
-    "b": "القصة الكاملة للبطل MissFortune (MissFortune) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل ميس فورتشن (Miss Fortune) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/MonkeyKing",
@@ -4368,7 +4368,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة ريكساي (Rek'Sai)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/RekSai.webp",
-    "b": "القصة الكاملة للبطل RekSai (RekSai) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل ريكساي (Rek'Sai) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Renata",
@@ -4384,7 +4384,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة تام كينش (Tahm Kench)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/TahmKench.webp",
-    "b": "القصة الكاملة للبطل TahmKench (TahmKench) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل تام كينش (Tahm Kench) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/TwistedFate",
@@ -4392,7 +4392,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة تويستد فيت (Twisted Fate)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/TwistedFate.webp",
-    "b": "القصة الكاملة للبطل TwistedFate (TwistedFate) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل تويستد فيت (Twisted Fate) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/Velkoz",
@@ -4400,7 +4400,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة فيلكوز (Vel'Koz)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/Velkoz.webp",
-    "b": "القصة الكاملة للبطل Velkoz (Velkoz) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل فيلكوز (Vel'Koz) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/lore/champion/XinZhao",
@@ -4408,7 +4408,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "اقرأ واسمع قصة شين جاو (Xin Zhao)، كاملة بالعربي على SOBEK GG.",
     "k": "lore-champion",
     "i": "/champs/XinZhao.webp",
-    "b": "القصة الكاملة للبطل XinZhao (XinZhao) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
+    "b": "القصة الكاملة للبطل شين زاو (Xin Zhao) في عالم رونتيرا، مكتوبة بالعربي ومتاحة بصوت راوٍ، مع روابط لمنطقته وأبطالها."
   },
   {
     "p": "/valorant/agents/astra",
@@ -7692,11 +7692,11 @@ export const SEO_CATALOG: SeoEntry[] = [
   },
   {
     "p": "/items/wild-rift/abyssal-mask",
-    "t": "قناع الهاوية (Abyssal Mask) — أداة وايلد ريفت | SOBEK GG",
-    "d": "الهدم: الضرر السحري الذي تلحقه بأبطال العدو داخل 650 وحدة منك يزيد 12%.",
+    "t": "قناع الهوة — أداة وايلد ريفت | SOBEK GG",
+    "d": "الهدم: أبطال العدو داخل 650 وحدة منك يتلقون ضررًا سحريًا إضافيًا بنسبة 12%.",
     "k": "wr-item",
     "i": "/wr-items/abyssal-mask.png",
-    "b": "الأداة Abyssal Mask (قناع الهاوية) في وايلد ريفت، سعرها 2400 ذهب. +350 صحة، +45 مقاومة السحر، +10 تسريع المهارات. الهدم: الضرر السحري الذي تلحقه بأبطال العدو داخل 650 وحدة منك يزيد 12%."
+    "b": "الأداة قناع الهوة (Abyssal Mask) في وايلد ريفت، سعرها 2400 ذهب. +350 صحة، +45 مقاومة السحر، +10 تسريع المهارات. الهدم: أبطال العدو داخل 650 وحدة منك يتلقون ضررًا سحريًا إضافيًا بنسبة 12%."
   },
   {
     "p": "/items/wild-rift/overlords-bloodmail",
@@ -9212,7 +9212,7 @@ export const SEO_CATALOG: SeoEntry[] = [
   }
 ];
 export const SEO_COUNTS: Record<string, number> = {"home":1,"tool":15,"hub":28,"page":3,"lol-champion":173,"wr-champion":143,"lore-region":14,"lore-champion":173,"valorant-agent":30,"lol-item":235,"wr-item":177,"tournament":62,"creator":64,"team":32};
-export const SEO_ENTITIES = {"lolChampions":[["Aatrox","أتروكس","/lol-pc/all/Aatrox"],["Ahri","آهري","/lol-pc/all/Ahri"],["Akali","أكالي","/lol-pc/all/Akali"],["Akshan","أكشان","/lol-pc/all/Akshan"],["Alistar","أليستار","/lol-pc/all/Alistar"],["Ambessa","أمبيسا","/lol-pc/all/Ambessa"],["Amumu","أمومو","/lol-pc/all/Amumu"],["Anivia","أنيفيا","/lol-pc/all/Anivia"],["Annie","آني","/lol-pc/all/Annie"],["Aphelios","أفيليوس","/lol-pc/all/Aphelios"],["Ashe","آش","/lol-pc/all/Ashe"],["AurelionSol","AurelionSol","/lol-pc/all/AurelionSol"],["Aurora","أورورا","/lol-pc/all/Aurora"],["Azir","أزير","/lol-pc/all/Azir"],["Bard","بارد","/lol-pc/all/Bard"],["Belveth","Belveth","/lol-pc/all/Belveth"],["Blitzcrank","بليتزكرانك","/lol-pc/all/Blitzcrank"],["Brand","براند","/lol-pc/all/Brand"],["Braum","بروم","/lol-pc/all/Braum"],["Briar","برير","/lol-pc/all/Briar"],["Caitlyn","كايتلين","/lol-pc/all/Caitlyn"],["Camille","كاميل","/lol-pc/all/Camille"],["Cassiopeia","كاسيوبيا","/lol-pc/all/Cassiopeia"],["Chogath","Chogath","/lol-pc/all/Chogath"],["Corki","كوركي","/lol-pc/all/Corki"],["Darius","داريوس","/lol-pc/all/Darius"],["Diana","ديانا","/lol-pc/all/Diana"],["DrMundo","DrMundo","/lol-pc/all/DrMundo"],["Draven","دريفن","/lol-pc/all/Draven"],["Ekko","إيكو","/lol-pc/all/Ekko"],["Elise","إليس","/lol-pc/all/Elise"],["Evelynn","إيفيلين","/lol-pc/all/Evelynn"],["Ezreal","إزريال","/lol-pc/all/Ezreal"],["Fiddlesticks","فيدلستيكس","/lol-pc/all/Fiddlesticks"],["Fiora","فيورا","/lol-pc/all/Fiora"],["Fizz","فيز","/lol-pc/all/Fizz"],["Galio","غاليو","/lol-pc/all/Galio"],["Gangplank","غانغبلانك","/lol-pc/all/Gangplank"],["Garen","غارين","/lol-pc/all/Garen"],["Gnar","نار","/lol-pc/all/Gnar"],["Gragas","غراغاس","/lol-pc/all/Gragas"],["Graves","غريفز","/lol-pc/all/Graves"],["Gwen","غوين","/lol-pc/all/Gwen"],["Hecarim","هيكاريم","/lol-pc/all/Hecarim"],["Heimerdinger","هايمردينغر","/lol-pc/all/Heimerdinger"],["Hwei","هوي","/lol-pc/all/Hwei"],["Illaoi","إيلاوي","/lol-pc/all/Illaoi"],["Irelia","إيريليا","/lol-pc/all/Irelia"],["Ivern","آيفرن","/lol-pc/all/Ivern"],["Janna","جانا","/lol-pc/all/Janna"],["JarvanIV","JarvanIV","/lol-pc/all/JarvanIV"],["Jax","جاكس","/lol-pc/all/Jax"],["Jayce","جايس","/lol-pc/all/Jayce"],["Jhin","جين","/lol-pc/all/Jhin"],["Jinx","جينكس","/lol-pc/all/Jinx"],["KSante","KSante","/lol-pc/all/KSante"],["Kaisa","Kaisa","/lol-pc/all/Kaisa"],["Kalista","كاليستا","/lol-pc/all/Kalista"],["Karma","كارما","/lol-pc/all/Karma"],["Karthus","كارثوس","/lol-pc/all/Karthus"],["Kassadin","كاسادين","/lol-pc/all/Kassadin"],["Katarina","كاتارينا","/lol-pc/all/Katarina"],["Kayle","كايل","/lol-pc/all/Kayle"],["Kayn","كاين","/lol-pc/all/Kayn"],["Kennen","كينين","/lol-pc/all/Kennen"],["Khazix","Khazix","/lol-pc/all/Khazix"],["Kindred","كيندريد","/lol-pc/all/Kindred"],["Kled","كليد","/lol-pc/all/Kled"],["KogMaw","KogMaw","/lol-pc/all/KogMaw"],["Leblanc","Leblanc","/lol-pc/all/Leblanc"],["LeeSin","LeeSin","/lol-pc/all/LeeSin"],["Leona","ليونا","/lol-pc/all/Leona"],["Lillia","ليليا","/lol-pc/all/Lillia"],["Lissandra","ليساندرا","/lol-pc/all/Lissandra"],["Locke","لوك","/lol-pc/all/Locke"],["Lucian","لوسيان","/lol-pc/all/Lucian"],["Lulu","لولو","/lol-pc/all/Lulu"],["Lux","لوكس","/lol-pc/all/Lux"],["Malphite","مالفايت","/lol-pc/all/Malphite"],["Malzahar","مالزاهار","/lol-pc/all/Malzahar"],["Maokai","ماوكاي","/lol-pc/all/Maokai"],["MasterYi","MasterYi","/lol-pc/all/MasterYi"],["Mel","ميل","/lol-pc/all/Mel"],["Milio","ميليو","/lol-pc/all/Milio"],["MissFortune","MissFortune","/lol-pc/all/MissFortune"],["MonkeyKing","MonkeyKing","/lol-pc/all/MonkeyKing"],["Mordekaiser","مورديكايزر","/lol-pc/all/Mordekaiser"],["Morgana","مورغانا","/lol-pc/all/Morgana"],["Naafiri","نافري","/lol-pc/all/Naafiri"],["Nami","نامي","/lol-pc/all/Nami"],["Nasus","ناسوس","/lol-pc/all/Nasus"],["Nautilus","نوتيلوس","/lol-pc/all/Nautilus"],["Neeko","نيكو","/lol-pc/all/Neeko"],["Nidalee","نيدالي","/lol-pc/all/Nidalee"],["Nilah","نيلا","/lol-pc/all/Nilah"],["Nocturne","نوكتورن","/lol-pc/all/Nocturne"],["Nunu","Nunu","/lol-pc/all/Nunu"],["Olaf","أولاف","/lol-pc/all/Olaf"],["Orianna","أوريانا","/lol-pc/all/Orianna"],["Ornn","أورن","/lol-pc/all/Ornn"],["Pantheon","Pantheon","/lol-pc/all/Pantheon"],["Poppy","بوبي","/lol-pc/all/Poppy"],["Pyke","بايك","/lol-pc/all/Pyke"],["Qiyana","كيانا","/lol-pc/all/Qiyana"],["Quinn","كوين","/lol-pc/all/Quinn"],["Rakan","راكان","/lol-pc/all/Rakan"],["Rammus","راموس","/lol-pc/all/Rammus"],["RekSai","RekSai","/lol-pc/all/RekSai"],["Rell","ريل","/lol-pc/all/Rell"],["Renata","Renata","/lol-pc/all/Renata"],["Renekton","رينيكتون","/lol-pc/all/Renekton"],["Rengar","رينغار","/lol-pc/all/Rengar"],["Riven","ريفن","/lol-pc/all/Riven"],["Rumble","رامبل","/lol-pc/all/Rumble"],["Ryze","رايز","/lol-pc/all/Ryze"],["Samira","سميرة","/lol-pc/all/Samira"],["Sejuani","سيجواني","/lol-pc/all/Sejuani"],["Senna","سينا","/lol-pc/all/Senna"],["Seraphine","سيرافين","/lol-pc/all/Seraphine"],["Sett","سيت","/lol-pc/all/Sett"],["Shaco","شاكو","/lol-pc/all/Shaco"],["Shen","شين","/lol-pc/all/Shen"],["Shyvana","شيفانا","/lol-pc/all/Shyvana"],["Singed","سينجد","/lol-pc/all/Singed"],["Sion","سايون","/lol-pc/all/Sion"],["Sivir","سيفير","/lol-pc/all/Sivir"],["Skarner","سكارنر","/lol-pc/all/Skarner"],["Smolder","سمولدر","/lol-pc/all/Smolder"],["Sona","سونا","/lol-pc/all/Sona"],["Soraka","سوراكا","/lol-pc/all/Soraka"],["Swain","سواين","/lol-pc/all/Swain"],["Sylas","سيلارس","/lol-pc/all/Sylas"],["Syndra","سيندرا","/lol-pc/all/Syndra"],["TahmKench","TahmKench","/lol-pc/all/TahmKench"],["Taliyah","تاليا","/lol-pc/all/Taliyah"],["Talon","تالون","/lol-pc/all/Talon"],["Taric","تاريك","/lol-pc/all/Taric"],["Teemo","تيمو","/lol-pc/all/Teemo"],["Thresh","ثريش","/lol-pc/all/Thresh"],["Tristana","تريستانا","/lol-pc/all/Tristana"],["Trundle","تراندل","/lol-pc/all/Trundle"],["Tryndamere","تريندامير","/lol-pc/all/Tryndamere"],["TwistedFate","TwistedFate","/lol-pc/all/TwistedFate"],["Twitch","تويتش","/lol-pc/all/Twitch"],["Udyr","أودير","/lol-pc/all/Udyr"],["Urgot","أورغوت","/lol-pc/all/Urgot"],["Varus","فاروس","/lol-pc/all/Varus"],["Vayne","فاين","/lol-pc/all/Vayne"],["Veigar","فيغار","/lol-pc/all/Veigar"],["Velkoz","Velkoz","/lol-pc/all/Velkoz"],["Vex","فيكس","/lol-pc/all/Vex"],["Vi","فاي","/lol-pc/all/Vi"],["Viego","فييجو","/lol-pc/all/Viego"],["Viktor","فيكتور","/lol-pc/all/Viktor"],["Vladimir","فلاديمير","/lol-pc/all/Vladimir"],["Volibear","فوليبير","/lol-pc/all/Volibear"],["Warwick","وارويك","/lol-pc/all/Warwick"],["Xayah","زايا","/lol-pc/all/Xayah"],["Xerath","زيراث","/lol-pc/all/Xerath"],["XinZhao","XinZhao","/lol-pc/all/XinZhao"],["Yasuo","ياسو","/lol-pc/all/Yasuo"],["Yone","يوني","/lol-pc/all/Yone"],["Yorick","يوريك","/lol-pc/all/Yorick"],["Yunara","يونارا","/lol-pc/all/Yunara"],["Yuumi","يومي","/lol-pc/all/Yuumi"],["Zaahen","زاهين","/lol-pc/all/Zaahen"],["Zac","زاك","/lol-pc/all/Zac"],["Zed","زيد","/lol-pc/all/Zed"],["Zeri","زيري","/lol-pc/all/Zeri"],["Ziggs","زيغز","/lol-pc/all/Ziggs"],["Zilean","زيليان","/lol-pc/all/Zilean"],["Zoe","زوي","/lol-pc/all/Zoe"],["Zyra","زايرا","/lol-pc/all/Zyra"]],"wrChampions":[["Aatrox","أتروكس","/wild-rift/all/Aatrox"],["Ahri","آهري","/wild-rift/all/Ahri"],["Akali","أكالي","/wild-rift/all/Akali"],["Akshan","أكشان","/wild-rift/all/Akshan"],["Alistar","أليستار","/wild-rift/all/Alistar"],["Ambessa","أمبيسا","/wild-rift/all/Ambessa"],["Amumu","أمومو","/wild-rift/all/Amumu"],["Annie","آني","/wild-rift/all/Annie"],["Ashe","آش","/wild-rift/all/Ashe"],["AurelionSol","AurelionSol","/wild-rift/all/AurelionSol"],["Aurora","أورورا","/wild-rift/all/Aurora"],["Bard","بارد","/wild-rift/all/Bard"],["Blitzcrank","بليتزكرانك","/wild-rift/all/Blitzcrank"],["Brand","براند","/wild-rift/all/Brand"],["Braum","بروم","/wild-rift/all/Braum"],["Caitlyn","كايتلين","/wild-rift/all/Caitlyn"],["Camille","كاميل","/wild-rift/all/Camille"],["Chogath","Chogath","/wild-rift/all/Chogath"],["Corki","كوركي","/wild-rift/all/Corki"],["Darius","داريوس","/wild-rift/all/Darius"],["Diana","ديانا","/wild-rift/all/Diana"],["DrMundo","DrMundo","/wild-rift/all/DrMundo"],["Draven","دريفن","/wild-rift/all/Draven"],["Ekko","إيكو","/wild-rift/all/Ekko"],["Evelynn","إيفيلين","/wild-rift/all/Evelynn"],["Ezreal","إزريال","/wild-rift/all/Ezreal"],["Fiddlesticks","فيدلستيكس","/wild-rift/all/Fiddlesticks"],["Fiora","فيورا","/wild-rift/all/Fiora"],["Fizz","فيز","/wild-rift/all/Fizz"],["Galio","غاليو","/wild-rift/all/Galio"],["Garen","غارين","/wild-rift/all/Garen"],["Gnar","نار","/wild-rift/all/Gnar"],["Gragas","غراغاس","/wild-rift/all/Gragas"],["Graves","غريفز","/wild-rift/all/Graves"],["Gwen","غوين","/wild-rift/all/Gwen"],["Hecarim","هيكاريم","/wild-rift/all/Hecarim"],["Heimerdinger","هايمردينغر","/wild-rift/all/Heimerdinger"],["Hwei","هوي","/wild-rift/all/Hwei"],["Irelia","إيريليا","/wild-rift/all/Irelia"],["Janna","جانا","/wild-rift/all/Janna"],["JarvanIV","JarvanIV","/wild-rift/all/JarvanIV"],["Jax","جاكس","/wild-rift/all/Jax"],["Jayce","جايس","/wild-rift/all/Jayce"],["Jhin","جين","/wild-rift/all/Jhin"],["Jinx","جينكس","/wild-rift/all/Jinx"],["KSante","KSante","/wild-rift/all/KSante"],["Kaisa","Kaisa","/wild-rift/all/Kaisa"],["Kalista","كاليستا","/wild-rift/all/Kalista"],["Karma","كارما","/wild-rift/all/Karma"],["Kassadin","كاسادين","/wild-rift/all/Kassadin"],["Katarina","كاتارينا","/wild-rift/all/Katarina"],["Kayle","كايل","/wild-rift/all/Kayle"],["Kayn","كاين","/wild-rift/all/Kayn"],["Kennen","كينين","/wild-rift/all/Kennen"],["Khazix","Khazix","/wild-rift/all/Khazix"],["Kindred","كيندريد","/wild-rift/all/Kindred"],["KogMaw","KogMaw","/wild-rift/all/KogMaw"],["LeeSin","LeeSin","/wild-rift/all/LeeSin"],["Leona","ليونا","/wild-rift/all/Leona"],["Lillia","ليليا","/wild-rift/all/Lillia"],["Lissandra","ليساندرا","/wild-rift/all/Lissandra"],["Lucian","لوسيان","/wild-rift/all/Lucian"],["Lulu","لولو","/wild-rift/all/Lulu"],["Lux","لوكس","/wild-rift/all/Lux"],["Malphite","مالفايت","/wild-rift/all/Malphite"],["Maokai","ماوكاي","/wild-rift/all/Maokai"],["MasterYi","MasterYi","/wild-rift/all/MasterYi"],["Mel","ميل","/wild-rift/all/Mel"],["Milio","ميليو","/wild-rift/all/Milio"],["MissFortune","MissFortune","/wild-rift/all/MissFortune"],["MonkeyKing","MonkeyKing","/wild-rift/all/MonkeyKing"],["Mordekaiser","مورديكايزر","/wild-rift/all/Mordekaiser"],["Morgana","مورغانا","/wild-rift/all/Morgana"],["Nami","نامي","/wild-rift/all/Nami"],["Nasus","ناسوس","/wild-rift/all/Nasus"],["Nautilus","نوتيلوس","/wild-rift/all/Nautilus"],["Nidalee","نيدالي","/wild-rift/all/Nidalee"],["Nilah","نيلا","/wild-rift/all/Nilah"],["Nocturne","نوكتورن","/wild-rift/all/Nocturne"],["Nunu","Nunu","/wild-rift/all/Nunu"],["Olaf","أولاف","/wild-rift/all/Olaf"],["Orianna","أوريانا","/wild-rift/all/Orianna"],["Ornn","أورن","/wild-rift/all/Ornn"],["Pantheon","Pantheon","/wild-rift/all/Pantheon"],["Poppy","بوبي","/wild-rift/all/Poppy"],["Pyke","بايك","/wild-rift/all/Pyke"],["Rakan","راكان","/wild-rift/all/Rakan"],["Rammus","راموس","/wild-rift/all/Rammus"],["RekSai","RekSai","/wild-rift/all/RekSai"],["Rell","ريل","/wild-rift/all/Rell"],["Renekton","رينيكتون","/wild-rift/all/Renekton"],["Rengar","رينغار","/wild-rift/all/Rengar"],["Riven","ريفن","/wild-rift/all/Riven"],["Rumble","رامبل","/wild-rift/all/Rumble"],["Ryze","رايز","/wild-rift/all/Ryze"],["Samira","سميرة","/wild-rift/all/Samira"],["Senna","سينا","/wild-rift/all/Senna"],["Seraphine","سيرافين","/wild-rift/all/Seraphine"],["Sett","سيت","/wild-rift/all/Sett"],["Shen","شين","/wild-rift/all/Shen"],["Shyvana","شيفانا","/wild-rift/all/Shyvana"],["Singed","سينجد","/wild-rift/all/Singed"],["Sion","سايون","/wild-rift/all/Sion"],["Sivir","سيفير","/wild-rift/all/Sivir"],["Skarner","سكارنر","/wild-rift/all/Skarner"],["Smolder","سمولدر","/wild-rift/all/Smolder"],["Sona","سونا","/wild-rift/all/Sona"],["Soraka","سوراكا","/wild-rift/all/Soraka"],["Swain","سواين","/wild-rift/all/Swain"],["Sylas","سيلارس","/wild-rift/all/Sylas"],["Syndra","سيندرا","/wild-rift/all/Syndra"],["Taliyah","تاليا","/wild-rift/all/Taliyah"],["Talon","تالون","/wild-rift/all/Talon"],["Teemo","تيمو","/wild-rift/all/Teemo"],["Thresh","ثريش","/wild-rift/all/Thresh"],["Tristana","تريستانا","/wild-rift/all/Tristana"],["Tryndamere","تريندامير","/wild-rift/all/Tryndamere"],["TwistedFate","TwistedFate","/wild-rift/all/TwistedFate"],["Twitch","تويتش","/wild-rift/all/Twitch"],["Urgot","أورغوت","/wild-rift/all/Urgot"],["Varus","فاروس","/wild-rift/all/Varus"],["Vayne","فاين","/wild-rift/all/Vayne"],["Veigar","فيغار","/wild-rift/all/Veigar"],["Velkoz","Velkoz","/wild-rift/all/Velkoz"],["Vex","فيكس","/wild-rift/all/Vex"],["Vi","فاي","/wild-rift/all/Vi"],["Viego","فييجو","/wild-rift/all/Viego"],["Viktor","فيكتور","/wild-rift/all/Viktor"],["Vladimir","فلاديمير","/wild-rift/all/Vladimir"],["Volibear","فوليبير","/wild-rift/all/Volibear"],["Warwick","وارويك","/wild-rift/all/Warwick"],["Xayah","زايا","/wild-rift/all/Xayah"],["XinZhao","XinZhao","/wild-rift/all/XinZhao"],["Yasuo","ياسو","/wild-rift/all/Yasuo"],["Yone","يوني","/wild-rift/all/Yone"],["Yunara","يونارا","/wild-rift/all/Yunara"],["Yuumi","يومي","/wild-rift/all/Yuumi"],["Zed","زيد","/wild-rift/all/Zed"],["Zeri","زيري","/wild-rift/all/Zeri"],["Ziggs","زيغز","/wild-rift/all/Ziggs"],["Zilean","زيليان","/wild-rift/all/Zilean"],["Zoe","زوي","/wild-rift/all/Zoe"],["Zyra","زايرا","/wild-rift/all/Zyra"],["Norra","نورا","/wild-rift/all/Norra"]],"valorantAgents":[["Astra","astra","/valorant/agents/astra"],["Breach","breach","/valorant/agents/breach"],["Brimstone","brimstone","/valorant/agents/brimstone"],["Chamber","chamber","/valorant/agents/chamber"],["Clove","clove","/valorant/agents/clove"],["Cypher","cypher","/valorant/agents/cypher"],["Deadlock","deadlock","/valorant/agents/deadlock"],["Fade","fade","/valorant/agents/fade"],["Gekko","gekko","/valorant/agents/gekko"],["Harbor","harbor","/valorant/agents/harbor"],["Hush","hush","/valorant/agents/hush"],["Iso","iso","/valorant/agents/iso"],["Jett","jett","/valorant/agents/jett"],["KAY/O","kay-o","/valorant/agents/kay-o"],["Killjoy","killjoy","/valorant/agents/killjoy"],["Miks","miks","/valorant/agents/miks"],["Neon","neon","/valorant/agents/neon"],["Omen","omen","/valorant/agents/omen"],["Phoenix","phoenix","/valorant/agents/phoenix"],["Raze","raze","/valorant/agents/raze"],["Reyna","reyna","/valorant/agents/reyna"],["Sage","sage","/valorant/agents/sage"],["Skye","skye","/valorant/agents/skye"],["Sova","sova","/valorant/agents/sova"],["Tejo","tejo","/valorant/agents/tejo"],["Veto","veto","/valorant/agents/veto"],["Viper","viper","/valorant/agents/viper"],["Vyse","vyse","/valorant/agents/vyse"],["Waylay","waylay","/valorant/agents/waylay"],["Yoru","yoru","/valorant/agents/yoru"]],"loreRegions":[["ionia","أيونيا","/lore/ionia"],["demacia","ديماسيا","/lore/demacia"],["noxus","نوكسوس","/lore/noxus"],["freljord","فريليورد","/lore/freljord"],["piltover","بيلتوفر","/lore/piltover"],["zaun","زون (زاون)","/lore/zaun"],["shurima","شوريما","/lore/shurima"],["void","الفراغ","/lore/void"],["shadowisles","جزر الظلال","/lore/shadowisles"],["bilgewater","بيلج ووتر","/lore/bilgewater"],["targon","جبل تارغون","/lore/targon"],["ixtal","إيكستال","/lore/ixtal"],["bandle","باندل سيتي (مدينة باندل)","/lore/bandle"],["runeterra","رونتيرا","/lore/runeterra"]],"wrRosterSize":144,"norraHasPage":true,"valorantRosterTeams":["BBL Esports","FNATIC","FUT Esports","Karmine Corp","Gentle Mates","Team Heretics","Team Liquid","Team Vitality","All Gamers","Bilibili Gaming","EDward Gaming","JD Gaming","Trace Esports","TYLOO","T1","DRX","Nongshim RedForce","Gen.G","Weibo Gaming","Xi Lai Gaming","Stallions Esports","Team RA'AD","AlQadsiah Esports"]} as {
+export const SEO_ENTITIES = {"lolChampions":[["Aatrox","أتروكس","/lol-pc/all/Aatrox"],["Ahri","آري","/lol-pc/all/Ahri"],["Akali","أكالي","/lol-pc/all/Akali"],["Akshan","أكشان","/lol-pc/all/Akshan"],["Alistar","أليستار","/lol-pc/all/Alistar"],["Ambessa","أمبيسا","/lol-pc/all/Ambessa"],["Amumu","أمومو","/lol-pc/all/Amumu"],["Anivia","أنيفيا","/lol-pc/all/Anivia"],["Annie","آني","/lol-pc/all/Annie"],["Aphelios","أفيليوس","/lol-pc/all/Aphelios"],["Ashe","آش","/lol-pc/all/Ashe"],["AurelionSol","أوريليون سول","/lol-pc/all/AurelionSol"],["Aurora","أورورا","/lol-pc/all/Aurora"],["Azir","أزير","/lol-pc/all/Azir"],["Bard","بارد","/lol-pc/all/Bard"],["Belveth","بيلفيث","/lol-pc/all/Belveth"],["Blitzcrank","بليتزكرانك","/lol-pc/all/Blitzcrank"],["Brand","براند","/lol-pc/all/Brand"],["Braum","بروم","/lol-pc/all/Braum"],["Briar","برير","/lol-pc/all/Briar"],["Caitlyn","كايتلين","/lol-pc/all/Caitlyn"],["Camille","كاميل","/lol-pc/all/Camille"],["Cassiopeia","كاسيوبيا","/lol-pc/all/Cassiopeia"],["Chogath","تشوغاث","/lol-pc/all/Chogath"],["Corki","كوركي","/lol-pc/all/Corki"],["Darius","داريوس","/lol-pc/all/Darius"],["Diana","ديانا","/lol-pc/all/Diana"],["DrMundo","دكتور موندو","/lol-pc/all/DrMundo"],["Draven","دريفن","/lol-pc/all/Draven"],["Ekko","إيكو","/lol-pc/all/Ekko"],["Elise","إليس","/lol-pc/all/Elise"],["Evelynn","إيفيلين","/lol-pc/all/Evelynn"],["Ezreal","إزريال","/lol-pc/all/Ezreal"],["Fiddlesticks","فيدلستيكس","/lol-pc/all/Fiddlesticks"],["Fiora","فيورا","/lol-pc/all/Fiora"],["Fizz","فيز","/lol-pc/all/Fizz"],["Galio","غاليو","/lol-pc/all/Galio"],["Gangplank","غانغبلانك","/lol-pc/all/Gangplank"],["Garen","غارين","/lol-pc/all/Garen"],["Gnar","نار","/lol-pc/all/Gnar"],["Gragas","غراغاس","/lol-pc/all/Gragas"],["Graves","غريفز","/lol-pc/all/Graves"],["Gwen","غوين","/lol-pc/all/Gwen"],["Hecarim","هيكاريم","/lol-pc/all/Hecarim"],["Heimerdinger","هايمردينغر","/lol-pc/all/Heimerdinger"],["Hwei","هوي","/lol-pc/all/Hwei"],["Illaoi","إيلاوي","/lol-pc/all/Illaoi"],["Irelia","إيريليا","/lol-pc/all/Irelia"],["Ivern","آيفرن","/lol-pc/all/Ivern"],["Janna","جانا","/lol-pc/all/Janna"],["JarvanIV","جارفان الرابع","/lol-pc/all/JarvanIV"],["Jax","جاكس","/lol-pc/all/Jax"],["Jayce","جايس","/lol-pc/all/Jayce"],["Jhin","جين","/lol-pc/all/Jhin"],["Jinx","جينكس","/lol-pc/all/Jinx"],["KSante","كيسانتي","/lol-pc/all/KSante"],["Kaisa","كايسا","/lol-pc/all/Kaisa"],["Kalista","كاليستا","/lol-pc/all/Kalista"],["Karma","كارما","/lol-pc/all/Karma"],["Karthus","كارثوس","/lol-pc/all/Karthus"],["Kassadin","كاسادين","/lol-pc/all/Kassadin"],["Katarina","كاتارينا","/lol-pc/all/Katarina"],["Kayle","كايل","/lol-pc/all/Kayle"],["Kayn","كاين","/lol-pc/all/Kayn"],["Kennen","كينين","/lol-pc/all/Kennen"],["Khazix","خازيكس","/lol-pc/all/Khazix"],["Kindred","كيندريد","/lol-pc/all/Kindred"],["Kled","كليد","/lol-pc/all/Kled"],["KogMaw","كوغ ماو","/lol-pc/all/KogMaw"],["Leblanc","لي بلانك","/lol-pc/all/Leblanc"],["LeeSin","لي سين","/lol-pc/all/LeeSin"],["Leona","ليونا","/lol-pc/all/Leona"],["Lillia","ليليا","/lol-pc/all/Lillia"],["Lissandra","ليساندرا","/lol-pc/all/Lissandra"],["Locke","لوك","/lol-pc/all/Locke"],["Lucian","لوسيان","/lol-pc/all/Lucian"],["Lulu","لولو","/lol-pc/all/Lulu"],["Lux","لوكس","/lol-pc/all/Lux"],["Malphite","مالفايت","/lol-pc/all/Malphite"],["Malzahar","مالزاهار","/lol-pc/all/Malzahar"],["Maokai","ماوكاي","/lol-pc/all/Maokai"],["MasterYi","ماستر يي","/lol-pc/all/MasterYi"],["Mel","ميل","/lol-pc/all/Mel"],["Milio","ميليو","/lol-pc/all/Milio"],["MissFortune","ميس فورتشن","/lol-pc/all/MissFortune"],["MonkeyKing","وكونغ","/lol-pc/all/MonkeyKing"],["Mordekaiser","مورديكايزر","/lol-pc/all/Mordekaiser"],["Morgana","مورغانا","/lol-pc/all/Morgana"],["Naafiri","نافري","/lol-pc/all/Naafiri"],["Nami","نامي","/lol-pc/all/Nami"],["Nasus","ناسوس","/lol-pc/all/Nasus"],["Nautilus","نوتيلوس","/lol-pc/all/Nautilus"],["Neeko","نيكو","/lol-pc/all/Neeko"],["Nidalee","نيدالي","/lol-pc/all/Nidalee"],["Nilah","نيلا","/lol-pc/all/Nilah"],["Nocturne","نوكتورن","/lol-pc/all/Nocturne"],["Nunu","نونو وويلامب","/lol-pc/all/Nunu"],["Olaf","أولاف","/lol-pc/all/Olaf"],["Orianna","أوريانا","/lol-pc/all/Orianna"],["Ornn","أورن","/lol-pc/all/Ornn"],["Pantheon","بانثيون","/lol-pc/all/Pantheon"],["Poppy","بوبي","/lol-pc/all/Poppy"],["Pyke","بايك","/lol-pc/all/Pyke"],["Qiyana","كيانا","/lol-pc/all/Qiyana"],["Quinn","كوين","/lol-pc/all/Quinn"],["Rakan","راكان","/lol-pc/all/Rakan"],["Rammus","راموس","/lol-pc/all/Rammus"],["RekSai","ريكساي","/lol-pc/all/RekSai"],["Rell","ريل","/lol-pc/all/Rell"],["Renata","ريناتا غلاسك","/lol-pc/all/Renata"],["Renekton","رينيكتون","/lol-pc/all/Renekton"],["Rengar","رينغار","/lol-pc/all/Rengar"],["Riven","ريفن","/lol-pc/all/Riven"],["Rumble","رامبل","/lol-pc/all/Rumble"],["Ryze","رايز","/lol-pc/all/Ryze"],["Samira","سميرة","/lol-pc/all/Samira"],["Sejuani","سيجواني","/lol-pc/all/Sejuani"],["Senna","سينا","/lol-pc/all/Senna"],["Seraphine","سيرافين","/lol-pc/all/Seraphine"],["Sett","سيت","/lol-pc/all/Sett"],["Shaco","شاكو","/lol-pc/all/Shaco"],["Shen","شين","/lol-pc/all/Shen"],["Shyvana","شيفانا","/lol-pc/all/Shyvana"],["Singed","سينجد","/lol-pc/all/Singed"],["Sion","سايون","/lol-pc/all/Sion"],["Sivir","سيفير","/lol-pc/all/Sivir"],["Skarner","سكارنر","/lol-pc/all/Skarner"],["Smolder","سمولدر","/lol-pc/all/Smolder"],["Sona","سونا","/lol-pc/all/Sona"],["Soraka","سوراكا","/lol-pc/all/Soraka"],["Swain","سواين","/lol-pc/all/Swain"],["Sylas","سايلاس","/lol-pc/all/Sylas"],["Syndra","سيندرا","/lol-pc/all/Syndra"],["TahmKench","تام كينش","/lol-pc/all/TahmKench"],["Taliyah","تاليا","/lol-pc/all/Taliyah"],["Talon","تالون","/lol-pc/all/Talon"],["Taric","تاريك","/lol-pc/all/Taric"],["Teemo","تيمو","/lol-pc/all/Teemo"],["Thresh","ثريش","/lol-pc/all/Thresh"],["Tristana","تريستانا","/lol-pc/all/Tristana"],["Trundle","تراندل","/lol-pc/all/Trundle"],["Tryndamere","تريندامير","/lol-pc/all/Tryndamere"],["TwistedFate","تويستد فيت","/lol-pc/all/TwistedFate"],["Twitch","تويتش","/lol-pc/all/Twitch"],["Udyr","أودير","/lol-pc/all/Udyr"],["Urgot","أورغوت","/lol-pc/all/Urgot"],["Varus","فاروس","/lol-pc/all/Varus"],["Vayne","فاين","/lol-pc/all/Vayne"],["Veigar","فيغار","/lol-pc/all/Veigar"],["Velkoz","فيلكوز","/lol-pc/all/Velkoz"],["Vex","فيكس","/lol-pc/all/Vex"],["Vi","فاي","/lol-pc/all/Vi"],["Viego","فييجو","/lol-pc/all/Viego"],["Viktor","فيكتور","/lol-pc/all/Viktor"],["Vladimir","فلاديمير","/lol-pc/all/Vladimir"],["Volibear","فوليبير","/lol-pc/all/Volibear"],["Warwick","وارويك","/lol-pc/all/Warwick"],["Xayah","زايا","/lol-pc/all/Xayah"],["Xerath","زيراث","/lol-pc/all/Xerath"],["XinZhao","شين زاو","/lol-pc/all/XinZhao"],["Yasuo","ياسو","/lol-pc/all/Yasuo"],["Yone","يوني","/lol-pc/all/Yone"],["Yorick","يوريك","/lol-pc/all/Yorick"],["Yunara","يونارا","/lol-pc/all/Yunara"],["Yuumi","يومي","/lol-pc/all/Yuumi"],["Zaahen","زاهين","/lol-pc/all/Zaahen"],["Zac","زاك","/lol-pc/all/Zac"],["Zed","زيد","/lol-pc/all/Zed"],["Zeri","زيري","/lol-pc/all/Zeri"],["Ziggs","زيغز","/lol-pc/all/Ziggs"],["Zilean","زيليان","/lol-pc/all/Zilean"],["Zoe","زوي","/lol-pc/all/Zoe"],["Zyra","زايرا","/lol-pc/all/Zyra"]],"wrChampions":[["Aatrox","أتروكس","/wild-rift/all/Aatrox"],["Ahri","آري","/wild-rift/all/Ahri"],["Akali","أكالي","/wild-rift/all/Akali"],["Akshan","أكشان","/wild-rift/all/Akshan"],["Alistar","أليستار","/wild-rift/all/Alistar"],["Ambessa","أمبيسا","/wild-rift/all/Ambessa"],["Amumu","أمومو","/wild-rift/all/Amumu"],["Annie","آني","/wild-rift/all/Annie"],["Ashe","آش","/wild-rift/all/Ashe"],["AurelionSol","أوريليون سول","/wild-rift/all/AurelionSol"],["Aurora","أورورا","/wild-rift/all/Aurora"],["Bard","بارد","/wild-rift/all/Bard"],["Blitzcrank","بليتزكرانك","/wild-rift/all/Blitzcrank"],["Brand","براند","/wild-rift/all/Brand"],["Braum","بروم","/wild-rift/all/Braum"],["Caitlyn","كايتلين","/wild-rift/all/Caitlyn"],["Camille","كاميل","/wild-rift/all/Camille"],["Chogath","تشوغاث","/wild-rift/all/Chogath"],["Corki","كوركي","/wild-rift/all/Corki"],["Darius","داريوس","/wild-rift/all/Darius"],["Diana","ديانا","/wild-rift/all/Diana"],["DrMundo","دكتور موندو","/wild-rift/all/DrMundo"],["Draven","دريفن","/wild-rift/all/Draven"],["Ekko","إيكو","/wild-rift/all/Ekko"],["Evelynn","إيفيلين","/wild-rift/all/Evelynn"],["Ezreal","إزريال","/wild-rift/all/Ezreal"],["Fiddlesticks","فيدلستيكس","/wild-rift/all/Fiddlesticks"],["Fiora","فيورا","/wild-rift/all/Fiora"],["Fizz","فيز","/wild-rift/all/Fizz"],["Galio","غاليو","/wild-rift/all/Galio"],["Garen","غارين","/wild-rift/all/Garen"],["Gnar","نار","/wild-rift/all/Gnar"],["Gragas","غراغاس","/wild-rift/all/Gragas"],["Graves","غريفز","/wild-rift/all/Graves"],["Gwen","غوين","/wild-rift/all/Gwen"],["Hecarim","هيكاريم","/wild-rift/all/Hecarim"],["Heimerdinger","هايمردينغر","/wild-rift/all/Heimerdinger"],["Hwei","هوي","/wild-rift/all/Hwei"],["Irelia","إيريليا","/wild-rift/all/Irelia"],["Janna","جانا","/wild-rift/all/Janna"],["JarvanIV","جارفان الرابع","/wild-rift/all/JarvanIV"],["Jax","جاكس","/wild-rift/all/Jax"],["Jayce","جايس","/wild-rift/all/Jayce"],["Jhin","جين","/wild-rift/all/Jhin"],["Jinx","جينكس","/wild-rift/all/Jinx"],["KSante","كيسانتي","/wild-rift/all/KSante"],["Kaisa","كايسا","/wild-rift/all/Kaisa"],["Kalista","كاليستا","/wild-rift/all/Kalista"],["Karma","كارما","/wild-rift/all/Karma"],["Kassadin","كاسادين","/wild-rift/all/Kassadin"],["Katarina","كاتارينا","/wild-rift/all/Katarina"],["Kayle","كايل","/wild-rift/all/Kayle"],["Kayn","كاين","/wild-rift/all/Kayn"],["Kennen","كينين","/wild-rift/all/Kennen"],["Khazix","خازيكس","/wild-rift/all/Khazix"],["Kindred","كيندريد","/wild-rift/all/Kindred"],["KogMaw","كوغ ماو","/wild-rift/all/KogMaw"],["LeeSin","لي سين","/wild-rift/all/LeeSin"],["Leona","ليونا","/wild-rift/all/Leona"],["Lillia","ليليا","/wild-rift/all/Lillia"],["Lissandra","ليساندرا","/wild-rift/all/Lissandra"],["Lucian","لوسيان","/wild-rift/all/Lucian"],["Lulu","لولو","/wild-rift/all/Lulu"],["Lux","لوكس","/wild-rift/all/Lux"],["Malphite","مالفايت","/wild-rift/all/Malphite"],["Maokai","ماوكاي","/wild-rift/all/Maokai"],["MasterYi","ماستر يي","/wild-rift/all/MasterYi"],["Mel","ميل","/wild-rift/all/Mel"],["Milio","ميليو","/wild-rift/all/Milio"],["MissFortune","ميس فورتشن","/wild-rift/all/MissFortune"],["MonkeyKing","وكونغ","/wild-rift/all/MonkeyKing"],["Mordekaiser","مورديكايزر","/wild-rift/all/Mordekaiser"],["Morgana","مورغانا","/wild-rift/all/Morgana"],["Nami","نامي","/wild-rift/all/Nami"],["Nasus","ناسوس","/wild-rift/all/Nasus"],["Nautilus","نوتيلوس","/wild-rift/all/Nautilus"],["Nidalee","نيدالي","/wild-rift/all/Nidalee"],["Nilah","نيلا","/wild-rift/all/Nilah"],["Nocturne","نوكتورن","/wild-rift/all/Nocturne"],["Nunu","نونو وويلامب","/wild-rift/all/Nunu"],["Olaf","أولاف","/wild-rift/all/Olaf"],["Orianna","أوريانا","/wild-rift/all/Orianna"],["Ornn","أورن","/wild-rift/all/Ornn"],["Pantheon","بانثيون","/wild-rift/all/Pantheon"],["Poppy","بوبي","/wild-rift/all/Poppy"],["Pyke","بايك","/wild-rift/all/Pyke"],["Rakan","راكان","/wild-rift/all/Rakan"],["Rammus","راموس","/wild-rift/all/Rammus"],["RekSai","ريكساي","/wild-rift/all/RekSai"],["Rell","ريل","/wild-rift/all/Rell"],["Renekton","رينيكتون","/wild-rift/all/Renekton"],["Rengar","رينغار","/wild-rift/all/Rengar"],["Riven","ريفن","/wild-rift/all/Riven"],["Rumble","رامبل","/wild-rift/all/Rumble"],["Ryze","رايز","/wild-rift/all/Ryze"],["Samira","سميرة","/wild-rift/all/Samira"],["Senna","سينا","/wild-rift/all/Senna"],["Seraphine","سيرافين","/wild-rift/all/Seraphine"],["Sett","سيت","/wild-rift/all/Sett"],["Shen","شين","/wild-rift/all/Shen"],["Shyvana","شيفانا","/wild-rift/all/Shyvana"],["Singed","سينجد","/wild-rift/all/Singed"],["Sion","سايون","/wild-rift/all/Sion"],["Sivir","سيفير","/wild-rift/all/Sivir"],["Skarner","سكارنر","/wild-rift/all/Skarner"],["Smolder","سمولدر","/wild-rift/all/Smolder"],["Sona","سونا","/wild-rift/all/Sona"],["Soraka","سوراكا","/wild-rift/all/Soraka"],["Swain","سواين","/wild-rift/all/Swain"],["Sylas","سايلاس","/wild-rift/all/Sylas"],["Syndra","سيندرا","/wild-rift/all/Syndra"],["Taliyah","تاليا","/wild-rift/all/Taliyah"],["Talon","تالون","/wild-rift/all/Talon"],["Teemo","تيمو","/wild-rift/all/Teemo"],["Thresh","ثريش","/wild-rift/all/Thresh"],["Tristana","تريستانا","/wild-rift/all/Tristana"],["Tryndamere","تريندامير","/wild-rift/all/Tryndamere"],["TwistedFate","تويستد فيت","/wild-rift/all/TwistedFate"],["Twitch","تويتش","/wild-rift/all/Twitch"],["Urgot","أورغوت","/wild-rift/all/Urgot"],["Varus","فاروس","/wild-rift/all/Varus"],["Vayne","فاين","/wild-rift/all/Vayne"],["Veigar","فيغار","/wild-rift/all/Veigar"],["Velkoz","فيلكوز","/wild-rift/all/Velkoz"],["Vex","فيكس","/wild-rift/all/Vex"],["Vi","فاي","/wild-rift/all/Vi"],["Viego","فييجو","/wild-rift/all/Viego"],["Viktor","فيكتور","/wild-rift/all/Viktor"],["Vladimir","فلاديمير","/wild-rift/all/Vladimir"],["Volibear","فوليبير","/wild-rift/all/Volibear"],["Warwick","وارويك","/wild-rift/all/Warwick"],["Xayah","زايا","/wild-rift/all/Xayah"],["XinZhao","شين زاو","/wild-rift/all/XinZhao"],["Yasuo","ياسو","/wild-rift/all/Yasuo"],["Yone","يوني","/wild-rift/all/Yone"],["Yunara","يونارا","/wild-rift/all/Yunara"],["Yuumi","يومي","/wild-rift/all/Yuumi"],["Zed","زيد","/wild-rift/all/Zed"],["Zeri","زيري","/wild-rift/all/Zeri"],["Ziggs","زيغز","/wild-rift/all/Ziggs"],["Zilean","زيليان","/wild-rift/all/Zilean"],["Zoe","زوي","/wild-rift/all/Zoe"],["Zyra","زايرا","/wild-rift/all/Zyra"],["Norra","نورا","/wild-rift/all/Norra"]],"valorantAgents":[["Astra","astra","/valorant/agents/astra"],["Breach","breach","/valorant/agents/breach"],["Brimstone","brimstone","/valorant/agents/brimstone"],["Chamber","chamber","/valorant/agents/chamber"],["Clove","clove","/valorant/agents/clove"],["Cypher","cypher","/valorant/agents/cypher"],["Deadlock","deadlock","/valorant/agents/deadlock"],["Fade","fade","/valorant/agents/fade"],["Gekko","gekko","/valorant/agents/gekko"],["Harbor","harbor","/valorant/agents/harbor"],["Hush","hush","/valorant/agents/hush"],["Iso","iso","/valorant/agents/iso"],["Jett","jett","/valorant/agents/jett"],["KAY/O","kay-o","/valorant/agents/kay-o"],["Killjoy","killjoy","/valorant/agents/killjoy"],["Miks","miks","/valorant/agents/miks"],["Neon","neon","/valorant/agents/neon"],["Omen","omen","/valorant/agents/omen"],["Phoenix","phoenix","/valorant/agents/phoenix"],["Raze","raze","/valorant/agents/raze"],["Reyna","reyna","/valorant/agents/reyna"],["Sage","sage","/valorant/agents/sage"],["Skye","skye","/valorant/agents/skye"],["Sova","sova","/valorant/agents/sova"],["Tejo","tejo","/valorant/agents/tejo"],["Veto","veto","/valorant/agents/veto"],["Viper","viper","/valorant/agents/viper"],["Vyse","vyse","/valorant/agents/vyse"],["Waylay","waylay","/valorant/agents/waylay"],["Yoru","yoru","/valorant/agents/yoru"]],"loreRegions":[["ionia","أيونيا","/lore/ionia"],["demacia","ديماسيا","/lore/demacia"],["noxus","نوكسوس","/lore/noxus"],["freljord","فريليورد","/lore/freljord"],["piltover","بيلتوفر","/lore/piltover"],["zaun","زون (زاون)","/lore/zaun"],["shurima","شوريما","/lore/shurima"],["void","الفراغ","/lore/void"],["shadowisles","جزر الظلال","/lore/shadowisles"],["bilgewater","بيلج ووتر","/lore/bilgewater"],["targon","جبل تارغون","/lore/targon"],["ixtal","إيكستال","/lore/ixtal"],["bandle","باندل سيتي (مدينة باندل)","/lore/bandle"],["runeterra","رونتيرا","/lore/runeterra"]],"wrRosterSize":144,"norraHasPage":true,"valorantRosterTeams":["BBL Esports","FNATIC","FUT Esports","Karmine Corp","Gentle Mates","Team Heretics","Team Liquid","Team Vitality","All Gamers","Bilibili Gaming","EDward Gaming","JD Gaming","Trace Esports","TYLOO","T1","DRX","Nongshim RedForce","Gen.G","Weibo Gaming","Xi Lai Gaming","Stallions Esports","Team RA'AD","AlQadsiah Esports"]} as {
   lolChampions: Array<[string, string, string]>;
   wrChampions: Array<[string, string, string]>;
   valorantAgents: Array<[string, string, string]>;
