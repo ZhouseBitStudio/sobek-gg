@@ -3,7 +3,7 @@ import { INITIAL_CREATORS } from '../data/creatorsData';
 import { CURATED_CHAMPION_TRICKS } from '../data/championTricksData';
 import { EXTRA_CHAMPION_TRICKS } from '../data/championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from '../data/championTricksExtra2';
-import { LOL_ITEM_ID_TO_SLUG, lolItemUrlSegment } from '../data/lolItemSlugs';
+import { LOL_ITEM_ID_TO_SLUG, LOL_ITEM_SLUG_TO_ID, lolItemUrlSegment } from '../data/lolItemSlugs';
 import { getAllRunesCatalog, isCurrentLolRune } from '../data/runeIcons';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { VALORANT_SETUPS } from '../data/valorantData';
@@ -241,13 +241,24 @@ const WR_SLUG_BY_LOWER = new Map<string, string>(
   WILD_RIFT_ALL_ITEMS.map((it) => [it.name.trim().toLowerCase(), it.id])
 );
 
+const slugifyItemName = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 const ALL_ITEMS: CoachItemInfo[] = (() => {
   const map = new Map<string, CoachItemInfo>();
   for (const item of Object.values(WILD_RIFT_ITEMS_DB)) {
     const icon = getItemIcon(item.id) || '';
     if (!icon) continue;
     const key = item.name.toLowerCase();
-    const pcSlug = LOL_ITEM_ID_TO_SLUG[item.id];
+    const nameSlug = slugifyItemName(item.name);
+    const pcSlug =
+      LOL_ITEM_ID_TO_SLUG[item.id] ||
+      (LOL_ITEM_SLUG_TO_ID[item.id] ? item.id : undefined) ||
+      (LOL_ITEM_SLUG_TO_ID[nameSlug] ? nameSlug : undefined);
     const wrSlug = WR_SLUG_BY_LOWER.get(key) || (!/^\d+$/.test(item.id) ? item.id : undefined);
     const itemGame: 'pc' | 'wr' | 'both' = pcSlug && wrSlug ? 'both' : pcSlug ? 'pc' : 'wr';
     if (!map.has(key)) {
@@ -461,24 +472,42 @@ const ARABIC_CHAMP_ALIASES: Array<[string, string, string]> = [
   ['يونارا', 'Yunara', 'Yunara'],
 ];
 
+const WR_ONLY_CHAMPS = new Set(['norra']);
 const getLocalChampIcon = (champId: string): string => `/champs/${champId}.webp`;
+const getChampDefaultRoute = (champId: string): string | undefined =>
+  WR_ONLY_CHAMPS.has(champId.toLowerCase()) ? `/wild-rift/all/${champId}` : undefined;
 
 const CHAMP_BY_LOWER = new Map<string, CoachChampInfo>();
 const CHAMP_ENTITY_NAMES: string[] = [];
 for (const source of [CURATED_CHAMPION_TRICKS, EXTRA_CHAMPION_TRICKS, EXTRA_CHAMPION_TRICKS_2]) {
   for (const champId of Object.keys(source)) {
     if (!CHAMP_BY_LOWER.has(champId.toLowerCase())) {
-      CHAMP_BY_LOWER.set(champId.toLowerCase(), { id: champId, name: champId, icon: getLocalChampIcon(champId) });
+      CHAMP_BY_LOWER.set(champId.toLowerCase(), {
+        id: champId,
+        name: champId,
+        icon: getLocalChampIcon(champId),
+        route: getChampDefaultRoute(champId),
+      });
       CHAMP_ENTITY_NAMES.push(champId);
     }
   }
 }
 for (const [display, id] of CHAMP_DISPLAY_ALIASES) {
-  CHAMP_BY_LOWER.set(display.toLowerCase(), { id, name: display, icon: getLocalChampIcon(id) });
+  CHAMP_BY_LOWER.set(display.toLowerCase(), {
+    id,
+    name: display,
+    icon: getLocalChampIcon(id),
+    route: getChampDefaultRoute(id),
+  });
   CHAMP_ENTITY_NAMES.push(display);
 }
 for (const [arName, id, display] of ARABIC_CHAMP_ALIASES) {
-  CHAMP_BY_LOWER.set(arName.toLowerCase(), { id, name: display, icon: getLocalChampIcon(id) });
+  CHAMP_BY_LOWER.set(arName.toLowerCase(), {
+    id,
+    name: display,
+    icon: getLocalChampIcon(id),
+    route: getChampDefaultRoute(id),
+  });
   CHAMP_ENTITY_NAMES.push(arName);
 }
 for (const setup of VALORANT_SETUPS) {

@@ -418,9 +418,11 @@ const RUNE_TO_TREE: Record<string, RuneTreeMeta['id']> = {
 export function getRuneTreeInfo(name: string): RuneTreeMeta | undefined {
   if (!name) return undefined;
   const n = normRune(name);
+  if (Object.hasOwn(RUNE_TREES, n)) return RUNE_TREES[n as RuneTreeMeta['id']];
   if (RUNE_TO_TREE[n]) return RUNE_TREES[RUNE_TO_TREE[n]];
   for (const part of name.split(/[/+|·]/)) {
     const np = normRune(part.trim());
+    if (Object.hasOwn(RUNE_TREES, np)) return RUNE_TREES[np as RuneTreeMeta['id']];
     if (RUNE_TO_TREE[np]) return RUNE_TREES[RUNE_TO_TREE[np]];
   }
   return undefined;
