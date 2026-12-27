@@ -812,6 +812,10 @@ export function App() {
   const liveBaselineUntilRef = useRef<number>(Date.now() + 30000);
 
   useEffect(() => {
+    if (!isAppInstalled) {
+      setLiveToasts((prev) => (prev.length > 0 ? [] : prev));
+      return;
+    }
     const notified = notifiedLiveRef.current;
     const newlyLive: LiveToastItem[] = [];
     const inBaselineWindow = Date.now() < liveBaselineUntilRef.current;
@@ -875,7 +879,7 @@ export function App() {
       }, 2380);
       toastTimersRef.current.set(item.id, [hide, remove]);
     }
-  }, [allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, notifyCreatorIds]);
+  }, [isAppInstalled, allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, notifyCreatorIds]);
 
   const dismissLiveToast = (id: string) => {
     for (const timer of toastTimersRef.current.get(id) || []) window.clearTimeout(timer);
@@ -903,8 +907,10 @@ export function App() {
     } catch {
       // ignore
     }
-    void syncPushFavorites(notifyCreatorIds);
-  }, [notifyCreatorIds]);
+    if (isAppInstalled) {
+      void syncPushFavorites(notifyCreatorIds);
+    }
+  }, [isAppInstalled, notifyCreatorIds]);
 
   useEffect(() => {
     if (!isAppInstalled) return;
@@ -2047,7 +2053,7 @@ export function App() {
         </div>
       )}
 
-      {liveToasts.length > 0 && (
+      {isAppInstalled && liveToasts.length > 0 && (
         <div
           aria-live="polite"
           className="fixed top-28 lg:top-20 inset-x-0 z-[70] flex flex-col items-center gap-2 px-3 pointer-events-none"
