@@ -12,6 +12,8 @@ export interface UserCloudData {
   coachThreads?: unknown[];
   clearCoachThreads?: boolean;
   prefs: Record<string, unknown>;
+  hasGeminiKey?: boolean;
+  geminiKey?: string;
 }
 
 export interface AuthResponse {
@@ -164,14 +166,16 @@ export async function logoutAccount(): Promise<{ ok: boolean }> {
   }
 }
 
-export async function syncUserCloudData(data: Partial<UserCloudData>): Promise<{ ok: boolean; error?: string }> {
+export async function syncUserCloudData(
+  data: Partial<UserCloudData>
+): Promise<{ ok: boolean; hasGeminiKey?: boolean; error?: string }> {
   try {
     sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
   } catch {
     // ignore
   }
   try {
-    return await requestJson<{ ok: boolean; error?: string }>('/api/user/sync', {
+    return await requestJson<{ ok: boolean; hasGeminiKey?: boolean; error?: string }>('/api/user/sync', {
       method: 'POST',
       keepalive: true,
       body: JSON.stringify(data),
@@ -179,6 +183,36 @@ export async function syncUserCloudData(data: Partial<UserCloudData>): Promise<{
   } catch {
     return { ok: false, error: 'تعذر مزامنة البيانات' };
   }
+}
+
+export async function fetchUserGeminiKey(): Promise<{ ok: boolean; hasGeminiKey: boolean; geminiKey: string }> {
+  try {
+    const res = await fetch('/api/user/gemini-key', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    const json = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      hasGeminiKey?: boolean;
+      geminiKey?: string;
+    } | null;
+    if (res.ok && json?.ok) {
+      return {
+        ok: true,
+        hasGeminiKey: Boolean(json.hasGeminiKey && json.geminiKey),
+        geminiKey: typeof json.geminiKey === 'string' ? json.geminiKey : '',
+      };
+    }
+    return { ok: false, hasGeminiKey: false, geminiKey: '' };
+  } catch {
+    return { ok: false, hasGeminiKey: false, geminiKey: '' };
+  }
+}
+
+export async function syncUserGeminiKey(
+  geminiKey: string
+): Promise<{ ok: boolean; hasGeminiKey?: boolean; error?: string }> {
+  return syncUserCloudData({ geminiKey });
 }
 
 export async function fetchDeferredCoachThreads(): Promise<unknown[] | null> {

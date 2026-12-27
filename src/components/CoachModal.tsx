@@ -22,9 +22,10 @@ import {
   callUserGeminiDirect,
   getInstantGreetingReply,
   getSavedUserGeminiKey,
+  saveUserGeminiKey,
 } from '../utils/directAiClient';
 import { CoachSettingsModal } from './CoachSettingsModal';
-import { fetchDeferredCoachThreads } from '../utils/authClient';
+import { fetchDeferredCoachThreads, fetchUserGeminiKey } from '../utils/authClient';
 import {
   splitTextWithEntities,
   type CoachChampInfo,
@@ -526,11 +527,33 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [userGeminiKey, setUserGeminiKey] = useState(() => getSavedUserGeminiKey(accountId));
+  const cloudKeyFetchedRef = useRef<string | null>(null);
   useEffect(() => {
     const stored = getSavedUserGeminiKey(accountId);
     // Never wipe an in-memory key just because authUser finished hydrating.
     setUserGeminiKey((prev) => stored || prev);
   }, [accountId]);
+  useEffect(() => {
+    const onKeySynced = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ accountId?: string | null; key?: string }>).detail;
+      if (detail && typeof detail.key === 'string') {
+        setUserGeminiKey(detail.key);
+      }
+    };
+    window.addEventListener('horus:gemini-key-synced', onKeySynced);
+    return () => window.removeEventListener('horus:gemini-key-synced', onKeySynced);
+  }, []);
+  // If signed in on a new device with empty localStorage, pull the encrypted key once from the account.
+  useEffect(() => {
+    if (!open || !accountId || userGeminiKey || cloudKeyFetchedRef.current === accountId) return;
+    cloudKeyFetchedRef.current = accountId;
+    void fetchUserGeminiKey().then((res) => {
+      if (res.ok && res.geminiKey) {
+        saveUserGeminiKey(res.geminiKey, accountId);
+        setUserGeminiKey(res.geminiKey);
+      }
+    });
+  }, [open, accountId, userGeminiKey]);
   const [showKeySetup, setShowKeySetup] = useState(false);
   const [keyNotice, setKeyNotice] = useState<string | null>(null);
   const [threads, setThreads] = useState<CoachThread[]>(() => loadSavedThreads());

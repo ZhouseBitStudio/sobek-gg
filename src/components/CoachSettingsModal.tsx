@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { Lang } from '../types';
 import { normalizeUserApiKey, saveUserGeminiKey, testUserGeminiKey } from '../utils/directAiClient';
+import { syncUserGeminiKey } from '../utils/authClient';
 
 interface CoachSettingsModalProps {
   open: boolean;
@@ -60,6 +61,7 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
     initialNotice ? { type: 'warn', text: initialNotice } : null
   );
   const [testing, setTesting] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [cacheCount, setCacheCount] = useState<number>(() => getLocalCacheCount());
   const [cacheCleared, setCacheCleared] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
@@ -74,9 +76,13 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
       } else if (userGeminiKey) {
         setNotice({
           type: 'ok',
-          text: isAr
-            ? 'مفتاحك محفوظ وشغّال على جهازك ✅ — أسئلتك بتروح لجوجل مباشرة.'
-            : 'Your key is saved on this device ✅ — questions go directly to Google.',
+          text: accountId
+            ? isAr
+              ? 'مفتاحك محفوظ في حسابك (مشفّر) ✅ — شغّال تلقائي على أي جهاز تسجل دخول عليه.'
+              : 'Your key is encrypted & saved to your account ✅ — active automatically on every device you sign into.'
+            : isAr
+            ? 'مفتاحك محفوظ في متصفحك فقط ✅ — سجّل دخول عشان يتحفظ في حسابك ويتزامن بين أجهزتك.'
+            : 'Your key is saved in this browser only ✅ — sign in to save it to your account across devices.',
         });
       } else {
         setNotice(null);
@@ -98,13 +104,17 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
 
   if (!open) return null;
 
-  const persistKey = (raw: string, extraOkSuffix?: string): boolean => {
+  const persistKey = async (raw: string, extraOkSuffix?: string): Promise<boolean> => {
     const clean = normalizeUserApiKey(raw);
     if (!clean) {
       if (userGeminiKey) {
         setNotice({
           type: 'ok',
-          text: isAr
+          text: accountId
+            ? isAr
+              ? 'مفتاحك محفوظ بالفعل في حسابك ✅ — لو عايز تبدله الصق مفتاح جديد.'
+              : 'Your key is already saved to your account ✅ — paste a new one to replace it.'
+            : isAr
             ? 'مفتاحك محفوظ بالفعل في متصفحك ✅ — لو عايز تبدله الصق مفتاح جديد.'
             : 'Your key is already saved in this browser ✅ — paste a new one to replace it.',
         });
@@ -116,32 +126,62 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
       });
       return false;
     }
-    const saved = saveUserGeminiKey(clean, accountId);
-    onUserGeminiKeyChange(clean);
-    if (!saved) {
-      setNotice({
-        type: 'warn',
-        text: isAr
-          ? 'المتصفح مانع حفظ المفتاح في التخزين المحلي (ممكن تكون فاتح وضع التصفح الخفي) — المفتاح شغّال للجلسة دي بس.'
-          : 'Browser blocked localStorage (e.g. strict privacy mode) — your key will stay active for this session only.',
-      });
+    setSaving(true);
+    try {
+      const savedLocal = saveUserGeminiKey(clean, accountId);
+      onUserGeminiKeyChange(clean);
+      let cloudOk = false;
+      if (accountId) {
+        const cloudRes = await syncUserGeminiKey(clean);
+        cloudOk = Boolean(cloudRes.ok);
+        if (!cloudOk) {
+          setKeyDraft('');
+          setNotice({
+            type: 'warn',
+            text: isAr
+              ? 'اتحفظ في متصفحك ✅ لكن تعذّر حفظه في حسابك حالياً — جرب تضغط حفظ تاني بعد شوية.'
+              : 'Saved in this browser ✅ but cloud sync failed — try clicking Save again shortly.',
+          });
+          return true;
+        }
+      }
       setKeyDraft('');
+      if (extraOkSuffix) {
+        setNotice({ type: 'ok', text: extraOkSuffix });
+        return true;
+      }
+      if (accountId && cloudOk) {
+        setNotice({
+          type: 'ok',
+          text: isAr
+            ? 'تم الحفظ في حسابك (مشفّر) ومتصفحك ✅ — هيشتغل تلقائي على أي جهاز تسجل دخول عليه (0 طلبات Cloudflare).'
+            : 'Encrypted & saved to your account and browser ✅ — works automatically on every device you sign into (0 CF requests).',
+        });
+        return true;
+      }
+      if (!savedLocal) {
+        setNotice({
+          type: 'warn',
+          text: isAr
+            ? 'المتصفح مانع الحفظ المحلي — المفتاح شغّال للجلسة دي بس (أو سجّل دخول عشان يتحفظ في حسابك).'
+            : 'Browser blocked localStorage — key is active for this session only (sign in to save to your account).',
+        });
+        return true;
+      }
+      setNotice({
+        type: 'ok',
+        text: isAr
+          ? 'تم الحفظ في متصفحك ✅ — سجّل دخول بحسابك لو عايز يتحفظ تلقائي على كل أجهزتك.'
+          : 'Saved in this browser ✅ — sign in to sync it automatically across all your devices.',
+      });
       return true;
+    } finally {
+      setSaving(false);
     }
-    setKeyDraft('');
-    setNotice({
-      type: 'ok',
-      text:
-        extraOkSuffix ||
-        (isAr
-          ? 'تم الحفظ في متصفحك ✅! كل أسئلتك دلوقتي بتروح لجوجل مباشرة بحصتك المجانية (0 طلبات Cloudflare).'
-          : 'Saved in this browser ✅! All your questions now go directly to Google on your free quota (0 Cloudflare requests).'),
-    });
-    return true;
   };
 
   const handleSaveKey = () => {
-    persistKey(keyDraft);
+    void persistKey(keyDraft);
   };
 
   const handleTestKey = async () => {
@@ -159,9 +199,13 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
     try {
       const res = await testUserGeminiKey(candidate, 'auto', isAr ? 'ar' : 'en');
       if (res.ok && draftClean) {
-        persistKey(
+        await persistKey(
           draftClean,
-          isAr
+          accountId
+            ? isAr
+              ? `${res.message} — وتم حفظه مشفّراً في حسابك تلقائياً!`
+              : `${res.message} — and encrypted & saved to your account automatically!`
+            : isAr
             ? `${res.message} — وتم حفظه تلقائياً في متصفحك!`
             : `${res.message} — and saved automatically in this browser!`
         );
@@ -177,6 +221,21 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
     saveUserGeminiKey('', accountId);
     onUserGeminiKeyChange('');
     setKeyDraft('');
+    if (accountId) {
+      void syncUserGeminiKey('').then((res) => {
+        setNotice({
+          type: 'warn',
+          text: res.ok
+            ? isAr
+              ? 'اتمسح مفتاحك من حسابك ومتصفحك — الشات رجع لحصة سوبك اليومية.'
+              : 'Key removed from your account & browser — chat is back on Sobek’s daily quota.'
+            : isAr
+            ? 'اتمسح من متصفحك، لكن تعذر حذفه من الحساب حالياً — جرب تاني.'
+            : 'Removed locally, but failed to remove from account — please try again.',
+        });
+      });
+      return;
+    }
     setNotice({
       type: 'warn',
       text: isAr ? 'اتمسح مفتاحك من المتصفح — الشات رجع لحصة سوبك اليومية.' : 'Key removed — chat is back on Sobek’s daily quota.',
@@ -294,8 +353,8 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
                 <span>
                   {accountId
                     ? isAr
-                      ? 'لحسابك في متصفحك فقط'
-                      : 'This account locally'
+                      ? 'محفوظ في حسابك (مشفّر)'
+                      : 'Encrypted in your account'
                     : isAr
                     ? 'للضيف في متصفحك فقط'
                     : 'Guest locally'}
@@ -338,7 +397,15 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
                 <div className="font-bold" style={{ color: 'var(--text-primary)' }}>
                   {isAr ? '3. الصقه واختبره' : '3. Paste & test'}
                 </div>
-                <div className="mt-0.5">{isAr ? 'لا يُرسل لسيرفرنا إطلاقاً.' : 'Never sent to our server.'}</div>
+                <div className="mt-0.5">
+                  {accountId
+                    ? isAr
+                      ? 'مشفّر في حسابك ومتزامن بين أجهزتك.'
+                      : 'Encrypted & synced across your devices.'
+                    : isAr
+                    ? 'سجّل دخول لمزامنته بين أجهزتك.'
+                    : 'Sign in to sync across your devices.'}
+                </div>
               </div>
             </div>
 
@@ -383,10 +450,12 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
               <button
                 type="button"
                 onClick={handleSaveKey}
-                className="px-3.5 py-2 rounded-[var(--r-md)] text-xs font-black cursor-pointer"
+                disabled={saving}
+                className="px-3.5 py-2 rounded-[var(--r-md)] text-xs font-black cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
                 style={{ backgroundColor: 'var(--brand-fill)', color: 'var(--on-brand)' }}
               >
-                {isAr ? 'حفظ' : 'Save'}
+                {saving && <Loader2 className="w-3 h-3 animate-spin" />}
+                <span>{isAr ? 'حفظ' : 'Save'}</span>
               </button>
               <button
                 type="button"

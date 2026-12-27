@@ -88,6 +88,7 @@ interface Env {
   LIVE_DATA?: R2BucketLike;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  USER_KEY_SECRET?: string;
   AI?: {
     run: (model: string, input: Record<string, unknown>) => Promise<unknown>;
   };
@@ -3793,12 +3794,13 @@ export default {
         cacheControl: pathname === '/api/site-overrides' && adminRes.status === 200 ? 'public, max-age=120' : 'no-store',
       });
     }
-    if (pathname.startsWith('/api/auth/') || pathname === '/api/user/sync') {
+    if (pathname.startsWith('/api/auth/') || pathname === '/api/user/sync' || pathname === '/api/user/gemini-key') {
       return withSecurityHeaders(
         await handleAuthRequest(request, pathname, env.DB, {
           googleClientId: env.GOOGLE_CLIENT_ID,
           googleClientSecret: env.GOOGLE_CLIENT_SECRET,
           kv: env.PUSH_SUBS,
+          secretSeed: env.USER_KEY_SECRET || env.GOOGLE_CLIENT_SECRET || env.VAPID_PRIVATE_JWK || env.GEMINI_API_KEY,
         }),
         { cacheControl: 'no-store' }
       );

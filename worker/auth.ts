@@ -13,6 +13,80 @@ export interface UserCloudData {
   notifyIds: string[];
   coachThreads: unknown[];
   prefs: Record<string, unknown>;
+  hasGeminiKey?: boolean;
+}
+
+const ENC_GEMINI_PREF_KEY = '_encGeminiKey';
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveUserAesKey(secretSeed: string): Promise<CryptoKey> {
+  const material = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(`sobek-user-gemini-v1:${secretSeed}`)
+  );
+  return crypto.subtle.importKey('raw', material, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+async function encryptUserSecret(plaintext: string, userId: string, secretSeed: string): Promise<string> {
+  const key = await deriveUserAesKey(secretSeed);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const aad = new TextEncoder().encode(userId);
+  const cipher = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv, additionalData: aad },
+    key,
+    new TextEncoder().encode(plaintext)
+  );
+  return `v1:${bytesToBase64(iv)}:${bytesToBase64(new Uint8Array(cipher))}`;
+}
+
+async function decryptUserSecret(encoded: string, userId: string, secretSeed: string): Promise<string> {
+  if (!encoded || !encoded.startsWith('v1:')) return '';
+  const parts = encoded.split(':');
+  if (parts.length !== 3) return '';
+  try {
+    const key = await deriveUserAesKey(secretSeed);
+    const iv = base64ToBytes(parts[1]);
+    const cipher = base64ToBytes(parts[2]);
+    const aad = new TextEncoder().encode(userId);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad }, key, cipher);
+    return new TextDecoder().decode(plain);
+  } catch {
+    return '';
+  }
+}
+
+function sanitizePrefsForClient(rawPrefs: Record<string, unknown>): {
+  prefs: Record<string, unknown>;
+  hasGeminiKey: boolean;
+} {
+  const hasGeminiKey = typeof rawPrefs[ENC_GEMINI_PREF_KEY] === 'string' && rawPrefs[ENC_GEMINI_PREF_KEY].length > 0;
+  if (!(ENC_GEMINI_PREF_KEY in rawPrefs)) return { prefs: rawPrefs, hasGeminiKey };
+  const clean = { ...rawPrefs };
+  delete clean[ENC_GEMINI_PREF_KEY];
+  return { prefs: clean, hasGeminiKey };
+}
+
+function toClientCloudData(data: UserCloudData): UserCloudData {
+  const { prefs, hasGeminiKey } = sanitizePrefsForClient(data.prefs);
+  return {
+    favorites: data.favorites,
+    notifyIds: data.notifyIds,
+    coachThreads: data.coachThreads,
+    prefs,
+    hasGeminiKey,
+  };
 }
 
 const SESSION_COOKIE = 'horus_session';
@@ -197,7 +271,7 @@ export async function getEmbeddedAuthState(
   try {
     const user = await getSessionUser(request, db);
     if (!user) return { ok: true, user: null, isAdmin: false };
-    const data = await loadUserData(db, user.id);
+    const data = toClientCloudData(await loadUserData(db, user.id));
     const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL;
     const threadsJsonLen = JSON.stringify(data.coachThreads).length;
     if (threadsJsonLen > 16_000) {
@@ -205,7 +279,12 @@ export async function getEmbeddedAuthState(
         ok: true,
         user,
         isAdmin,
-        data: { favorites: data.favorites, notifyIds: data.notifyIds, prefs: data.prefs },
+        data: {
+          favorites: data.favorites,
+          notifyIds: data.notifyIds,
+          prefs: data.prefs,
+          hasGeminiKey: data.hasGeminiKey,
+        },
         coachThreadsDeferred: true,
       };
     }
@@ -219,7 +298,7 @@ export async function handleAuthRequest(
   request: Request,
   pathname: string,
   db?: D1Database,
-  oauth?: { googleClientId?: string; googleClientSecret?: string; kv?: KVNamespace }
+  oauth?: { googleClientId?: string; googleClientSecret?: string; kv?: KVNamespace; secretSeed?: string }
 ): Promise<Response> {
   if (!db) {
     return authJson({ ok: false, error: 'Database not configured' }, 503);
@@ -228,6 +307,7 @@ export async function handleAuthRequest(
   const isHttps = url.protocol === 'https:';
   const googleClientId = oauth?.googleClientId?.trim();
   const googleClientSecret = oauth?.googleClientSecret?.trim();
+  const secretSeed = (oauth?.secretSeed || googleClientSecret || '').trim();
 
   if (pathname === '/api/auth/google' && request.method === 'GET') {
     if (!googleClientId || !googleClientSecret) {
@@ -414,7 +494,7 @@ export async function handleAuthRequest(
   if (pathname === '/api/auth/me' && request.method === 'GET') {
     const user = await getSessionUser(request, db);
     if (!user) return authJson({ ok: true, user: null, isAdmin: false });
-    const data = await loadUserData(db, user.id);
+    const data = toClientCloudData(await loadUserData(db, user.id));
     const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL;
     return authJson({ ok: true, user, isAdmin, data });
   }
@@ -467,7 +547,9 @@ export async function handleAuthRequest(
     const favs = Array.isArray(body?.seedData?.favorites) ? body!.seedData!.favorites.slice(0, 200) : [];
     const notifyIds = Array.isArray(body?.seedData?.notifyIds) ? body!.seedData!.notifyIds.slice(0, 200) : [];
     const threads = Array.isArray(body?.seedData?.coachThreads) ? body!.seedData!.coachThreads.slice(0, 25) : [];
-    const prefs = body?.seedData?.prefs && typeof body.seedData.prefs === 'object' ? body.seedData.prefs : {};
+    const rawSeedPrefs = body?.seedData?.prefs && typeof body.seedData.prefs === 'object' ? { ...body.seedData.prefs } : {};
+    delete rawSeedPrefs[ENC_GEMINI_PREF_KEY];
+    const prefs = rawSeedPrefs;
 
     await db.batch([
       db
@@ -526,7 +608,7 @@ export async function handleAuthRequest(
       .bind(tokenHash, row.id, now + SESSION_TTL_MS, now)
       .run();
 
-    const data = await loadUserData(db, row.id);
+    const data = toClientCloudData(await loadUserData(db, row.id));
     const user: AuthUser = { id: row.id, email: row.email, username: row.username };
     return authJson(
       { ok: true, user, data },
@@ -535,12 +617,24 @@ export async function handleAuthRequest(
     );
   }
 
+  if (pathname === '/api/user/gemini-key' && request.method === 'GET') {
+    const user = await getSessionUser(request, db);
+    if (!user) return authJson({ ok: false, error: 'غير مسجل' }, 401);
+    const existing = await loadUserData(db, user.id);
+    const enc = existing.prefs[ENC_GEMINI_PREF_KEY];
+    if (typeof enc !== 'string' || !enc || !secretSeed) {
+      return authJson({ ok: true, hasGeminiKey: false, geminiKey: '' });
+    }
+    const geminiKey = await decryptUserSecret(enc, user.id, secretSeed);
+    return authJson({ ok: true, hasGeminiKey: Boolean(geminiKey), geminiKey });
+  }
+
   if (pathname === '/api/user/sync' && request.method === 'POST') {
     const user = await getSessionUser(request, db);
     if (!user) return authJson({ ok: false, error: 'غير مسجل' }, 401);
 
     const body = (await request.json().catch(() => null)) as
-      | (Partial<UserCloudData> & { clearCoachThreads?: boolean })
+      | (Partial<UserCloudData> & { clearCoachThreads?: boolean; geminiKey?: string })
       | null;
     const existing = await loadUserData(db, user.id);
     const nextFavs = Array.isArray(body?.favorites) ? body!.favorites.slice(0, 200) : existing.favorites;
@@ -549,7 +643,30 @@ export async function handleAuthRequest(
       Array.isArray(body?.coachThreads) && (body.coachThreads.length > 0 || body.clearCoachThreads === true)
         ? body.coachThreads.slice(0, 25)
         : existing.coachThreads;
-    const nextPrefs = body?.prefs && typeof body.prefs === 'object' ? body.prefs : existing.prefs;
+    const basePrefs =
+      body?.prefs && typeof body.prefs === 'object' ? { ...body.prefs } : { ...existing.prefs };
+    // Never let a generic prefs sync clobber or forge the server-encrypted key.
+    if (typeof existing.prefs[ENC_GEMINI_PREF_KEY] === 'string' && existing.prefs[ENC_GEMINI_PREF_KEY]) {
+      basePrefs[ENC_GEMINI_PREF_KEY] = existing.prefs[ENC_GEMINI_PREF_KEY];
+    } else {
+      delete basePrefs[ENC_GEMINI_PREF_KEY];
+    }
+    if (body && 'geminiKey' in body && typeof body.geminiKey === 'string') {
+      const cleanKey = body.geminiKey
+        .trim()
+        .replace(/^["'`]+|["'`]+$/g, '')
+        .replace(/\s+/g, '')
+        .slice(0, 256);
+      if (!cleanKey) {
+        delete basePrefs[ENC_GEMINI_PREF_KEY];
+      } else {
+        if (!secretSeed) {
+          return authJson({ ok: false, error: 'تعذر تشفير المفتاح على السيرفر حالياً' }, 500);
+        }
+        basePrefs[ENC_GEMINI_PREF_KEY] = await encryptUserSecret(cleanKey, user.id, secretSeed);
+      }
+    }
+    const nextPrefs = basePrefs;
 
     await db
       .prepare(
@@ -572,7 +689,10 @@ export async function handleAuthRequest(
       )
       .run();
 
-    return authJson({ ok: true });
+    return authJson({
+      ok: true,
+      hasGeminiKey: typeof nextPrefs[ENC_GEMINI_PREF_KEY] === 'string' && nextPrefs[ENC_GEMINI_PREF_KEY].length > 0,
+    });
   }
 
   return authJson({ ok: false, error: 'Not Found' }, 404);

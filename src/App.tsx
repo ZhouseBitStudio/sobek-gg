@@ -31,7 +31,8 @@ import {
   subscribeToFavoriteLivePush,
   syncPushFavorites,
 } from './utils/pushClient';
-import { fetchAuthMe, fetchSiteOverrides, logoutAccount, syncUserCloudData, type AuthUser, type UserCloudData } from './utils/authClient';
+import { fetchAuthMe, fetchSiteOverrides, fetchUserGeminiKey, logoutAccount, syncUserCloudData, type AuthUser, type UserCloudData } from './utils/authClient';
+import { getSavedUserGeminiKey, saveUserGeminiKey } from './utils/directAiClient';
 import { loadCoachMemory, mergeCoachMemory, type CoachPlayerMemory } from './utils/coachMemory';
 
 // Lazy-loaded views for high initial performance & small chunks
@@ -362,8 +363,16 @@ export function App() {
     }
   };
 
-  const applyCloudData = (data?: UserCloudData) => {
+  const applyCloudData = (data?: UserCloudData, userId?: string | null) => {
     if (!data) return;
+    if (userId && data.hasGeminiKey && !getSavedUserGeminiKey(userId)) {
+      void fetchUserGeminiKey().then((res) => {
+        if (res.ok && res.geminiKey) {
+          saveUserGeminiKey(res.geminiKey, userId);
+          window.dispatchEvent(new CustomEvent('horus:gemini-key-synced', { detail: { accountId: userId, key: res.geminiKey } }));
+        }
+      });
+    }
     const removed = new Set(readRemovedFavoriteIds());
     if (Array.isArray(data.favorites) && data.favorites.length > 0) {
       setSavedIds((prev) =>
@@ -489,7 +498,7 @@ export function App() {
         } catch {
           // ignore
         }
-        applyCloudData(res.data);
+        applyCloudData(res.data, res.user.id);
       }
       cloudSyncReadyRef.current = true;
     });
@@ -1443,11 +1452,16 @@ export function App() {
       authUser={authUser}
       onAuthSuccess={(user, data) => {
         setAuthUser(user);
-        applyCloudData(data);
+        applyCloudData(data, user.id);
         cloudSyncReadyRef.current = true;
       }}
       onLogout={async () => {
+        const prevId = authUser?.id || null;
         await logoutAccount();
+        if (prevId) {
+          saveUserGeminiKey('', prevId);
+          window.dispatchEvent(new CustomEvent('horus:gemini-key-synced', { detail: { accountId: null, key: '' } }));
+        }
         setAuthUser(null);
         setIsAdmin(false);
       }}
@@ -1943,7 +1957,12 @@ export function App() {
             isAdmin={isAdmin}
             onOpenAuth={() => window.dispatchEvent(new Event('horus:open-auth-modal'))}
             onLogout={async () => {
+              const prevId = authUser?.id || null;
               await logoutAccount();
+              if (prevId) {
+                saveUserGeminiKey('', prevId);
+                window.dispatchEvent(new CustomEvent('horus:gemini-key-synced', { detail: { accountId: null, key: '' } }));
+              }
               setAuthUser(null);
               setIsAdmin(false);
             }}
