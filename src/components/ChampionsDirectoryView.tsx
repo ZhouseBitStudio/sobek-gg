@@ -918,7 +918,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       setSelectedBuildDetail(null);
       return;
     }
-    fetchChampionDetail(liveVersion, selectedBuildCard.championKey)
+    fetchChampionDetail(liveVersion, selectedBuildCard.championKey, lang)
       .then((d) => {
         if (active) setSelectedBuildDetail(d);
       })
@@ -928,7 +928,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return () => {
       active = false;
     };
-  }, [selectedBuildCard?.championKey, liveVersion]);
+  }, [selectedBuildCard?.championKey, liveVersion, lang]);
   const [buildLaneFilter, setBuildLaneFilter] = useState<string>('all');
   const [selectedSkinNum, setSelectedSkinNum] = useState<number>(0);
 
@@ -3740,7 +3740,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {[
-                      { label: lang !== 'en' ? 'بحث عن شرح عربي' : 'Search Arabic guides', query: `شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}` },
+                      ...(lang !== 'en'
+                        ? [{ label: 'بحث عن شرح عربي', query: `شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}` }]
+                        : []),
                       { label: lang !== 'en' ? 'بحث عن شرح إنجليزي' : 'Search English guides', query: `${activeChamp.name} ${game === 'wild-rift' ? 'Wild Rift' : 'League of Legends'} champion guide` },
                     ].map((search) => (
                       <a key={search.label} href={`https://www.youtube.com/results?search_query=${encodeURIComponent(search.query)}`} target="_blank" rel="noreferrer" className="px-3.5 py-2 min-h-10 rounded-full text-xs font-bold inline-flex items-center gap-1.5" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>
@@ -3749,16 +3751,21 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     ))}
                   </div>
                 </div>
-                {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
-                  <div className={`grid gap-5 ${CHAMPION_VIDEOS[activeChamp.id].ar && CHAMPION_VIDEOS[activeChamp.id].en ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-2xl'}`}>
-                    {CHAMPION_VIDEOS[activeChamp.id].ar && (
-                      <LazyYouTubePlayer key={`${activeChamp.id}-ar`} videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr : CHAMPION_VIDEOS[activeChamp.id].ar!.titleEn} badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic guide'} accentColor={accent} lang={lang} />
-                    )}
-                    {CHAMPION_VIDEOS[activeChamp.id].en && (
-                      <LazyYouTubePlayer key={`${activeChamp.id}-en`} videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn} badgeText={lang !== 'en' ? 'شرح إنجليزي' : 'English guide'} accentColor="#0284c7" lang={lang} />
-                    )}
-                  </div>
-                )}
+                {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (() => {
+                  const showArVid = lang !== 'en' && Boolean(CHAMPION_VIDEOS[activeChamp.id].ar);
+                  const showEnVid = Boolean(CHAMPION_VIDEOS[activeChamp.id].en);
+                  if (!showArVid && !showEnVid) return null;
+                  return (
+                    <div className={`grid gap-5 ${showArVid && showEnVid ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-2xl'}`}>
+                      {showArVid && (
+                        <LazyYouTubePlayer key={`${activeChamp.id}-ar`} videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId} title={CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr} badgeText="شرح عربي" accentColor={accent} lang={lang} />
+                      )}
+                      {showEnVid && (
+                        <LazyYouTubePlayer key={`${activeChamp.id}-en`} videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn} badgeText={lang !== 'en' ? 'شرح إنجليزي' : 'English guide'} accentColor="#0284c7" lang={lang} />
+                      )}
+                    </div>
+                  );
+                })()}
               </section>
             </>
           )}
