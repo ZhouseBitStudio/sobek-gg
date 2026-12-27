@@ -1107,6 +1107,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     Support: 'داعم',
   };
 
+  const ROLE_CLASS_ICON_MAP: Record<string, string> = {
+    Fighter: '/roles/fighter.png',
+    Mage: '/roles/mage.png',
+    Assassin: '/roles/assassin.png',
+    Marksman: '/roles/marksman.png',
+    Tank: '/roles/tank.png',
+    Support: '/roles/support.png',
+  };
+
   // One-line explanation of the champion's main role, so "ساحر • قاتل" means
   // something to a beginner instead of being two labels.
   const roleExplainMap: Record<string, { ar: string; en: string }> = {
@@ -1750,10 +1759,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   >
                     {game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
                   </span>
-                  <span className="text-xs font-semibold" style={{ color: '#e2e8f0' }}>
-                    {activeChamp.tags
-                      .map((t) => (lang !== 'en' ? roleLabelMap[t] || t : t))
-                      .join(' • ')}
+                  <span className="inline-flex items-center gap-2 flex-wrap text-xs font-semibold" style={{ color: '#e2e8f0' }}>
+                    {activeChamp.tags.map((t, idx) => (
+                      <span key={t} className="inline-flex items-center gap-1">
+                        {idx > 0 && <span className="opacity-60 me-1">•</span>}
+                        {ROLE_CLASS_ICON_MAP[t] && (
+                          <img
+                            src={ROLE_CLASS_ICON_MAP[t]}
+                            alt=""
+                            width={16}
+                            height={16}
+                            aria-hidden="true"
+                            className="w-4 h-4 object-contain shrink-0"
+                          />
+                        )}
+                        <span>{lang !== 'en' ? roleLabelMap[t] || t : t}</span>
+                      </span>
+                    ))}
                   </span>
                 </div>
                 {activeChamp.tags[0] && roleExplainMap[activeChamp.tags[0]] && (
@@ -3925,13 +3947,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <button
                   key={r.id}
                   onClick={() => setRoleFilter(r.id)}
-                  className="pb-2 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
+                  className="pb-2 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)] inline-flex items-center gap-1.5"
                   style={{
                     borderColor: active ? accent : 'transparent',
                     color: active ? accentText : 'var(--text-secondary)',
                   }}
                 >
-                  {lang !== 'en' ? r.labelAr : r.labelEn}
+                  {ROLE_CLASS_ICON_MAP[r.id] && (
+                    <img
+                      src={ROLE_CLASS_ICON_MAP[r.id]}
+                      alt=""
+                      width={14}
+                      height={14}
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 object-contain shrink-0 role-class-icon"
+                    />
+                  )}
+                  <span>{lang !== 'en' ? r.labelAr : r.labelEn}</span>
                 </button>
               );
             })}
@@ -3998,6 +4030,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {champ.name}
                         </div>
                         <div className="text-[10px] sm:text-xs flex items-center gap-1 flex-wrap leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                          {champ.tags[0] && ROLE_CLASS_ICON_MAP[champ.tags[0]] && (
+                            <img
+                              src={ROLE_CLASS_ICON_MAP[champ.tags[0]]}
+                              alt=""
+                              width={14}
+                              height={14}
+                              loading="lazy"
+                              decoding="async"
+                              aria-hidden="true"
+                              className="w-3.5 h-3.5 object-contain shrink-0 role-class-icon"
+                            />
+                          )}
                           <span>{lang !== 'en' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}</span>
                           {game === 'wild-rift' && liveStatsMap[champ.id] && (
                             <>
