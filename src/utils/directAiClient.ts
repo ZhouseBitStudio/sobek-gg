@@ -34,22 +34,59 @@ function userPrefsStorageKey(accountId?: string | null): string {
   return `${USER_AI_PREFS_STORAGE}:${sanitizeAccountScope(accountId)}`;
 }
 
+export function normalizeUserApiKey(raw?: string | null): string {
+  return String(raw || '')
+    .trim()
+    .replace(/^["'`]+|["'`]+$/g, '')
+    .replace(/\s+/g, '');
+}
+
 export function getSavedUserGeminiKey(accountId?: string | null): string {
   try {
-    return (localStorage.getItem(userGeminiStorageKey(accountId)) || '').trim();
+    const scopedKey = userGeminiStorageKey(accountId);
+    const scoped = normalizeUserApiKey(localStorage.getItem(scopedKey));
+    if (scoped) return scoped;
+    // Fallback to legacy unscoped key or guest key (so keys pasted before login /
+    // before /api/auth/me resolves never silently vanish).
+    const legacy = normalizeUserApiKey(localStorage.getItem(USER_GEMINI_KEY_STORAGE));
+    if (legacy) return legacy;
+    if (accountId) {
+      const guest = normalizeUserApiKey(localStorage.getItem(userGeminiStorageKey(null)));
+      if (guest) return guest;
+    }
+    return '';
   } catch {
     return '';
   }
 }
 
-export function saveUserGeminiKey(key: string, accountId?: string | null): void {
+export function saveUserGeminiKey(key: string, accountId?: string | null): boolean {
   try {
-    const clean = key.trim();
+    const clean = normalizeUserApiKey(key);
     const k = userGeminiStorageKey(accountId);
-    if (clean) localStorage.setItem(k, clean);
-    else localStorage.removeItem(k);
+    if (clean) {
+      localStorage.setItem(k, clean);
+      // Mirror only when saving as guest so a key pasted before login /
+      // auth hydration never vanishes, without leaking across logged-in accounts.
+      if (!accountId) {
+        localStorage.setItem(USER_GEMINI_KEY_STORAGE, clean);
+      }
+      return normalizeUserApiKey(localStorage.getItem(k)) === clean;
+    }
+    const removedVal = normalizeUserApiKey(localStorage.getItem(k));
+    localStorage.removeItem(k);
+    const legacyVal = normalizeUserApiKey(localStorage.getItem(USER_GEMINI_KEY_STORAGE));
+    if (!accountId || !removedVal || legacyVal === removedVal) {
+      localStorage.removeItem(USER_GEMINI_KEY_STORAGE);
+    }
+    const guestKey = userGeminiStorageKey(null);
+    const guestVal = normalizeUserApiKey(localStorage.getItem(guestKey));
+    if (!accountId || !removedVal || guestVal === removedVal) {
+      localStorage.removeItem(guestKey);
+    }
+    return true;
   } catch {
-    // ignore storage errors
+    return false;
   }
 }
 

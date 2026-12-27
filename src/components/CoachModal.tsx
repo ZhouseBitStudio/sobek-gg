@@ -527,7 +527,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const [loading, setLoading] = useState(false);
   const [userGeminiKey, setUserGeminiKey] = useState(() => getSavedUserGeminiKey(accountId));
   useEffect(() => {
-    setUserGeminiKey(getSavedUserGeminiKey(accountId));
+    const stored = getSavedUserGeminiKey(accountId);
+    // Never wipe an in-memory key just because authUser finished hydrating.
+    setUserGeminiKey((prev) => stored || prev);
   }, [accountId]);
   const [showKeySetup, setShowKeySetup] = useState(false);
   const [keyNotice, setKeyNotice] = useState<string | null>(null);
@@ -1200,23 +1202,32 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               .trim()
           : txt.trim();
 
-      // Bring-Your-Own-Key: if the visitor saved their own Gemini key in localStorage,
-      // call Google directly from the browser (0 Cloudflare requests, 0 site quota deducted).
-      if (!analyzedMatchBlock && !isLiveOrServerQuery && userGeminiKey) {
+      // Bring-Your-Own-Key: whenever the visitor has a saved Gemini key (state OR
+      // fresh localStorage read), send EVERY chat message directly to Google from the
+      // browser — including live/match/follow-up questions (context already includes
+      // matchesSnapshot, liveStreamStatus, currentPageLine, and analyzedMatchBlock).
+      const activeUserKey = (userGeminiKey || getSavedUserGeminiKey(accountId)).trim();
+      const tryDirectWithKey = async (keyToUse: string): Promise<boolean> => {
         const directSys = buildDirectSystemPrompt(inferredGame, effectiveLang, context, 'auto');
         const hist = messages.slice(-6).map((m) => ({ role: m.role, content: m.content }));
-        const gRes = await callUserGeminiDirect(userGeminiKey, directSys, hist, text, effectiveLang, 'auto');
+        const gRes = await callUserGeminiDirect(keyToUse, directSys, hist, text, effectiveLang, 'auto');
         if (gRes.ok) {
           const cleanReply = sanitizeReply(gRes.reply);
           saveClientCache(cleanReply);
           setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', content: cleanReply }]);
-          return;
+          return true;
         }
         setKeyNotice(gRes.message);
         if (gRes.errorType === 'invalid_key' || gRes.errorType === 'quota') {
           setShowKeySetup(true);
         }
         setMessages((prev) => [...prev, { id: `e-${Date.now()}`, role: 'assistant', content: gRes.message }]);
+        return true;
+      };
+
+      if (activeUserKey) {
+        if (!userGeminiKey) setUserGeminiKey(activeUserKey);
+        await tryDirectWithKey(activeUserKey);
         return;
       }
 
@@ -1243,6 +1254,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       const isDailyLimit =
         res.status === 429 && (json.quota?.kind === 'chat' || /daily|خلصت|limit/i.test(json.error || ''));
       if (isDailyLimit) {
+        const fallbackKey = (userGeminiKey || getSavedUserGeminiKey(accountId)).trim();
+        if (fallbackKey) {
+          await tryDirectWithKey(fallbackKey);
+          return;
+        }
         const limitMsg =
           lang === 'ar'
             ? [
@@ -1930,7 +1946,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         lang={lang}
         accountId={accountId}
         userGeminiKey={userGeminiKey}
-        onUserGeminiKeyChange={(nextKey) => setUserGeminiKey(nextKey)}
+        onUserGeminiKeyChange={(nextKey) => {
+          setUserGeminiKey(nextKey);
+          if (nextKey) setKeyNotice(null);
+        }}
         initialNotice={keyNotice}
         threadsCount={threads.length}
         memoryCleared={memoryCleared}

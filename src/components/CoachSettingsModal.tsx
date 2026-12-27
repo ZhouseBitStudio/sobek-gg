@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Lang } from '../types';
-import { saveUserGeminiKey, testUserGeminiKey } from '../utils/directAiClient';
+import { normalizeUserApiKey, saveUserGeminiKey, testUserGeminiKey } from '../utils/directAiClient';
 
 interface CoachSettingsModalProps {
   open: boolean;
@@ -69,9 +69,20 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
       setCacheCount(getLocalCacheCount());
       setCacheCleared(false);
       setConfirmDeleteAll(false);
-      if (initialNotice) setNotice({ type: 'warn', text: initialNotice });
+      if (initialNotice) {
+        setNotice({ type: 'warn', text: initialNotice });
+      } else if (userGeminiKey) {
+        setNotice({
+          type: 'ok',
+          text: isAr
+            ? 'مفتاحك محفوظ وشغّال على جهازك ✅ — أسئلتك بتروح لجوجل مباشرة.'
+            : 'Your key is saved on this device ✅ — questions go directly to Google.',
+        });
+      } else {
+        setNotice(null);
+      }
     }
-  }, [open, initialNotice]);
+  }, [open, initialNotice, userGeminiKey, isAr]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,28 +98,55 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
 
   if (!open) return null;
 
-  const handleSaveKey = () => {
-    const clean = keyDraft.trim();
+  const persistKey = (raw: string, extraOkSuffix?: string): boolean => {
+    const clean = normalizeUserApiKey(raw);
     if (!clean) {
+      if (userGeminiKey) {
+        setNotice({
+          type: 'ok',
+          text: isAr
+            ? 'مفتاحك محفوظ بالفعل في متصفحك ✅ — لو عايز تبدله الصق مفتاح جديد.'
+            : 'Your key is already saved in this browser ✅ — paste a new one to replace it.',
+        });
+        return true;
+      }
       setNotice({
         type: 'warn',
         text: isAr ? 'الصق مفتاح Gemini الأول قبل ما تضغط حفظ.' : 'Please paste a Gemini API key first.',
       });
-      return;
+      return false;
     }
-    saveUserGeminiKey(clean, accountId);
+    const saved = saveUserGeminiKey(clean, accountId);
     onUserGeminiKeyChange(clean);
+    if (!saved) {
+      setNotice({
+        type: 'warn',
+        text: isAr
+          ? 'المتصفح مانع حفظ المفتاح في التخزين المحلي (ممكن تكون فاتح وضع التصفح الخفي) — المفتاح شغّال للجلسة دي بس.'
+          : 'Browser blocked localStorage (e.g. strict privacy mode) — your key will stay active for this session only.',
+      });
+      setKeyDraft('');
+      return true;
+    }
     setKeyDraft('');
     setNotice({
       type: 'ok',
-      text: isAr
-        ? 'تم الحفظ في متصفحك! أسئلتك دلوقتي بتروح لجوجل مباشرة بحصتك المجانية (0 طلبات Cloudflare).'
-        : 'Saved in this browser! Questions now go directly to Google on your free quota (0 Cloudflare requests).',
+      text:
+        extraOkSuffix ||
+        (isAr
+          ? 'تم الحفظ في متصفحك ✅! كل أسئلتك دلوقتي بتروح لجوجل مباشرة بحصتك المجانية (0 طلبات Cloudflare).'
+          : 'Saved in this browser ✅! All your questions now go directly to Google on your free quota (0 Cloudflare requests).'),
     });
+    return true;
+  };
+
+  const handleSaveKey = () => {
+    persistKey(keyDraft);
   };
 
   const handleTestKey = async () => {
-    const candidate = (keyDraft.trim() || userGeminiKey).trim();
+    const draftClean = normalizeUserApiKey(keyDraft);
+    const candidate = draftClean || normalizeUserApiKey(userGeminiKey);
     if (!candidate) {
       setNotice({
         type: 'warn',
@@ -120,6 +158,15 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
     setNotice(null);
     try {
       const res = await testUserGeminiKey(candidate, 'auto', isAr ? 'ar' : 'en');
+      if (res.ok && draftClean) {
+        persistKey(
+          draftClean,
+          isAr
+            ? `${res.message} — وتم حفظه تلقائياً في متصفحك!`
+            : `${res.message} — and saved automatically in this browser!`
+        );
+        return;
+      }
       setNotice({ type: res.ok ? 'ok' : 'err', text: res.message });
     } finally {
       setTesting(false);
@@ -302,6 +349,12 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
                   dir="ltr"
                   value={keyDraft}
                   onChange={(e) => setKeyDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleSaveKey();
+                    }
+                  }}
                   placeholder={
                     userGeminiKey
                       ? isAr
