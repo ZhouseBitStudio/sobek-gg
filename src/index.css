@@ -813,26 +813,29 @@ main img {
   animation: horusImgFadeIn 220ms ease-out both;
 }
 
-/* Unified surface radii (no competing blue-navy gradient or gold top stripe) */
+/* Unified surface & dialog radii everywhere (8px panels/modals, 6px cards/controls) */
 [data-theme='light'] .riot-panel {
   background-image: none;
   border-color: var(--border-subtle);
 }
 
-.rounded-2xl.border:not([role="dialog"]),
-.rounded-xl.border:not([role="dialog"]) {
+.rounded-2xl.border,
+.rounded-xl.border,
+.rounded-2xl,
+.rounded-3xl {
   border-radius: var(--r-lg) !important;
 }
-.rounded-lg.border:not([role="dialog"]) {
+.rounded-lg.border,
+.rounded-xl {
   border-radius: var(--r-md) !important;
 }
 
 /* Keep .keep-round aligned with the unified 6-8px esports radius system */
-.keep-round .rounded-xl.border:not([role="dialog"]),
-.keep-round .rounded-lg.border:not([role="dialog"]) {
+.keep-round .rounded-xl.border,
+.keep-round .rounded-lg.border {
   border-radius: var(--r-md) !important;
 }
-.keep-round .rounded-2xl.border:not([role="dialog"]) {
+.keep-round .rounded-2xl.border {
   border-radius: var(--r-lg) !important;
 }
 

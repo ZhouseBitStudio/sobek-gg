@@ -1501,7 +1501,7 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('home');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-md bg-[var(--brand-fill)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
               >
                 {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
@@ -1511,8 +1511,8 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('esports');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-full font-extrabold text-sm inline-flex items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                className="px-6 py-3 min-h-[44px] rounded-md border font-extrabold text-sm inline-flex items-center justify-center"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               >
                 {lang === 'ar' ? 'تصفح البطولات' : 'Browse Tournaments'}
               </a>
@@ -1528,8 +1528,8 @@ export function App() {
                 e.preventDefault();
                 handleSelectSection('home');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md border text-xs font-extrabold"
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             >
               {lang !== 'en' ? '→ العودة للرئيسية' : '← Back to Home'}
             </a>
@@ -1632,7 +1632,7 @@ export function App() {
                       href="https://wa.me/201005130715"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] text-[#0b0e14] font-extrabold text-sm"
+                      className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[var(--brand-fill)] text-[#0b0e14] font-extrabold text-sm"
                     >
                       {lang !== 'en' ? 'واتساب الرسمي: 01005130715' : 'Official WhatsApp: +20 100 513 0715'}
                     </a>
@@ -1849,7 +1849,7 @@ export function App() {
                       setItemSlug(undefined);
                       replaceRoute('/items/wild-rift');
                     }}
-                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
+                    className="px-4 py-1.5 rounded-md text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: itemsGame === 'wild-rift' ? (theme === 'light' ? 'var(--game-wr)' : '#0284c7') : 'transparent',
                       color: itemsGame === 'wild-rift' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
@@ -1863,7 +1863,7 @@ export function App() {
                       setItemSlug(undefined);
                       replaceRoute('/items/lol-pc');
                     }}
-                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
+                    className="px-4 py-1.5 rounded-md text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8c661c') : 'transparent',
                       color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
