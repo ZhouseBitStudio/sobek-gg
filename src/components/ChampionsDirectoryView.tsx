@@ -997,15 +997,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     loadDetailedCombos(game, activeChamp.id, lang).then((dc) => {
       if (alive) setDetailedCombos(dc);
     });
+    loadChampionGuide(game, activeChamp.id, lang).then((cg) => {
+      if (alive) setChampionGuide(cg);
+    });
     if (lang !== 'en') {
-      loadChampionGuide(game, activeChamp.id).then((cg) => {
-        if (alive) setChampionGuide(cg);
-      });
       loadAltBuild(game, activeChamp.id).then((ab) => {
         if (alive) setAltBuild(ab);
       });
     } else {
-      setChampionGuide(null);
       setAltBuild(null);
     }
     return () => {
@@ -1677,8 +1676,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
     const matchups = getChampionMatchups(activeChamp.id, activeChamp.tags, game, liveStatsMap);
-    const verifiedWithTips = lang !== 'en' && championGuide?.with?.length ? championGuide.with : [];
-    const verifiedAgainstTips = lang !== 'en' && championGuide?.against?.length ? championGuide.against : [];
+    const verifiedWithTips = championGuide?.with?.length ? championGuide.with : [];
+    const verifiedAgainstTips = championGuide?.against?.length ? championGuide.against : [];
     const allyTips = verifiedWithTips.length
       ? verifiedWithTips
       : champDetail?.allytips?.length
@@ -3588,14 +3587,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 });
                 const matchedCurated = [...directCurated, ...challengerMentioned];
                 const spellSlotTokens = game === 'wild-rift' ? ['1', '2', '3', '4'] : ['Q', 'W', 'E', 'R'];
-                const hasVerifiedGuideAr =
-                  lang !== 'en' &&
-                  Boolean(
-                    championGuide &&
-                      (championGuide.tricks.length > 0 || championGuide.skills.length > 0)
-                  );
+                const hasVerifiedGuide = Boolean(
+                  championGuide &&
+                    (championGuide.tricks.length > 0 || championGuide.skills.length > 0)
+                );
                 const generatedTricks =
-                  directCurated.length > 0 || hasVerifiedGuideAr
+                  directCurated.length > 0 || hasVerifiedGuide
                     ? []
                     : getChampionTricks(
                         activeChamp.id,
@@ -3663,18 +3660,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         </article>
                       ))}
 
-                      {hasVerifiedGuideAr && championGuide && (
+                      {hasVerifiedGuide && championGuide && (
                         <article
-                          key={`${activeChamp.id}-verified-guide-ar`}
+                          key={`${activeChamp.id}-verified-guide-${lang}`}
                           className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
                           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                         >
                           {championGuide.skills.length > 0 && (
                             <div className="space-y-2.5">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
-                                {game === 'wild-rift'
-                                  ? `ملخص مهارات ${activeChamp.name} (وايلد ريفت)`
-                                  : `ملخص مهارات ${activeChamp.name} (LoL PC)`}
+                                {lang !== 'en'
+                                  ? game === 'wild-rift'
+                                    ? `ملخص مهارات ${activeChamp.name} (وايلد ريفت)`
+                                    : `ملخص مهارات ${activeChamp.name} (LoL PC)`
+                                  : game === 'wild-rift'
+                                  ? `${activeChamp.name} Ability Summary (Wild Rift)`
+                                  : `${activeChamp.name} Ability Summary (LoL PC)`}
                               </h3>
                               <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13px] sm:text-sm leading-7">
                                 {championGuide.skills.map((sk, sIdx) => (
@@ -3701,7 +3702,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {championGuide.tricks.length > 0 && (
                             <div className="space-y-2">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                                {`أهم تركات ${activeChamp.name}`}
+                                {lang !== 'en' ? `أهم تركات ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
                               </h3>
                               <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
                                 {championGuide.tricks.map((tipLine, tIdx) => (
@@ -3722,7 +3723,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                             >
                               <div className="font-bold" style={{ color: 'var(--gold-text)' }}>
-                                {`نصايح اللعب بـ ${activeChamp.name}:`}
+                                {lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}:` : `Tips for Playing ${activeChamp.name}:`}
                               </div>
                               {championGuide.tips.map((tip, i) => (
                                 <p key={i} style={{ color: 'var(--text-primary)' }}>

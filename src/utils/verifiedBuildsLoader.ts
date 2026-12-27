@@ -141,19 +141,22 @@ export async function loadDetailedCombos(
 
 export async function loadChampionGuide(
   game: 'lol-pc' | 'wild-rift',
-  championId: string
+  championId: string,
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<ChampionGuideEntry | null> {
   if (!championId) return null;
   const raw = String(championId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const slug = SLUG_ALIASES[raw] || raw;
-  const folder = game === 'wild-rift' ? 'wr' : 'pc';
+  const baseFolder = game === 'wild-rift' ? 'wr' : 'pc';
+  const rootDir = lang === 'en' ? 'guides-en' : 'guides';
+  const folder = `${rootDir}/${baseFolder}`;
   const cacheKey = `${folder}/${slug}`;
 
   const cachedEntry = guideCache[folder]?.[slug];
   if (cachedEntry) return cachedEntry;
 
   if (!guideInflight[cacheKey]) {
-    const url = `/data/guides/${folder}/${slug}.json?v=${DATA_VER}`;
+    const url = `/data/${folder}/${slug}.json?v=${DATA_VER}`;
     guideInflight[cacheKey] = fetch(url)
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
