@@ -1021,14 +1021,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     ? getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name)
     : null;
 
-  // Restore active champion from hash once allChampions loads
+  // Restore and keep activeChamp localized whenever allChampions updates (e.g. on language switch)
   useEffect(() => {
     if (allChampions.length === 0) return;
     const parts = getRouteParts();
     const champSlug = parts[2];
-    if (champSlug && !activeChamp) {
-      const found = allChampions.find((c) => c.id.toLowerCase() === champSlug.toLowerCase());
-      if (found) setActiveChamp(found);
+    const targetId = activeChamp?.id || champSlug;
+    if (!targetId) return;
+    const found = allChampions.find((c) => c.id.toLowerCase() === targetId.toLowerCase());
+    if (
+      found &&
+      (!activeChamp ||
+        activeChamp.id !== found.id ||
+        activeChamp.name !== found.name ||
+        activeChamp.title !== found.title ||
+        activeChamp.nameEn !== found.nameEn)
+    ) {
+      setActiveChamp(found);
     }
   }, [allChampions]);
 
@@ -1685,6 +1694,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       : champDetail?.enemytips?.length
       ? champDetail.enemytips
       : getFallbackTips(activeChamp, lang).enemytips;
+    const getLocalizedChampName = (cid: string): string => {
+      if (!cid) return '';
+      const found = allChampions.find((c) => c.id.toLowerCase() === cid.toLowerCase());
+      if (found) {
+        return lang !== 'en' ? found.name : found.nameEn || found.name || formatChampionId(cid);
+      }
+      return formatChampionId(cid);
+    };
+
     const openChampById = (cid: string) => {
       const found = allChampions.find((c) => c.id.toLowerCase() === cid.toLowerCase());
       if (found) {
@@ -2192,8 +2210,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 className="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                                 style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                               >
-                                <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={formatChampionId(cid)} className="w-6 h-6 rounded-full" />
-                                <span>{formatChampionId(cid)}</span>
+                                <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={getLocalizedChampName(cid)} className="w-6 h-6 rounded-full" />
+                                <span>{getLocalizedChampName(cid)}</span>
                                 {typeof wr === 'number' && (
                                   <span className="text-[10px] font-black text-emerald-400 tabular-nums" dir="ltr">
                                     {wr.toFixed(1)}%
@@ -2220,8 +2238,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 className="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                                 style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                               >
-                                <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={formatChampionId(cid)} className="w-6 h-6 rounded-full" />
-                                <span>{formatChampionId(cid)}</span>
+                                <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={getLocalizedChampName(cid)} className="w-6 h-6 rounded-full" />
+                                <span>{getLocalizedChampName(cid)}</span>
                                 {typeof wr === 'number' && (
                                   <span className="text-[10px] font-black text-rose-400 tabular-nums" dir="ltr">
                                     {wr.toFixed(1)}%
