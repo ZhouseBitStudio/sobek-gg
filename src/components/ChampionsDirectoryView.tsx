@@ -1,4 +1,4 @@
-import { getRouteParts, navigateRoute } from '../utils/navigation';
+import { getRouteParts, getRouteQueryParam, navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
@@ -831,7 +831,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
   const [patchKindFilter, setPatchKindFilter] = useState<'all' | 'buff' | 'nerf' | 'adjust'>('all');
   const [tricksDiffFilter, setTricksDiffFilter] = useState<'all' | 'basic' | 'intermediate' | 'pro'>('all');
-  const [roleFilter, setRoleFilter] = useState<string>('all');
+  const [roleFilter, setRoleFilter] = useState<string>(() => {
+    const r = getRouteQueryParam('role').trim();
+    const valid = ['all', 'new', 'Fighter', 'Mage', 'Assassin', 'Marksman', 'Tank', 'Support'];
+    const match = valid.find((v) => v.toLowerCase() === r.toLowerCase());
+    return match || 'all';
+  });
   const [localChampSearch, setLocalChampSearch] = useState<string>('');
   const [champSort, setChampSort] = useState<'newest' | 'winrate' | 'az' | 'za' | 'difficulty' | 'attack'>('newest');
   const [liveStatsMap, setLiveStatsMap] = useState<Record<string, ChampionLiveStat>>(() => normalizeChampionStatKeys(WR_CHAMPION_STATS));
@@ -1056,6 +1061,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       const champSlug = parts[2];
       if (tab === 'all' || tab === 'builds' || tab === 'runes' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches') {
         setSubTab(tab);
+      }
+      const r = getRouteQueryParam('role').trim();
+      if (r) {
+        const valid = ['all', 'new', 'Fighter', 'Mage', 'Assassin', 'Marksman', 'Tank', 'Support'];
+        const match = valid.find((v) => v.toLowerCase() === r.toLowerCase());
+        if (match) setRoleFilter(match);
       }
       if (!champSlug) {
         setActiveChamp(null);
@@ -4431,34 +4442,45 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 ? 'جميع التعاويذ الأساسية مع فترة التبريد والشرح'
                 : 'All core Summoner Spells with cooldowns and descriptions'}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-stretch">
             {allSpells
               .filter((sp) => Boolean(SUMMONER_SPELLS_INFO[sp.id]))
               .map((sp) => {
                 const info = SUMMONER_SPELLS_INFO[sp.id];
                 return (
-                  <div key={sp.id} className="riot-card p-4 grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3.5 min-h-[164px]">
+                  <div key={sp.id} className="riot-card p-3 flex items-start gap-2.5">
                     <img
                       src={getSpellIcon(sp.id, liveVersion, game)}
                       alt={lang !== 'en' && info ? info.nameAr : sp.name}
                       loading="lazy"
+                      decoding="async"
+                      width={40}
+                      height={40}
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
-                      className="w-12 h-12 rounded-xl shrink-0"
+                      className="w-10 h-10 rounded-sm shrink-0 border"
+                      style={{ borderColor: 'rgba(205, 174, 110, 0.28)' }}
                     />
-                    <div className="min-w-0 flex flex-col gap-2">
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 min-h-10">
-                        <div className="font-extrabold text-sm leading-5 line-clamp-2 min-w-0 overflow-hidden">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="font-extrabold text-[13px] leading-snug truncate">
                           {lang !== 'en' && info ? info.nameAr : sp.name}
                         </div>
                         {game !== 'wild-rift' && (
-                          <span className="text-[11px] leading-5 font-display font-bold text-[var(--brand-gold)] whitespace-nowrap shrink-0">
-                            {lang !== 'en' ? `التبريد: ${sp.cooldownBurn}ث` : `CD: ${sp.cooldownBurn}s`}
+                          <span
+                            className="text-[10px] leading-none font-display font-bold px-1.5 py-0.5 rounded-sm border whitespace-nowrap shrink-0"
+                            style={{
+                              color: 'var(--brand-gold)',
+                              borderColor: 'rgba(205, 174, 110, 0.28)',
+                              backgroundColor: 'rgba(205, 174, 110, 0.08)',
+                            }}
+                          >
+                            {lang !== 'en' ? `${sp.cooldownBurn}ث` : `${sp.cooldownBurn}s`}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs leading-4 line-clamp-3 min-h-12 overflow-hidden" style={{ color: 'var(--text-secondary)' }}>
+                      <p className="text-[11px] leading-relaxed line-clamp-2 mt-1" style={{ color: 'var(--text-secondary)' }}>
                         {lang !== 'en' && info ? info.descAr : stripHtml(sp.description)}
                       </p>
                     </div>

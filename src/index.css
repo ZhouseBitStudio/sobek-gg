@@ -384,6 +384,10 @@ h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  main img {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }
 
 @keyframes horusAiFloat {
@@ -827,9 +831,10 @@ button:focus-visible,
   }
 }
 
-/* Smooth lightweight opacity fade-in/out for images across the site (GPU-friendly) */
+/* Smooth lightweight opacity fade-in/out for images across the site (GPU-friendly, never stuck invisible) */
 main img {
-  animation: horusImgFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1;
+  animation: horusImgFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
   transition: opacity 220ms ease-out;
 }
 

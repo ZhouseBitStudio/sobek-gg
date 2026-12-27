@@ -30,6 +30,7 @@ import {
   type CoachChampInfo,
   type CoachCreatorInfo,
   type CoachItemInfo,
+  type CoachRoleInfo,
   type CoachRuneInfo,
 } from '../utils/coachItemMatcher';
 
@@ -171,6 +172,7 @@ function renderPlainWithItems(
   onSelectChamp: (champ: CoachChampInfo) => void,
   onSelectCreator: (creator: CoachCreatorInfo) => void,
   onSelectRune: (rune: CoachRuneInfo) => void,
+  onSelectRole: (role: CoachRoleInfo) => void,
   isBold = false
 ): React.ReactNode {
   const segments = splitTextWithEntities(text);
@@ -182,7 +184,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onClickItem(seg.item)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-sm border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(205, 174, 110, 0.12)',
@@ -197,6 +199,9 @@ function renderPlainWithItems(
             width={15}
             height={15}
             loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
             className="w-[15px] h-[15px] rounded-sm object-cover shrink-0"
           />
           <span>{seg.label}</span>
@@ -210,7 +215,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectChamp(seg.champ)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-sm border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(56, 189, 248, 0.10)',
@@ -225,7 +230,10 @@ function renderPlainWithItems(
             width={16}
             height={16}
             loading="lazy"
-            className="w-4 h-4 rounded-full object-cover shrink-0"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+            className="w-4 h-4 rounded-sm object-cover object-top shrink-0"
           />
           <span>{seg.label}</span>
         </button>
@@ -238,7 +246,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectRune(seg.rune)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-sm border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
@@ -253,8 +261,44 @@ function renderPlainWithItems(
             width={15}
             height={15}
             loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
             className="w-[15px] h-[15px] rounded-full object-cover shrink-0"
           />
+          <span>{seg.label}</span>
+        </button>
+      );
+    }
+    if (seg.type === 'role') {
+      return (
+        <button
+          key={idx}
+          type="button"
+          onClick={() => onSelectRole(seg.role)}
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-sm border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          style={{
+            unicodeBidi: 'isolate',
+            backgroundColor: 'rgba(205, 174, 110, 0.10)',
+            borderColor: 'rgba(205, 174, 110, 0.30)',
+            color: 'var(--brand-gold)',
+            fontWeight: 700,
+          }}
+        >
+          {seg.role.icon && (
+            <img
+              src={seg.role.icon}
+              alt=""
+              width={14}
+              height={14}
+              loading="lazy"
+              aria-hidden="true"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+              className="w-3.5 h-3.5 object-contain shrink-0 role-class-icon"
+            />
+          )}
           <span>{seg.label}</span>
         </button>
       );
@@ -266,12 +310,12 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectCreator(seg.creator)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-sm border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'rgba(168, 85, 247, 0.12)',
-            borderColor: 'rgba(168, 85, 247, 0.35)',
-            color: '#d8b4fe',
+            backgroundColor: seg.creator.isTeam ? 'rgba(244, 63, 94, 0.11)' : 'rgba(168, 85, 247, 0.12)',
+            borderColor: seg.creator.isTeam ? 'rgba(244, 63, 94, 0.35)' : 'rgba(168, 85, 247, 0.35)',
+            color: seg.creator.isTeam ? '#fda4af' : '#d8b4fe',
             fontWeight: 700,
           }}
         >
@@ -282,7 +326,10 @@ function renderPlainWithItems(
               width={16}
               height={16}
               loading="lazy"
-              className="w-4 h-4 rounded-full object-cover shrink-0"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+              className={seg.creator.isTeam ? 'w-4 h-4 rounded-sm object-contain shrink-0 crest-plate' : 'w-4 h-4 rounded-full object-cover shrink-0'}
             />
           )}
           <span>{seg.label}</span>
@@ -304,7 +351,8 @@ function renderInlineParts(
   onClickItem: (item: CoachItemInfo) => void,
   onSelectChamp: (champ: CoachChampInfo) => void,
   onSelectCreator: (creator: CoachCreatorInfo) => void,
-  onSelectRune: (rune: CoachRuneInfo) => void
+  onSelectRune: (rune: CoachRuneInfo) => void,
+  onSelectRole: (role: CoachRoleInfo) => void
 ): React.ReactNode {
   const parts = text.split(/(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|(?:#\/|\/)[^\s)]+)\)|https?:\/\/[^\s)]+|\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
@@ -356,20 +404,20 @@ function renderInlineParts(
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <React.Fragment key={idx}>
-          {renderPlainWithItems(part.slice(2, -2), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, true)}
+          {renderPlainWithItems(part.slice(2, -2), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole, true)}
         </React.Fragment>
       );
     }
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
         <React.Fragment key={idx}>
-          {renderPlainWithItems(part.slice(1, -1), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, true)}
+          {renderPlainWithItems(part.slice(1, -1), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole, true)}
         </React.Fragment>
       );
     }
     return (
       <React.Fragment key={idx}>
-        {renderPlainWithItems(part.replace(/[*_`]+/g, ''), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, false)}
+        {renderPlainWithItems(part.replace(/[*_`]+/g, ''), onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole, false)}
       </React.Fragment>
     );
   });
@@ -386,7 +434,8 @@ function renderFormattedText(
   onClickItem: (item: CoachItemInfo) => void,
   onSelectChamp: (champ: CoachChampInfo) => void,
   onSelectCreator: (creator: CoachCreatorInfo) => void,
-  onSelectRune: (rune: CoachRuneInfo) => void
+  onSelectRune: (rune: CoachRuneInfo) => void,
+  onSelectRole: (role: CoachRoleInfo) => void
 ): React.ReactNode {
   const lines = raw.trim().split('\n');
   const blocks: React.ReactNode[] = [];
@@ -416,7 +465,7 @@ function renderFormattedText(
           className="font-extrabold text-[12px] pt-1.5 first:pt-0 pb-0.5"
           style={{ color: 'var(--brand-gold)' }}
         >
-          {renderInlineParts(headingMatch[1], onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}
+          {renderInlineParts(headingMatch[1], onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole)}
         </div>
       );
       return;
@@ -429,7 +478,7 @@ function renderFormattedText(
           <span className="mt-[2px] text-[10px] shrink-0" style={{ color: 'var(--brand-gold)' }}>
             ●
           </span>
-          <span className="flex-1">{renderInlineParts(bulletMatch[1], onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}</span>
+          <span className="flex-1">{renderInlineParts(bulletMatch[1], onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole)}</span>
         </div>
       );
       return;
@@ -442,7 +491,7 @@ function renderFormattedText(
           <span className="font-extrabold shrink-0" style={{ color: 'var(--brand-gold)' }}>
             {numMatch[1]}
           </span>
-          <span className="flex-1">{renderInlineParts(numMatch[2], onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}</span>
+          <span className="flex-1">{renderInlineParts(numMatch[2], onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole)}</span>
         </div>
       );
       return;
@@ -450,7 +499,7 @@ function renderFormattedText(
 
     blocks.push(
       <p key={idx} className="leading-relaxed">
-        {renderInlineParts(line, onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}
+        {renderInlineParts(line, onClickItem, onSelectChamp, onSelectCreator, onSelectRune, onSelectRole)}
       </p>
     );
   });
@@ -762,8 +811,16 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   };
 
   const handleClickItem = (item: CoachItemInfo) => {
-    const targetGame = game === 'lol-pc' ? 'lol-pc' : 'wild-rift';
-    navigateInSite(`/items/${targetGame}/${encodeURIComponent(item.name)}`);
+    const targetGame =
+      item.game === 'pc'
+        ? 'lol-pc'
+        : item.game === 'wr'
+        ? 'wild-rift'
+        : game === 'lol-pc'
+        ? 'lol-pc'
+        : 'wild-rift';
+    const seg = targetGame === 'lol-pc' ? item.pcSlug || item.id : item.wrSlug || item.id;
+    navigateInSite(`/items/${targetGame}/${encodeURIComponent(seg)}`);
   };
 
   const didInitThreadsRef = useRef(false);
@@ -1743,7 +1800,16 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                         navigateInSite(creator.route);
                       },
                       () => {
-                        navigateInSite('/runes');
+                        const targetGame = game === 'wild-rift' ? 'wild-rift' : 'lol-pc';
+                        navigateInSite(`/${targetGame}/runes`);
+                      },
+                      (role) => {
+                        if (role.route) {
+                          navigateInSite(role.route);
+                          return;
+                        }
+                        const targetGame = game === 'wild-rift' ? 'wild-rift' : 'lol-pc';
+                        navigateInSite(`/${targetGame}/all?role=${encodeURIComponent(role.id)}`);
                       }
                     )
                   : m.content}

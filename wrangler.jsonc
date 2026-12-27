@@ -38,6 +38,7 @@
       "!/wr-items/*",
       "!/wr-spells/*",
       "!/runes/*",
+      "!/roles/*",
       "!/teams/*",
       "!/brand/*",
       "!/icons/*",

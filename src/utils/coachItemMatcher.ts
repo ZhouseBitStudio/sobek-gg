@@ -1,10 +1,13 @@
-import { getChampIcon, getItemIcon } from '../data/cdn';
+import { getItemIcon } from '../data/cdn';
 import { INITIAL_CREATORS } from '../data/creatorsData';
 import { CURATED_CHAMPION_TRICKS } from '../data/championTricksData';
 import { EXTRA_CHAMPION_TRICKS } from '../data/championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from '../data/championTricksExtra2';
+import { LOL_ITEM_ID_TO_SLUG, lolItemUrlSegment } from '../data/lolItemSlugs';
 import { getAllRunesCatalog, isCurrentLolRune } from '../data/runeIcons';
+import { crestUrlForTeam } from '../data/teamCrests';
 import { VALORANT_SETUPS } from '../data/valorantData';
+import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 
 export interface CoachItemInfo {
@@ -17,6 +20,9 @@ export interface CoachItemInfo {
   statsEn: string[];
   passiveAr: string;
   passiveEn: string;
+  game: 'pc' | 'wr' | 'both';
+  pcSlug?: string;
+  wrSlug?: string;
 }
 
 export interface CoachChampInfo {
@@ -32,6 +38,7 @@ export interface CoachCreatorInfo {
   avatar: string;
   route: string;
   role: string;
+  isTeam?: boolean;
 }
 
 export interface CoachRuneInfo {
@@ -43,7 +50,15 @@ export interface CoachRuneInfo {
   descEn: string;
 }
 
-const EXTRA_LOL_ITEMS: CoachItemInfo[] = [
+export interface CoachRoleInfo {
+  id: string;
+  name: string;
+  nameAr: string;
+  icon?: string;
+  route?: string;
+}
+
+const EXTRA_LOL_ITEMS: Omit<CoachItemInfo, 'game' | 'pcSlug' | 'wrSlug'>[] = [
   {
     id: '3157',
     name: "Zhonya's Hourglass",
@@ -222,12 +237,19 @@ const EXTRA_LOL_ITEMS: CoachItemInfo[] = [
   },
 ];
 
+const WR_SLUG_BY_LOWER = new Map<string, string>(
+  WILD_RIFT_ALL_ITEMS.map((it) => [it.name.trim().toLowerCase(), it.id])
+);
+
 const ALL_ITEMS: CoachItemInfo[] = (() => {
   const map = new Map<string, CoachItemInfo>();
   for (const item of Object.values(WILD_RIFT_ITEMS_DB)) {
     const icon = getItemIcon(item.id) || '';
     if (!icon) continue;
     const key = item.name.toLowerCase();
+    const pcSlug = LOL_ITEM_ID_TO_SLUG[item.id];
+    const wrSlug = WR_SLUG_BY_LOWER.get(key) || (!/^\d+$/.test(item.id) ? item.id : undefined);
+    const itemGame: 'pc' | 'wr' | 'both' = pcSlug && wrSlug ? 'both' : pcSlug ? 'pc' : 'wr';
     if (!map.has(key)) {
       map.set(key, {
         id: item.id,
@@ -239,13 +261,23 @@ const ALL_ITEMS: CoachItemInfo[] = (() => {
         statsEn: item.statsEn,
         passiveAr: item.passiveAr,
         passiveEn: item.passiveEn,
+        game: itemGame,
+        pcSlug,
+        wrSlug,
       });
     }
   }
   for (const extra of EXTRA_LOL_ITEMS) {
     const key = extra.name.toLowerCase();
+    const pcSlug = lolItemUrlSegment(extra.id);
+    const wrSlug = WR_SLUG_BY_LOWER.get(key);
     if (!map.has(key)) {
-      map.set(key, extra);
+      map.set(key, {
+        ...extra,
+        game: wrSlug ? 'both' : 'pc',
+        pcSlug,
+        wrSlug,
+      });
     }
   }
   return [...map.values()].sort((a, b) => b.name.length - a.name.length);
@@ -425,24 +457,28 @@ const ARABIC_CHAMP_ALIASES: Array<[string, string, string]> = [
   ['جارفان', 'JarvanIV', 'Jarvan IV'],
   ['بايك', 'Pyke', 'Pyke'],
   ['سينا', 'Senna', 'Senna'],
+  ['نورا', 'Norra', 'Norra'],
+  ['يونارا', 'Yunara', 'Yunara'],
 ];
+
+const getLocalChampIcon = (champId: string): string => `/champs/${champId}.webp`;
 
 const CHAMP_BY_LOWER = new Map<string, CoachChampInfo>();
 const CHAMP_ENTITY_NAMES: string[] = [];
 for (const source of [CURATED_CHAMPION_TRICKS, EXTRA_CHAMPION_TRICKS, EXTRA_CHAMPION_TRICKS_2]) {
   for (const champId of Object.keys(source)) {
     if (!CHAMP_BY_LOWER.has(champId.toLowerCase())) {
-      CHAMP_BY_LOWER.set(champId.toLowerCase(), { id: champId, name: champId, icon: getChampIcon(champId) });
+      CHAMP_BY_LOWER.set(champId.toLowerCase(), { id: champId, name: champId, icon: getLocalChampIcon(champId) });
       CHAMP_ENTITY_NAMES.push(champId);
     }
   }
 }
 for (const [display, id] of CHAMP_DISPLAY_ALIASES) {
-  CHAMP_BY_LOWER.set(display.toLowerCase(), { id, name: display, icon: getChampIcon(id) });
+  CHAMP_BY_LOWER.set(display.toLowerCase(), { id, name: display, icon: getLocalChampIcon(id) });
   CHAMP_ENTITY_NAMES.push(display);
 }
 for (const [arName, id, display] of ARABIC_CHAMP_ALIASES) {
-  CHAMP_BY_LOWER.set(arName.toLowerCase(), { id, name: display, icon: getChampIcon(id) });
+  CHAMP_BY_LOWER.set(arName.toLowerCase(), { id, name: display, icon: getLocalChampIcon(id) });
   CHAMP_ENTITY_NAMES.push(arName);
 }
 for (const setup of VALORANT_SETUPS) {
@@ -451,10 +487,62 @@ for (const setup of VALORANT_SETUPS) {
     id: setup.agent,
     name: setup.agent,
     icon: `/agents/${setup.agentUuid}.webp`,
-    route: '/valorant',
+    route: `/valorant/agents/${setup.agent.toLowerCase()}`,
   };
   CHAMP_BY_LOWER.set(setup.agent.toLowerCase(), info);
   CHAMP_ENTITY_NAMES.push(setup.agent);
+}
+
+const ROLE_DEFS: Array<{ info: CoachRoleInfo; aliases: string[] }> = [
+  {
+    info: { id: 'Fighter', name: 'Fighter', nameAr: 'مقاتل', icon: '/roles/fighter.png' },
+    aliases: ['Fighter', 'Fighters', 'Bruiser', 'Bruisers', 'مقاتل', 'مقاتلين', 'فائتر', 'فايتر', 'بروزر'],
+  },
+  {
+    info: { id: 'Tank', name: 'Tank', nameAr: 'مدافع', icon: '/roles/tank.png' },
+    aliases: ['Tank', 'Tanks', 'تانك', 'تانكات', 'مدافع', 'مدافعين'],
+  },
+  {
+    info: { id: 'Mage', name: 'Mage', nameAr: 'ساحر', icon: '/roles/mage.png' },
+    aliases: ['Mage', 'Mages', 'ساحر', 'سحرة', 'ميج'],
+  },
+  {
+    info: { id: 'Assassin', name: 'Assassin', nameAr: 'قاتل', icon: '/roles/assassin.png' },
+    aliases: ['Assassin', 'Assassins', 'قاتل', 'قتلة', 'أساسن', 'اساسن', 'اساسين'],
+  },
+  {
+    info: { id: 'Marksman', name: 'Marksman', nameAr: 'رامي', icon: '/roles/marksman.png' },
+    aliases: ['Marksman', 'Marksmen', 'ADC', 'رامي', 'رماة', 'ماركسمان'],
+  },
+  {
+    info: { id: 'Support', name: 'Support', nameAr: 'داعم', icon: '/roles/support.png' },
+    aliases: ['Support', 'Supports', 'Enchanter', 'داعم', 'داعمين', 'سبورت', 'سابورت'],
+  },
+  {
+    info: { id: 'Duelist', name: 'Duelist', nameAr: 'مبارز', route: '/valorant/agents' },
+    aliases: ['Duelist', 'Duelists'],
+  },
+  {
+    info: { id: 'Initiator', name: 'Initiator', nameAr: 'مبادر', route: '/valorant/agents' },
+    aliases: ['Initiator', 'Initiators'],
+  },
+  {
+    info: { id: 'Controller', name: 'Controller', nameAr: 'متحكم', route: '/valorant/agents' },
+    aliases: ['Controller', 'Controllers'],
+  },
+  {
+    info: { id: 'Sentinel', name: 'Sentinel', nameAr: 'حارس', route: '/valorant/agents' },
+    aliases: ['Sentinel', 'Sentinels'],
+  },
+];
+
+const ROLE_BY_LOWER = new Map<string, CoachRoleInfo>();
+const ROLE_ENTITY_NAMES: string[] = [];
+for (const def of ROLE_DEFS) {
+  for (const alias of def.aliases) {
+    ROLE_BY_LOWER.set(alias.toLowerCase(), def.info);
+    ROLE_ENTITY_NAMES.push(alias);
+  }
 }
 
 const RUNE_BY_LOWER = new Map<string, CoachRuneInfo>();
@@ -480,29 +568,65 @@ for (const r of getAllRunesCatalog()) {
 }
 
 const CREATOR_BY_LOWER = new Map<string, CoachCreatorInfo>();
+const CREATOR_ENTITY_NAMES: string[] = [];
 for (const c of INITIAL_CREATORS) {
   if (!c.name || c.name.length < 2) continue;
   const g = c.games[0] || 'lol-pc';
+  const cleanId = c.id.replace(/^creator-/, '');
   const route =
     c.kind === 'team'
-      ? `/esports/teams/${g}/profile/${encodeURIComponent(c.id)}`
-      : `/streamers/${g}/${encodeURIComponent(c.id)}`;
+      ? `/esports/teams/${g}/profile/${encodeURIComponent(cleanId)}`
+      : `/streamers/${g}/${encodeURIComponent(cleanId)}`;
   const info: CoachCreatorInfo = {
-    id: c.id,
+    id: cleanId,
     name: c.name,
-    avatar: c.avatarUrl || '',
+    avatar: (c.kind === 'team' ? crestUrlForTeam(c.name) : undefined) || c.avatarUrl || '',
     route,
     role: c.roleBadgeAr || c.roleBadgeEn || (c.kind === 'team' ? 'Esports Team' : 'Creator'),
+    isTeam: c.kind === 'team',
   };
   CREATOR_BY_LOWER.set(c.name.toLowerCase(), info);
+  CREATOR_ENTITY_NAMES.push(c.name);
+  const baseName = c.name.replace(/\s*\([^)]*\)\s*/g, '').trim();
+  if (baseName && baseName.length >= 3 && baseName.toLowerCase() !== c.name.toLowerCase()) {
+    CREATOR_BY_LOWER.set(baseName.toLowerCase(), info);
+    CREATOR_ENTITY_NAMES.push(baseName);
+  }
+}
+
+const TEAM_ALIASES: Array<[string, string]> = [
+  ['G2', 'g2 esports'],
+  ['BLG', 'bilibili gaming (blg)'],
+  ['KC', 'karmine corp'],
+  ['HLE', 'hanwha life esports'],
+  ['DRX', 'kiwoom drx'],
+  ['PRX', 'paper rex'],
+  ['FNC', 'fnatic'],
+  ['SEN', 'sentinels'],
+  ['GenG', 'gen.g'],
+  ['Anubis', 'anubis gaming'],
+  ['Geekay', 'geekay esports'],
+  ['Falcons', 'team falcons'],
+  ['Twisted', 'twisted minds'],
+  ['Nigma', 'nigma galaxy'],
+  ['Heretics', 'team heretics'],
+  ['Liquid', 'team liquid'],
+];
+for (const [alias, target] of TEAM_ALIASES) {
+  const found = CREATOR_BY_LOWER.get(target);
+  if (found && !CREATOR_BY_LOWER.has(alias.toLowerCase())) {
+    CREATOR_BY_LOWER.set(alias.toLowerCase(), found);
+    CREATOR_ENTITY_NAMES.push(alias);
+  }
 }
 
 const ALL_ENTITY_NAMES = [
   ...ALL_ITEMS.map((i) => i.name),
   ...ITEM_ALIASES.map(([alias]) => alias),
   ...CHAMP_ENTITY_NAMES,
+  ...ROLE_ENTITY_NAMES,
   ...RUNE_ENTITY_NAMES,
-  ...[...CREATOR_BY_LOWER.values()].map((cr) => cr.name),
+  ...CREATOR_ENTITY_NAMES,
 ]
   .filter((v, i, arr) => arr.indexOf(v) === i)
   .sort((a, b) => b.length - a.length)
@@ -510,7 +634,10 @@ const ALL_ENTITY_NAMES = [
 
 const ENTITY_REGEX =
   ALL_ENTITY_NAMES.length > 0
-    ? new RegExp(`(?<![\\p{L}\\p{N}_])(${ALL_ENTITY_NAMES.join('|')})(?![\\p{L}\\p{N}_])`, 'giu')
+    ? new RegExp(
+        `(?<![\\p{L}\\p{N}_])((?:والـ|بالـ|للـ|كالـ|فالـ|الـ|وـ|بـ|لـ|كـ|فـ)|(?:وال|بال|لل|كال|فال|ال|و|ب|ل|ك|ف))?(${ALL_ENTITY_NAMES.join('|')})(?![\\p{L}\\p{N}_])`,
+        'giu'
+      )
     : null;
 
 export type EntitySegment =
@@ -518,6 +645,7 @@ export type EntitySegment =
   | { type: 'item'; item: CoachItemInfo; label: string }
   | { type: 'champ'; champ: CoachChampInfo; label: string }
   | { type: 'rune'; rune: CoachRuneInfo; label: string }
+  | { type: 'role'; role: CoachRoleInfo; label: string }
   | { type: 'creator'; creator: CoachCreatorInfo; label: string };
 
 export function splitTextWithEntities(text: string): EntitySegment[] {
@@ -528,24 +656,39 @@ export function splitTextWithEntities(text: string): EntitySegment[] {
   let lastIndex = 0;
   let m: RegExpExecArray | null;
   while ((m = ENTITY_REGEX.exec(normalized)) !== null) {
+    const prefix = m[1] || '';
+    const token = m[2];
+    const hasTatweel = prefix.includes('ـ');
+    const isLatinToken = /^[A-Za-z]/.test(token);
+    // Reject accidental glued Arabic prefix before very short Arabic words (e.g. "باش")
+    if (prefix && !hasTatweel && !isLatinToken && token.length < 4) {
+      continue;
+    }
+    // Reject single-char Latin prefix? Never possible because prefix is Arabic only.
     if (m.index > lastIndex) {
       result.push({ type: 'text', value: normalized.slice(lastIndex, m.index) });
     }
-    const lower = m[1].toLowerCase();
+    if (prefix) {
+      result.push({ type: 'text', value: prefix });
+    }
+    const lower = token.toLowerCase();
     const matchedItem = ITEM_BY_LOWER.get(lower);
     const matchedChamp = CHAMP_BY_LOWER.get(lower);
     const matchedRune = RUNE_BY_LOWER.get(lower);
+    const matchedRole = ROLE_BY_LOWER.get(lower);
     const matchedCreator = CREATOR_BY_LOWER.get(lower);
     if (matchedItem) {
-      result.push({ type: 'item', item: matchedItem, label: m[1] });
+      result.push({ type: 'item', item: matchedItem, label: token });
     } else if (matchedChamp) {
-      result.push({ type: 'champ', champ: matchedChamp, label: m[1] });
+      result.push({ type: 'champ', champ: matchedChamp, label: token });
     } else if (matchedRune) {
-      result.push({ type: 'rune', rune: matchedRune, label: m[1] });
+      result.push({ type: 'rune', rune: matchedRune, label: token });
+    } else if (matchedRole) {
+      result.push({ type: 'role', role: matchedRole, label: token });
     } else if (matchedCreator) {
-      result.push({ type: 'creator', creator: matchedCreator, label: m[1] });
+      result.push({ type: 'creator', creator: matchedCreator, label: token });
     } else {
-      result.push({ type: 'text', value: m[1] });
+      result.push({ type: 'text', value: token });
     }
     lastIndex = m.index + m[0].length;
   }
