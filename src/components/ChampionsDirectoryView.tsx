@@ -1488,7 +1488,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       ? detailedCombos!.map((dc, index) => ({
           id: `${activeChamp.id}-${game}-dc-${index}`,
           titleAr: dc.t,
-          titleEn: index === 0 ? 'Core Combo' : index === 1 ? 'Full Combo' : `Combo ${index + 1}`,
+          titleEn: dc.t,
           steps: dc.k,
           detailIdx: index as number | null,
         }))
@@ -2431,6 +2431,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     const resolveVisualToken = (rawTok: string): { iconUrl?: string; isAutoAttack: boolean; badge: string } => {
                       const up = String(rawTok || '').toUpperCase().trim();
                       if (up === 'P' || up === 'PASSIVE') return { iconUrl: abilitiesList[0]?.icon, isAutoAttack: false, badge: 'P' };
+                      const wrBook = up.match(/^([123])-[123]$/);
+                      if (wrBook) return { iconUrl: abilitiesList[Number(wrBook[1])]?.icon, isAutoAttack: false, badge: up };
+                      if (up.includes('+') && !up.startsWith('AA')) {
+                        const first = up.split('+')[0];
+                        if (first === '1' || first === '2' || first === '3') return { iconUrl: abilitiesList[Number(first)]?.icon, isAutoAttack: false, badge: up };
+                        if (first === 'Q') return { iconUrl: abilitiesList[1]?.icon, isAutoAttack: false, badge: up };
+                        if (first === 'W') return { iconUrl: abilitiesList[2]?.icon, isAutoAttack: false, badge: up };
+                        if (first === 'E') return { iconUrl: abilitiesList[3]?.icon, isAutoAttack: false, badge: up };
+                        if (first === 'F') return { iconUrl: getSpellIcon('SummonerFlash', liveVersion, game), isAutoAttack: false, badge: up };
+                      }
                       if (up.startsWith('Q') || up === '1') return { iconUrl: abilitiesList[1]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '1' : up };
                       if (up.startsWith('W') || up === '2') return { iconUrl: abilitiesList[2]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '2' : up };
                       if (up.startsWith('E') || up === '3') return { iconUrl: abilitiesList[3]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '3' : up };
@@ -2477,13 +2487,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style={{ borderColor: 'var(--border-subtle)' }}>
                           <div className="space-y-2">
                             <h3 className="text-base font-black" style={{ color: accentText }}>
-                              {lang !== 'en'
-                                ? dc.t
-                                : expandedComboIdx === 0
-                                ? 'Core Combo'
-                                : expandedComboIdx === 1
-                                ? 'Full Combo'
-                                : `Combo ${expandedComboIdx + 1}`}
+                              {dc.t}
                             </h3>
                             {dc.k.length > 0 && (
                               <div className="flex flex-wrap items-center gap-1.5" dir="ltr">

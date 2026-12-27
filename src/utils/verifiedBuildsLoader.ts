@@ -38,7 +38,7 @@ const inflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, Ve
 const comboCache: Partial<Record<string, Record<string, DetailedComboEntry[]>>> = {};
 const comboInflight: Partial<Record<string, Promise<Record<string, DetailedComboEntry[]>>>> = {};
 
-const DATA_VER = '20261227h';
+const DATA_VER = '20261227j';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',

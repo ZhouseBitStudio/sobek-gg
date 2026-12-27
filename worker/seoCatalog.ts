@@ -416,7 +416,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أليستار (Alistar) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Alistar.webp",
-    "b": "صفحة البطل أليستار (Alistar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Knight's Vow، Thornmail، Protoplasm Harness. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Galio، Soraka، Senna، Taric. يتفوق على: Ezreal، Ashe، Amumu، Shaco. اقرأ قصة أليستار الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أليستار (Alistar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Knight's Vow، Thornmail، Protoplasm Harness. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Galio، Soraka، Senna، Taric. يتفوق على: Ezreal، Ashe، Amumu، Shaco. اقرأ قصة أليستار الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ambessa",
@@ -432,7 +432,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أمومو (Amumu) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Amumu.webp",
-    "b": "صفحة البطل أمومو (Amumu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Sunfire Aegis، Abyssal Mask، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Sion، Naafiri، Zyra، Wukong. يتفوق على: Jayce، Graves، Zed، Vi. اقرأ قصة أمومو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أمومو (Amumu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Sunfire Aegis، Abyssal Mask، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Sion، Naafiri، Zyra، Wukong. يتفوق على: Jayce، Graves، Zed، Vi. اقرأ قصة أمومو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Anivia",
@@ -448,7 +448,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل آني (Annie) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Annie.webp",
-    "b": "صفحة البطل آني (Annie) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Aurelion Sol، Kassadin، Talon. يتفوق على: Ezreal، Taliyah، Cassiopeia، Zoe. اقرأ قصة آني الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل آني (Annie) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Hextech Rocketbelt، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Aurelion Sol، Kassadin، Talon. يتفوق على: Ezreal، Taliyah، Cassiopeia، Zoe. اقرأ قصة آني الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Aphelios",
@@ -456,7 +456,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أفيليوس (Aphelios) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Aphelios.webp",
-    "b": "صفحة البطل أفيليوس (Aphelios) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Runaan's Hurricane، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Lux، Nilah، Aurelion Sol، Ziggs. يتفوق على: Kalista، Kai'Sa، Lucian، Ezreal. اقرأ قصة أفيليوس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أفيليوس (Aphelios) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Runaan's Hurricane، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Press the Attack. ترتيب توزيع نقاط الصفات (Aphelios لا يطور مهارات عادية): Q > E > W (ضرر الهجوم ← الاختراق ← سرعة الهجوم). أصعب المواجهات ضده: Lux، Nilah، Aurelion Sol، Ziggs. يتفوق على: Kalista، Kai'Sa، Lucian، Ezreal. اقرأ قصة أفيليوس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ashe",
@@ -472,7 +472,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أوريليون سول (Aurelion Sol) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/AurelionSol.webp",
-    "b": "صفحة البطل أوريليون سول (Aurelion Sol) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yone، Galio، Malzahar، Diana. يتفوق على: Ryze، Azir، Orianna، Viktor. اقرأ قصة Aurelion Sol الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أوريليون سول (Aurelion Sol) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Rylai's Crystal Scepter، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Morellonomicon. الحذاء: Sorcerer's Shoes. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Yone، Galio، Malzahar، Diana. يتفوق على: Ryze، Azir، Orianna، Viktor. اقرأ قصة Aurelion Sol الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Aurora",
@@ -512,7 +512,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بليتزكرانك (Blitzcrank) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Blitzcrank.webp",
-    "b": "صفحة البطل بليتزكرانك (Blitzcrank) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Locket of the Iron Solari، Zeke's Convergence، Bandlepipes، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Glacial Augment. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Maokai، Elise، Zilean، Rakan. يتفوق على: Ezreal، Ashe، Sylas، Hwei. اقرأ قصة بليتزكرانك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بليتزكرانك (Blitzcrank) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Locket of the Iron Solari، Zeke's Convergence، Bandlepipes، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Glacial Augment. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Maokai، Elise، Zilean، Rakan. يتفوق على: Ezreal، Ashe، Sylas، Hwei. اقرأ قصة بليتزكرانك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Brand",
@@ -528,7 +528,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بروم (Braum) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Braum.webp",
-    "b": "صفحة البطل بروم (Braum) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Bandlepipes، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Vel'Koz، Zilean، Swain، Rell. يتفوق على: Ashe، Shen، Camille، LeBlanc. اقرأ قصة بروم الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بروم (Braum) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Bandlepipes، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Guardian. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Vel'Koz، Zilean، Swain، Rell. يتفوق على: Ashe، Shen، Camille، LeBlanc. اقرأ قصة بروم الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Briar",
@@ -568,7 +568,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تشوغاث (Cho'Gath) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Chogath.webp",
-    "b": "صفحة البطل تشوغاث (Cho'Gath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Dead Man's Plate، Force of Nature، Thornmail، Jak'Sho, The Protean. الحذاء: Boots of Swiftness. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Rek'Sai، Ivern، Sion، Fizz. يتفوق على: Pantheon، Karthus، Teemo، Jayce. اقرأ قصة Cho'Gath الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تشوغاث (Cho'Gath) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Dead Man's Plate، Force of Nature، Thornmail، Jak'Sho, The Protean. الحذاء: Boots of Swiftness. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Rek'Sai، Ivern، Sion، Fizz. يتفوق على: Pantheon، Karthus، Teemo، Jayce. اقرأ قصة Cho'Gath الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Corki",
@@ -576,7 +576,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كوركي (Corki) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Corki.webp",
-    "b": "صفحة البطل كوركي (Corki) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، The Collector، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Karthus، Hwei، Mel، Lux. يتفوق على: Kennen، Katarina، Vayne، Samira. اقرأ قصة كوركي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كوركي (Corki) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، The Collector، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Karthus، Hwei، Mel، Lux. يتفوق على: Kennen، Katarina، Vayne، Samira. اقرأ قصة كوركي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Darius",
@@ -600,7 +600,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل دكتور موندو (Dr. Mundo) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/DrMundo.webp",
-    "b": "صفحة البطل دكتور موندو (Dr. Mundo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Warmog's Armor، Heartsteel، Spirit Visage، Randuin's Omen، Overlord's Bloodmail. الحذاء: Boots of Swiftness. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Kled، Zed، Aatrox، Yorick. يتفوق على: Quinn، Darius، Malphite، Anivia. اقرأ قصة Dr. Mundo الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل دكتور موندو (Dr. Mundo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Warmog's Armor، Heartsteel، Spirit Visage، Randuin's Omen، Overlord's Bloodmail. الحذاء: Boots of Swiftness. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kled، Zed، Aatrox، Yorick. يتفوق على: Quinn، Darius، Malphite، Anivia. اقرأ قصة Dr. Mundo الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Draven",
@@ -632,7 +632,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيفيلين (Evelynn) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Evelynn.webp",
-    "b": "صفحة البطل إيفيلين (Evelynn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Shadowflame، Void Staff، Banshee's Veil. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Dr. Mundo، Rammus، Skarner، Elise. يتفوق على: Pantheon، Jayce، Qiyana، Graves. اقرأ قصة إيفيلين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إيفيلين (Evelynn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Rabadon's Deathcap، Shadowflame، Void Staff، Banshee's Veil. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Dr. Mundo، Rammus، Skarner، Elise. يتفوق على: Pantheon، Jayce، Qiyana، Graves. اقرأ قصة إيفيلين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Ezreal",
@@ -664,7 +664,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيز (Fizz) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Fizz.webp",
-    "b": "صفحة البطل فيز (Fizz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Zhonya's Hourglass، Shadowflame، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Cho'Gath، Talon، Gragas، Vladimir. يتفوق على: Swain، Ezreal، Vel'Koz، Mel. اقرأ قصة فيز الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيز (Fizz) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Zhonya's Hourglass، Shadowflame، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Cho'Gath، Talon، Gragas، Vladimir. يتفوق على: Swain، Ezreal، Vel'Koz، Mel. اقرأ قصة فيز الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Galio",
@@ -704,7 +704,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل غراغاس (Gragas) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Gragas.webp",
-    "b": "صفحة البطل غراغاس (Gragas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Cosmic Drive، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Yorick، Olaf، Yasuo، Dr. Mundo. يتفوق على: Poppy، Trundle، Gwen، Jayce. اقرأ قصة غراغاس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل غراغاس (Gragas) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Cosmic Drive، Zhonya's Hourglass، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Stormraider's Surge. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Yorick، Olaf، Yasuo، Dr. Mundo. يتفوق على: Poppy، Trundle، Gwen، Jayce. اقرأ قصة غراغاس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Graves",
@@ -736,7 +736,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل هايمردينغر (Heimerdinger) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. نزل أخيراً في وايلد ريفت التحديث 5.3a بالتزامن مع Arcane S2!",
     "k": "lol-champion",
     "i": "/champs/Heimerdinger.webp",
-    "b": "صفحة البطل هايمردينغر (Heimerdinger) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Nasus، Gangplank، Yasuo، Ornn. يتفوق على: Illaoi، Camille، Ambessa، Fiora. اقرأ قصة هايمردينغر الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل هايمردينغر (Heimerdinger) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Nasus، Gangplank، Yasuo، Ornn. يتفوق على: Illaoi، Camille، Ambessa، Fiora. اقرأ قصة هايمردينغر الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Hwei",
@@ -752,7 +752,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل إيلاوي (Illaoi) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Illaoi.webp",
-    "b": "صفحة البطل إيلاوي (Illaoi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Iceborn Gauntlet، Sterak's Gage، Spirit Visage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Trundle، Teemo، Poppy، Gangplank. يتفوق على: Jayce، K'Sante، Kled، Jax. اقرأ قصة إيلاوي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل إيلاوي (Illaoi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Black Cleaver، Iceborn Gauntlet، Sterak's Gage، Spirit Visage، Death's Dance. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Trundle، Teemo، Poppy، Gangplank. يتفوق على: Jayce، K'Sante، Kled، Jax. اقرأ قصة إيلاوي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Irelia",
@@ -776,7 +776,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل جانا (Janna) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Janna.webp",
-    "b": "صفحة البطل جانا (Janna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Moonstone Renewer، Redemption، Dawncore، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Xerath، Renata، Neeko، Sona. يتفوق على: Sylas، Camille، Elise، Ashe. اقرأ قصة جانا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل جانا (Janna) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Moonstone Renewer، Redemption، Dawncore، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضدها: Xerath، Renata، Neeko، Sona. يتفوق على: Sylas، Camille، Elise، Ashe. اقرأ قصة جانا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/JarvanIV",
@@ -824,7 +824,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كسانتي (K'Sante) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/KSante.webp",
-    "b": "صفحة البطل كيسانتي (K'Sante) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Jak'Sho, The Protean، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Poppy، Singed، Kayle، Teemo. يتفوق على: Trundle، Anivia، Aatrox، Urgot. اقرأ قصة K'Sante الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كيسانتي (K'Sante) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Iceborn Gauntlet، Unending Despair، Jak'Sho, The Protean، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Poppy، Singed، Kayle، Teemo. يتفوق على: Trundle، Anivia، Aatrox، Urgot. اقرأ قصة K'Sante الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kaisa",
@@ -840,7 +840,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاليستا (Kalista) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Kalista.webp",
-    "b": "صفحة البطل كاليستا (Kalista) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Katarina، Kog'Maw، Varus، Viktor. يتفوق على: Yasuo، Nilah، Vel'Koz، Ezreal. اقرأ قصة كاليستا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاليستا (Kalista) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Katarina، Kog'Maw، Varus، Viktor. يتفوق على: Yasuo، Nilah، Vel'Koz، Ezreal. اقرأ قصة كاليستا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Karma",
@@ -848,7 +848,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كارما (Karma) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Karma.webp",
-    "b": "صفحة البطل كارما (Karma) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Moonstone Renewer، Redemption، Shurelya's Battlesong. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Amumu، Rakan، Galio، Blitzcrank. يتفوق على: Twitch، Ezreal، Annie، Brand. اقرأ قصة كارما الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كارما (Karma) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Moonstone Renewer، Redemption، Shurelya's Battlesong. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Amumu، Rakan، Galio، Blitzcrank. يتفوق على: Twitch، Ezreal، Annie، Brand. اقرأ قصة كارما الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Karthus",
@@ -856,7 +856,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كارثوس (Karthus) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Karthus.webp",
-    "b": "صفحة البطل كارثوس (Karthus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Lillia، Cho'Gath، Zyra، Rengar. يتفوق على: Fiddlesticks، Diana، Sylas، Shaco. اقرأ قصة كارثوس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كارثوس (Karthus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Shadowflame، Rabadon's Deathcap، Void Staff، Zhonya's Hourglass. الحذاء: Sorcerer's Shoes. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Lillia، Cho'Gath، Zyra، Rengar. يتفوق على: Fiddlesticks، Diana، Sylas، Shaco. اقرأ قصة كارثوس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kassadin",
@@ -864,7 +864,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاسادين (Kassadin) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Kassadin.webp",
-    "b": "صفحة البطل كاسادين (Kassadin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Archangel's Staff، Zhonya's Hourglass، Rabadon's Deathcap، Mejai's Soulstealer. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Riven، Vex، Pantheon، Zed. يتفوق على: Lucian، Orianna، Mel، Ezreal. اقرأ قصة كاسادين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاسادين (Kassadin) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Malignance، Archangel's Staff، Zhonya's Hourglass، Rabadon's Deathcap، Mejai's Soulstealer. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Riven، Vex، Pantheon، Zed. يتفوق على: Lucian، Orianna، Mel، Ezreal. اقرأ قصة كاسادين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Katarina",
@@ -880,7 +880,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كايل (Kayle) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Kayle.webp",
-    "b": "صفحة البطل كايل (Kayle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Dusk and Dawn، Rabadon's Deathcap، Shadowflame، Void Staff. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Poppy، Gragas، Riven، Vladimir. يتفوق على: Rumble، Volibear، Singed، K'Sante. اقرأ قصة كايل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كايل (Kayle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Nashor's Tooth، Dusk and Dawn، Rabadon's Deathcap، Shadowflame، Void Staff. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Poppy، Gragas، Riven، Vladimir. يتفوق على: Rumble، Volibear، Singed، K'Sante. اقرأ قصة كايل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kayn",
@@ -888,7 +888,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كاين (Kayn) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Kayn.webp",
-    "b": "صفحة البطل كاين (Kayn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Voltaic Cyclosword، Death's Dance، Edge of Night، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Pantheon، Maokai، Wukong، Aatrox. يتفوق على: Locke، Naafiri، Zed، Dr. Mundo. اقرأ قصة كاين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كاين (Kayn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hubris، Voltaic Cyclosword، Death's Dance، Edge of Night، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Dark Harvest. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Pantheon، Maokai، Wukong، Aatrox. يتفوق على: Locke، Naafiri، Zed، Dr. Mundo. اقرأ قصة كاين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kennen",
@@ -904,7 +904,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل خازيكس (Kha'Zix) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Khazix.webp",
-    "b": "صفحة البطل خازيكس (Kha'Zix) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Voltaic Cyclosword، Edge of Night، Serylda's Grudge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Ivern، Fiddlesticks، Naafiri. يتفوق على: Fizz، Jax، Locke، Gwen. اقرأ قصة Kha'Zix الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل خازيكس (Kha'Zix) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Voltaic Cyclosword، Edge of Night، Serylda's Grudge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Gragas، Ivern، Fiddlesticks، Naafiri. يتفوق على: Fizz، Jax، Locke، Gwen. اقرأ قصة Kha'Zix الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Kindred",
@@ -976,7 +976,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوك (Locke) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده. أحدث بطل في LoL PC (نزل في يونيو 2026 — التحديث 26.13).",
     "k": "lol-champion",
     "i": "/champs/Locke.webp",
-    "b": "صفحة البطل لوك (Locke) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Gwen، Garen، Kassadin، Galio. يتفوق على: Ezreal، Malzahar، Taliyah، Vel'Koz. اقرأ قصة لوك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لوك (Locke) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Lich Bane، Shadowflame، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gwen، Garen، Kassadin، Galio. يتفوق على: Ezreal، Malzahar، Taliyah، Vel'Koz. اقرأ قصة لوك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lucian",
@@ -984,7 +984,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوسيان (Lucian) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Lucian.webp",
-    "b": "صفحة البطل لوسيان (Lucian) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Katarina، Vladimir، Taliyah، Senna. يتفوق على: Ezreal، Syndra، Miss Fortune، Tristana. اقرأ قصة لوسيان الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لوسيان (Lucian) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Essence Reaver، Navori Flickerblade، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Katarina، Vladimir، Taliyah، Senna. يتفوق على: Ezreal، Syndra، Miss Fortune، Tristana. اقرأ قصة لوسيان الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lulu",
@@ -992,7 +992,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لولو (Lulu) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Lulu.webp",
-    "b": "صفحة البطل لولو (Lulu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Ardent Censer، Mikael's Blessing، Shurelya's Battlesong، Redemption. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضدها: Elise، Annie، Fiddlesticks، Maokai. يتفوق على: Malphite، Zac، Twitch، Ashe. اقرأ قصة لولو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لولو (Lulu) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Ardent Censer، Mikael's Blessing، Shurelya's Battlesong، Redemption. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Elise، Annie، Fiddlesticks، Maokai. يتفوق على: Malphite، Zac، Twitch، Ashe. اقرأ قصة لولو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Lux",
@@ -1000,7 +1000,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل لوكس (Lux) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Lux.webp",
-    "b": "صفحة البطل لوكس (Lux) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Luden's Echo، Stormsurge، Shadowflame، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Poppy، Anivia، Hwei، Maokai. يتفوق على: Veigar، Brand، Ashe، Shen. اقرأ قصة لوكس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل لوكس (Lux) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Zaz'Zak's Realmspike، Luden's Echo، Stormsurge، Shadowflame، Rabadon's Deathcap. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Poppy، Anivia، Hwei، Maokai. يتفوق على: Veigar، Brand، Ashe، Shen. اقرأ قصة لوكس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Malphite",
@@ -1008,7 +1008,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل مالفايت (Malphite) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Malphite.webp",
-    "b": "صفحة البطل مالفايت (Malphite) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Kaenic Rookern، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Anivia، Zac، Swain، Kassadin. يتفوق على: Vayne، Zed، Akshan، Udyr. اقرأ قصة مالفايت الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل مالفايت (Malphite) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Frozen Heart، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Anivia، Zac، Swain، Kassadin. يتفوق على: Vayne، Zed، Akshan، Udyr. اقرأ قصة مالفايت الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Malzahar",
@@ -1024,7 +1024,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماوكاي (Maokai) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Maokai.webp",
-    "b": "صفحة البطل ماوكاي (Maokai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Bandlepipes، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Morgana، Seraphine، Alistar، Vel'Koz. يتفوق على: Poppy، Lux، Pantheon، Brand. اقرأ قصة ماوكاي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ماوكاي (Maokai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Bandlepipes، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Morgana، Seraphine، Alistar، Vel'Koz. يتفوق على: Poppy، Lux، Pantheon، Brand. اقرأ قصة ماوكاي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/MasterYi",
@@ -1032,7 +1032,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماستر يي (Master Yi) في LoL PC: أفضل بيلد مع حذاء Berserker's Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/MasterYi.webp",
-    "b": "صفحة البطل ماستر يي (Master Yi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of the Ruined King، Guinsoo's Rageblade، Experimental Hexplate، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Elise، Sion، Zac، Rek'Sai. يتفوق على: Zed، Malphite، Rengar، Jayce. اقرأ قصة Master Yi الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ماستر يي (Master Yi) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Blade of the Ruined King، Guinsoo's Rageblade، Experimental Hexplate، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Elise، Sion، Zac، Rek'Sai. يتفوق على: Zed، Malphite، Rengar، Jayce. اقرأ قصة Master Yi الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Mel",
@@ -1096,7 +1096,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نامي (Nami) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Nami.webp",
-    "b": "صفحة البطل نامي (Nami) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Moonstone Renewer، Ardent Censer، Mikael's Blessing. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضدها: Elise، Amumu، Galio، Bard. يتفوق على: Twitch، Mel، Ezreal، Sion. اقرأ قصة نامي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نامي (Nami) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Moonstone Renewer، Ardent Censer، Mikael's Blessing. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضدها: Elise، Amumu، Galio، Bard. يتفوق على: Twitch، Mel، Ezreal، Sion. اقرأ قصة نامي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nasus",
@@ -1136,7 +1136,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل نيلا (Nilah) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Nilah.webp",
-    "b": "صفحة البطل نيلا (Nilah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Kog'Maw، Smolder، Kalista، Xayah. يتفوق على: Twitch، Yasuo، Varus، Aphelios. اقرأ قصة نيلا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل نيلا (Nilah) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: The Collector، Infinity Edge، Lord Dominik's Regards، Immortal Shieldbow، Death's Dance. الحذاء: Gluttonous Greaves. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Kog'Maw، Smolder، Kalista، Xayah. يتفوق على: Twitch، Yasuo، Varus، Aphelios. اقرأ قصة نيلا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Nocturne",
@@ -1176,7 +1176,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل أورن (Ornn) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ornn.webp",
-    "b": "صفحة البطل أورن (Ornn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Jak'Sho, The Protean، Randuin's Omen، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Quinn، Shen، Camille، Illaoi. يتفوق على: Heimerdinger، Riven، Cho'Gath، Rumble. اقرأ قصة أورن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل أورن (Ornn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Sunfire Aegis، Thornmail، Jak'Sho, The Protean، Randuin's Omen، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Grasp of the Undying. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Quinn، Shen، Camille، Illaoi. يتفوق على: Heimerdinger، Riven، Cho'Gath، Rumble. اقرأ قصة أورن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Pantheon",
@@ -1184,7 +1184,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بانثيون (Pantheon) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Pantheon.webp",
-    "b": "صفحة البطل Pantheon (Pantheon) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Umbral Glaive، Black Cleaver، Voltaic Cyclosword، Serpent's Fang. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: LeBlanc، Taric، Nami، Soraka. يتفوق على: Zilean، Zoe، Neeko، Yuumi. اقرأ قصة Pantheon الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل Pantheon (Pantheon) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Umbral Glaive، Black Cleaver، Voltaic Cyclosword، Serpent's Fang. الحذاء: Plated Steelcaps. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: LeBlanc، Taric، Nami، Soraka. يتفوق على: Zilean، Zoe، Neeko، Yuumi. اقرأ قصة Pantheon الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Poppy",
@@ -1192,7 +1192,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل بوبي (Poppy) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Poppy.webp",
-    "b": "صفحة البطل بوبي (Poppy) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Dead Man's Plate، Locket of the Iron Solari، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Maokai، Senna، Zilean، Zyra. يتفوق على: Sylas، Bard، Lux، Pantheon. اقرأ قصة بوبي الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل بوبي (Poppy) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Dead Man's Plate، Locket of the Iron Solari، Thornmail، Knight's Vow. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Maokai، Senna، Zilean، Zyra. يتفوق على: Sylas، Bard، Lux، Pantheon. اقرأ قصة بوبي الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Pyke",
@@ -1216,7 +1216,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل كوين (Quinn) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Quinn.webp",
-    "b": "صفحة البطل كوين (Quinn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Profane Hydra، The Collector، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Boots of Swiftness. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Kennen، Olaf، Malphite، Sion. يتفوق على: Jayce، Volibear، Akali، Fiora. اقرأ قصة كوين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل كوين (Quinn) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Profane Hydra، The Collector، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Boots of Swiftness. الرون الأساسي: Electrocute. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Kennen، Olaf، Malphite، Sion. يتفوق على: Jayce، Volibear، Akali، Fiora. اقرأ قصة كوين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rakan",
@@ -1240,7 +1240,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريكساي (Rek'Sai) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/RekSai.webp",
-    "b": "صفحة البطل ريكساي (Rek'Sai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Lillia، Shaco، Wukong، Zyra. يتفوق على: Zed، Rengar، Jayce، Vi. اقرأ قصة Rek'Sai الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ريكساي (Rek'Sai) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Spear of Shojin، Death's Dance، Guardian Angel، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Lillia، Shaco، Wukong، Zyra. يتفوق على: Zed، Rengar، Jayce، Vi. اقرأ قصة Rek'Sai الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rell",
@@ -1248,7 +1248,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريل (Rell) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Rell.webp",
-    "b": "صفحة البطل ريل (Rell) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Knight's Vow، Locket of the Iron Solari، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Zilean، Taric، Soraka، Janna. يتفوق على: Amumu، Zoe، Morgana، Sylas. اقرأ قصة ريل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ريل (Rell) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Celestial Opposition، Zeke's Convergence، Knight's Vow، Locket of the Iron Solari، Protoplasm Harness. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضدها: Zilean، Taric، Soraka، Janna. يتفوق على: Amumu، Zoe، Morgana، Sylas. اقرأ قصة ريل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Renata",
@@ -1264,7 +1264,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل رينيكتون (Renekton) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Renekton.webp",
-    "b": "صفحة البطل رينيكتون (Renekton) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Kled، Teemo، Illaoi، Maokai. يتفوق على: Udyr، Yasuo، Anivia، Trundle. اقرأ قصة رينيكتون الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل رينيكتون (Renekton) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Eclipse، Black Cleaver، Death's Dance، Sterak's Gage، Guardian Angel. الحذاء: Plated Steelcaps. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Kled، Teemo، Illaoi، Maokai. يتفوق على: Udyr، Yasuo، Anivia، Trundle. اقرأ قصة رينيكتون الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rengar",
@@ -1280,7 +1280,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ريفن (Riven) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Riven.webp",
-    "b": "صفحة البطل ريفن (Riven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Axiom Arc، Endless Hunger، Death's Dance، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Olaf، Garen، Zaahen، Ornn. يتفوق على: Yasuo، Sion، Gwen، K'Sante. اقرأ قصة ريفن الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ريفن (Riven) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Axiom Arc، Endless Hunger، Death's Dance، Lord Dominik's Regards، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Olaf، Garen، Zaahen، Ornn. يتفوق على: Yasuo، Sion، Gwen، K'Sante. اقرأ قصة ريفن الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Rumble",
@@ -1312,7 +1312,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيجواني (Sejuani) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Sejuani.webp",
-    "b": "صفحة البطل سيجواني (Sejuani) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Unending Despair، Thornmail، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Gwen، Kindred، Zac، Udyr. يتفوق على: Nunu، Rengar، Zyra، Jayce. اقرأ قصة سيجواني الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سيجواني (Sejuani) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Heartsteel، Unending Despair، Thornmail، Jak'Sho, The Protean، Randuin's Omen. الحذاء: Plated Steelcaps. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Gwen، Kindred، Zac، Udyr. يتفوق على: Nunu، Rengar، Zyra، Jayce. اقرأ قصة سيجواني الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Senna",
@@ -1328,7 +1328,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سيرافين (Seraphine) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Seraphine.webp",
-    "b": "صفحة البطل سيرافين (Seraphine) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Morellonomicon. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضدها: Hwei، Elise، Anivia، Zilean. يتفوق على: Ezreal، LeBlanc، Ashe، Mel. اقرأ قصة سيرافين الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سيرافين (Seraphine) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Morellonomicon. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Hwei، Elise، Anivia، Zilean. يتفوق على: Ezreal، LeBlanc، Ashe، Mel. اقرأ قصة سيرافين الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sett",
@@ -1344,7 +1344,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل شاكو (Shaco) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Shaco.webp",
-    "b": "صفحة البطل شاكو (Shaco) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Blackfire Torch، Liandry's Torment، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Fizz، Gragas، Jax، Fiddlesticks. يتفوق على: Jayce، Quinn، Darius، Lee Sin. اقرأ قصة شاكو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل شاكو (Shaco) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Umbral Glaive، Voltaic Cyclosword، Lord Dominik's Regards، Infinity Edge، Guardian Angel. الحذاء: Berserker's Greaves. الرون الأساسي: Hail of Blades. ترتيب تطوير المهارات: W > E > Q. أصعب المواجهات ضده: Fizz، Gragas، Jax، Fiddlesticks. يتفوق على: Jayce، Quinn، Darius، Lee Sin. اقرأ قصة شاكو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Shen",
@@ -1368,7 +1368,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سينجد (Singed) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Singed.webp",
-    "b": "صفحة البطل سينجد (Singed) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Protoplasm Harness، Jak'Sho, The Protean، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Urgot، Kayle، Teemo، Kennen. يتفوق على: Tahm Kench، Yasuo، K'Sante، Gwen. اقرأ قصة سينجد الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سينجد (Singed) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Liandry's Torment، Rylai's Crystal Scepter، Protoplasm Harness، Jak'Sho, The Protean، Mejai's Soulstealer. الحذاء: Boots of Swiftness. الرون الأساسي: Deathfire Touch. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Urgot، Kayle، Teemo، Kennen. يتفوق على: Tahm Kench، Yasuo، K'Sante، Gwen. اقرأ قصة سينجد الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Sion",
@@ -1408,7 +1408,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سونا (Sona) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Sona.webp",
-    "b": "صفحة البطل سونا (Sona) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Dawncore. الحذاء: Boots of Swiftness. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Taric، Poppy، Blitzcrank، Sylas. يتفوق على: Camille، Xerath، Elise، Zoe. اقرأ قصة سونا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سونا (Sona) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Bloodsong، Echoes of Helia، Whispering Circlet، Moonstone Renewer، Dawncore. الحذاء: Boots of Swiftness. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Taric، Poppy، Blitzcrank، Sylas. يتفوق على: Camille، Xerath، Elise، Zoe. اقرأ قصة سونا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Soraka",
@@ -1416,7 +1416,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل سوراكا (Soraka) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها",
     "k": "lol-champion",
     "i": "/champs/Soraka.webp",
-    "b": "صفحة البطل سوراكا (Soraka) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Moonstone Renewer، Redemption، Dawncore، Ardent Censer. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Elise، Blitzcrank، Bard، Maokai. يتفوق على: Ashe، Sylas، Shaco، Camille. اقرأ قصة سوراكا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل سوراكا (Soraka) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dream Maker، Moonstone Renewer، Redemption، Dawncore، Ardent Censer. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضدها: Elise، Blitzcrank، Bard، Maokai. يتفوق على: Ashe، Sylas، Shaco، Camille. اقرأ قصة سوراكا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Swain",
@@ -1480,7 +1480,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تيمو (Teemo) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Teemo.webp",
-    "b": "صفحة البطل تيمو (Teemo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Liandry's Torment، Malignance، Shadowflame، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Galio، Ryze، Quinn، Malphite. يتفوق على: Singed، Illaoi، Renekton، K'Sante. اقرأ قصة تيمو الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تيمو (Teemo) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Liandry's Torment، Malignance، Shadowflame، Rabadon's Deathcap. الحذاء: Boots of Swiftness. الرون الأساسي: Press the Attack. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Galio، Ryze، Quinn، Malphite. يتفوق على: Singed، Illaoi، Renekton، K'Sante. اقرأ قصة تيمو الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Thresh",
@@ -1488,7 +1488,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ثريش (Thresh) في LoL PC: أفضل بيلد مع حذاء Boots of Swiftness، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Thresh.webp",
-    "b": "صفحة البطل ثريش (Thresh) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Zeke's Convergence، Thornmail. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Taric، LeBlanc، Zac، Braum. يتفوق على: Ashe، Lee Sin، Sett، Ezreal. اقرأ قصة ثريش الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل ثريش (Thresh) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Locket of the Iron Solari، Knight's Vow، Zeke's Convergence، Thornmail. الحذاء: Boots of Swiftness. الرون الأساسي: Aftershock. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Taric، LeBlanc، Zac، Braum. يتفوق على: Ashe، Lee Sin، Sett، Ezreal. اقرأ قصة ثريش الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Tristana",
@@ -1504,7 +1504,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل تراندل (Trundle) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Trundle.webp",
-    "b": "صفحة البطل تراندل (Trundle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Trinity Force، Hullbreaker، Death's Dance، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Gragas، Volibear، Tryndamere، Malphite. يتفوق على: Urgot، Poppy، Irelia، Illaoi. اقرأ قصة تراندل الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل تراندل (Trundle) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Ravenous Hydra، Trinity Force، Hullbreaker، Death's Dance، Spirit Visage. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Gragas، Volibear، Tryndamere، Malphite. يتفوق على: Urgot، Poppy، Irelia، Illaoi. اقرأ قصة تراندل الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Tryndamere",
@@ -1552,7 +1552,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فاروس (Varus) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Varus.webp",
-    "b": "صفحة البطل فاروس (Varus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Zhonya's Hourglass. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Viktor، Nilah، Yasuo، Mel. يتفوق على: Kalista، Swain، Ezreal، Vayne. اقرأ قصة فاروس الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فاروس (Varus) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Statikk Shiv، Guinsoo's Rageblade، Terminus، Jak'Sho, The Protean، Zhonya's Hourglass. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Viktor، Nilah، Yasuo، Mel. يتفوق على: Kalista، Swain، Ezreal، Vayne. اقرأ قصة فاروس الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Vayne",
@@ -1568,7 +1568,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فيغار (Veigar) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Veigar.webp",
-    "b": "صفحة البطل فيغار (Veigar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Stormsurge، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Ekko، Hwei، Xerath، Katarina. يتفوق على: Mel، Akali، Cassiopeia، Azir. اقرأ قصة فيغار الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فيغار (Veigar) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Stormsurge، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: First Strike. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Ekko، Hwei، Xerath، Katarina. يتفوق على: Mel، Akali، Cassiopeia، Azir. اقرأ قصة فيغار الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Velkoz",
@@ -1624,7 +1624,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل فوليبير (Volibear) في LoL PC: أفضل بيلد مع حذاء Plated Steelcaps، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Volibear.webp",
-    "b": "صفحة البطل فوليبير (Volibear) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dusk and Dawn، Navori Flickerblade، Spirit Visage، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Kayle، Jax، Kennen، Aurora. يتفوق على: Sylas، Trundle، Yorick، Yasuo. اقرأ قصة فوليبير الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل فوليبير (Volibear) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Dusk and Dawn، Navori Flickerblade، Spirit Visage، Randuin's Omen، Thornmail. الحذاء: Plated Steelcaps. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Kayle، Jax، Kennen، Aurora. يتفوق على: Sylas، Trundle، Yorick، Yasuo. اقرأ قصة فوليبير الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Warwick",
@@ -1632,7 +1632,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل وارويك (Warwick) في LoL PC: أفضل بيلد مع حذاء Mercury's Treads، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Warwick.webp",
-    "b": "صفحة البطل وارويك (Warwick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Blade of The Ruined King، Death's Dance، Spirit Visage، Sterak's Gage. الحذاء: Mercury's Treads. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Gragas، Fiddlesticks، Aatrox، Ivern. يتفوق على: Gwen، Qiyana، Xin Zhao، Zed. اقرأ قصة وارويك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل وارويك (Warwick) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Stridebreaker، Blade of The Ruined King، Death's Dance، Spirit Visage، Sterak's Gage. الحذاء: Mercury's Treads. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: W > Q > E. أصعب المواجهات ضده: Gragas، Fiddlesticks، Aatrox، Ivern. يتفوق على: Gwen، Qiyana، Xin Zhao، Zed. اقرأ قصة وارويك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Xayah",
@@ -1688,7 +1688,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل يونارا (Yunara) في LoL PC: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب بها وضدها. نزلت LoL PC في يوليو 2025 ووايلد ريفت في التحديث 7.2 (يوليو 2026).",
     "k": "lol-champion",
     "i": "/champs/Yunara.webp",
-    "b": "صفحة البطل يونارا (Yunara) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضدها: Vel'Koz، Seraphine، Cassiopeia، Karthus. يتفوق على: Senna، Xerath، Kai'Sa، Yasuo. اقرأ قصة يونارا الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل يونارا (Yunara) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Kraken Slayer، Runaan's Hurricane، Infinity Edge، Lord Dominik's Regards، Guardian Angel. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضدها: Vel'Koz، Seraphine، Cassiopeia، Karthus. يتفوق على: Senna، Xerath، Kai'Sa، Yasuo. اقرأ قصة يونارا الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Yuumi",
@@ -1712,7 +1712,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زاك (Zac) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Zac.webp",
-    "b": "صفحة البطل زاك (Zac) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Sunfire Aegis، Spirit Visage، Thornmail، Jak'Sho, The Protean. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Cho'Gath، Taliyah، Lillia، Diana. يتفوق على: Skarner، Master Yi، Nocturne، Kindred. اقرأ قصة زاك الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زاك (Zac) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Hextech Rocketbelt، Sunfire Aegis، Spirit Visage، Thornmail، Jak'Sho, The Protean. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Conqueror. ترتيب تطوير المهارات: E > W > Q. أصعب المواجهات ضده: Cho'Gath، Taliyah، Lillia، Diana. يتفوق على: Skarner، Master Yi، Nocturne، Kindred. اقرأ قصة زاك الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zed",
@@ -1736,7 +1736,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيغز (Ziggs) في LoL PC: أفضل بيلد مع حذاء Sorcerer's Shoes، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Ziggs.webp",
-    "b": "صفحة البطل زيغز (Ziggs) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > W > E. أصعب المواجهات ضده: Lux، Katarina، Zeri، Nilah. يتفوق على: Caitlyn، Syndra، Lucian، Aphelios. اقرأ قصة زيغز الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زيغز (Ziggs) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Luden's Echo، Shadowflame، Rabadon's Deathcap، Zhonya's Hourglass، Void Staff. الحذاء: Sorcerer's Shoes. الرون الأساسي: Arcane Comet. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Lux، Katarina، Zeri، Nilah. يتفوق على: Caitlyn، Syndra، Lucian، Aphelios. اقرأ قصة زيغز الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zilean",
@@ -1744,7 +1744,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل زيليان (Zilean) في LoL PC: أفضل بيلد مع حذاء Ionian Boots of Lucidity، الرونز، ترتيب المهارات، الكاونترز، ونصائح اللعب به وضده",
     "k": "lol-champion",
     "i": "/champs/Zilean.webp",
-    "b": "صفحة البطل زيليان (Zilean) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Shurelya's Battlesong، Bandlepipes، Imperial Mandate، Locket of the Iron Solari. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: E > Q > W. أصعب المواجهات ضده: Elise، Taric، Pantheon، Neeko. يتفوق على: Shaco، Poppy، Brand، Zyra. اقرأ قصة زيليان الكاملة من قسم قصص رونتيرا."
+    "b": "صفحة البطل زيليان (Zilean) في ليج أوف ليجيندز على SOBEK GG. أدوات البيلد الأساسية: Solstice Sleigh، Shurelya's Battlesong، Bandlepipes، Imperial Mandate، Locket of the Iron Solari. الحذاء: Ionian Boots of Lucidity. الرون الأساسي: Summon Aery. ترتيب تطوير المهارات: Q > E > W. أصعب المواجهات ضده: Elise، Taric، Pantheon، Neeko. يتفوق على: Shaco، Poppy، Brand، Zyra. اقرأ قصة زيليان الكاملة من قسم قصص رونتيرا."
   },
   {
     "p": "/lol-pc/all/Zoe",
@@ -1928,7 +1928,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ديانا (Diana) في وايلد ريفت: أفضل بيلد مع حذاء Boots of Mana، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب بها وضدها.",
     "k": "wr-champion",
     "i": "/champs/Diana.webp",
-    "b": "صفحة البطل ديانا (Diana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: نصل القمر الفضي • 1: ضربة الهلال • 2: الشلال الشاحب • 3: اندفاع قمري • Ult: سقوط القمر. أدوات البيلد الأساسية: Infinity Orb، Zhonya's Hourglass، Rabadon's Deathcap، Void Staff. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
+    "b": "صفحة البطل ديانا (Diana) في وايلد ريفت على SOBEK GG. مهاراتها: Passive: نصل القمر الفضي • 1: ضربة الهلال • 2: الشلال الشاحب • 3: اندفاع قمري • Ult: سقوط القمر. أدوات البيلد الأساسية: Lich Bane، Infinity Orb، Rabadon's Deathcap، Void Staff، Banshee's Veil. الحذاء: Boots of Mana. الرون الأساسي: Electrocute."
   },
   {
     "p": "/wild-rift/all/DrMundo",
@@ -2288,7 +2288,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماوكاي (Maokai) في وايلد ريفت: أفضل بيلد مع حذاء Plated Steelcaps، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Support.",
     "k": "wr-champion",
     "i": "/champs/Maokai.webp",
-    "b": "صفحة البطل ماوكاي (Maokai) في وايلد ريفت على SOBEK GG. مهاراته: Passive: سحر عصارة النبات • 1: ضربة الأشواك • 2: التقدم الملتوي • 3: رمية الشجيرة • Ult: قبضة الطبيعة. أدوات البيلد الأساسية: Liandry's Torment، Imperial Mandate، Unending Despair، Zhonya's Hourglass. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
+    "b": "صفحة البطل ماوكاي (Maokai) في وايلد ريفت على SOBEK GG. مهاراته: Passive: سحر عصارة النبات • 1: ضربة الأشواك • 2: التقدم الملتوي • 3: رمية الشجيرة • Ult: قبضة الطبيعة. أدوات البيلد الأساسية: Bulwark of the Mountain، Warmog's Armor، Thornmail، Force of Nature، Frozen Heart. الحذاء: Plated Steelcaps. الرون الأساسي: Ice Overlord."
   },
   {
     "p": "/wild-rift/all/MasterYi",
@@ -2296,7 +2296,7 @@ export const SEO_CATALOG: SeoEntry[] = [
     "d": "دليل ماستر يي (Master Yi) في وايلد ريفت: أفضل بيلد مع حذاء Gluttonous Greaves، الرونز والتعاويذ، شرح المهارات، ونصائح اللعب به وضده في خط Jungle.",
     "k": "wr-champion",
     "i": "/champs/MasterYi.webp",
-    "b": "صفحة البطل ماستر يي (Master Yi) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الضربة المزدوجة • 1: ضربة ألفا • 2: التأمل • 3: نمط الووجو • Ult: ساكن المرتفعات. أدوات البيلد الأساسية: Kraken Slayer، The Collector، Lord Dominik's Regard، Infinity Edge، Immortal Shieldbow. الحذاء: Gluttonous Greaves. الرون الأساسي: Lethal Tempo."
+    "b": "صفحة البطل ماستر يي (Master Yi) في وايلد ريفت على SOBEK GG. مهاراته: Passive: الضربة المزدوجة • 1: ضربة ألفا • 2: التأمل • 3: نمط الووجو • Ult: ساكن المرتفعات. أدوات البيلد الأساسية: Kraken Slayer، Guinsoo's Rageblade، Blade of the Ruined King، Terminus، Death's Dance. الحذاء: Berserker's Greaves. الرون الأساسي: Lethal Tempo."
   },
   {
     "p": "/wild-rift/all/Mel",
