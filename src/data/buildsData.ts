@@ -259,7 +259,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     runes: {
       keystone: 'Conqueror',
       keystoneAr: 'كونكرر',
-      primaryTree: 'Resolve',
+      primaryTree: 'Precision',
       primaryRunes: ['Triumph', 'Last Stand', 'Legend: Tenacity'],
       secondaryTree: 'Resolve',
       secondaryRunes: ['Second Wind'],
@@ -1265,7 +1265,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: [
       'Pick Stasis Enchant to dodge lethal burst ultimates from Zed, Fizz, Syndra, and Lissandra.',
       'Pick Quicksilver Enchant (QSS) to cleanse hard CC from Morgana, Lux, and Leona.',
-      'Time Stasis right before Zed R pops or Lissandra engages.'
+      'Time Stasis right before Zed Ult pops or Lissandra engages.'
     ],
     proNoteAr: 'الفرق الذهبي: Stasis تحميك من الضرر وتجمدك، بينما Quicksilver تحررك من الـ CC لتواصل القتال والهروب.',
     proNoteEn: 'Stasis blocks burst damage; Quicksilver breaks CC so you can keep moving and kiting.',
@@ -1892,7 +1892,7 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-lux-qer',
     game: 'wild-rift',
-    titleAr: 'كومبو Lux السريع (Q-E-R-E)',
+    titleAr: 'كومبو Lux السريع (1-3-Ult-3)',
     titleEn: 'Lux Full Burst Combo',
     categoryAr: 'كومبوهات الأبطال',
     categoryEn: 'Champion Combos',
@@ -1900,14 +1900,14 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'أصب الخصم بـ Q للتثبيت ← ألقِ E تحته مباشرة.',
-      'فعّل R أثناء التثبيت ثم فجّر E واضرب هجمة أساسية لتفعيل Passive.'
+      'أصب الخصم بالمهارة 1 للتثبيت ← ألقِ المهارة 3 تحته مباشرة.',
+      'فعّل Ult أثناء التثبيت ثم فجّر المهارة 3 واضرب هجمة أساسية لتفعيل الباسيف.'
     ],
     stepsEn: [
-      'Land Q root -> place E underneath -> cast R immediately -> detonate E + auto.'
+      'Land Skill 1 root -> place Skill 3 underneath -> cast Ult immediately -> detonate Skill 3 + auto.'
     ],
-    proNoteAr: 'انتظر تأكيد إصابة Q قبل استخدام R حتى لا تضيع الألت.',
-    proNoteEn: 'Confirm Q lands before committing R.',
+    proNoteAr: 'انتظر تأكيد إصابة المهارة 1 قبل استخدام Ult حتى لا تضيع.',
+    proNoteEn: 'Confirm Skill 1 lands before committing Ult.',
     creatorCredit: 'SOBEK GG'
   },
   {
@@ -1934,7 +1934,7 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-sylas-combo',
     game: 'wild-rift',
-    titleAr: 'كومبو Sylas الكامل (E1-E2-Q-W + Passive)',
+    titleAr: 'كومبو Sylas الكامل (3-3-1-2 + الباسيف)',
     titleEn: 'Sylas All-In Combo',
     categoryAr: 'كومبوهات الأبطال',
     categoryEn: 'Champion Combos',
@@ -1942,12 +1942,12 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'اضغط E1 للاقتراب ثم E2 للإمساك بالخصم ← ألقِ Q فوراً أثناء السحب.',
-      'اضرب هجمة أساسية بين كل مهارة لتفعيل Petricite Burst، واستخدم W للشفاء عند انخفاض صحتك.'
+      'اضغط المهارة 3 الأولى للاقتراب ثم الثانية للإمساك بالخصم ← ألقِ المهارة 1 فوراً أثناء السحب.',
+      'اضرب هجمة أساسية بين كل مهارة لتفعيل الباسيف، واستخدم المهارة 2 للشفاء عند انخفاض صحتك.'
     ],
-    stepsEn: ['E1 -> E2 -> Q mid-pull -> weave passive autos -> W heal when low.'],
-    proNoteAr: 'لا تستخدم W في بداية القتال وأنت بكامل صحتك؛ انتظر حتى تنخفض صحتك لزيادة الشفاء.',
-    proNoteEn: 'Hold W until below 40% HP to maximize missing-health healing.',
+    stepsEn: ['Skill 3 (1st) -> Skill 3 (2nd) -> Skill 1 mid-pull -> weave passive autos -> Skill 2 heal when low.'],
+    proNoteAr: 'لا تستخدم المهارة 2 في بداية القتال وأنت بكامل صحتك؛ انتظر حتى تنخفض صحتك لزيادة الشفاء.',
+    proNoteEn: 'Hold Skill 2 until below 40% HP to maximize missing-health healing.',
     creatorCredit: 'SOBEK GG'
   },
   {
@@ -2104,7 +2104,7 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-diana-qewr',
     game: 'wild-rift',
-    titleAr: 'كومبو Diana للقتال الجماعي (Q-E-W-R)',
+    titleAr: 'كومبو Diana للقتال الجماعي (1-3-2-Ult)',
     titleEn: 'Diana Moonlight Engage',
     categoryAr: 'كومبوهات الأبطال',
     categoryEn: 'Champion Combos',
@@ -2112,12 +2112,12 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'أصب الأعداء بـ Q لوضع علامة Moonlight ← ادخل بـ E (يُعاد شحنها فوراً).',
-      'فعّل W للدرع ثم R لسحب الجميع وتفجير الضرر.'
+      'أصب الأعداء بالمهارة 1 لوضع علامة Moonlight ← ادخل بالمهارة 3 (يُعاد شحنها فوراً).',
+      'فعّل المهارة 2 للدرع ثم Ult لسحب الجميع وتفجير الضرر.'
     ],
-    stepsEn: ['Q -> E reset -> W shield -> R Moonfall pull.'],
-    proNoteAr: 'لا تدخل بـ E بدون إصابة Q أولاً إلا إذا كان معك وميض (Flash).',
-    proNoteEn: 'Always land Q before E so Lunar Rush stays off cooldown.',
+    stepsEn: ['Skill 1 -> Skill 3 reset -> Skill 2 shield -> Ult Moonfall pull.'],
+    proNoteAr: 'لا تدخل بالمهارة 3 بدون إصابة المهارة 1 أولاً إلا إذا كان معك وميض (Flash).',
+    proNoteEn: 'Always land Skill 1 before Skill 3 so Lunar Rush stays off cooldown.',
     creatorCredit: 'SOBEK GG'
   },
   {
@@ -2199,7 +2199,7 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-sett-ewr',
     game: 'wild-rift',
-    titleAr: 'كومبو Sett القتالي (E-Auto-Q-W-R)',
+    titleAr: 'كومبو Sett القتالي (3-Auto-1-2-Ult)',
     titleEn: 'Sett Haymaker Combo',
     categoryAr: 'كومبوهات الأبطال',
     categoryEn: 'Champion Combos',
@@ -2207,12 +2207,12 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'اسحب الخصم (مع مينيون أو بطل خلفك لتثبيته) بـ E ← اضرب هجمتين + Q.',
-      'عند امتلاء شريط Grit اضغط W في المنتصف للضرر الحقيقي، أو R لحمل التانك وسط فريق الخصم.'
+      'اسحب الخصم (مع مينيون أو بطل خلفك لتثبيته) بالمهارة 3 ← اضرب هجمتين + المهارة 1.',
+      'عند امتلاء شريط Grit اضغط المهارة 2 في المنتصف للضرر الحقيقي، أو Ult لحمل التانك وسط فريق الخصم.'
     ],
-    stepsEn: ['E stun -> double auto -> Q reset -> W true damage center -> R slam.'],
-    proNoteAr: 'يمكنك استخدام وميض (Flash) أثناء شحن W لتغيير مكان الضربة فجأة.',
-    proNoteEn: 'Use W-Flash to reposition Haymaker’s true-damage center line.',
+    stepsEn: ['Skill 3 stun -> double auto -> Skill 1 reset -> Skill 2 true damage center -> Ult slam.'],
+    proNoteAr: 'يمكنك استخدام وميض (Flash) أثناء شحن المهارة 2 لتغيير مكان الضربة فجأة.',
+    proNoteEn: 'Use Skill 2 + Flash to reposition Haymaker’s true-damage center line.',
     creatorCredit: 'SOBEK GG'
   },
   {
@@ -2275,7 +2275,7 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-gwen-eqr',
     game: 'wild-rift',
-    titleAr: 'كومبو Gwen السريع (E-Auto-Q-R)',
+    titleAr: 'كومبو Gwen السريع (3-Auto-1-Ult)',
     titleEn: 'Gwen Snip & Needle Combo',
     categoryAr: 'كومبوهات الأبطال',
     categoryEn: 'Champion Combos',
@@ -2283,12 +2283,12 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'اجمع 4 هجمات (Passive) ← ادخل بـ E + Q في المنتصف للضرر الحقيقي.',
-      'فعّل W لحماية نفسك من الهجمات البعيدة، وأطلق R1-R2-R3 بين الهجمات.'
+      'اجمع 4 هجمات (الباسيف) ← ادخل بالمهارة 3 + المهارة 1 في المنتصف للضرر الحقيقي.',
+      'فعّل المهارة 2 لحماية نفسك من الهجمات البعيدة، وأطلق ضربات Ult الثلاث بين الهجمات.'
     ],
-    stepsEn: ['Stack 4 autos -> E-Q center true damage -> W Mist -> weave R1-R2-R3.'],
-    proNoteAr: 'لا تضغط Q بدون 4 Stacks؛ الفرق في الضرر الحقيقي ضخم.',
-    proNoteEn: 'Always stack 4 autos before casting Q for maximum Snip Snip damage.',
+    stepsEn: ['Stack 4 autos -> Skill 3 + Skill 1 center true damage -> Skill 2 Mist -> weave Ult casts 1-2-3.'],
+    proNoteAr: 'لا تضغط المهارة 1 بدون 4 شحنات؛ الفرق في الضرر الحقيقي ضخم.',
+    proNoteEn: 'Always stack 4 autos before casting Skill 1 for maximum Snip Snip damage.',
     creatorCredit: 'SOBEK GG'
   },
   {

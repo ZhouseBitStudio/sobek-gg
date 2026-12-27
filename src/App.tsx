@@ -1,5 +1,6 @@
 import { BRAND_MARK } from './components/brandMark';
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
 import type { SearchSuggestion } from './components/GlobalSearchView';
@@ -18,58 +19,64 @@ import {
   fetchAllSummonerSpells,
   fetchAllValorantAgents,
   fetchLatestDDragonVersion,
-  fetchKickLiveStreams,
-  fetchYouTubeLiveStreams,
-  fetchTwitchOpenLiveStreams,
   fetchValorantMaps,
   fetchValorantWeapons,
 } from './services/riotApi';
 import type { CreatorProfile, CrosshairPreset, Lang, MobaBuild, NavSection, TrickEntry, ValorantSetup } from './types';
 import { getRouteParts, navigateRoute, replaceRoute, toCleanPath } from './utils/navigation';
-import { registerHorusServiceWorker, syncPushFavorites } from './utils/pushClient';
+import {
+  autoSyncAppPushSubscription,
+  isStandaloneInstalledApp,
+  registerHorusServiceWorker,
+  subscribeToFavoriteLivePush,
+  syncPushFavorites,
+} from './utils/pushClient';
 import { fetchAuthMe, fetchSiteOverrides, logoutAccount, syncUserCloudData, type AuthUser, type UserCloudData } from './utils/authClient';
 import { loadCoachMemory, mergeCoachMemory, type CoachPlayerMemory } from './utils/coachMemory';
 
 // Lazy-loaded views for high initial performance & small chunks
-const ChampionsDirectoryView = lazy(() =>
+const ChampionsDirectoryView = lazyWithRetry(() =>
   import('./components/ChampionsDirectoryView').then((m) => ({ default: m.ChampionsDirectoryView }))
 );
-const ValorantView = lazy(() =>
+const ValorantView = lazyWithRetry(() =>
   import('./components/ValorantView').then((m) => ({ default: m.ValorantView }))
 );
-const LeaksView = lazy(() =>
+const LeaksView = lazyWithRetry(() =>
   import('./components/LeaksView').then((m) => ({ default: m.LeaksView }))
 );
-const RuneterraLoreView = lazy(() =>
+const RuneterraLoreView = lazyWithRetry(() =>
   import('./components/RuneterraLoreView').then((m) => ({ default: m.RuneterraLoreView }))
 );
-const SettingsAdminView = lazy(() =>
+const SettingsAdminView = lazyWithRetry(() =>
   import('./components/SettingsAdminView').then((m) => ({ default: m.SettingsAdminView }))
 );
 
-const GlobalSearchView = lazy(() =>
+const GlobalSearchView = lazyWithRetry(() =>
   import('./components/GlobalSearchView').then((m) => ({ default: m.GlobalSearchView }))
 );
 
-const GlossaryView = lazy(() =>
+const GlossaryView = lazyWithRetry(() =>
   import('./components/GlossaryView').then((m) => ({ default: m.GlossaryView }))
 );
 
-const TipsGuideView = lazy(() =>
+const TipsGuideView = lazyWithRetry(() =>
   import('./components/TipsGuideView').then((m) => ({ default: m.TipsGuideView }))
 );
 
-const PlayerView = lazy(() =>
+const PlayerView = lazyWithRetry(() =>
   import('./components/PlayerView').then((m) => ({ default: m.PlayerView }))
 );
-const CreatorsHubView = lazy(() =>
+const CreatorsHubView = lazyWithRetry(() =>
   import('./components/CreatorsHubView').then((m) => ({ default: m.CreatorsHubView }))
 );
-const ItemsEncyclopediaTab = lazy(() =>
+const ItemsEncyclopediaTab = lazyWithRetry(() =>
   import('./components/ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
 );
-const MatchDetailView = lazy(() =>
+const MatchDetailView = lazyWithRetry(() =>
   import('./components/MatchDetailView').then((m) => ({ default: m.MatchDetailView }))
+);
+const DownloadView = lazyWithRetry(() =>
+  import('./components/DownloadView').then((m) => ({ default: m.DownloadView }))
 );
 
 function getHashParts(): string[] {
@@ -96,6 +103,8 @@ const VALID_SECTIONS: NavSection[] = [
   'about',
   'contact',
   'privacy',
+  'terms',
+  'download',
   'settings',
 ];
 
@@ -108,7 +117,8 @@ function resolveSectionFromParts(rawParts: string[]): NavSection {
   if (head0 === 'tools') return 'items';
   if (head0 === 'matches') return 'matches';
   if (head0 === 'match') return 'match-detail';
-  if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
+  if (head0 === 'glossary') return 'glossary';
+  if (head0 === 'terms') return 'terms';
   if (head0 === 'tips' || head0 === 'tricks') return 'tips';
   if (head0 === 'sobek-ai' || head0 === 'horus-ai') return 'home';
   if (head0 === 'player') return 'player';
@@ -129,7 +139,7 @@ export function App() {
     // A path-based deep link whose first segment is not a section is a wrong
     // address: show the not-found view instead of pretending it is home.
     const seg = (window.location.pathname || '/').split('/').filter(Boolean)[0] || '';
-    const legacy = ['tools', 'terms', 'creators', 'player', 'matches', 'glossary', 'tips', 'tricks', 'horus-ai'];
+    const legacy = ['tools', 'creators', 'player', 'matches', 'glossary', 'tips', 'tricks', 'horus-ai'];
     if (seg && !VALID_SECTIONS.includes(seg as NavSection) && !legacy.includes(seg)) return 'not-found';
     return 'home';
   });
@@ -160,7 +170,7 @@ export function App() {
       const anchor = (e.target as HTMLElement | null)?.closest('a[href]') as HTMLAnchorElement | null;
       if (!anchor || anchor.target || anchor.hasAttribute('download')) return;
       const rawHref = anchor.getAttribute('href') || '';
-      if (rawHref.startsWith('/') && !rawHref.startsWith('//')) {
+      if (rawHref.startsWith('/') && !rawHref.startsWith('//') && !rawHref.startsWith('/api/')) {
         e.preventDefault();
         navigateRoute(rawHref);
       }
@@ -225,10 +235,48 @@ export function App() {
         return parts.slice(1).join('/');
       }
     }
+    if (parts[0] === 'search') {
+      try {
+        return new URLSearchParams(window.location.search).get('q')?.trim() || '';
+      } catch {
+        return '';
+      }
+    }
     return '';
   });
   const [searchSuggestions, setSearchSuggestions] = useState<SearchSuggestion[]>([]);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<{
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  } | null>(null);
+  const [isAppInstalled, setIsAppInstalled] = useState(() => isStandaloneInstalledApp());
+  const [showAppPushBanner, setShowAppPushBanner] = useState(() => {
+    if (typeof window === 'undefined' || !isStandaloneInstalledApp()) return false;
+    if (!('Notification' in window)) return false;
+    return Notification.permission === 'default';
+  });
+  const [appPushBusy, setAppPushBusy] = useState(false);
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e as unknown as {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+      });
+    };
+    const onAppInstalled = () => {
+      setDeferredInstallPrompt(null);
+      setIsAppInstalled(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
 
   const [liveVersion, setLiveVersion] = useState('16.24.1');
   const [allChampions, setAllChampions] = useState<DDragonChampionSummary[]>([]);
@@ -279,6 +327,8 @@ export function App() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminCreators, setAdminCreators] = useState<CreatorProfile[]>([]);
   const cloudSyncReadyRef = useRef(false);
+  const coachThreadsDirtyRef = useRef(false);
+  const coachThreadsClearRef = useRef(false);
 
   const [cloudSyncBump, setCloudSyncBump] = useState(0);
 
@@ -361,7 +411,14 @@ export function App() {
         setLang(prefs.lang);
       }
       if (prefs.theme === 'dark' || prefs.theme === 'light') {
-        setTheme(prefs.theme);
+        let hasLocalTheme = false;
+        try {
+          const saved = localStorage.getItem('rift_val_theme');
+          hasLocalTheme = saved === 'dark' || saved === 'light';
+        } catch {
+          hasLocalTheme = false;
+        }
+        if (!hasLocalTheme) setTheme(prefs.theme);
       }
       if (typeof prefs.fabHidden === 'boolean') {
         try {
@@ -401,7 +458,12 @@ export function App() {
   };
 
   useEffect(() => {
-    const onSyncNeeded = () => setCloudSyncBump((n) => n + 1);
+    const onSyncNeeded = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ coachThreads?: boolean; clearCoachThreads?: boolean }>).detail;
+      if (detail?.coachThreads) coachThreadsDirtyRef.current = true;
+      if (detail?.clearCoachThreads) coachThreadsClearRef.current = true;
+      setCloudSyncBump((n) => n + 1);
+    };
     window.addEventListener('horus:cloud-sync-needed', onSyncNeeded);
     return () => window.removeEventListener('horus:cloud-sync-needed', onSyncNeeded);
   }, []);
@@ -422,6 +484,12 @@ export function App() {
       if (res.ok && res.user) {
         setAuthUser(res.user);
         setIsAdmin(Boolean(res.isAdmin));
+        try {
+          if (res.coachThreadsDeferred) sessionStorage.setItem('sobek_coach_threads_deferred', '1');
+          else sessionStorage.removeItem('sobek_coach_threads_deferred');
+        } catch {
+          // ignore
+        }
         applyCloudData(res.data);
       }
       cloudSyncReadyRef.current = true;
@@ -440,25 +508,35 @@ export function App() {
     }
   });
 
-  const buildCloudSnapshot = (): UserCloudData => ({
-    favorites: savedIds,
-    notifyIds: notifyCreatorIds,
-    coachThreads: readLocalCoachThreads(),
-    prefs: {
-      lang,
-      theme,
-      fabHidden: readLocalFabHidden(),
-      avatarUrl: (() => {
-        try {
-          return localStorage.getItem('horus_user_avatar_v1') || '';
-        } catch {
-          return '';
-        }
-      })(),
-      customCreators: customCreators.slice(0, 50),
-      coachMemory: loadCoachMemory(),
-    },
-  });
+  const buildCloudSnapshot = (): UserCloudData => {
+    const includeThreads = coachThreadsDirtyRef.current;
+    const clearThreads = coachThreadsClearRef.current;
+    coachThreadsDirtyRef.current = false;
+    coachThreadsClearRef.current = false;
+    const snapshot: UserCloudData = {
+      favorites: savedIds,
+      notifyIds: notifyCreatorIds,
+      prefs: {
+        lang,
+        theme,
+        fabHidden: readLocalFabHidden(),
+        avatarUrl: (() => {
+          try {
+            return localStorage.getItem('horus_user_avatar_v1') || '';
+          } catch {
+            return '';
+          }
+        })(),
+        customCreators: customCreators.slice(0, 50),
+        coachMemory: loadCoachMemory(),
+      },
+    };
+    if (includeThreads) {
+      snapshot.coachThreads = readLocalCoachThreads();
+      if (clearThreads) snapshot.clearCoachThreads = true;
+    }
+    return snapshot;
+  };
 
   useEffect(() => {
     if (!authUser || !cloudSyncReadyRef.current) return;
@@ -691,44 +769,31 @@ export function App() {
     if (!needsLivePoll) return;
     let active = true;
     const runLiveStreamsSync = () => {
-      const { twitchLogins, kickSlugs, ytHandles, ytOfficialHandles } = liveChannelsRef.current;
-      // The Twitch API route needs credentials that are not configured, so the
-      // channel page is read directly as well; whichever answers lights the badge.
-      fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
-        if (!active) return;
-        setLiveTwitchMap(map);
-      });
-
-      // Kick channels are checked the same way, so a creator live on either platform lights up.
-      fetchKickLiveStreams(kickSlugs).then((map) => {
-        if (!active) return;
-        setLiveKickMap(map);
-      });
-
-      const YT_SWEEP_MS = 8 * 60 * 60 * 1000;
-      const lastYtSweep = Number(localStorage.getItem('horus_yt_sweep_at') || 0);
-      const ytDue = Date.now() - lastYtSweep > YT_SWEEP_MS;
-
-      fetchYouTubeLiveStreams(ytHandles).then((map) => {
-        if (!active) return;
-        setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
-      });
-      if (ytDue) {
-        fetchYouTubeLiveStreams(ytOfficialHandles, true).then((map) => {
-          if (!active) return;
-          localStorage.setItem('horus_yt_sweep_at', String(Date.now()));
-          setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
+      // Read the server-published R2 snapshot directly from Cloudflare CDN:
+      // 0 Worker invocations per visitor, updated centrally by the server Cron!
+      fetch('https://live.sobekgg.com/bootstrap.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((snap: {
+          twitchLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
+          kickLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
+          youtubeLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
+        } | null) => {
+          if (!active || !snap) return;
+          if (snap.twitchLive?.liveMap) setLiveTwitchMap(snap.twitchLive.liveMap);
+          if (snap.kickLive?.liveMap) setLiveKickMap(snap.kickLive.liveMap);
+          if (snap.youtubeLive?.liveMap) setLiveYoutubeMap(snap.youtubeLive.liveMap);
+          setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        })
+        .catch(() => {
+          // keep previous state on transient network errors
         });
-      }
-
-      setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     };
 
     const guardedLiveSync = () => {
       if (document.visibilityState !== 'visible') return;
       runLiveStreamsSync();
     };
-    const streamTimer = window.setTimeout(guardedLiveSync, isStreamersSection ? 200 : 4500);
+    const streamTimer = window.setTimeout(guardedLiveSync, isStreamersSection ? 150 : 2500);
     const streamInterval = window.setInterval(guardedLiveSync, 60000);
 
     return () => {
@@ -852,6 +917,17 @@ export function App() {
     void syncPushFavorites(notifyCreatorIds);
   }, [notifyCreatorIds]);
 
+  useEffect(() => {
+    if (!isAppInstalled) return;
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    if (Notification.permission === 'granted') {
+      void autoSyncAppPushSubscription(notifyCreatorIds);
+      setShowAppPushBanner(false);
+    } else if (Notification.permission === 'default') {
+      setShowAppPushBanner(true);
+    }
+  }, [isAppInstalled]);
+
   // Item and summoner data is the heaviest payload the app pulls (item.json alone
   // is ~750KB). Only the sections that actually list items or spells need it, and
   // global search needs it only once there is a query, so it is fetched on demand
@@ -927,6 +1003,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090c11');
     localStorage.setItem('rift_val_theme', theme);
   }, [theme]);
 
@@ -939,23 +1018,33 @@ export function App() {
   }, [customCreators]);
 
   const toggleSave = (id: string) => {
-    const removing = savedIds.includes(id);
-    // Persist the removal (or re-add) synchronously so a refresh right
-    // after toggling cannot resurrect it from cloud sync or stale state.
-    try {
-      const removed = new Set(readRemovedFavoriteIds());
-      if (removing) removed.add(id);
-      else removed.delete(id);
-      localStorage.setItem('horus_favorites_removed_v1', JSON.stringify([...removed].slice(0, 200)));
-      const nextSaved = removing ? savedIds.filter((x) => x !== id) : [...savedIds, id];
-      localStorage.setItem('rift_val_saved', JSON.stringify(nextSaved));
-    } catch {
-      // ignore storage errors; state update below still applies
-    }
-    setSavedIds((prev) => (removing ? prev.filter((x) => x !== id) : prev.includes(id) ? prev : [...prev, id]));
-    if (removing) {
-      setNotifyCreatorIds((prev) => prev.filter((x) => x !== id));
-    }
+    setSavedIds((prev) => {
+      const removing = prev.includes(id);
+      const nextSaved = removing ? prev.filter((x) => x !== id) : [...prev, id];
+      const nextNotify = removing ? notifyCreatorIds.filter((x) => x !== id) : notifyCreatorIds;
+      try {
+        const removed = new Set(readRemovedFavoriteIds());
+        if (removing) removed.add(id);
+        else removed.delete(id);
+        localStorage.setItem('horus_favorites_removed_v1', JSON.stringify([...removed].slice(0, 200)));
+        localStorage.setItem('rift_val_saved', JSON.stringify(nextSaved));
+      } catch {
+        // ignore storage errors; state update below still applies
+      }
+      if (removing) {
+        setNotifyCreatorIds(nextNotify);
+      }
+      if (authUser && cloudSyncReadyRef.current) {
+        // Flush immediately with keepalive so a refresh right after un-loving
+        // cannot lose the removal to the 600ms debounce timer.
+        void syncUserCloudData({
+          ...buildCloudSnapshot(),
+          favorites: nextSaved,
+          notifyIds: nextNotify,
+        });
+      }
+      return nextSaved;
+    });
   };
 
   const setCreatorNotifyPref = (id: string, enable: boolean) => {
@@ -1027,26 +1116,28 @@ export function App() {
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
       home: { ar: 'SOBEK GG | سوبك GG — منصة الرياضات الإلكترونية', en: 'SOBEK GG — Esports & Gaming Hub' },
-      'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | SOBEK GG', en: 'Wild Rift Champions & Builds | SOBEK GG' },
-      'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | SOBEK GG', en: 'League of Legends Champions & Builds | SOBEK GG' },
-      items: { ar: 'موسوعة الأدوات | SOBEK GG', en: 'Items Encyclopedia | SOBEK GG' },
-      valorant: { ar: 'عملاء وأسلحة فالورانت | SOBEK GG', en: 'VALORANT Agents & Weapons | SOBEK GG' },
-      leaks: { ar: 'التسريبات والتحديثات القادمة | SOBEK GG', en: 'Upcoming Leaks & Updates | SOBEK GG' },
-      lore: { ar: 'رونتيرا: القصة والعوالم | SOBEK GG', en: 'Runeterra: Story & Worlds | SOBEK GG' },
-      glossary: { ar: 'المصطلحات | SOBEK GG', en: 'Esports Glossary | SOBEK GG' },
-      tips: { ar: 'النصائح والتريكات | SOBEK GG', en: 'Tips & Tricks Guide | SOBEK GG' },
-      player: { ar: 'لاعب | SOBEK GG', en: 'Player | SOBEK GG' },
-      esports: { ar: 'البطولات | SOBEK GG', en: 'Esports Tournaments | SOBEK GG' },
-      teams: { ar: 'الفرق والمنظمات | SOBEK GG', en: 'Esports Teams | SOBEK GG' },
-      matches: { ar: 'مباريات اليوم والبث المباشر | SOBEK GG', en: 'Today Matches & Live Streams | SOBEK GG' },
-      'match-detail': { ar: 'تفاصيل المباراة | SOBEK GG', en: 'Match Details | SOBEK GG' },
-      streamers: { ar: 'صناع المحتوى | SOBEK GG', en: 'Content Creators | SOBEK GG' },
-      search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | SOBEK GG` : 'البحث الشامل | SOBEK GG', en: searchQuery ? `Search: ${searchQuery} | SOBEK GG` : 'Global Search | SOBEK GG' },
-      about: { ar: 'عن الموقع | SOBEK GG', en: 'About | SOBEK GG' },
-      contact: { ar: 'تواصل معنا | SOBEK GG', en: 'Contact Us | SOBEK GG' },
-      privacy: { ar: 'سياسة الخصوصية | SOBEK GG', en: 'Privacy Policy | SOBEK GG' },
-      settings: { ar: 'الإعدادات والتحكم | SOBEK GG', en: 'Settings & Control Panel | SOBEK GG' },
-      'not-found': { ar: 'الصفحة غير موجودة (404) | SOBEK GG', en: 'Page Not Found (404) | SOBEK GG' },
+      'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم', en: 'Wild Rift Champions & Builds' },
+      'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم', en: 'League of Legends Champions & Builds' },
+      items: { ar: 'موسوعة الأدوات', en: 'Items Encyclopedia' },
+      valorant: { ar: 'عملاء وأسلحة فالورانت', en: 'VALORANT Agents & Weapons' },
+      leaks: { ar: 'التسريبات والتحديثات القادمة', en: 'Upcoming Leaks & Updates' },
+      lore: { ar: 'رونتيرا: القصة والعوالم', en: 'Runeterra: Story & Worlds' },
+      glossary: { ar: 'المصطلحات', en: 'Esports Glossary' },
+      tips: { ar: 'النصائح والتريكات', en: 'Tips & Tricks Guide' },
+      player: { ar: 'لاعب', en: 'Player' },
+      esports: { ar: 'البطولات', en: 'Esports Tournaments' },
+      teams: { ar: 'الفرق والمنظمات', en: 'Esports Teams' },
+      matches: { ar: 'مباريات اليوم والبث المباشر', en: 'Today Matches & Live Streams' },
+      'match-detail': { ar: 'تفاصيل المباراة', en: 'Match Details' },
+      streamers: { ar: 'صناع المحتوى', en: 'Content Creators' },
+      search: { ar: searchQuery ? `نتائج البحث: ${searchQuery}` : 'البحث الشامل', en: searchQuery ? `Search: ${searchQuery}` : 'Global Search' },
+      about: { ar: 'عن الموقع', en: 'About' },
+      contact: { ar: 'تواصل معنا', en: 'Contact Us' },
+      privacy: { ar: 'سياسة الخصوصية', en: 'Privacy Policy' },
+      terms: { ar: 'شروط الاستخدام', en: 'Terms of Service' },
+      download: { ar: 'تحميل وتثبيت التطبيقات', en: 'Download Apps' },
+      settings: { ar: 'الإعدادات والتحكم', en: 'Settings & Control Panel' },
+      'not-found': { ar: 'الصفحة غير موجودة (404)', en: 'Page Not Found (404)' },
     };
     const rawParts = window.location.pathname.split('/').filter(Boolean).map((p) => {
       try { return decodeURIComponent(p); } catch { return p; }
@@ -1144,7 +1235,7 @@ export function App() {
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
       items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/renekton-hero.webp' },
-      valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/zaahen-card.webp' },
+      valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/valorant-card.webp' },
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
       teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/renekton-hero.webp' },
       matches: { dAr: 'مباريات اليوم المباشرة والقادمة والنتائج السابقة لكل لعبة.', dEn: 'Today live and upcoming matches plus past results for each game.', img: '/hero/wild-rift-card.webp' },
@@ -1156,6 +1247,8 @@ export function App() {
       about: { dAr: 'مين إحنا، وليه SOBEK GG اتعملت، وإيه اللي بنقدمه.', dEn: 'Who we are, why SOBEK GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
       contact: { dAr: 'تواصل معنا للاقتراحات أو الإبلاغ عن خطأ أو التعاون.', dEn: 'Reach us with a suggestion, a correction or a partnership.', img: '/hero/wild-rift-card.webp' },
       privacy: { dAr: 'سياسة الخصوصية: إيه البيانات اللي بنحفظها وإزاي بنستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
+      terms: { dAr: 'شروط الاستخدام: حقوق الملكية الفكرية، الحسابات، الإعلانات وإخلاء المسؤولية.', dEn: 'Terms of Service: intellectual property, accounts, advertising and disclaimers.', img: '/hero/varus-hero.webp' },
+      download: { dAr: 'تحميل برنامج إشعارات اللايف لويندوز (29 KB) وتثبيت تطبيق SOBEK GG على أندرويد وآيفون بتحديثات تلقائية.', dEn: 'Download the 29 KB Windows live notifier and install SOBEK GG on Android and iPhone with automatic updates.', img: '/hero/wild-rift-card.webp' },
       search: { dAr: 'البحث الشامل في الأبطال والأدوات والبطولات وصنّاع المحتوى.', dEn: 'Global search across champions, items, tournaments and creators.', img: '/hero/wild-rift-card.webp' },
       settings: { dAr: 'الإعدادات والتحكم: المظهر واللغة والحساب والإشعارات.', dEn: 'Settings and control panel: theme, language, account and notifications.', img: '/hero/wild-rift-card.webp' },
       player: { dAr: 'صفحة اللاعب: فريقه وألقابه وتاريخه.', dEn: 'Player page: team, titles and history.', img: '/champs/Ahri.webp' },
@@ -1227,6 +1320,13 @@ export function App() {
             setSearchQuery(decodeURIComponent(parts.slice(1).join('/')));
           } catch {
             setSearchQuery(parts.slice(1).join('/'));
+          }
+        } else {
+          try {
+            const qParam = new URLSearchParams(window.location.search).get('q')?.trim() || '';
+            if (qParam) setSearchQuery(qParam);
+          } catch {
+            // ignore
           }
         }
         setItemSlug(undefined);
@@ -1315,7 +1415,21 @@ export function App() {
       lang={lang}
       onToggleLang={handleToggleLang}
       theme={theme}
-      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      onToggleTheme={() =>
+        setTheme((prev) => {
+          const next = prev === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('rift_val_theme', next);
+          } catch {
+            // ignore
+          }
+          if (authUser && cloudSyncReadyRef.current) {
+            const snap = buildCloudSnapshot();
+            void syncUserCloudData({ ...snap, prefs: { ...(snap.prefs || {}), theme: next } });
+          }
+          return next;
+        })
+      }
       savedCount={savedIds.length}
       showSavedOnly={showSavedOnly}
       onToggleSavedOnly={() => setShowSavedOnly((prev) => !prev)}
@@ -1336,6 +1450,7 @@ export function App() {
         setIsAdmin(false);
       }}
       getLocalSyncSnapshot={() => buildCloudSnapshot()}
+      isAppInstalled={isAppInstalled}
     >
       <Suspense
         fallback={
@@ -1348,7 +1463,7 @@ export function App() {
           <HomeOverview
             lang={lang}
             liveVersion={liveVersion}
-            totalChampionsCount={allChampions.length}
+            totalChampionsCount={allChampions.filter((c) => c.id.toLowerCase() !== 'norra').length}
             totalAgentsCount={allAgents.length}
             creators={allCreators}
             onNavigate={handleSelectSection}
@@ -1412,7 +1527,7 @@ export function App() {
           </div>
         )}
 
-        {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy') && (
+        {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy' || activeSection === 'terms') && (
           <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 space-y-6">
             <a
               href="/"
@@ -1425,7 +1540,7 @@ export function App() {
             >
               {lang !== 'en' ? '→ العودة للرئيسية' : '← Back to Home'}
             </a>
-            <div className="riot-panel p-6 sm:p-8 space-y-4" style={{ color: 'var(--text-primary)' }}>
+            <div className="riot-panel p-6 sm:p-8 space-y-5" style={{ color: 'var(--text-primary)' }}>
               <h1 className="font-black">
                 {activeSection === 'about'
                   ? lang !== 'en'
@@ -1435,17 +1550,73 @@ export function App() {
                     ? lang !== 'en'
                       ? 'تواصل معنا'
                       : 'Contact Us'
-                    : lang !== 'en'
-                      ? 'سياسة الخصوصية'
-                      : 'Privacy Policy'}
+                    : activeSection === 'terms'
+                      ? lang !== 'en'
+                        ? 'شروط الاستخدام'
+                        : 'Terms of Service'
+                      : lang !== 'en'
+                        ? 'سياسة الخصوصية'
+                        : 'Privacy Policy'}
               </h1>
               {activeSection === 'about' && (
-                <div className="space-y-4">
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  <p>
                     {lang !== 'en'
-                      ? 'SOBEK GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والتجهيزات (البيلدات) والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
-                      : 'SOBEK GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
+                      ? 'SOBEK GG (sobekgg.com) منصة عربية وإنجليزية مستقلة متخصصة في ألعاب Riot Games — League of Legends PC وWild Rift وVALORANT. هدفنا الأساسي هو تقديم محتوى واضح ومبسط وموثّق باللغة العربية والإنجليزية يساعد اللاعبين على فهم الأبطال والأدوات والرونز والتحديثات دون تعقيد أو حشو.'
+                      : 'SOBEK GG (sobekgg.com) is an independent bilingual platform dedicated to Riot Games titles — League of Legends PC, Wild Rift, and VALORANT. Our goal is to provide clear, accurate, easy-to-read guides, builds, patch breakdowns, and esports coverage in both Arabic and English.'}
                   </p>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'ماذا نقدّم في المنصة؟' : 'What We Offer'}
+                    </h2>
+                    <ul className="list-disc ps-5 space-y-1.5">
+                      <li>
+                        {lang !== 'en'
+                          ? 'أدلة الأبطال وتجهيزات البيلدات والرونز والتعاويذ لـ LoL PC وWild Rift، مع تريكات وكومبوهات مخصصة لكل بطل وتشكيلات فريق مرتبة حسب الميتا الحالية.'
+                          : 'Champion guides, builds, runes, summoner spells, combo tips, and curated team compositions for LoL PC and Wild Rift.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'موسوعة أدوات مبسطة بالعربية لكل من LoL PC وWild Rift توضح وظيفة كل أداة وسعرها وإحصائياتها وشجرة البناء الخاصة بها وأفضل الأبطال لها.'
+                          : 'Simplified item and rune encyclopedias for both LoL PC and Wild Rift with costs, stats, build paths, and practical explanations.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'دليل شامل للعبة VALORANT يشمل العملاء والقدرات، إحصائيات الأسلحة حسب المسافة، الخرائط، وأكواد التصويب (Crosshairs) الجاهزة للنسخ.'
+                          : 'A complete VALORANT hub featuring agent abilities, weapon damage stats, maps, and ready-to-copy pro crosshair codes.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'مكتبة قصص رونتيرا الكاملة لأكثر من 170 بطلاً و14 منطقة مع تجربة قراءة واستماع متزامنة، بالإضافة إلى قاموس مصطلحات الألعاب بالعربي.'
+                          : 'The Runeterra lore library with over 170 champion stories and 14 regions, plus an accessible gaming glossary.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'تغطية البطولات والمباريات المباشرة ودليل صناع المحتوى والستريمرز العرب والعالميين مع حالة البث المباشر.'
+                          : 'Esports tournaments, match schedules and results, and a directory of Arabic and international streamers with live status.'}
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'كيف نراجع البيانات ونحدّثها؟' : 'How We Verify & Update Data'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'نعتمد على بيانات الألعاب الرسمية مثل Riot Data Dragon وVALORANT API إلى جانب مراجعة ملاحظات الباتشات الرسمية (مثل باتش 26.24 لـ LoL PC وباتش 7.3i لـ Wild Rift) لتحديث الأسعار والأرقام وشروحات الأدوات باستمرار. وعندما لا يكون هناك رقم رسمي مؤكد (مثل بعض إحصائيات Wild Rift)، نلتزم بعدم اختلاق أرقام وهمية.'
+                        : 'We rely on official public data feeds such as Riot Data Dragon and the VALORANT API alongside manual reviews of official patch notes (such as LoL PC 26.24 and Wild Rift 7.3i). Whenever an official metric is unavailable, we never fabricate numbers.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'سياسة الاستخدام والمجتمع' : 'Editorial Independence & Community'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'المنصة مجانية بالكامل للجميع، ونرحب بأي ملاحظة لتصحيح معلومة أو اقتراح إضافة بطل أو أداة أو صانع محتوى عبر صفحة «تواصل معنا». تصفح أيضاً سياسة الخصوصية وشروط الاستخدام للاطلاع على حقوقك وتفاصيل عمل الموقع.'
+                        : 'SOBEK GG is completely free for everyone. We welcome corrections, feature ideas, and creator submissions through our Contact page. Please also review our Privacy Policy and Terms of Service for full details.'}
+                    </p>
+                  </div>
                   <div className="pt-3 border-t space-y-2 text-xs leading-relaxed" dir="ltr" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                     <p>
                       SOBEK GG was created under Riot Games&apos; &ldquo;Legal Jibber Jabber&rdquo; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
@@ -1457,20 +1628,123 @@ export function App() {
                 </div>
               )}
               {activeSection === 'contact' && (
-                <div className="space-y-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'للاقتراحات، إضافة صانع محتوى، أو الإبلاغ عن خطأ، يمكنك التواصل معنا مباشرة عبر واتساب:'
-                      : 'For suggestions, creator submissions, or bug reports, reach out directly on WhatsApp:'}
+                      ? 'نسعد بتواصلك مع فريق SOBEK GG في أي وقت. يمكنك مراسلتنا مباشرة عبر واتساب الرسمي للمنصة وسنراجع رسالتك ونرد عليك في أقرب فرصة ممكنة.'
+                      : 'We welcome messages from players, creators, and community members. Reach out directly through our official WhatsApp channel and we will respond as soon as possible.'}
                   </p>
-                  <a
-                    href="https://wa.me/201005130715"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] text-[#0b0e14] font-extrabold text-sm"
-                  >
-                    {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
-                  </a>
+                  <div className="pt-1">
+                    <a
+                      href="https://wa.me/201005130715"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--brand-fill)] text-[#0b0e14] font-extrabold text-sm"
+                    >
+                      {lang !== 'en' ? 'واتساب الرسمي: 01005130715' : 'Official WhatsApp: +20 100 513 0715'}
+                    </a>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'متى تتواصل معنا؟' : 'What You Can Contact Us About'}
+                    </h2>
+                    <ul className="list-disc ps-5 space-y-1.5">
+                      <li>
+                        {lang !== 'en'
+                          ? 'الإبلاغ عن خطأ تقني في الموقع أو معلومة قديمة في بيلد أو أداة أو ملاحظات باتش.'
+                          : 'Reporting a technical bug, outdated build, item number, or patch note detail.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'طلب إضافة أو تحديث بيانات صانع محتوى أو فريق إيسبورتس في قسم صناع المحتوى والفرق.'
+                          : 'Requesting to add or update a content creator or esports team listing.'}
+                      </li>
+                      <li>
+                        {lang !== 'en'
+                          ? 'الاستفسارات المتعلقة بالخصوصية، طلبات حذف بيانات الحساب، أو التعاون والشراكات.'
+                          : 'Privacy inquiries, account data deletion requests, or community partnerships.'}
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'ملاحظة أمان مهمة' : 'Important Security Notice'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'فريق SOBEK GG لا يطلب أبداً كلمة مرور حسابك في Riot Games أو بريدك الإلكتروني أو أي بيانات دفع أو رموز تحقق. يرجى عدم مشاركة معلوماتك الحساسة في أي رسالة.'
+                        : 'SOBEK GG will never ask for your Riot Games password, email password, payment details, or verification codes. Please never share sensitive credentials in any message.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? 'مواعيد الرد' : 'Response Expectations'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'نراجع الرسائل يومياً بتوقيت القاهرة (EET)، ونحرص على الرد خلال 24 إلى 48 ساعة في أيام العمل. عند الإبلاغ عن خطأ، يساعدنا إرسال رابط الصفحة ووصف مختصر للمشكلة.'
+                        : 'Messages are reviewed daily (Cairo time / EET), and we aim to respond within 24 to 48 hours. When reporting an issue, please include the page URL and a brief description.'}
+                    </p>
+                  </div>
+                </div>
+              )}
+              {activeSection === 'terms' && (
+                <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  <p>
+                    {lang !== 'en'
+                      ? 'آخر تحديث: 27 ديسمبر 2026. باستخدامك لموقع SOBEK GG (sobekgg.com) فإنك توافق على شروط الاستخدام الموضحة أدناه. إذا لم توافق على أي بند منها، يرجى التوقف عن استخدام الموقع.'
+                      : 'Last updated: December 27, 2026. By accessing or using SOBEK GG (sobekgg.com), you agree to the terms below. If you do not agree with any part of these terms, please discontinue use of the site.'}
+                  </p>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '1. استخدام الموقع' : '1. Use of the Website'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'يُقدَّم محتوى SOBEK GG للاستخدام الشخصي والتعليمي والترفيهي مجاناً. يُحظر إساءة استخدام الموقع أو محاولة إرسال طلبات آلية مفرطة تؤثر على توفر الخدمة، أو استغلال الموقع في أي نشاط مخالف للقانون أو مضر بالمستخدمين الآخرين.'
+                        : 'SOBEK GG is provided free of charge for personal, informational, and educational use. You agree not to misuse the site, send abusive automated traffic that harms service availability, or engage in unlawful or harmful activity through the platform.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '2. المحتوى وحقوق الملكية الفكرية' : '2. Content & Intellectual Property'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'الشروحات الأصلية وترتيب الصفحات وتصميم الواجهة تعود لمنصة SOBEK GG. أما أسماء الأبطال والصور والأيقونات والعلامات التجارية الخاصة بألعاب League of Legends وWild Rift وVALORANT فهي ملك لشركة Riot Games, Inc.، وقد استُخدمت وفق سياسة «Legal Jibber Jabber». SOBEK GG مشروع مستقل غير معتمد أو مدعوم من Riot Games.'
+                        : 'Original editorial guides, page organization, and interface design belong to SOBEK GG. All League of Legends, Wild Rift, and VALORANT game assets, champion names, icons, and trademarks are owned by Riot Games, Inc., used under Riot Games\' "Legal Jibber Jabber" policy. SOBEK GG is not endorsed or sponsored by Riot Games.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '3. حسابات المستخدمين والتخزين المحلي' : '3. User Accounts & Local Storage'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'يتيح لك الموقع استخدام معظم الميزات دون تسجيل حساب، مع حفظ التفضيلات محلياً في متصفحك. وعند اختيارك إنشاء حساب أو تسجيل الدخول لمزامنة المفضلة والإعدادات، فأنت مسؤول عن الحفاظ على سرية بيانات دخولك، وتوضّح سياسة الخصوصية طريقة تعاملنا مع بياناتك.'
+                        : 'Most features work without an account, saving preferences locally in your browser. If you choose to create an account to sync favorites and preferences, you are responsible for keeping your login credentials secure. Please review our Privacy Policy for data handling details.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '4. الإعلانات وروابط الطرف الثالث' : '4. Advertising & Third-Party Links'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'قد يعرض الموقع إعلانات عبر Google AdSense وخدمات طرف ثالث لدعم استمرارية تشغيله مجاناً، كما قد يحتوي على روابط لمنصات خارجية مثل YouTube وTwitch وKick. لا نتحكم في محتوى أو سياسات تلك المواقع الخارجية، ويخضع استخدامك لها لشروطها الخاصة.'
+                        : 'SOBEK GG may display ads through Google AdSense and third-party services to keep the platform free, and may link to external platforms such as YouTube, Twitch, and Kick. We do not control the content or policies of third-party websites.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '5. التعديلات وإخلاء المسؤولية' : '5. Changes & Disclaimer'}
+                    </h2>
+                    <p>
+                      {lang !== 'en'
+                        ? 'نبذل قصارى جهدنا للحفاظ على دقة وتحديث بيانات الألعاب والبيلدات والبطولات، لكن المحتوى يُقدَّم «كما هو» دون ضمان خلوه التام من الأخطاء أو التغييرات المفاجئة في تحديثات الألعاب. نحتفظ بالحق في تحديث هذه الشروط في أي وقت، واستمرارك في استخدام الموقع بعد نشر التعديلات يُعد موافقة عليها.'
+                        : 'We work hard to keep game data, builds, and esports information accurate and up to date, but the site is provided "as is" without warranties of absolute accuracy or uninterrupted availability. We may update these terms from time to time; continued use after updates means you accept the revised terms.'}
+                    </p>
+                  </div>
                 </div>
               )}
               {activeSection === 'privacy' && (
@@ -1542,13 +1816,13 @@ export function App() {
             game={activeSection}
             lang={lang}
             liveVersion={liveVersion}
-            allChampions={allChampions}
+            allChampions={activeSection === 'lol-pc' ? allChampions.filter((c) => c.id.toLowerCase() !== 'norra') : allChampions}
             allItems={allItems}
             allSpells={allSpells}
             loadingChampions={loadingChampions}
             curatedBuilds={filteredBuilds.filter((b) => b.game === activeSection)}
             tricks={filteredTricks}
-            searchQuery={searchQuery}
+            searchQuery=""
             savedIds={savedIds}
             onToggleSave={toggleSave}
             navResetNonce={navResetNonce}
@@ -1648,7 +1922,21 @@ export function App() {
             lang={lang}
             theme={theme}
             onToggleLang={handleToggleLang}
-            onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            onToggleTheme={() =>
+        setTheme((prev) => {
+          const next = prev === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('rift_val_theme', next);
+          } catch {
+            // ignore
+          }
+          if (authUser && cloudSyncReadyRef.current) {
+            const snap = buildCloudSnapshot();
+            void syncUserCloudData({ ...snap, prefs: { ...(snap.prefs || {}), theme: next } });
+          }
+          return next;
+        })
+      }
             authUser={authUser}
             isAdmin={isAdmin}
             onOpenAuth={() => window.dispatchEvent(new Event('horus:open-auth-modal'))}
@@ -1667,6 +1955,16 @@ export function App() {
         {activeSection === 'player' && <PlayerView lang={lang} />}
 
         {activeSection === 'match-detail' && <MatchDetailView lang={lang} />}
+
+        {activeSection === 'download' && (
+          <DownloadView
+            lang={lang}
+            installPrompt={deferredInstallPrompt}
+            isAppInstalled={isAppInstalled}
+            onClearInstallPrompt={() => setDeferredInstallPrompt(null)}
+            onBackHome={() => handleSelectSection('home')}
+          />
+        )}
 
         {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
           <CreatorsHubView
@@ -1711,6 +2009,50 @@ export function App() {
           />
         )}
       </Suspense>
+
+      {isAppInstalled && showAppPushBanner && (
+        <div
+          role="region"
+          aria-label={lang !== 'en' ? 'تفعيل إشعارات التطبيق' : 'Enable app notifications'}
+          className="fixed top-28 lg:top-20 inset-x-3 sm:inset-x-auto sm:end-4 sm:w-[390px] z-[68] rounded-2xl border p-3.5 shadow-2xl flex items-center gap-3"
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--brand-gold)',
+            color: 'var(--text-primary)',
+          }}
+        >
+          <div className="min-w-0 flex-1 text-xs leading-snug">
+            <div className="font-black" style={{ color: 'var(--amber-text)' }}>
+              {lang !== 'en' ? 'فعّل إشعارات الخلفية للتطبيق' : 'Enable Background Live Alerts'}
+            </div>
+            <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+              {lang !== 'en'
+                ? 'عشان توصلك إشعارات اللايفات فوراً حتى لو الموبايل مقفول أو التطبيق مغلق.'
+                : 'Get instant live alerts even when your phone is locked or the app is closed.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={appPushBusy}
+            onClick={async () => {
+              setAppPushBusy(true);
+              try {
+                const res = await subscribeToFavoriteLivePush(notifyCreatorIds);
+                if (res.ok) {
+                  try { localStorage.setItem('horus_live_notify_enabled', '1'); } catch {}
+                }
+                setShowAppPushBanner(false);
+              } finally {
+                setAppPushBusy(false);
+              }
+            }}
+            className="px-3.5 py-2 min-h-[38px] rounded-lg font-extrabold text-xs cursor-pointer shrink-0"
+            style={{ backgroundColor: 'var(--brand-fill)', color: '#0b0e14' }}
+          >
+            {appPushBusy ? '...' : (lang !== 'en' ? 'تفعيل' : 'Enable')}
+          </button>
+        </div>
+      )}
 
       {liveToasts.length > 0 && (
         <div
@@ -1779,7 +2121,7 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="page-wrap py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] lg:pe-20"
+          className="page-wrap py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] sm:px-20"
           style={{ color: 'var(--text-secondary)' }}
         >
           <div className="flex items-center gap-2 font-semibold">
@@ -1799,13 +2141,19 @@ export function App() {
             <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
               {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
             </a>
+            <a href="/terms" onClick={(e) => { e.preventDefault(); handleSelectSection('terms'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
+              {lang !== 'en' ? 'شروط الاستخدام' : 'Terms'}
+            </a>
+            <a href="/download" onClick={(e) => { e.preventDefault(); handleSelectSection('download'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
+              {lang !== 'en' ? 'تحميل التطبيق' : 'Download'}
+            </a>
             <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[#22c55e] transition-colors">
               WhatsApp
             </a>
           </nav>
         </div>
         <div
-          className="page-wrap pb-3 text-center text-[10px] leading-relaxed opacity-70 lg:pe-20 max-w-4xl mx-auto"
+          className="page-wrap pb-20 lg:pb-3.5 text-center text-[10px] leading-relaxed opacity-70 sm:px-20 max-w-4xl mx-auto"
           style={{ color: 'var(--text-secondary)' }}
           dir="ltr"
         >

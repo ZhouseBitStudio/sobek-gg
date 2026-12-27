@@ -20,6 +20,8 @@ export type NavSection =
   | 'about'
   | 'contact'
   | 'privacy'
+  | 'terms'
+  | 'download'
   | 'settings'
   | 'not-found';
 

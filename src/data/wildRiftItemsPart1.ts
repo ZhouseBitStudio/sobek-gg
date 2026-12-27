@@ -698,10 +698,10 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "name": "Jaurim's Fist",
     "category": "basic",
     "tier": "basic",
-    "gold": 1100,
+    "gold": 1200,
     "iconUrl": "/wr-items/jaurims-fist.png",
     "stats": [
-      "+175 Health",
+      "+200 Health",
       "+15 Attack Damage"
     ],
     "passive": "Health and AD scaling",
@@ -895,12 +895,12 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "name": "Oblivion Orb",
     "category": "basic",
     "tier": "basic",
-    "gold": 800,
+    "gold": 900,
     "iconUrl": "/wr-items/oblivion-orb.png",
     "stats": [
       "+35 Ability Power"
     ],
-    "passive": "AP and magic penetration",
+    "passive": "Grievous Wounds: Dealing magic damage to enemy champions inflicts 40% Grievous Wounds for 3 seconds.",
     "shortDescription": "AP and magic penetration",
     "bestFor": "AP champions that can repeatedly apply spell damage to several enemies.",
     "from": [
@@ -1220,12 +1220,12 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "name": "Fated Ashes",
     "category": "basic",
     "tier": "basic",
-    "gold": 900,
+    "gold": 800,
     "iconUrl": "/wr-items/fated-ashes.png",
     "stats": [
-      "+40 Ability Power"
+      "+30 Ability Power"
     ],
-    "passive": "UNIQUE Passive - Kindle: Damaging abilities deal an additional 15 magic damage over 3 seconds (45 bonus magic damage against monsters).",
+    "passive": "UNIQUE Passive - Kindle: Damaging abilities deal an additional 5 magic damage over 3 seconds (+3 bonus magic damage against monsters).",
     "shortDescription": "Burn-damage AP component",
     "bestFor": "Damage-over-time mages, frequent spellcasters, and AP junglers that value faster clears.",
     "from": [
@@ -1694,7 +1694,7 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "name": "Infinity Edge",
     "category": "completed",
     "tier": "upgraded",
-    "gold": 3500,
+    "gold": 3400,
     "iconUrl": "/wr-items/infinity-edge.png",
     "stats": [
       "+75 Attack Damage",

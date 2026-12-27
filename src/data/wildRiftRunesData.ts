@@ -44,6 +44,81 @@ const WR_RUNE_EXTRA: Record<string, { nameAr: string; descAr: string; descEn: st
     descAr: 'لما أنت أو حليفك تضربوا نبات قريب، بينزل بذرة بتجمعها تلقائيًا وتحل مكان الكشاف بتاعك مؤقتًا. لو زرعتها بترجع تنبت النبات تاني.',
     descEn: 'When you or an ally hit a nearby plant, it drops a seed you collect and that temporarily replaces your trinket. Deploying it grows the plant again.',
   },
+  conqueror: {
+    nameAr: 'الفاتح (Conqueror)',
+    descAr: 'في Wild Rift: ضرباتك وقدراتك المنفصلة على الأبطال بتجمع ستاك لحد 6 (مش 12 زي PC)، كل ستاك 6 ثواني بيديك 3–5 AD إضافي أو 5–8.33 AP، وعند الكمال 9% ميلي / 5% رينجد Omnivamp.',
+    descEn: 'Wild Rift: Stacks up to 6 (not 12) for 6s granting 3–5 bonus AD or 5–8.33 AP per stack; max stacks grant 9% melee / 5% ranged Omnivamp.',
+  },
+  electrocute: {
+    nameAr: 'الصعق الكهربائي (Electrocute)',
+    descAr: '3 ضربات أو قدرات منفصلة على بطل خلال 3 ثواني بتنزّل 60–210 ضرر متكيف + 10% AD إضافي + 5% AP (كولداون 20–13 ثانية).',
+    descEn: '3 separate hits/abilities within 3s deal 60–210 + 10% bonus AD + 5% AP adaptive damage (20–13s CD).',
+  },
+  lethaltempo: {
+    nameAr: 'الإيقاع القاتل (Lethal Tempo)',
+    descAr: 'Wild Rift 7.3: كل ضربة عادية على بطل بتجمع سرعة هجوم لحد 6 ستاكات (8% ميلي / 6.4% رينجد لكل ستاك لمدة 6 ثواني). عند الكمال بتطلق بولت ضرر متكيف 9–30 ميلي / 6–24 رينجد.',
+    descEn: 'Wild Rift 7.3: Attacks stack up to 6 (8% melee / 6.4% ranged AS per stack for 6s). At max stacks, attacks fire an adaptive bolt (9–30 melee / 6–24 ranged).',
+  },
+  fleetfootwork: {
+    nameAr: 'خفة القدم (Fleet Footwork)',
+    descAr: 'عند 100 طاقة، ضربتك الجاية بتعالجك 15–110 + 15% AD إضافي + 10% AP وتديك 20% سرعة حركة ثانية و40% سرعة هجوم، وضد بطل بترجع 8% من المانا/الطاقة الناقصة.',
+    descEn: 'At 100 stacks, heals 15–110 + 15% bAD + 10% AP, grants 20% MS for 1s and 40% AS, and restores 8% missing mana/energy vs champions.',
+  },
+  guardian: {
+    nameAr: 'الحارس (Guardian)',
+    descAr: 'بتحرس حليفاً في مدى 350 وحدة أو بتستهدفه بقدراتك لـ 2.5 ثانية؛ لو خدتم ضرر فوق 70–240 بتاخدوا درع 40–165 + 6% صحة إضافية + 15% AP لـ 1.5 ثانية (كولداون 55–25 ثانية).',
+    descEn: 'Guards allies within 350 range for 2.5s; taking 70–240 damage grants both a 40–165 + 6% bonus HP + 15% AP shield for 1.5s (55–25s CD).',
+  },
+  suddenimpact: {
+    nameAr: 'التأثير المفاجئ (Sudden Impact)',
+    descAr: 'خلال 4 ثواني بعد داش/ومضة/تخفي، أول ضرر على بطل بيعمل 15–65 ضرر حقيقي (كولداون 15 ثانية). ليفل 5: +5، وليفل 9: +5 إضافية و10% سرعة حركة لـ 1.5 ثانية.',
+    descEn: 'Within 4s after dashing/blinking/exiting stealth, deals 15–65 bonus true damage (15s CD). +5 at Lv5; +5 and 10% MS for 1.5s at Lv9.',
+  },
+  chainassault: {
+    nameAr: 'الهجوم المتسلسل (Chain Assault)',
+    descAr: 'قدرة نشطة تصيب بطل بتعلّمه، وضربتين أو قدرتين بعدها بيعملوا كل واحدة 12–38 + 3% AD إضافي + 1.5% AP ضرر متكيف (كولداون 15 ثانية).',
+    descEn: 'Active ability marks a champion; next 2 attacks/abilities each deal 12–38 + 3% bAD + 1.5% AP adaptive damage (15s CD).',
+  },
+  tyrant: {
+    nameAr: 'الطاغية (Tyrant)',
+    descAr: 'ضرر على بطل تحت 50% صحة بيعمل 20–70 + 6% AD إضافي + 3% AP ضرر متكيف إضافي (كولداون 10 ثواني).',
+    descEn: 'Damaging a champion below 50% HP deals 20–70 + 6% bAD + 3% AP bonus adaptive damage (10s CD).',
+  },
+  hubris: {
+    nameAr: 'الكبرياء (Hubris)',
+    descAr: 'تاكداون على بطل كنت ضاربه آخر 3 ثواني بيديك قوة متكيفة مؤقتة 30 ثانية مقدارها 5 + 1 عن كل قتلة بطل عملتها في الماتش.',
+    descEn: 'Takedown within 3s grants 5 + 1 per match champion kill adaptive force for 30s.',
+  },
+  zombieward: {
+    nameAr: 'وارد الزومبي (Zombie Ward)',
+    descAr: 'تدمير وارد عدو أو المساعدة فيه بيطلع Zombie Ward لـ 120 ثانية، وبتاخد 3 AD أو 6 AP دائم لكل ستاك لحد 5 ستاكات.',
+    descEn: 'Destroying or assisting on an enemy ward spawns a 120s Zombie Ward and grants 3 AD or 6 AP permanently per stack (max 5).',
+  },
+  brutal: {
+    nameAr: 'الوحشية (Brutal)',
+    descAr: 'ضرباتك على الأبطال فقط بتعمل 5 + 6% من AD الإضافي + 3% AP ضرر متكيف إضافي.',
+    descEn: 'Basic attacks vs champions deal 5 + 6% bonus AD + 3% AP bonus adaptive damage.',
+  },
+  manaflowband: {
+    nameAr: 'رباط تدفق المانا (Manaflow Band)',
+    descAr: 'إصابة بطل بمهارة أو ضربة معززة بتزوّد المانا القصوى +30 بشكل دائم لحد 300. مفيش استرجاع مانا بعد الكمال في Wild Rift.',
+    descEn: 'Wild Rift: Hitting a champion with an ability or empowered attack permanently grants +30 max Mana up to 300 (no mana regen).',
+  },
+  transcendence: {
+    nameAr: 'السمو (Transcendence)',
+    descAr: 'ليفل 1: +5 تسارع قدرة. ليفل 5: +5 تسارع قدرة إضافية. ليفل 9: إصابة هدف بمهارة أساسية بتقلل تبريدها 8% (تبريد 8 ثواني).',
+    descEn: 'Wild Rift: Lv1 +5 Haste, Lv5 +5 Haste, Lv9 hitting a target with a basic ability reduces its CD by 8% (8s CD).',
+  },
+  scorch: {
+    nameAr: 'الحرق (Scorch)',
+    descAr: 'ضرر بقدرة على بطل بيعمل 21–49 ضرر سحري إضافي حسب الليفل بعد ثانية (تبريد 8 ثواني).',
+    descEn: 'Wild Rift: Damaging a champion with an ability deals 21–49 bonus magic damage (by level) after 1s (8s CD).',
+  },
+  boneplating: {
+    nameAr: 'الصفائح العظمية (Bone Plating)',
+    descAr: 'بعد ضرر من بطل، الضربة دي واللي بعدها خلال 1.5 ثانية ضررها بيقل 30–60 لكل واحدة حسب الليفل، لحد 3 ضربات إجمالًا (تبريد 40 ثانية).',
+    descEn: 'Wild Rift: After taking champion damage, that hit and subsequent hits within 1.5s deal 30–60 less damage (up to 3 total hits, 40s CD).',
+  },
 };
 
 // Spellings that appear in live champion data vs. the official rune names.

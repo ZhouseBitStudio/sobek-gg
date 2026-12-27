@@ -1,18 +1,63 @@
 {
+  "id": "/",
   "name": "SOBEK GG",
   "short_name": "SOBEK GG",
   "description": "منصة الإيسبورتس والألعاب لبيلدات وأبطال Wild Rift و LoL PC و Valorant والبطولات وصناع المحتوى",
+  "lang": "ar",
+  "dir": "rtl",
+  "prefer_related_applications": false,
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090c11",
-  "theme_color": "#090c11",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Wild Rift",
+      "short_name": "Wild Rift",
+      "url": "/wild-rift/all",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "LoL PC",
+      "short_name": "LoL PC",
+      "url": "/lol-pc/all",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "VALORANT",
+      "short_name": "VALORANT",
+      "url": "/valorant",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Streamers Live",
+      "short_name": "Live",
+      "url": "/streamers/all",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

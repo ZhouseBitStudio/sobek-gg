@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.sobekgg.app",
+        "sha256_cert_fingerprints": ["A0:CF:39:5B:FB:31:E4:3D:97:DC:97:C9:A6:31:C4:ED:7D:E9:BB:69:F4:07:28:68:9A:35:C3:2D:24:C6:1B:65"]
+      }
+    }]

@@ -30,7 +30,7 @@ import {
   type AdminOverviewData,
   type AuthUser,
 } from '../utils/authClient';
-import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
+import { isStandaloneInstalledApp, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 
 interface SettingsAdminViewProps {
   lang: Lang;
@@ -298,13 +298,14 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
           </div>
         </div>
 
-        {/* Live Notifications */}
+        {/* Live Notifications — installed apps only */}
+        {isStandaloneInstalledApp() && (
         <div className="p-4 sm:p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-black">{isAr ? 'إشعارات البث المباشر' : 'Live Stream Alerts'}</div>
+              <div className="text-sm font-black">{isAr ? 'إشعارات اللايف والمباريات المباشرة' : 'Live Stream & Match Alerts'}</div>
               <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                {isAr ? 'تنبيهك على الجهاز أول ما ستريمر مفضل يطلع لايف' : 'Notify on device when favorite streamers go live'}
+                {isAr ? 'تنبيهك على الجهاز أول ما ستريمر مفضل أو مباراة مباشرة تبدأ' : 'Notify on device when favorite streamers or live matches start'}
               </div>
             </div>
             <button
@@ -342,6 +343,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
           </div>
           {notifyMsg && <p className="text-xs text-amber-400">{notifyMsg}</p>}
         </div>
+        )}
       </div>
 
       {/* ADMIN-ONLY CONTROL PANEL (Strictly hidden unless isAdmin === true, collapsed by default) */}
@@ -522,10 +524,11 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
 
               <div className="flex flex-wrap gap-1.5">
                 {[
+                  { name: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash', limit: '0', vision: true },
                   { name: 'Free Model (Claude)', url: 'https://openrouter.ai/api/v1', model: 'anthropic/claude-sonnet-4', limit: '1000000', vision: true },
                   { name: 'Anthropic Claude', url: 'https://api.anthropic.com/v1', model: 'claude-sonnet-4-20250514', limit: '1000000', vision: true },
-                  { name: 'OpenRouter Free', url: 'https://openrouter.ai/api/v1', model: 'meta-llama/llama-3.3-70b-instruct:free', limit: '1000000', vision: false },
-                  { name: 'Groq', url: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', limit: '500000', vision: false },
+                  { name: 'OpenRouter Free', url: 'https://openrouter.ai/api/v1', model: 'openrouter/free', limit: '0', vision: false },
+                  { name: 'Groq', url: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', limit: '0', vision: false },
                   { name: 'xAI Grok', url: 'https://api.x.ai/v1', model: 'grok-2-vision-1212', limit: '1000000', vision: true },
                   { name: 'Together AI', url: 'https://api.together.xyz/v1', model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo-Free', limit: '1000000', vision: false },
                 ].map((preset) => (
@@ -665,29 +668,29 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                     const pct = p.percentUsed ?? 0;
                     const quotaDone = p.lastStatus === 'quota' || (p.tokenLimit > 0 && p.tokensUsed >= p.tokenLimit);
                     const statusBadge = quotaDone
-                      ? { text: isAr ? 'الباقة خلصت (429)' : 'Quota exhausted', cls: 'text-amber-400 bg-amber-500/10 border-amber-500/30' }
+                      ? { text: isAr ? 'الباقة خلصت (429)' : 'Quota exhausted', color: 'var(--amber-text)' }
                       : p.lastStatus === 'ok'
-                      ? { text: isAr ? 'شغال' : 'Working', cls: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' }
+                      ? { text: isAr ? 'شغال' : 'Working', color: 'var(--emerald-text)' }
                       : p.lastStatus === 'error'
-                      ? { text: isAr ? 'خطأ' : 'Error', cls: 'text-rose-400 bg-rose-500/10 border-rose-500/30' }
-                      : { text: isAr ? 'لم يُختبر بعد' : 'Not tested', cls: 'text-zinc-300 bg-white/5 border-white/10' };
+                      ? { text: isAr ? 'خطأ' : 'Error', color: 'var(--red-text)' }
+                      : { text: isAr ? 'لم يُختبر بعد' : 'Not tested', color: 'var(--text-secondary)' };
                     return (
                       <div
                         key={p.id}
-                        className={`p-3.5 rounded-xl border space-y-2.5 ${p.enabled ? '' : 'opacity-60'}`}
-                        style={{ backgroundColor: 'var(--bg-base)', borderColor: quotaDone ? 'rgba(245,158,11,0.35)' : 'var(--border-subtle)' }}
+                        className={`p-3.5 rounded-[var(--r-lg)] border space-y-2.5 ${p.enabled ? '' : 'opacity-60'}`}
+                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: quotaDone ? 'var(--amber-text)' : 'var(--border-subtle)' }}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="min-w-0 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-xs font-black" style={{ color: 'var(--text-primary)' }}>{p.label}</span>
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/5" style={{ color: 'var(--text-secondary)' }}>#{p.priority}</span>
+                              <span className="px-1.5 py-0.5 rounded-[var(--r-sm)] text-[10px] font-bold border" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>#{p.priority}</span>
                               {p.supportsVision && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 inline-flex items-center gap-1">
+                                <span className="px-1.5 py-0.5 rounded-[var(--r-sm)] text-[10px] font-bold border inline-flex items-center gap-1" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--amber-text)' }}>
                                   <Sparkles className="w-2.5 h-2.5" /> Vision
                                 </span>
                               )}
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge.cls}`}>
+                              <span className="px-2 py-0.5 rounded-[var(--r-sm)] text-[10px] font-bold border" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: statusBadge.color }}>
                                 {statusBadge.text}
                               </span>
                             </div>
@@ -720,8 +723,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                                   setAiBusyId(null);
                                 }
                               }}
-                              className="px-2 py-1 rounded-lg border text-[10px] font-bold cursor-pointer hover:bg-white/[0.06] inline-flex items-center gap-1"
-                              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                              className="px-2 py-1 rounded-[var(--r-md)] border text-[10px] font-bold cursor-pointer inline-flex items-center gap-1"
+                              style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                             >
                               {aiBusyId === p.id ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
                               <span>{isAr ? 'تجربة' : 'Test'}</span>
@@ -738,8 +741,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                                 });
                                 await loadAiProviders();
                               }}
-                              className="p-1.5 rounded-lg border cursor-pointer hover:bg-white/[0.06]"
-                              style={{ borderColor: 'var(--border-subtle)', color: p.enabled ? '#34d399' : 'var(--text-secondary)' }}
+                              className="p-1.5 rounded-[var(--r-md)] border cursor-pointer"
+                              style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: p.enabled ? 'var(--emerald-text)' : 'var(--text-secondary)' }}
                             >
                               <Power className="w-3.5 h-3.5" />
                             </button>
@@ -755,8 +758,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                                 });
                                 await loadAiProviders();
                               }}
-                              className="p-1.5 rounded-lg border cursor-pointer hover:bg-white/[0.06]"
-                              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                              className="p-1.5 rounded-[var(--r-md)] border cursor-pointer"
+                              style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                             >
                               <RotateCcw className="w-3.5 h-3.5" />
                             </button>

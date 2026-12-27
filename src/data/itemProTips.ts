@@ -8,7 +8,7 @@ export interface ItemProTip {
 export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
   // --- AD / Crit / Marksman ---
   'infinityedge': {
-    ar: 'تضاعف ضرر الضربات الحرجة (Crit) بتاعتك — أساسية لكل الرماة.',
+    ar: 'تزود ضرر الضربات الحرجة بنسبة 30% — أساسية لكل الرماة بعد جمع نسبة ضربات حرجة كافية.',
     en: 'Amplifies your Critical Strike damage — core spike for marksmen.',
   },
   'thecollector': {
@@ -16,12 +16,12 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Executes targets under 5% HP and grants bonus gold on kills.',
   },
   'lorddominiksregard': {
-    ar: 'قاهرة التانكات! تخترق الدروع وتضاعف ضررك ضد أصحاب الصحة العالية.',
-    en: 'Shreds heavy Armor and boosts damage against high-HP tanks.',
+    ar: '35% اختراق دروع و25% ضربة حرجة + ضرر إضافي لحد 15% ضد أصحاب الصحة الإضافية العالية (أقصى قيمة عند 1500 صحة إضافية).',
+    en: '35% Armor Pen & 25% Crit + Giant Slayer up to +15% bonus damage vs bonus HP (max at 1500 bonus HP).',
   },
   'lorddominiksregards': {
-    ar: 'قاهرة التانكات! تخترق الدروع وتضاعف ضررك ضد أصحاب الصحة العالية.',
-    en: 'Shreds heavy Armor and boosts damage against high-HP tanks.',
+    ar: '35% اختراق دروع و25% ضربة حرجة + ضرر إضافي لحد 15% ضد أصحاب الصحة الإضافية العالية (أقصى قيمة عند 1500 صحة إضافية).',
+    en: '35% Armor Pen & 25% Crit + Giant Slayer up to +15% bonus damage vs bonus HP (max at 1500 bonus HP).',
   },
   'mortalreminder': {
     ar: 'تخترق الدروع وتمنع الشفاء (Anti-Heal) ضد Soraka وAatrox وWarwick.',
@@ -36,7 +36,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: '2.5s Stasis invulnerability dodges lethal ults and buys time.',
   },
   'rabadonsdeathcap': {
-    ar: 'تضاعف القوى السحرية (AP) بنسبة ضخمة لتفجير الأعداء في نص ونهاية الجيم.',
+    ar: 'تزود إجمالي قوة السحر بنسبة 30% — قفزة ضرر كبيرة في نص ونهاية الجيم.',
     en: 'Massive % AP multiplier that spikes late-game magic burst.',
   },
   'ludensecho': {
@@ -113,11 +113,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Shreds up to 24–30% enemy Armor for your whole team while giving HP & haste.',
   },
   'eclipse': {
-    ar: 'ضربتين سريعتين تعطيانك درع وضرر % من صحة الخصم — أقوى أداة للتريدات القصيرة.',
-    en: 'Two quick hits grant a shield and %HP burst for winning short lane trades.',
+    ar: 'ضربتان أو مهارتان في ثانيتين: ضرر فيزيائي إضافي 8% من الصحة القصوى (5% للبعيد) + درع لثانيتين (كولداون 6 ثواني).',
+    en: 'Two hits/spells in 2s deal 8% max HP melee / 5% ranged bonus physical damage + 2s shield (6s CD).',
   },
   'sunderedsky': {
-    ar: 'أول ضربة على كل بطل بتضرب Crit وتعالجك! تجعل الفايتر شبه غير قابل للقتل في التيم فايت.',
+    ar: 'أول ضربة على كل بطل بتضرب ضربة حرجة وتعالجك! تجعل الفايتر شبه غير قابل للقتل في التيم فايت.',
     en: 'First hit on each champion guaranteed crits and heals — insane teamfight sustain.',
   },
   'deathsdance': {
@@ -129,16 +129,16 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Massive Lifeline shield pops when diving into 5 enemies.',
   },
   'titanichydra': {
-    ar: 'تحوّل صحتك العالية لضرر AD وتمنحك ضربة Reset للـ AA مع تنظيف سريع للموجات.',
+    ar: 'تحوّل صحتك العالية لضرر هجوم وتمنحك ضربة Reset للـ AA مع تنظيف سريع للموجات.',
     en: 'Converts bonus HP into AD and offers an AA-reset cleave for waveclear.',
   },
   'ravenoushydra': {
-    ar: 'تضرب دائرة ضرر حولك مع Lifesteal عالي جداً لتنظيف المينيونز واستعادة الصحة.',
+    ar: 'تضرب دائرة ضرر حولك مع سرقة حياة عالي جداً لتنظيف المينيونز واستعادة الصحة.',
     en: 'Heavy AoE lifesteal cleave for pushing waves and sustaining in fights.',
   },
   'profanehydra': {
-    ar: 'تنفيذ AoE مدمر للقتلة على الأهداف تحت 50% صحة مع تنظيف خارق للغابة والمسار.',
-    en: 'Lethality AoE active deals huge execute damage below 50% HP.',
+    ar: '55 ضرر هجوم و18 اختراق دروع ثابت و10 تسارع مهارات: ضرر AoE سلبي وأكتيف 80% ضرر هجوم (كولداون 10 ثواني) — مبقاش فيه تنفيذ إضافي على الدم القليل.',
+    en: '55 AD, 18 Lethality, 10 Haste: AoE Cleave + 80% AD active (10s CD) — no low-HP execute bonus anymore.',
   },
   'stridebreaker': {
     ar: 'تبطئ الخصوم حولك وتمنحك سرعة حركة لتمنعهم من الهرب مثل Darius وSett وAatrox.',
@@ -157,7 +157,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Revives you on death — essential 4th/5th slot before game-deciding objectives.',
   },
   'mawofmalmortius': {
-    ar: 'أفضل درع ضد الماجيك بيرست! يفتح درع سحر وOmnivamp عندما يضربك Mage بقوة.',
+    ar: 'أفضل درع ضد الماجيك بيرست! يفتح درع سحر وسرقة حياة شاملة عندما يضربك Mage بقوة.',
     en: 'Saves AD champs from AP burst with a magic shield + omnivamp.',
   },
   'youmuusghostblade': {
@@ -169,7 +169,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Bursts squishies out of stealth/untargetability on takedowns.',
   },
   'edgeofnight': {
-    ar: 'تمنحك درع صد مهارة (Spell Shield) يحميك من أول CC مثل قوس Ashe أو Q Lux.',
+    ar: 'تمنحك درع صد مهارة يحميك من أول تثبيت مثل قوس Ashe أو Q Lux.',
     en: 'Spell shield blocks the first enemy CC spell when engaging.',
   },
   'serpentsfang': {
@@ -181,7 +181,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Armor Pen + every ability slows enemies, making escape impossible.',
   },
   'chempunkchainsword': {
-    ar: 'تطبق مضاد الشفاء (Grievous Wounds) مع صحة وهجوم — حل عملي للمقاتلين ضد الهيل.',
+    ar: 'تطبق مضاد الشفاء مع صحة وهجوم — حل عملي للمقاتلين ضد الهيل.',
     en: 'Bruiser anti-heal option with HP and Ability Haste.',
   },
   'hullbreaker': {
@@ -189,7 +189,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Turns split-pushers into unstoppable tower-melting threats.',
   },
   'overlordsbloodmail': {
-    ar: 'تحوّل صحتك العالية إلى هجوم AD ضخم — كلما نقص دمك زاد ضررك أكثر!',
+    ar: 'تحوّل صحتك العالية إلى ضرر هجوم ضخم — كلما نقص دمك زاد ضررك أكثر!',
     en: 'Converts bonus HP into AD and ramps up damage at low health.',
   },
   // --- AP / Mages / Assassins ---
@@ -210,7 +210,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: '% max-HP burn melts frontline tanks over sustained fights.',
   },
   'riftmaker': {
-    ar: 'تمنحك Omnivamp وضرراً حقيقياً متصاعداً كلما طال القتال — أساسية لـ Gwen وMordekaiser وSylas.',
+    ar: 'تمنحك سرقة حياة شاملة وضرراً حقيقياً متصاعداً كلما طال القتال — أساسية لـ Gwen وMordekaiser وSylas.',
     en: 'Ramping damage + true damage + omnivamp for AP bruisers.',
   },
   'lichbane': {
@@ -218,7 +218,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Empowers your next basic attack after any skill — core on Sylas, Fizz, and Ekko.',
   },
   'infinityorb': {
-    ar: 'مهاراتك تضرب Crit سحري على الخصوم أصحاب الصحة المنخفضة لتأكيد الإقصاء.',
+    ar: 'مهاراتك تضرب ضربة حرجة سحري على الخصوم أصحاب الصحة المنخفضة لتأكيد الإقصاء.',
     en: 'Abilities critically strike low-HP enemies for guaranteed finishes.',
   },
   'stormsurge': {
@@ -226,7 +226,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Lightning burst triggers after heavy combo damage for instant assassin kills.',
   },
   'shadowflame': {
-    ar: 'تضرب Crit سحري على الأعداء تحت 40% صحة — تدمّر أي هدف هش في لحظة.',
+    ar: 'تضرب ضربة حرجة سحري على الأعداء تحت 40% صحة — تدمّر أي هدف هش في لحظة.',
     en: 'Magic damage crits low-HP targets for devastating burst.',
   },
   'nashorstooth': {
@@ -234,11 +234,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Attack Speed + AP on-hit synergy for Kayle, Azir, Diana, and Gwen.',
   },
   'morellonomicon': {
-    ar: 'تطبق مضاد الشفاء السحري (Grievous Wounds) على كل من تصيبه مهاراتك.',
+    ar: 'تطبق مضاد الشفاء السحري على كل من تصيبه مهاراتك.',
     en: 'Applies Grievous Wounds with magic damage vs healing comps.',
   },
   'bansheesveil': {
-    ar: 'تمنحك درع صد مهارة (Spell Shield) يحميك من أول Hook أو Stun قاتل.',
+    ar: 'تمنحك درع صد مهارة يحميك من أول Hook أو Stun قاتل.',
     en: 'Spell shield absorbs the first enemy ability/CC before engaging.',
   },
   'cosmicdrive': {
@@ -262,7 +262,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Ultimate Haste + burning hatefog zone on Ultimate hits.',
   },
   'horizonfocus': {
-    ar: 'تكشف الأعداء وتضخم ضررك ضدهم عند إصابتهم من مدى بعيد أو بالـ CC.',
+    ar: 'تكشف الأعداء وتضخم ضررك ضدهم عند إصابتهم من مدى بعيد أو بالـ تثبيت.',
     en: 'Reveals and amplifies damage against targets hit from long range or immobilized.',
   },
   'oceanidstrident': {
@@ -295,7 +295,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Passive aura slows nearby enemy Attack Speed — hard counter to ADCs.',
   },
   'randuinsomen': {
-    ar: 'تقلل ضرر الضربات الحرجة (Crit) بشكل كبير! ضرورية ضد Yasuo وYone وJinx.',
+    ar: 'تقلل ضرر الضربات الحرجة بشكل كبير! ضرورية ضد Yasuo وYone وJinx.',
     en: 'Reduces incoming Critical Strike damage — best defense vs Crit carries.',
   },
   'forceofnature': {
@@ -347,7 +347,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Instant AoE team shield to counter enemy burst combos.',
   },
   'mikaelsblessing': {
-    ar: 'تفك الـ Stun والـ CC عن الـ Carry فوراً وتمنحه شفاءً — تنقذ المباريات في ثانية!',
+    ar: 'تفك الـ Stun والـ تثبيت عن الـ Carry فوراً وتمنحه شفاءً — تنقذ المباريات في ثانية!',
     en: 'Cleanses crowd control off your carry and heals them instantly.',
   },
   'imperialmandate': {
@@ -364,11 +364,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
   },
   // --- Boots & Tier 3 ---
   'platedsteelcaps': {
-    ar: 'تقلل ضرر الهجمات العادية بنسبة ملموسة — أفضل دفاع مبكر ضد أبطال الـ AD والـ ADC.',
+    ar: 'تقلل ضرر الهجمات العادية بنسبة ملموسة — أفضل دفاع مبكر ضد أبطال ضرر الهجوم والـ ADC.',
     en: 'Cuts incoming basic-attack damage — top early defense vs AD comps.',
   },
   'mercurystreads': {
-    ar: 'تمنحك Tenacity لتقليل مدة الـ Stun والـ CC مع مقاومة سحر ضرورية.',
+    ar: 'تمنحك صلابة لتقليل مدة الـ Stun والـ تثبيت مع مقاومة سحر ضرورية.',
     en: 'Tenacity + Magic Resist reduces crowd control duration dramatically.',
   },
   'berserkersgreaves': {
@@ -384,7 +384,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Magic Pen + Mana Regen gives mages strong early lane pressure.',
   },
   'gluttonousgreaves': {
-    ar: 'تمنحك Omnivamp وهجوماً لتستعيد صحتك من المينيونز والقتالات المستمرة.',
+    ar: 'تمنحك سرقة حياة شاملة وهجوماً لتستعيد صحتك من المينيونز والقتالات المستمرة.',
     en: 'Omnivamp + AD keeps fighters and carries healthy through trades.',
   },
   'bootsofdynamism': {
@@ -412,7 +412,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Tier 3 Ionian upgrade maximizing Ability Haste and Mana Regen.',
   },
   'immortaltreads': {
-    ar: 'ترقية أحذية الشره (Tier 3) تعزز الصمود والاستمرارية بالـ Omnivamp والهجوم.',
+    ar: 'ترقية أحذية الشره (Tier 3) تعزز الصمود والاستمرارية بالـ سرقة حياة شاملة والهجوم.',
     en: 'Tier 3 Gluttonous Greaves upgrade for sustained bruiser fighting.',
   },
   'armorcrusherboots': {
@@ -445,12 +445,12 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Upgraded Swiftness boots converting Move Speed into adaptive offensive power.',
   },
   'abyssalmask': {
-    ar: 'يقلل مقاومة السحر لكل الأعداء حولك! يضاعف ضرر الـ Mages في فريقك وأنت وسط الفايت.',
-    en: 'Shreds nearby enemies’ Magic Resist — amplifies your whole team’s magic damage.',
+    ar: 'مش تقليل مقاومة سحر — الأعداء القريبين منك بياخدوا ضرر سحري أعلى بنسبة 12% من أي مصدر طول ما إنت وسط الفايت.',
+    en: 'Not MR shred — nearby enemies take +12% magic damage from all sources while you stay close.',
   },
   'archangelsstaff': {
-    ar: 'يجمع المانا مع كل مهارة ويتطور لـ Seraph’s Embrace ليمنحك درع إنقاذ ضخماً.',
-    en: 'Stacks Mana on spellcasts and transforms into Seraph’s Embrace with a Lifeline shield.',
+    ar: 'تمنحك قوة سحر يساوي 1% من المانا الإضافية، وتجمّع شحنات بإصابة المهارات حتى 360 مانا لتتحول لـ Seraph’s Embrace بدرع إنقاذ.',
+    en: 'Grants AP equal to 1% bonus Mana; stacks on spell hits up to 360 Mana to transform into Seraph’s Embrace.',
   },
   'manamune': {
     ar: 'يجمع المانا مع الضربات والمهارات ويتطور إلى Muramana ليرفع ضرر المهارات لـ Ezreal وJayce.',
@@ -461,7 +461,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Adds heavy Shock bonus damage to attacks & abilities scaling off max Mana.',
   },
   'wintersapproach': {
-    ar: 'يجمع المانا للتانك ويتحول إلى Fimbulwinter ليمنحك دروعاً متكررة مع كل CC.',
+    ar: 'يجمع المانا للتانك ويتحول إلى Fimbulwinter ليمنحك دروعاً متكررة مع كل تثبيت.',
     en: 'Tank Tear item that evolves into Fimbulwinter for constant CC shields.',
   },
   'fimbulwinter': {
@@ -469,15 +469,15 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Grants a shield whenever you slow or immobilize enemies — huge on tanky CC champs.',
   },
   'axiomarc': {
-    ar: 'يرجع نسبة كبيرة من كولداون الألتميت عند كل قتلة أو مساعدة — مثالي لـ Nocturne وPyke وZed.',
-    en: 'Refunds Ultimate cooldown on takedowns so assassins can ult every fight.',
+    ar: 'عند موت بطل ضربته في آخر 3 ثواني، بترجعلك 10% + 0.25% لكل اختراق دروع ثابت من الكولداون الكلي للألتميت.',
+    en: 'Takedowns within 3s refund 10% + 0.25% per Lethality of your Ultimate total cooldown.',
   },
   'hubris': {
-    ar: 'تمثال القتلة! كل قتلة تمنحك AD إضافياً يتراكم طوال الجيم للـ Snowball الخارق.',
+    ar: 'تمثال القتلة! كل قتلة تمنحك ضرر هجوم إضافياً يتراكم طوال الجيم للـ Snowball الخارق.',
     en: 'Grants stacking bonus AD after champion takedowns for massive snowballing.',
   },
   'opportunity': {
-    ar: 'يعطيك Lethality إضافياً قبل الدخول في القتال وسرعة هروب بمجرد خطف القتلة.',
+    ar: 'يعطيك اختراق دروع ثابت إضافياً قبل الدخول في القتال وسرعة هروب بمجرد خطف القتلة.',
     en: 'Bonus Lethality on engage plus burst Move Speed after scoring a takedown.',
   },
   'voltaiccyclosword': {
@@ -525,11 +525,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Empowers healed/shielded allies with bonus Ability Power and Move Speed.',
   },
   'mejaisoulstealer': {
-    ar: 'مضاعف الـ Snowball! اجمع الشحنات مع كل قتلة ومساعدة لتصل إلى AP خيالي بسعر رخيص.',
+    ar: 'مضاعف الـ Snowball! اجمع الشحنات مع كل قتلة ومساعدة لتصل إلى قوة سحر خيالي بسعر رخيص.',
     en: 'High-risk, high-reward Glory stacks grant massive cheap AP when ahead.',
   },
   'mejaissoulstealer': {
-    ar: 'مضاعف الـ Snowball! اجمع الشحنات مع كل قتلة ومساعدة لتصل إلى AP خيالي بسعر رخيص.',
+    ar: 'مضاعف الـ Snowball! اجمع الشحنات مع كل قتلة ومساعدة لتصل إلى قوة سحر خيالي بسعر رخيص.',
     en: 'High-risk, high-reward Glory stacks grant massive cheap AP when ahead.',
   },
   'ludenscompanion': {
@@ -541,11 +541,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Shreds enemy Magic Resist per ability hit for sustained AP fighters.',
   },
   'mercurialscimitar': {
-    ar: 'تفك الـ CC فوراً مثل Quicksilver وتمنحك سرعة هروب وضرر AD ومقاومة سحر.',
+    ar: 'تفك الـ تثبيت فوراً مثل Quicksilver وتمنحك سرعة هروب وضرر هجوم ومقاومة سحر.',
     en: 'Cleanses all crowd control instantly while giving AD, MR, and Lifesteal.',
   },
   'witsend': {
-    ar: 'تجمع سرعة هجوم ومقاومة سحر وTenacity مع ضرر سحري على كل ضربة — رائعة ضد AP comps.',
+    ar: 'تجمع سرعة هجوم ومقاومة سحر وصلابة مع ضرر سحري على كل ضربة — رائعة ضد قوة سحر comps.',
     en: 'Attack Speed + Magic Resist + Tenacity + on-hit magic damage vs AP threats.',
   },
   'navoriflickerblade': {
@@ -553,7 +553,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Basic attacks refund 15% remaining basic cooldowns for nonstop spell uptime.',
   },
   'hextechgunblade': {
-    ar: 'تجمع AD وAP وOmnivamp مع زر صاعقة يبطئ الخصم فوراً — رائعة للأبطال الهجينة.',
+    ar: 'تجمع ضرر هجوم وقوة سحر وسرقة حياة شاملة مع زر صاعقة يبطئ الخصم فوراً — رائعة للأبطال الهجينة.',
     en: 'Hybrid AD/AP + Omnivamp with an instant slowing lightning active.',
   },
   'crownoftheshatteredqueen': {
@@ -569,7 +569,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Unleashes rapid critical hits and Attack Speed right after casting Ultimate.',
   },
   'endlesshunger': {
-    ar: 'ترفع الـ Omnivamp والهجوم مع كل تيم فايت وتمنح تسريع مهارات للقتال المستمر.',
+    ar: 'ترفع الـ سرقة حياة شاملة والهجوم مع كل تيم فايت وتمنح تسريع مهارات للقتال المستمر.',
     en: 'Grants strong Omnivamp, Ability Haste, and scaling AD for prolonged brawls.',
   },
   'dreammaker': {
@@ -597,7 +597,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Spellblade deals % max-HP damage and heals you — destroys heavy tanks.',
   },
   'dawnshroud': {
-    ar: 'عند شلّ حركة عدو أو تعرضك للـ CC تكشف الأعداء حولك وتلحق ضرراً سحرياً سريعاً.',
+    ar: 'عند شلّ حركة عدو أو تعرضك للـ تثبيت تكشف الأعداء حولك وتلحق ضرراً سحرياً سريعاً.',
     en: 'Immobilizing enemies bursts magic damage around you and reveals nearby stealth.',
   },
   'diademofsongs': {
@@ -609,7 +609,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Pressing Ultimate boosts your max HP and radiates healing pulses to allies.',
   },
   'mantleofthetwelfthhour': {
-    ar: 'عند انخفاض صحتك تعالجك وتمنحك سرعة حركة وTenacity للنجاة من الموت.',
+    ar: 'عند انخفاض صحتك تعالجك وتمنحك سرعة حركة وصلابة للنجاة من الموت.',
     en: 'Emergency Lifeline heals you and grants Move Speed + Tenacity when low.',
   },
   'yordletrap': {
@@ -633,7 +633,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Boosts ability cycling and spell scaling in extended engagements.',
   },
   'bandlepipes': {
-    ar: 'تقوّي الـ CC وتدعم فريقك بهالة سرعة ومقاومة إضافية في التيم فايت.',
+    ar: 'تقوّي الـ تثبيت وتدعم فريقك بهالة سرعة ومقاومة إضافية في التيم فايت.',
     en: 'Enhances teamfight utility and aura buffs around engage supports.',
   },
   'whisperingcirclet': {
@@ -661,7 +661,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Leaves a Move Speed trail for allies and slows your first target on hit.',
   },
   'atmasreckoning': {
-    ar: 'أداة Arena/Mayhem تحوّل صحتك العالية إلى نسبة ضربة حرجة (Crit) ضخمة للتانكات والفايترز.',
+    ar: 'أداة Arena/Mayhem تحوّل صحتك العالية إلى نسبة ضربة حرجة ضخمة للتانكات والفايترز.',
     en: 'Arena/Mayhem item converting Bonus HP into massive Critical Strike chance.',
   },
   'cloakofstarrynight': {
@@ -669,7 +669,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Arena/Mayhem defensive cloak reducing non-basic damage and magic burst.',
   },
   'cruelty': {
-    ar: 'تُسقط نيزك ضرر سحري تلقائياً على أي عدو تصيبه بـ Immobilize أو CC!',
+    ar: 'تُسقط نيزك ضرر سحري تلقائياً على أي عدو تصيبه بـ Immobilize أو تثبيت!',
     en: 'Calls down a comet strike whenever you immobilize an enemy champion.',
   },
   'demonkingscrown': {
@@ -705,12 +705,12 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Guarantees massive Critical Strikes for instant burst windows.',
   },
   'veigarstalismanofascension': {
-    ar: 'يزيد قوتك السحرية مع كل جولة ومستوى ليتضاعف الـ AP بلا سقف.',
+    ar: 'يزيد قوتك السحرية مع كل جولة ومستوى ليتضاعف قوة السحر بلا سقف.',
     en: 'Ramps Ability Power infinitely across rounds and levels.',
   },
   // --- Basic, Starter & Component Items ---
   'doransblade': {
-    ar: 'أفضل بداية لمسار الـ AD: تمنحك هجوماً وصحة وOmnivamp للفوز بالتريدات.',
+    ar: 'أفضل بداية لمسار ضرر الهجوم: تمنحك هجوماً وصحة وسرقة حياة شاملة للفوز بالتريدات.',
     en: 'Best AD lane starter for early trades, HP, and sustain.',
   },
   'doransring': {
@@ -730,7 +730,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Scaling farm starter granting bonus gold per minion and +350g at 100 CS.',
   },
   'longsword': {
-    ar: 'قطعة AD رخيصة تُشترى في البداية وتُبنى منها معظم أدوات الهجوم.',
+    ar: 'قطعة ضرر هجوم رخيصة تُشترى في البداية وتُبنى منها معظم أدوات الهجوم.',
     en: 'Cheap early AD component building into almost every physical item.',
   },
   'pickaxe': {
@@ -738,7 +738,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Mid-tier AD component building into Infinity Edge and crit cores.',
   },
   'bfsword': {
-    ar: 'أكبر دفعة AD في قطعة واحدة لفرض السيطرة الكاملة في المسار.',
+    ar: 'أكبر دفعة ضرر هجوم في قطعة واحدة لفرض السيطرة الكاملة في المسار.',
     en: 'Huge single-slot AD spike for dominating lane trades.',
   },
   'dagger': {
@@ -766,7 +766,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Early Lifesteal component for sustaining through lane poke.',
   },
   'serrateddirk': {
-    ar: 'دفعة Lethality قاتلة مبكراً! تجعل القتلة يخترقون الدروع في أول رجعة.',
+    ar: 'دفعة اختراق دروع ثابت قاتلة مبكراً! تجعل القتلة يخترقون الدروع في أول رجعة.',
     en: 'Massive early Lethality spike for assassins on first back.',
   },
   'sheen': {
@@ -782,11 +782,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'AoE cleave active for fast waveclear and AA-reset trades.',
   },
   'executionerscalling': {
-    ar: 'أرخص مضاد شفاء (Anti-Heal) للـ AD — اشترِها مبكراً ضد Aatrox وSoraka.',
+    ar: 'أرخص مضاد شفاء (Anti-Heal) للـ ضرر هجوم — اشترِها مبكراً ضد Aatrox وSoraka.',
     en: 'Cheap early AD Grievous Wounds — buy early against heavy healers.',
   },
   'lastwhisper': {
-    ar: 'بداية اختراق الدروع للـ AD لتجهيز Lord Dominik’s أو Mortal Reminder.',
+    ar: 'بداية اختراق الدروع للـ ضرر هجوم لتجهيز Lord Dominik’s أو Mortal Reminder.',
     en: 'Early Armor Pen component upgrading into LDR or Mortal Reminder.',
   },
   'hexdrinker': {
@@ -794,7 +794,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Lifeline magic shield saving AD champions from early AP burst.',
   },
   'amplifyingtome': {
-    ar: 'أرخص قطعة قوى سحرية (AP) تُبنى منها أغلب أدوات الـ Mages.',
+    ar: 'أرخص قطعة قوى سحرية تُبنى منها أغلب أدوات الـ Mages.',
     en: 'Cheap starter AP component building into core mage items.',
   },
   'blastingwand': {
@@ -890,7 +890,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Early AD + Ability Haste component for fighter and assassin cores.',
   },
   'thebrutalizer': {
-    ar: 'تمنحك ضرر هجوم + اختراق دروع (Lethality) + تسريع مهارات للضغط المبكر.',
+    ar: 'تمنحك ضرر هجوم + اختراق دروع + تسريع مهارات للضغط المبكر.',
     en: 'Early AD, Lethality, and Ability Haste spike for burst assassins.',
   },
   'tunneler': {
@@ -934,7 +934,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Mana, Armor, and Ability Haste component against AD threats.',
   },
   'glowingmote': {
-    ar: 'أرخص قطعة لتسريع المهارات (Ability Haste) بسعر 250 ذهب فقط.',
+    ar: 'أرخص قطعة لتسريع المهارات بسعر 250 ذهب فقط.',
     en: 'Cheapest 250g component to grab early Ability Haste.',
   },
   'scoutsslingshot': {
@@ -966,7 +966,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Blue Jungle pet — grants burst Move Speed in brush and river for fast ganks.',
   },
   'mosstomperseedling': {
-    ar: 'حيوان الجنجل الأخضر — يمنحك درعاً ومقاومة للـ CC للبقاء حياً في التيم فايت.',
+    ar: 'حيوان الجنجل الأخضر — يمنحك درعاً ومقاومة للـ تثبيت للبقاء حياً في التيم فايت.',
     en: 'Green Jungle pet — provides a protective Shield and Tenacity in fights.',
   },
   'scorchclawpup': {
@@ -990,7 +990,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Refills every Base visit for free — saves gold over multiple recalls.',
   },
   'elixirofiron': {
-    ar: 'إكسير نهاية الجيم يرفع صحتك وحجمك ومقاومة الـ CC (Tenacity) لمدة 3 دقائق.',
+    ar: 'إكسير نهاية الجيم يرفع صحتك وحجمك ومقاومة الـ تثبيت لمدة 3 دقائق.',
     en: 'Late-game elixir granting Health, Size, and Tenacity for 3 minutes.',
   },
   'elixirofsorcery': {

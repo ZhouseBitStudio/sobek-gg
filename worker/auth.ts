@@ -17,6 +17,7 @@ export interface UserCloudData {
 
 const SESSION_COOKIE = 'horus_session';
 const OAUTH_STATE_COOKIE = 'horus_oauth_state';
+const OAUTH_DESKTOP_PORT_COOKIE = 'horus_oauth_dport';
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 function toHex(buf: ArrayBuffer | Uint8Array): string {
@@ -178,11 +179,47 @@ function checkAuthRateLimit(ip: string): boolean {
   return true;
 }
 
+export async function getEmbeddedAuthState(
+  request: Request,
+  db: D1Database | undefined
+): Promise<{
+  ok: true;
+  user: AuthUser | null;
+  isAdmin: boolean;
+  data?: Omit<UserCloudData, 'coachThreads'> & { coachThreads?: unknown[] };
+  coachThreadsDeferred?: boolean;
+} | null> {
+  if (!db) return null;
+  const rawToken = readCookie(request, SESSION_COOKIE);
+  if (!rawToken || rawToken.length < 16) {
+    return { ok: true, user: null, isAdmin: false };
+  }
+  try {
+    const user = await getSessionUser(request, db);
+    if (!user) return { ok: true, user: null, isAdmin: false };
+    const data = await loadUserData(db, user.id);
+    const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL;
+    const threadsJsonLen = JSON.stringify(data.coachThreads).length;
+    if (threadsJsonLen > 16_000) {
+      return {
+        ok: true,
+        user,
+        isAdmin,
+        data: { favorites: data.favorites, notifyIds: data.notifyIds, prefs: data.prefs },
+        coachThreadsDeferred: true,
+      };
+    }
+    return { ok: true, user, isAdmin, data };
+  } catch {
+    return null;
+  }
+}
+
 export async function handleAuthRequest(
   request: Request,
   pathname: string,
   db?: D1Database,
-  oauth?: { googleClientId?: string; googleClientSecret?: string }
+  oauth?: { googleClientId?: string; googleClientSecret?: string; kv?: KVNamespace }
 ): Promise<Response> {
   if (!db) {
     return authJson({ ok: false, error: 'Database not configured' }, 503);
@@ -197,6 +234,9 @@ export async function handleAuthRequest(
       return Response.redirect(`${url.origin}/?auth_error=google_not_configured`, 302);
     }
     const state = toHex(crypto.getRandomValues(new Uint8Array(16)));
+    const desktopPortRaw = (url.searchParams.get('desktop_port') || '').trim();
+    const desktopPort = /^\d{4,5}$/.test(desktopPortRaw) ? Number(desktopPortRaw) : 0;
+    const validDesktopPort = desktopPort >= 1024 && desktopPort <= 65535 ? desktopPort : 0;
     const redirectUri = `${url.origin}/api/auth/google/callback`;
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     authUrl.searchParams.set('client_id', googleClientId);
@@ -208,19 +248,32 @@ export async function handleAuthRequest(
 
     const headers = new Headers();
     headers.set('Location', authUrl.toString());
-    headers.set(
+    headers.append(
       'Set-Cookie',
       `${OAUTH_STATE_COOKIE}=${state}; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=600${isHttps ? '; Secure' : ''}`
     );
+    if (validDesktopPort) {
+      headers.append(
+        'Set-Cookie',
+        `${OAUTH_DESKTOP_PORT_COOKIE}=${validDesktopPort}; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=600${isHttps ? '; Secure' : ''}`
+      );
+    } else {
+      headers.append(
+        'Set-Cookie',
+        `${OAUTH_DESKTOP_PORT_COOKIE}=; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=0${isHttps ? '; Secure' : ''}`
+      );
+    }
     return new Response(null, { status: 302, headers });
   }
 
   if (pathname === '/api/auth/google/callback' && request.method === 'GET') {
     const clearStateCookie = `${OAUTH_STATE_COOKIE}=; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=0${isHttps ? '; Secure' : ''}`;
+    const clearPortCookie = `${OAUTH_DESKTOP_PORT_COOKIE}=; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age=0${isHttps ? '; Secure' : ''}`;
     const redirectWithError = (codeStr: string) => {
       const h = new Headers();
       h.set('Location', `${url.origin}/?auth_error=${encodeURIComponent(codeStr)}`);
       h.append('Set-Cookie', clearStateCookie);
+      h.append('Set-Cookie', clearPortCookie);
       return new Response(null, { status: 302, headers: h });
     };
 
@@ -299,6 +352,25 @@ export async function handleAuthRequest(
       .bind(tokenHash, userId, now + SESSION_TTL_MS, now)
       .run();
 
+    const desktopPortStr = (readCookie(request, OAUTH_DESKTOP_PORT_COOKIE) || '').trim();
+    const desktopPortNum = /^\d{4,5}$/.test(desktopPortStr) ? Number(desktopPortStr) : 0;
+    const validDesktopPort = desktopPortNum >= 1024 && desktopPortNum <= 65535 ? desktopPortNum : 0;
+
+    if (validDesktopPort && oauth?.kv) {
+      const claimCode = `dtk_${toHex(crypto.getRandomValues(new Uint8Array(16)))}`;
+      await oauth.kv.put(`desktop_claim:${claimCode}`, userId, { expirationTtl: 120 });
+      const h = new Headers();
+      h.set('Location', `http://127.0.0.1:${validDesktopPort}/auth-done?code=${claimCode}`);
+      h.append('Set-Cookie', makeSessionCookie(rawToken, Math.floor(SESSION_TTL_MS / 1000), isHttps));
+      h.append(
+        'Set-Cookie',
+        `auth_hint=1; Path=/; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${isHttps ? '; Secure' : ''}`
+      );
+      h.append('Set-Cookie', clearStateCookie);
+      h.append('Set-Cookie', clearPortCookie);
+      return new Response(null, { status: 302, headers: h });
+    }
+
     const headers = new Headers();
     headers.set('Location', `${url.origin}/?auth=ok`);
     headers.append('Set-Cookie', makeSessionCookie(rawToken, Math.floor(SESSION_TTL_MS / 1000), isHttps));
@@ -307,6 +379,35 @@ export async function handleAuthRequest(
       `auth_hint=1; Path=/; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${isHttps ? '; Secure' : ''}`
     );
     headers.append('Set-Cookie', clearStateCookie);
+    headers.append('Set-Cookie', clearPortCookie);
+    return new Response(null, { status: 302, headers });
+  }
+
+  if (pathname === '/api/auth/desktop-claim' && request.method === 'GET') {
+    const code = (url.searchParams.get('code') || '').trim();
+    if (!oauth?.kv || !/^dtk_[a-f0-9]{32}$/.test(code)) {
+      return Response.redirect(`${url.origin}/?auth_error=desktop_expired`, 302);
+    }
+    const kvKey = `desktop_claim:${code}`;
+    const userId = await oauth.kv.get(kvKey);
+    if (!userId) {
+      return Response.redirect(`${url.origin}/?auth_error=desktop_expired`, 302);
+    }
+    await oauth.kv.delete(kvKey);
+    const now = Date.now();
+    const freshToken = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const freshHash = await sha256Hex(freshToken);
+    await db
+      .prepare('INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?1, ?2, ?3, ?4)')
+      .bind(freshHash, userId, now + SESSION_TTL_MS, now)
+      .run();
+    const headers = new Headers();
+    headers.set('Location', `${url.origin}/?auth=ok`);
+    headers.append('Set-Cookie', makeSessionCookie(freshToken, Math.floor(SESSION_TTL_MS / 1000), isHttps));
+    headers.append(
+      'Set-Cookie',
+      `auth_hint=1; Path=/; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${isHttps ? '; Secure' : ''}`
+    );
     return new Response(null, { status: 302, headers });
   }
 
@@ -438,11 +539,16 @@ export async function handleAuthRequest(
     const user = await getSessionUser(request, db);
     if (!user) return authJson({ ok: false, error: 'غير مسجل' }, 401);
 
-    const body = (await request.json().catch(() => null)) as Partial<UserCloudData> | null;
+    const body = (await request.json().catch(() => null)) as
+      | (Partial<UserCloudData> & { clearCoachThreads?: boolean })
+      | null;
     const existing = await loadUserData(db, user.id);
     const nextFavs = Array.isArray(body?.favorites) ? body!.favorites.slice(0, 200) : existing.favorites;
     const nextNotify = Array.isArray(body?.notifyIds) ? body!.notifyIds.slice(0, 200) : existing.notifyIds;
-    const nextThreads = Array.isArray(body?.coachThreads) ? body!.coachThreads.slice(0, 25) : existing.coachThreads;
+    const nextThreads =
+      Array.isArray(body?.coachThreads) && (body.coachThreads.length > 0 || body.clearCoachThreads === true)
+        ? body.coachThreads.slice(0, 25)
+        : existing.coachThreads;
     const nextPrefs = body?.prefs && typeof body.prefs === 'object' ? body.prefs : existing.prefs;
 
     await db

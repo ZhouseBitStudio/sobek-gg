@@ -1,0 +1,872 @@
+{
+  "aatrox/ar.mp3": {
+    "size": 5340308,
+    "etag": "8cd75c6f6be200024f075d5d217dedbb",
+    "v": "8cd75c6f6b"
+  },
+  "ahri/ar.mp3": {
+    "size": 9479985,
+    "etag": "3bbeeb8651d9722341b4bb65e028af59",
+    "v": "3bbeeb8651"
+  },
+  "akali/ar.mp3": {
+    "size": 4782333,
+    "etag": "9c4c5b861fa9b1f3421cf41693dae9df",
+    "v": "9c4c5b861f"
+  },
+  "akshan/ar.mp3": {
+    "size": 5732981,
+    "etag": "5593ccbe870cf748ed8c6ea1620a6435",
+    "v": "5593ccbe87"
+  },
+  "alistar/ar.mp3": {
+    "size": 12903021,
+    "etag": "dd3b7bc50e59390594f7f35e518c65f7",
+    "v": "dd3b7bc50e"
+  },
+  "ambessa/ar.mp3": {
+    "size": 5381686,
+    "etag": "7cae28c7394584b0cf82e9313b8c670f",
+    "v": "7cae28c739"
+  },
+  "amumu/ar.mp3": {
+    "size": 5672795,
+    "etag": "642b88e77d36863c40bee2e88b470234",
+    "v": "642b88e77d"
+  },
+  "anivia/ar.mp3": {
+    "size": 5327351,
+    "etag": "134b1ef65543b5bcb7673b8d4b1d35b7",
+    "v": "134b1ef655"
+  },
+  "annie/ar.mp3": {
+    "size": 14350509,
+    "etag": "754b46ad6468a227bf3d0905b9b9fd8a",
+    "v": "754b46ad64"
+  },
+  "aphelios/ar.mp3": {
+    "size": 6033911,
+    "etag": "90e12307f17ca3564bafee54cb68681b",
+    "v": "90e12307f1"
+  },
+  "ashe/ar.mp3": {
+    "size": 5599025,
+    "etag": "b746e72e3e1b330a45dc3a29bb3b8f00",
+    "v": "b746e72e3e"
+  },
+  "aurelionsol/ar.mp3": {
+    "size": 12859821,
+    "etag": "6e9b583d44518711159dfc9ddb100d61",
+    "v": "6e9b583d44"
+  },
+  "aurora/ar.mp3": {
+    "size": 5877595,
+    "etag": "02732c8c9be14246ac368ab0c2e7754d",
+    "v": "02732c8c9b"
+  },
+  "azir/ar.mp3": {
+    "size": 5531524,
+    "etag": "b022e72a581e4b9f4474179e43425324",
+    "v": "b022e72a58"
+  },
+  "bard/ar.mp3": {
+    "size": 5371864,
+    "etag": "f2742fc3d066d872305c5bd9f04c66f9",
+    "v": "f2742fc3d0"
+  },
+  "belveth/ar.mp3": {
+    "size": 5464024,
+    "etag": "758f7403f0ea9199ad3dfb081e496b7e",
+    "v": "758f7403f0"
+  },
+  "blitzcrank/ar.mp3": {
+    "size": 5060484,
+    "etag": "40898eb05b80edfccb412d1b6f043f36",
+    "v": "40898eb05b"
+  },
+  "brand/ar.mp3": {
+    "size": 4803021,
+    "etag": "5a698976f35489f324138d66e7482f7e",
+    "v": "5a698976f3"
+  },
+  "braum/ar.mp3": {
+    "size": 5105206,
+    "etag": "61b264788d01ab2b0c9a614bbc603c79",
+    "v": "61b264788d"
+  },
+  "briar/ar.mp3": {
+    "size": 5743848,
+    "etag": "50a0b100bf59d76c83822c238295b71a",
+    "v": "50a0b100bf"
+  },
+  "caitlyn/ar.mp3": {
+    "size": 6070065,
+    "etag": "f7ad81957409c4e3c5fdaf0e0c963d83",
+    "v": "f7ad819574"
+  },
+  "camille/ar.mp3": {
+    "size": 6406104,
+    "etag": "aea1a993fa865fed3277ef37220ced5e",
+    "v": "aea1a993fa"
+  },
+  "cassiopeia/ar.mp3": {
+    "size": 5802153,
+    "etag": "071b411488d5c6a315fc74bb5b8a7eeb",
+    "v": "071b411488"
+  },
+  "chogath/ar.mp3": {
+    "size": 5268419,
+    "etag": "5451ddfdafc424d6702b525550d8a68d",
+    "v": "5451ddfdaf"
+  },
+  "corki/ar.mp3": {
+    "size": 5190888,
+    "etag": "68dc1f10091fcb40df885c8497af5b06",
+    "v": "68dc1f1009"
+  },
+  "darius/ar.mp3": {
+    "size": 5007821,
+    "etag": "9f2dd83239878d25ce330d3a7e174c4e",
+    "v": "9f2dd83239"
+  },
+  "diana/ar.mp3": {
+    "size": 5388373,
+    "etag": "5a2874dcadaf62ad48c2cc04b62c46d9",
+    "v": "5a2874dcad"
+  },
+  "draven/ar.mp3": {
+    "size": 5205098,
+    "etag": "1da2562da89108972a3081a34fbf63e2",
+    "v": "1da2562da8"
+  },
+  "drmundo/ar.mp3": {
+    "size": 5355773,
+    "etag": "414b266edc3cf3141e49d09459593e71",
+    "v": "414b266edc"
+  },
+  "ekko/ar.mp3": {
+    "size": 5208233,
+    "etag": "f4f88da2700dc73587df38b5acc983e0",
+    "v": "f4f88da270"
+  },
+  "elise/ar.mp3": {
+    "size": 6564719,
+    "etag": "9d2a9e7eb4da2f717739abb08f6c4245",
+    "v": "9d2a9e7eb4"
+  },
+  "evelynn/ar.mp3": {
+    "size": 5313559,
+    "etag": "ec42a1c8d1ed8f90b8d0ee84d62fa80a",
+    "v": "ec42a1c8d1"
+  },
+  "ezreal/ar.mp3": {
+    "size": 5835172,
+    "etag": "7c9782cbcb3239288a1b08c664988ee1",
+    "v": "7c9782cbcb"
+  },
+  "fiddlesticks/ar.mp3": {
+    "size": 5255880,
+    "etag": "6938b606e85f421907da2ced11089232",
+    "v": "6938b606e8"
+  },
+  "fiora/ar.mp3": {
+    "size": 5304573,
+    "etag": "8dd6fe3455bc579ffa12e107d39230e2",
+    "v": "8dd6fe3455"
+  },
+  "fizz/ar.mp3": {
+    "size": 15224301,
+    "etag": "5ddda2909147258cc772f097449fdcee",
+    "v": "5ddda29091"
+  },
+  "galio/ar.mp3": {
+    "size": 6279671,
+    "etag": "7379ba6e37aad15121cb38bc7cca1893",
+    "v": "7379ba6e37"
+  },
+  "gangplank/ar.mp3": {
+    "size": 5434558,
+    "etag": "6ed029033b97a082e7bf27981ddbc3fd",
+    "v": "6ed029033b"
+  },
+  "garen/ar.mp3": {
+    "size": 5772687,
+    "etag": "6349522264f8765158226208671e179e",
+    "v": "6349522264"
+  },
+  "gnar/ar.mp3": {
+    "size": 14420205,
+    "etag": "9e21a75fd7ca6718b2cae982002869f4",
+    "v": "9e21a75fd7"
+  },
+  "gragas/ar.mp3": {
+    "size": 6167867,
+    "etag": "a18d0d6734e4da4d17d7a6ce9e8c8148",
+    "v": "a18d0d6734"
+  },
+  "graves/ar.mp3": {
+    "size": 5879684,
+    "etag": "7ed9b4d3c0a12b9dba40fd78b183fbe1",
+    "v": "7ed9b4d3c0"
+  },
+  "gwen/ar.mp3": {
+    "size": 6024298,
+    "etag": "4d80942e8459a649deaf74036e62a8bf",
+    "v": "4d80942e84"
+  },
+  "hecarim/ar.mp3": {
+    "size": 5592337,
+    "etag": "85728eeed05c424e09b85204dbf6b8f8",
+    "v": "85728eeed0"
+  },
+  "heimerdinger/ar.mp3": {
+    "size": 5592337,
+    "etag": "d4e3673dedfc8c7ed993e4ee7854362d",
+    "v": "d4e3673ded"
+  },
+  "hwei/ar.mp3": {
+    "size": 6434734,
+    "etag": "5486ccb1851c691a6e060eefd0548bbb",
+    "v": "5486ccb185"
+  },
+  "illaoi/ar.mp3": {
+    "size": 5559528,
+    "etag": "0953f915a481cfcdc22cdf1467cce966",
+    "v": "0953f915a4"
+  },
+  "irelia/ar.mp3": {
+    "size": 5540093,
+    "etag": "97a2d435d6f5b4f28a178dfcbb2e74e8",
+    "v": "97a2d435d6"
+  },
+  "ivern/ar.mp3": {
+    "size": 6228053,
+    "etag": "a8ee3d9fbb5003f2eb99dcdff2a67789",
+    "v": "a8ee3d9fbb"
+  },
+  "janna/ar.mp3": {
+    "size": 5963485,
+    "etag": "7ad90971c9a5a1675de68c57ea703b28",
+    "v": "7ad90971c9"
+  },
+  "jarvaniv/ar.mp3": {
+    "size": 5909359,
+    "etag": "27971f690da246c6160e311e91065a6e",
+    "v": "27971f690d"
+  },
+  "jax/ar.mp3": {
+    "size": 5400285,
+    "etag": "3aaa6a0142fd567f22b6c8ea1784199a",
+    "v": "3aaa6a0142"
+  },
+  "jayce/ar.mp3": {
+    "size": 5182946,
+    "etag": "1dc505cb3618257e3039ff6f660d26ec",
+    "v": "1dc505cb36"
+  },
+  "jhin/ar.mp3": {
+    "size": 5203426,
+    "etag": "98be93ebbab101c5ff61d9b5fdd8da91",
+    "v": "98be93ebba"
+  },
+  "jinx/ar.mp3": {
+    "size": 5225578,
+    "etag": "1461145cd1845191aebd791e1dc6e5b5",
+    "v": "1461145cd1"
+  },
+  "kaisa/ar.mp3": {
+    "size": 5660465,
+    "etag": "ca100c2cf1aa3d63358b55dcd5e5d9ce",
+    "v": "ca100c2cf1"
+  },
+  "kalista/ar.mp3": {
+    "size": 5575619,
+    "etag": "d3762da09d6ba414443756fc5a8aab73",
+    "v": "d3762da09d"
+  },
+  "karma/ar.mp3": {
+    "size": 5879057,
+    "etag": "a87b646257ce55ced9dd8ea5ad3b84c7",
+    "v": "a87b646257"
+  },
+  "karthus/ar.mp3": {
+    "size": 5993787,
+    "etag": "c533b1052840c58a72ee2792fba2a184",
+    "v": "c533b10528"
+  },
+  "kassadin/ar.mp3": {
+    "size": 5222235,
+    "etag": "467d1ed21902ec62fb67791ba096d569",
+    "v": "467d1ed219"
+  },
+  "katarina/ar.mp3": {
+    "size": 5624520,
+    "etag": "7c1b9692c92f67b4f26c524dca0e8a87",
+    "v": "7c1b9692c9"
+  },
+  "kayle/ar.mp3": {
+    "size": 5396941,
+    "etag": "6f378726a49069529e34ca0a53a13d5a",
+    "v": "6f378726a4"
+  },
+  "kayn/ar.mp3": {
+    "size": 6597947,
+    "etag": "429502ff3d2cd5037c96dff576a42064",
+    "v": "429502ff3d"
+  },
+  "kennen/ar.mp3": {
+    "size": 5639985,
+    "etag": "090e2a88338d9e5fe84e97074aa7b21b",
+    "v": "090e2a8833"
+  },
+  "khazix/ar.mp3": {
+    "size": 5249193,
+    "etag": "a289d83b97accb6693e6b4fd0c68ae3d",
+    "v": "a289d83b97"
+  },
+  "kindred/ar.mp3": {
+    "size": 5244177,
+    "etag": "9eda08bd09c82be927c23ed1de376fe3",
+    "v": "9eda08bd09"
+  },
+  "kled/ar.mp3": {
+    "size": 5130493,
+    "etag": "60d4d2398590b358c266afdc52c0df43",
+    "v": "60d4d23985"
+  },
+  "kogmaw/ar.mp3": {
+    "size": 5465487,
+    "etag": "f38e28326c92572c969929a0b03256a5",
+    "v": "f38e28326c"
+  },
+  "ksante/ar.mp3": {
+    "size": 6177480,
+    "etag": "5a7091450d1009f18433233014c461bc",
+    "v": "5a7091450d"
+  },
+  "leblanc/ar.mp3": {
+    "size": 5164974,
+    "etag": "901e077a245bf847e8eb6a1c19194948",
+    "v": "901e077a24"
+  },
+  "leesin/ar.mp3": {
+    "size": 5418466,
+    "etag": "4874c7c2a96050a3e4e81c311d222d5c",
+    "v": "4874c7c2a9"
+  },
+  "leona/ar.mp3": {
+    "size": 5644373,
+    "etag": "e263134349a2d89c8f9f8ba4dc5bf21e",
+    "v": "e263134349"
+  },
+  "lillia/ar.mp3": {
+    "size": 6316661,
+    "etag": "822c934fa6e271495ff270c7328658dc",
+    "v": "822c934fa6"
+  },
+  "lissandra/ar.mp3": {
+    "size": 5586068,
+    "etag": "552070723ae45680476ce91112524f69",
+    "v": "552070723a"
+  },
+  "locke/ar.mp3": {
+    "size": 5003224,
+    "etag": "850b800f5339585ae571333a978706b9",
+    "v": "850b800f53"
+  },
+  "lucian/ar.mp3": {
+    "size": 5530061,
+    "etag": "eb3d35599dc686c1551e012e31825725",
+    "v": "eb3d35599d"
+  },
+  "lulu/ar.mp3": {
+    "size": 6021999,
+    "etag": "fa7f01df8d1b347bbffd2c545d09dcfa",
+    "v": "fa7f01df8d"
+  },
+  "lux/ar.mp3": {
+    "size": 5732354,
+    "etag": "0f4940539b4d86698c9a4a0efdf5748c",
+    "v": "0f4940539b"
+  },
+  "malphite/ar.mp3": {
+    "size": 6719364,
+    "etag": "eb59a3f7e26f321d24bac7ccd2000d45",
+    "v": "eb59a3f7e2"
+  },
+  "malzahar/ar.mp3": {
+    "size": 5248566,
+    "etag": "fd4b6c8dd99bea5cc566fb3f9ba57555",
+    "v": "fd4b6c8dd9"
+  },
+  "maokai/ar.mp3": {
+    "size": 6305794,
+    "etag": "4f37a92edb87649c88057ea37617a499",
+    "v": "4f37a92edb"
+  },
+  "masteryi/ar.mp3": {
+    "size": 6018865,
+    "etag": "a11f13290946a1987bbec867b5b305a9",
+    "v": "a11f132909"
+  },
+  "mel/ar.mp3": {
+    "size": 5603831,
+    "etag": "0f94b13bd9b22cc41094cb36f7d759a9",
+    "v": "0f94b13bd9"
+  },
+  "milio/ar.mp3": {
+    "size": 6272984,
+    "etag": "cb95f12926681b9c0c12288b45f29d35",
+    "v": "cb95f12926"
+  },
+  "missfortune/ar.mp3": {
+    "size": 5465905,
+    "etag": "859a40a964f6500d3298d23217124be5",
+    "v": "859a40a964"
+  },
+  "monkeyking/ar.mp3": {
+    "size": 5085353,
+    "etag": "c4c0835049e0c61e7c132eb8b6f185ae",
+    "v": "c4c0835049"
+  },
+  "mordekaiser/ar.mp3": {
+    "size": 5683035,
+    "etag": "0e85fa75e4d00f27cdb3587ebdcf125f",
+    "v": "0e85fa75e4"
+  },
+  "morgana/ar.mp3": {
+    "size": 5769134,
+    "etag": "88d5ba915c87893dfe969ae46efd8101",
+    "v": "88d5ba915c"
+  },
+  "naafiri/ar.mp3": {
+    "size": 5404674,
+    "etag": "fc9cec77f6a2df2323092a848f170932",
+    "v": "fc9cec77f6"
+  },
+  "nami/ar.mp3": {
+    "size": 5869026,
+    "etag": "4e35a904b1ba5898e6d60daec07fabab",
+    "v": "4e35a904b1"
+  },
+  "nasus/ar.mp3": {
+    "size": 5687632,
+    "etag": "d66aa755692f648a38d5fc8274b22497",
+    "v": "d66aa75569"
+  },
+  "nautilus/ar.mp3": {
+    "size": 5212621,
+    "etag": "bf4a443378838161bdde3e204b33756e",
+    "v": "bf4a443378"
+  },
+  "neeko/ar.mp3": {
+    "size": 5241252,
+    "etag": "f69a64fe797bd9727903f6a885e05f74",
+    "v": "f69a64fe79"
+  },
+  "nidalee/ar.mp3": {
+    "size": 6471515,
+    "etag": "61251511a3379ac1fb8a7e7a33d8519c",
+    "v": "61251511a3"
+  },
+  "nilah/ar.mp3": {
+    "size": 6026388,
+    "etag": "6a567147a225d0fc84fe42dcff9527ad",
+    "v": "6a567147a2"
+  },
+  "nocturne/ar.mp3": {
+    "size": 5491818,
+    "etag": "63f72c6c2cac65e5f726661a871eb401",
+    "v": "63f72c6c2c"
+  },
+  "norra/ar.mp3": {
+    "size": 5302901,
+    "etag": "94f4df896979d8116d3b62b777b5dccd",
+    "v": "94f4df8969"
+  },
+  "nunu/ar.mp3": {
+    "size": 6302032,
+    "etag": "cbaf0240f828725b9bbd2b66c4a2c56c",
+    "v": "cbaf0240f8"
+  },
+  "olaf/ar.mp3": {
+    "size": 5740504,
+    "etag": "a460cf909f24c1b7089c89827dca8f90",
+    "v": "a460cf909f"
+  },
+  "orianna/ar.mp3": {
+    "size": 5765373,
+    "etag": "cd0158300934a3fa37d4a18127ba2387",
+    "v": "cd01583009"
+  },
+  "ornn/ar.mp3": {
+    "size": 6661268,
+    "etag": "d12e8dc5d967296e95e059c588d28129",
+    "v": "d12e8dc5d9"
+  },
+  "pantheon/ar.mp3": {
+    "size": 5316066,
+    "etag": "2d68cf17ed0035c578f40dcc5a3a4418",
+    "v": "2d68cf17ed"
+  },
+  "poppy/ar.mp3": {
+    "size": 5305826,
+    "etag": "4f4c08b16e4f890fd00938fe94f01b54",
+    "v": "4f4c08b16e"
+  },
+  "pyke/ar.mp3": {
+    "size": 5405092,
+    "etag": "c87a0f6c6f18c229f617f96008781aca",
+    "v": "c87a0f6c6f"
+  },
+  "qiyana/ar.mp3": {
+    "size": 6010506,
+    "etag": "3acd6c0d89f61ab859e1463711dc008f",
+    "v": "3acd6c0d89"
+  },
+  "quinn/ar.mp3": {
+    "size": 5428706,
+    "etag": "6d433bce1148467c786980291fc7c93a",
+    "v": "6d433bce11"
+  },
+  "rakan/ar.mp3": {
+    "size": 5047528,
+    "etag": "f67a60ab31ab5ebeadf4781581b49509",
+    "v": "f67a60ab31"
+  },
+  "rammus/ar.mp3": {
+    "size": 6288657,
+    "etag": "f526b5170e3dbe6534f2ccbc6c60a517",
+    "v": "f526b5170e"
+  },
+  "reksai/ar.mp3": {
+    "size": 5034153,
+    "etag": "3fd0d10649d91c94b3ae29308378915c",
+    "v": "3fd0d10649"
+  },
+  "rell/ar.mp3": {
+    "size": 5168527,
+    "etag": "1f3dc7960c24d357c5463c6dda125b56",
+    "v": "1f3dc7960c"
+  },
+  "renata/ar.mp3": {
+    "size": 5768507,
+    "etag": "dbec9200a007c3a3162c329412714c4c",
+    "v": "dbec9200a0"
+  },
+  "renekton/ar.mp3": {
+    "size": 6240592,
+    "etag": "b16802358a774b1cd620f837cca82cda",
+    "v": "b16802358a"
+  },
+  "rengar/ar.mp3": {
+    "size": 5096847,
+    "etag": "d9f273a6f0313673e2ea729519fde26a",
+    "v": "d9f273a6f0"
+  },
+  "riven/ar.mp3": {
+    "size": 5099146,
+    "etag": "90ff808b7f2becbe3d3a1955fe82b443",
+    "v": "90ff808b7f"
+  },
+  "rumble/ar.mp3": {
+    "size": 5964948,
+    "etag": "1668c70457c925719e66a7792b26e6be",
+    "v": "1668c70457"
+  },
+  "ryze/ar.mp3": {
+    "size": 5038541,
+    "etag": "3c81f197ba6eb47f607125e233f2a5f8",
+    "v": "3c81f197ba"
+  },
+  "samira/ar.mp3": {
+    "size": 5720233,
+    "etag": "326dfbacd525f9b1b0410a9f87dd43ce",
+    "v": "326dfbacd5"
+  },
+  "sejuani/ar.mp3": {
+    "size": 6434734,
+    "etag": "c293139a6ee5c0a7a28b6138dfbb32af",
+    "v": "c293139a6e"
+  },
+  "senna/ar.mp3": {
+    "size": 5414914,
+    "etag": "119d67cdb3b08916befd8d2b9955da4d",
+    "v": "119d67cdb3"
+  },
+  "seraphine/ar.mp3": {
+    "size": 5249820,
+    "etag": "1012fb11bc991bd8100592d27d81f47a",
+    "v": "1012fb11bc"
+  },
+  "sett/ar.mp3": {
+    "size": 5548661,
+    "etag": "44a83584282729719638a19a7bbb689d",
+    "v": "44a8358428"
+  },
+  "shaco/ar.mp3": {
+    "size": 11004525,
+    "etag": "9c6b226d3d9175de0d24a5c781d578af",
+    "v": "9c6b226d3d"
+  },
+  "shen/ar.mp3": {
+    "size": 5276151,
+    "etag": "cc05e1481b8253015b38cf5e98cefc4d",
+    "v": "cc05e1481b"
+  },
+  "shyvana/ar.mp3": {
+    "size": 5252746,
+    "etag": "e0bc04aed74cee9a1b7113095a947784",
+    "v": "e0bc04aed7"
+  },
+  "singed/ar.mp3": {
+    "size": 5216801,
+    "etag": "bebd583fd62953ed2c4f9ac77ee737ec",
+    "v": "bebd583fd6"
+  },
+  "sion/ar.mp3": {
+    "size": 5904344,
+    "etag": "34476f95954a64e373f6f95753707298",
+    "v": "34476f9595"
+  },
+  "sivir/ar.mp3": {
+    "size": 5572484,
+    "etag": "e966abcfdfc5d2a56ea80b9302772885",
+    "v": "e966abcfdf"
+  },
+  "skarner/ar.mp3": {
+    "size": 5197784,
+    "etag": "84ac43e3f7c7fe73009461c810beb52d",
+    "v": "84ac43e3f7"
+  },
+  "smolder/ar.mp3": {
+    "size": 5697872,
+    "etag": "8f93b84bc6ff9231727e60d0745af8e3",
+    "v": "8f93b84bc6"
+  },
+  "sona/ar.mp3": {
+    "size": 6305794,
+    "etag": "a4660098bbf08d0fcfea0a557c45b73a",
+    "v": "a4660098bb"
+  },
+  "soraka/ar.mp3": {
+    "size": 5384612,
+    "etag": "9b274eb74ec32070370ad5c1ce7ba8a5",
+    "v": "9b274eb74e"
+  },
+  "swain/ar.mp3": {
+    "size": 4921513,
+    "etag": "e084e190e4bca6f0d6c8ad5aea9aa64f",
+    "v": "e084e190e4"
+  },
+  "sylas/ar.mp3": {
+    "size": 6514564,
+    "etag": "c0ce8ce5618c7bd003885846258613ad",
+    "v": "c0ce8ce561"
+  },
+  "syndra/ar.mp3": {
+    "size": 5500386,
+    "etag": "378b2abece98e3f429e5de773f40036b",
+    "v": "378b2abece"
+  },
+  "tahmkench/ar.mp3": {
+    "size": 6038091,
+    "etag": "a068abcdf831007706620c230f9c53b4",
+    "v": "a068abcdf8"
+  },
+  "taliyah/ar.mp3": {
+    "size": 5835381,
+    "etag": "5dc8b4ec55a757e7374dd4fba0dce1da",
+    "v": "5dc8b4ec55"
+  },
+  "talon/ar.mp3": {
+    "size": 5140941,
+    "etag": "199e9d33185e10e93cb04a0ca43f2c3f",
+    "v": "199e9d3318"
+  },
+  "taric/ar.mp3": {
+    "size": 6337768,
+    "etag": "2e6c108bc928c13ed0ce7693ba0a4150",
+    "v": "2e6c108bc9"
+  },
+  "teemo/ar.mp3": {
+    "size": 5446679,
+    "etag": "46e9ba9039431545113592efab5af5fe",
+    "v": "46e9ba9039"
+  },
+  "thresh/ar.mp3": {
+    "size": 5575828,
+    "etag": "1b09ef9083e0354a14e0cc7aa367a5cc",
+    "v": "1b09ef9083"
+  },
+  "tristana/ar.mp3": {
+    "size": 5011374,
+    "etag": "6e2c6f9903950b57a2ddb1428d23fe24",
+    "v": "6e2c6f9903"
+  },
+  "trundle/ar.mp3": {
+    "size": 5604667,
+    "etag": "f7bf8346cbd115e2d9e310b9892b6075",
+    "v": "f7bf8346cb"
+  },
+  "tryndamere/ar.mp3": {
+    "size": 5775821,
+    "etag": "0dfe026605461f9e65c45de23cf669ae",
+    "v": "0dfe026605"
+  },
+  "twistedfate/ar.mp3": {
+    "size": 5544899,
+    "etag": "5468bd4036e74d7a2c54392f7d037aae",
+    "v": "5468bd4036"
+  },
+  "twitch/ar.mp3": {
+    "size": 5178767,
+    "etag": "2cd195b7fdc11d04034634282369f453",
+    "v": "2cd195b7fd"
+  },
+  "udyr/ar.mp3": {
+    "size": 5922107,
+    "etag": "a31855f034c913a0b666d05a57bb47a9",
+    "v": "a31855f034"
+  },
+  "urgot/ar.mp3": {
+    "size": 6311018,
+    "etag": "f706a1c23e7e840321fd29f36b3d4ccc",
+    "v": "f706a1c23e"
+  },
+  "varus/ar.mp3": {
+    "size": 5326933,
+    "etag": "9d1a8e4af2c905d6bfab505b33c304b9",
+    "v": "9d1a8e4af2"
+  },
+  "vayne/ar.mp3": {
+    "size": 5846039,
+    "etag": "2acb250f2223fe774d96e87593544977",
+    "v": "2acb250f22"
+  },
+  "veigar/ar.mp3": {
+    "size": 5543227,
+    "etag": "d88e27e9b9e40983848d8159e47f4fc1",
+    "v": "d88e27e9b9"
+  },
+  "velkoz/ar.mp3": {
+    "size": 5379805,
+    "etag": "fcdca048398250e67bc6e628d026c041",
+    "v": "fcdca04839"
+  },
+  "vex/ar.mp3": {
+    "size": 5960141,
+    "etag": "34490a49f61d8890be7e0eff1cc7be0c",
+    "v": "34490a49f6"
+  },
+  "vi/ar.mp3": {
+    "size": 5051707,
+    "etag": "96f621c2a4fbac99e70812daa15f516e",
+    "v": "96f621c2a4"
+  },
+  "viego/ar.mp3": {
+    "size": 5660674,
+    "etag": "8ee3a3f66bee29434a73febeb71e1ed2",
+    "v": "8ee3a3f66b"
+  },
+  "viktor/ar.mp3": {
+    "size": 5447306,
+    "etag": "5f78e0bf67b2c4ffc4e7e2bc15ce38b2",
+    "v": "5f78e0bf67"
+  },
+  "vladimir/ar.mp3": {
+    "size": 6027224,
+    "etag": "49f3a6f3231c871bf9316946ea64354a",
+    "v": "49f3a6f323"
+  },
+  "volibear/ar.mp3": {
+    "size": 5667988,
+    "etag": "54a4ab7ac8f9410f338b06b92e68395b",
+    "v": "54a4ab7ac8"
+  },
+  "warwick/ar.mp3": {
+    "size": 5426199,
+    "etag": "7616a6f467340e64cf82c4f67f99d147",
+    "v": "7616a6f467"
+  },
+  "xayah/ar.mp3": {
+    "size": 5329859,
+    "etag": "17c01bcfe41e6f06144ec928825e6e22",
+    "v": "17c01bcfe4"
+  },
+  "xerath/ar.mp3": {
+    "size": 5301647,
+    "etag": "1a66525fc9a6e1e342efd5ebaa75d32a",
+    "v": "1a66525fc9"
+  },
+  "xinzhao/ar.mp3": {
+    "size": 6099531,
+    "etag": "19cf638b3ff5792a4c9bc4b20cd92324",
+    "v": "19cf638b3f"
+  },
+  "yasuo/ar.mp3": {
+    "size": 8819400,
+    "etag": "5ce4074302ca539eb81630addeccac6d",
+    "v": "5ce4074302"
+  },
+  "yone/ar.mp3": {
+    "size": 7824866,
+    "etag": "6eed418ae3416797c750d4b2b55b0c7c",
+    "v": "6eed418ae3"
+  },
+  "yorick/ar.mp3": {
+    "size": 6446646,
+    "etag": "811faee2eb1b44d826c1b711fdecf3fb",
+    "v": "811faee2eb"
+  },
+  "yunara/ar.mp3": {
+    "size": 5353265,
+    "etag": "ad7a557a0ba54f1e4532fadde0065dcd",
+    "v": "ad7a557a0b"
+  },
+  "yuumi/ar.mp3": {
+    "size": 6008834,
+    "etag": "dc010c92ed147eac56152d0aa9e13e2a",
+    "v": "dc010c92ed"
+  },
+  "zaahen/ar.mp3": {
+    "size": 5509581,
+    "etag": "05f1c34617cdea115175ee868b9dd5d1",
+    "v": "05f1c34617"
+  },
+  "zac/ar.mp3": {
+    "size": 5138434,
+    "etag": "6fbe8636260198ceefcb420b77107ce0",
+    "v": "6fbe863626"
+  },
+  "zed/ar.mp3": {
+    "size": 5372700,
+    "etag": "5025781981d46a0bc82f1a3160acba05",
+    "v": "5025781981"
+  },
+  "zeri/ar.mp3": {
+    "size": 6115204,
+    "etag": "b3f41dfe0b700c7800577bf67b315024",
+    "v": "b3f41dfe0b"
+  },
+  "ziggs/ar.mp3": {
+    "size": 5587113,
+    "etag": "cb6f2f3dc18837efe398db14bc93d755",
+    "v": "cb6f2f3dc1"
+  },
+  "zilean/ar.mp3": {
+    "size": 5466741,
+    "etag": "b012f008369058ee7dcf03b89744c332",
+    "v": "b012f00836"
+  },
+  "zoe/ar.mp3": {
+    "size": 5872579,
+    "etag": "b51a3e2dac6f393dac9d2abc93bc5e77",
+    "v": "b51a3e2dac"
+  },
+  "zyra/ar.mp3": {
+    "size": 5472592,
+    "etag": "3d840c9a0adebd79307ca210db395620",
+    "v": "3d840c9a0a"
+  }
+}

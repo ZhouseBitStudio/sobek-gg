@@ -20,10 +20,12 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "none",
     "run_worker_first": [
       "/*",
       "!/assets/*",
+      "!/champs/*",
+      "!/agents/*",
       "!/hero/*",
       "!/avatars/*",
       "!/lore/emblems/*",
@@ -32,14 +34,23 @@
       "!/lore/official-map.jpg",
       "!/lore-stories/*",
       "!/lore-sync/*",
+      "!/data/*",
       "!/wr-items/*",
       "!/wr-spells/*",
       "!/runes/*",
       "!/teams/*",
+      "!/brand/*",
+      "!/icons/*",
+      "!/.well-known/*",
       "!/tournaments/*",
       "!/logo.png",
       "!/favicon.png",
+      "!/favicon.ico",
+      "!/favicon.svg",
+      "!/icons.svg",
+      "!/sw.js",
       "!/ads.txt",
+      "!/riot.txt",
       "!/robots.txt",
       "!/manifest.webmanifest"
     ]
@@ -64,6 +75,10 @@
     {
       "binding": "LORE_AUDIO",
       "bucket_name": "horus-lore-audio"
+    },
+    {
+      "binding": "LIVE_DATA",
+      "bucket_name": "sobek-live-data"
     }
   ],
   "vars": {

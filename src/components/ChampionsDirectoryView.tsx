@@ -1,6 +1,8 @@
 import { getRouteParts, navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+import { MetaAndCompsSection } from './MetaAndCompsSection';
 import { SortDropdown } from './SortDropdown';
 import {
   ArrowLeft,
@@ -47,7 +49,9 @@ import {
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_VIDEOS } from '../data/videoGuidesData';
-import { getChampionTricks } from '../data/championTricksData';
+import { getChampionTricks, getVerifiedChampCombos } from '../data/championTricksData';
+import { loadDetailedCombos, loadVerifiedBuild, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
+import { lolItemUrlSegment } from '../data/lolItemSlugs';
 import { fetchBootstrapSlice } from '../utils/cachedFetch';
 import { getChampionLoreProfile } from '../data/championLoreData';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
@@ -71,7 +75,7 @@ import {
 } from '../services/riotApi';
 import type { Lang, MobaBuild, TrickEntry } from '../types';
 import { ItemTooltip } from './ItemTooltip';
-const ItemsEncyclopediaTab = lazy(() =>
+const ItemsEncyclopediaTab = lazyWithRetry(() =>
   import('./ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
 );
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
@@ -110,6 +114,8 @@ const ABILITY_VIDEO_BASE = 'https://lol.dyn.riotcdn.net/x/videos/champion-abilit
 function officialAbilityVideo(championKey: string, slot: string): string | undefined {
   const key = String(championKey || '').trim();
   if (!/^\d+$/.test(key)) return undefined;
+  // Ezreal's passive has no official mp4 on d28xe8vt774jo5.cloudfront.net (404).
+  if (key === '81' && slot === 'P') return undefined;
   const padded = key.padStart(4, '0');
   return `${ABILITY_VIDEO_BASE}/${padded}/ability_${padded}_${slot}1.mp4`;
 }
@@ -309,7 +315,7 @@ const toWildRiftTerms = (text: string, lang: Lang) =>
     .replace(/\bUlt(?:imate)?\b/gi, lang === 'en' ? 'Ult (4)' : 'ألت (4)');
 
 function buildAbilitiesForChamp(
-  detail: DDragonChampionDetail,
+  detail: DDragonChampionDetail | null,
   champId: string,
   version: string,
   game: 'wild-rift' | 'lol-pc',
@@ -317,6 +323,30 @@ function buildAbilitiesForChamp(
 ): AbilityMeta[] {
   const wrProfile = game === 'wild-rift' ? WILD_RIFT_PROFILES[champId] : undefined;
   const wrSkillBySlot = new Map((wrProfile?.skills || []).map((s) => [s.slot === 'Passive' ? 'P' : s.slot, s]));
+
+  // Wild Rift-exclusive champions (e.g. Norra) have no LoL PC Data Dragon entry,
+  // so build their abilities directly from WILD_RIFT_PROFILES + wildRiftAbilityVideos.
+  if (!detail) {
+    if (!wrProfile?.skills?.length) return [];
+    const slots: Array<'P' | '1' | '2' | '3' | '4'> = ['P', '1', '2', '3', '4'];
+    return slots
+      .map((slotKey): AbilityMeta | null => {
+        const wrSk = wrSkillBySlot.get(slotKey);
+        if (!wrSk) return null;
+        return {
+          key: slotKey,
+          name: lang !== 'en' ? `${wrSk.nameAr} (${wrSk.nameEn})` : wrSk.nameEn,
+          desc: lang !== 'en' ? wrSk.descAr : wrSk.descEn,
+          icon: wrSk.icon || '',
+          fallbackIcon: wrSk.icon || '',
+          cd: slotKey === 'P' ? 'Passive' : '',
+          cost: '',
+          videoUrl: getWildRiftAbilityVideo(champId, slotKey),
+        };
+      })
+      .filter((x): x is AbilityMeta => x !== null);
+  }
+
   return [
     {
       key: 'P',
@@ -679,6 +709,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return 'all';
   });
   const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
+  const [patchKindFilter, setPatchKindFilter] = useState<'all' | 'buff' | 'nerf' | 'adjust'>('all');
   const [tricksDiffFilter, setTricksDiffFilter] = useState<'all' | 'basic' | 'intermediate' | 'pro'>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
   const [localChampSearch, setLocalChampSearch] = useState<string>('');
@@ -753,7 +784,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return () => { mounted = false; };
   }, []);
   const openItemInItemsPage = (itemName: string, itemId?: string) => {
-    const slug = game === 'lol-pc' && itemId ? itemId : itemName;
+    const slug = game === 'lol-pc' && itemId ? lolItemUrlSegment(itemId) : itemName;
     navigateRoute(`/items/${game}/${encodeURIComponent(slug)}`);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -808,13 +839,35 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [verifiedBuild, setVerifiedBuild] = useState<VerifiedBuildOverride | null>(null);
+  const [detailedCombos, setDetailedCombos] = useState<DetailedComboEntry[] | null>(null);
+  const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setExpandedPrimaryRunes(false);
     setExpandedSecondaryRunes(false);
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
+    setExpandedComboIdx(null);
   }, [activeChamp?.id, game, selectedBuildIdx]);
+
+  useEffect(() => {
+    if (!activeChamp?.id) {
+      setVerifiedBuild(null);
+      setDetailedCombos(null);
+      return;
+    }
+    let alive = true;
+    loadVerifiedBuild(game, activeChamp.id).then((vb) => {
+      if (alive) setVerifiedBuild(vb);
+    });
+    loadDetailedCombos(game, activeChamp.id, lang).then((dc) => {
+      if (alive) setDetailedCombos(dc);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeChamp?.id, game, lang]);
 
   const accent = game === 'lol-pc' ? '#8c661c' : '#0284c7';
   // Readable text tone for headings/labels (accent itself is tuned for fills).
@@ -922,8 +975,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       en: 'Fighter: thrives in close combat, mixing attacks with abilities.',
     },
     Mage: {
-      ar: 'ساحر: ضرره سحري من مسافة وبيعتمد على مهاراته (AP).',
-      en: 'Mage: ranged magic damage built around abilities (AP).',
+      ar: 'ساحر: ضرره الأساسي سحري وبيعتمد على مهاراته وقدرته السحرية.',
+      en: 'Mage: primary magic damage built around abilities and AP.',
     },
     Assassin: {
       ar: 'قاتل: بيدخل بسرعة، يقتل الهدف الضعيف، ويخرج.',
@@ -1334,7 +1387,34 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           ...multiBuilds,
         ]
       : multiBuilds;
-    const currentBuild = allBuildOptions[selectedBuildIdx] || allBuildOptions[0];
+    const baseBuild = allBuildOptions[selectedBuildIdx] || allBuildOptions[0];
+    // Apply verified Patch 26.24 (PC) / 7.3i (WR) item & boots icons to the primary build slot
+    // so the displayed build images always reflect the latest verified build.
+    const currentBuild =
+      selectedBuildIdx === 0 && verifiedBuild
+        ? {
+            ...baseBuild,
+            items:
+              verifiedBuild.items && verifiedBuild.items.length >= 2
+                ? verifiedBuild.items.map((it) => ({
+                    id: it.id,
+                    name: it.name,
+                    nameAr: it.nameAr,
+                    noteAr: 'أداة أساسية',
+                    noteEn: 'Core item',
+                  }))
+                : baseBuild.items,
+            boots: verifiedBuild.boots
+              ? {
+                  id: verifiedBuild.boots.id,
+                  name: verifiedBuild.boots.name,
+                  nameAr: verifiedBuild.boots.nameAr,
+                }
+              : 'boots' in baseBuild
+              ? baseBuild.boots
+              : undefined,
+          }
+        : baseBuild;
     const noBootsNeeded = game === 'lol-pc' && (activeChamp.id === 'Yuumi' || activeChamp.id === 'Cassiopeia');
     const currentBoots =
       'boots' in currentBuild && currentBuild.boots
@@ -1357,32 +1437,55 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
     const itemGold = (itemId: string) =>
       game === 'lol-pc' ? allItems[itemId]?.gold?.total || 0 : WILD_RIFT_ITEMS_DB[itemId]?.gold || 0;
+    const verifiedCombos = getVerifiedChampCombos(activeChamp.id, game);
     const rawCombos =
-      game === 'wild-rift' ? getWildRiftCombos(activeChamp.id) : getLolCombos(activeChamp.id);
-    const liveCombos = rawCombos.map((steps, index) => ({
-      id: `${activeChamp.id}-${game}-combo-${index}`,
-      titleAr: index === 0 ? 'الكومبو الأساسي (Trade / Core)' : index === 1 ? 'كومبو الإقصاء الكامل (All-In)' : `كومبو ${index + 1}`,
-      titleEn: index === 0 ? 'Core Trade Combo' : index === 1 ? 'Full All-In Combo' : `Combo ${index + 1}`,
-      steps,
-    }));
-    const trickCombos = tricks
-      .filter(
-        (trick) =>
-          (trick.game === game || !trick.game) &&
-          (trick.subject.toLowerCase() === activeChamp.name.toLowerCase() ||
-            trick.subject.toLowerCase() === activeChamp.id.toLowerCase())
-      )
-      .map((trick) => ({
-        id: trick.id,
-        titleAr: trick.titleAr,
-        titleEn: trick.titleEn,
-        steps: lang !== 'en' ? trick.stepsAr : trick.stepsEn,
-      }));
+      verifiedCombos ||
+      (game === 'wild-rift' ? getWildRiftCombos(activeChamp.id) : getLolCombos(activeChamp.id));
+    // Unified single source of truth: when detailedCombos are loaded for this champion,
+    // BOTH the icon tiles (`steps` from dc.k) AND the expandable step-by-step text (`dc.s`)
+    // come from the exact same combo object — so icons and steps ALWAYS match 1-to-1!
+    const useDetailed = Boolean(detailedCombos && detailedCombos.length > 0);
+    const liveCombos = useDetailed
+      ? detailedCombos!.map((dc, index) => ({
+          id: `${activeChamp.id}-${game}-dc-${index}`,
+          titleAr: dc.t,
+          titleEn: index === 0 ? 'Core Combo' : index === 1 ? 'Full Combo' : `Combo ${index + 1}`,
+          steps: dc.k,
+          detailIdx: index as number | null,
+        }))
+      : rawCombos.map((steps, index) => ({
+          id: `${activeChamp.id}-${game}-combo-${index}`,
+          titleAr: index === 0 ? 'الكومبو الأساسي' : index === 1 ? 'الكومبو الكامل' : `كومبو ${index + 1}`,
+          titleEn: index === 0 ? 'Core Combo' : index === 1 ? 'Full Combo' : `Combo ${index + 1}`,
+          steps,
+          detailIdx: null as number | null,
+        }));
+    const trickCombos =
+      useDetailed || verifiedCombos
+        ? []
+        : tricks
+            .filter(
+              (trick) =>
+                (trick.game === game || !trick.game) &&
+                (trick.subject.toLowerCase() === activeChamp.name.toLowerCase() ||
+                  trick.subject.toLowerCase() === activeChamp.id.toLowerCase())
+            )
+            .map((trick) => ({
+              id: trick.id,
+              titleAr: trick.titleAr,
+              titleEn: trick.titleEn,
+              steps: lang !== 'en' ? trick.stepsAr : trick.stepsEn,
+              detailIdx: null as number | null,
+            }));
     const championCombos = [...liveCombos, ...trickCombos];
 
-    const abilitiesList: AbilityMeta[] = champDetail
-      ? buildAbilitiesForChamp(champDetail, activeChamp.id, liveVersion, game, lang)
-      : [];
+    const abilitiesList: AbilityMeta[] = buildAbilitiesForChamp(
+      champDetail,
+      activeChamp.id,
+      liveVersion,
+      game,
+      lang
+    );
 
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
@@ -1419,7 +1522,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(6,8,13,0.45) 0%, rgba(6,8,13,0.78) 65%, var(--bg-base) 100%)',
+                'linear-gradient(180deg, rgba(6,8,13,0.40) 0%, rgba(6,8,13,0.68) 58%, rgba(6,8,13,0.92) 100%)',
             }}
           />
 
@@ -1440,9 +1543,17 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setChampViewTab('lore')}
+                onClick={() => {
+                  setChampViewTab('kit');
+                  requestAnimationFrame(() => {
+                    const target =
+                      document.getElementById('champion-video-guide') ||
+                      document.getElementById('abilities-section');
+                    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                }}
                 className="horus-btn-chamfer px-4 py-2 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
-                style={{ backgroundColor: accent, color: '#000000' }}
+                style={{ backgroundColor: accent, color: game === 'wild-rift' ? '#ffffff' : '#090d14' }}
               >
                 <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{lang !== 'en' ? 'فيديو الشرح' : 'Video Guide'}</span>
@@ -1466,24 +1577,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className="px-2.5 py-0.5 horus-btn-soft text-[11px] font-extrabold"
-                    style={{ backgroundColor: `${accent}22`, color: accentText }}
+                    className="px-2.5 py-0.5 horus-btn-soft text-[11px] font-extrabold border"
+                    style={{
+                      backgroundColor: 'rgba(10,14,22,0.72)',
+                      borderColor: `${accent}88`,
+                      color: game === 'wild-rift' ? '#38bdf8' : '#f3cf7a',
+                    }}
                   >
                     {game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
                   </span>
-                  <span className="text-xs font-semibold text-zinc-300">
+                  <span className="text-xs font-semibold" style={{ color: '#e2e8f0' }}>
                     {activeChamp.tags
                       .map((t) => (lang !== 'en' ? roleLabelMap[t] || t : t))
                       .join(' • ')}
                   </span>
                 </div>
                 {activeChamp.tags[0] && roleExplainMap[activeChamp.tags[0]] && (
-                  <p className="text-[11px] leading-4 text-zinc-400">
+                  <p className="text-[11px] leading-4" style={{ color: '#cbd5e1' }}>
                     {lang !== 'en' ? roleExplainMap[activeChamp.tags[0]].ar : roleExplainMap[activeChamp.tags[0]].en}
                   </p>
                 )}
-                <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight truncate">{activeChamp.name}</h1>
-                <p className="text-sm sm:text-base text-zinc-300 capitalize">{activeChamp.title}</p>
+                <h1 className="text-3xl sm:text-5xl font-black tracking-tight truncate" style={{ color: '#ffffff' }}>{activeChamp.name}</h1>
+                <p className="text-sm sm:text-base capitalize" style={{ color: '#e2e8f0' }}>{activeChamp.title}</p>
               </div>
             </div>
 
@@ -1527,14 +1642,35 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               {champDetail && game === 'lol-pc' && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
-                    {[
-                      { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp, col: '#34d399' },
-                      { ar: 'المانا', en: 'Mana', v: champDetail.stats.mp, col: '#60a5fa' },
-                      { ar: 'الهجوم', en: 'AD', v: champDetail.stats.attackdamage, col: '#f87171' },
-                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor, col: 'var(--amber-hover)' },
-                      { ar: 'السرعة', en: 'Speed', v: champDetail.stats.movespeed, col: '#e2e8f0' },
-                      { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange, col: '#c084fc' },
-                    ].map((row) => (
+                    {(() => {
+                      const pt = (champDetail.partype || '').toLowerCase();
+                      const cid = (activeChamp.id || '').toLowerCase();
+                      const resLabel =
+                        cid === 'yasuo' || cid === 'yone' || pt.includes('flow') || pt.includes('تدفق') || pt.includes('انسياب')
+                          ? { ar: 'التدفق', en: 'Flow' }
+                          : pt.includes('energy') || pt.includes('طاقة') || pt.includes('طاقت')
+                          ? { ar: 'الطاقة', en: 'Energy' }
+                          : pt.includes('fury') || pt.includes('rage') || pt.includes('غضب')
+                          ? { ar: 'الغضب', en: 'Fury' }
+                          : pt.includes('ferocity') || pt.includes('شراسة')
+                          ? { ar: 'الشراسة', en: 'Ferocity' }
+                          : pt.includes('heat') || pt.includes('حرارة')
+                          ? { ar: 'الحرارة', en: 'Heat' }
+                          : pt.includes('shield') || pt.includes('درع')
+                          ? { ar: 'الدرع', en: 'Shield' }
+                          : pt.includes('none') || pt.includes('لا يوجد') || !pt || champDetail.stats.mp === 0
+                          ? { ar: 'المورد', en: 'Resource' }
+                          : { ar: 'المانا', en: 'Mana' };
+                      const resVal = pt.includes('none') || pt.includes('لا يوجد') || (!pt && champDetail.stats.mp === 0) ? '—' : champDetail.stats.mp;
+                      return [
+                        { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp, col: '#34d399' },
+                        { ar: resLabel.ar, en: resLabel.en, v: resVal, col: '#60a5fa' },
+                        { ar: 'الهجوم', en: 'AD', v: champDetail.stats.attackdamage, col: '#f87171' },
+                        { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor, col: 'var(--amber-hover)' },
+                        { ar: 'السرعة', en: 'Speed', v: champDetail.stats.movespeed, col: '#e2e8f0' },
+                        { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange, col: '#c084fc' },
+                      ];
+                    })().map((row) => (
                       <div key={row.en} className="min-w-0">
                         <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? row.ar : row.en}</div>
                         <div className="font-display text-xs sm:text-[13px] font-black tabular-nums" style={{ color: row.col }}>
@@ -1548,21 +1684,32 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               {wildRiftChampionBaseStat && game === 'wild-rift' && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
-                    {[
-                      { ar: 'الصحة', en: 'Health', v: wildRiftChampionBaseStat.hp[0], col: '#34d399' },
-                      { ar: 'المانا', en: 'Mana', v: wildRiftChampionBaseStat.mana?.[0] ?? '—', col: '#60a5fa' },
-                      { ar: 'الهجوم', en: 'AD', v: wildRiftChampionBaseStat.ad[0], col: '#f87171' },
-                      { ar: 'الدرع', en: 'Armor', v: wildRiftChampionBaseStat.armor[0], col: 'var(--amber-hover)' },
-                      { ar: 'مقاومة السحر', en: 'MR', v: wildRiftChampionBaseStat.mr[0], col: '#c084fc' },
-                      { ar: 'السرعة', en: 'Speed', v: wildRiftChampionBaseStat.ms, col: '#e2e8f0' },
-                    ].map((row) => (
+                    {(() => {
+                      const wrCid = (activeChamp.id || '').toLowerCase();
+                      const wrResLabel =
+                        wrCid === 'yasuo' || wrCid === 'yone'
+                          ? { ar: 'التدفق', en: 'Flow' }
+                          : ['leesin', 'akali', 'zed', 'shen', 'kennen', 'ambessa'].includes(wrCid)
+                          ? { ar: 'الطاقة', en: 'Energy' }
+                          : wildRiftChampionBaseStat.mana?.[0] == null
+                          ? { ar: 'المورد', en: 'Resource' }
+                          : { ar: 'المانا', en: 'Mana' };
+                      return [
+                        { ar: 'الصحة', en: 'Health', v: wildRiftChampionBaseStat.hp[0], col: '#34d399' },
+                        { ar: wrResLabel.ar, en: wrResLabel.en, v: wildRiftChampionBaseStat.mana?.[0] ?? '—', col: '#60a5fa' },
+                        { ar: 'الهجوم', en: 'AD', v: wildRiftChampionBaseStat.ad[0], col: '#f87171' },
+                        { ar: 'الدرع', en: 'Armor', v: wildRiftChampionBaseStat.armor[0], col: 'var(--amber-hover)' },
+                        { ar: 'مقاومة السحر', en: 'MR', v: wildRiftChampionBaseStat.mr[0], col: '#c084fc' },
+                        { ar: 'السرعة', en: 'Speed', v: wildRiftChampionBaseStat.ms, col: '#e2e8f0' },
+                      ];
+                    })().map((row) => (
                       <div key={row.en} className="min-w-0">
                         <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? row.ar : row.en}</div>
                         <div className="font-display text-xs sm:text-[13px] font-black tabular-nums" style={{ color: row.col }}>{row.v}</div>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-2 pt-2 border-t border-white/10 text-[9px] text-center text-zinc-500">{lang !== 'en' ? 'إحصاءات Wild Rift الأساسية · المستوى 1 · الصين' : 'Wild Rift base stats · Level 1 · China'}</div>
+                  <div className="mt-2 pt-2 border-t border-white/10 text-[9px] text-center" style={{ color: '#cbd5e1' }}>{lang !== 'en' ? 'إحصاءات Wild Rift الأساسية · المستوى 1 · الصين' : 'Wild Rift base stats · Level 1 · China'}</div>
                 </div>
               )}
             </div>
@@ -1994,67 +2141,112 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         badge: string;
                         label: string;
                         desc?: string;
+                        joiner?: '+' | '→';
                       }[] = [];
 
-                      for (let sIdx = 0; sIdx < combo.steps.length && resolvedTokens.length < 10; sIdx++) {
-                        const step = String(combo.steps[sIdx] || '').trim();
-                        const directMatches = step.match(
-                          /(?:\b(?:Q[123]?|W[123]?|E[123]?|R[123]?|Ult|Passive|P|AA|Auto\s*Attack|Auto|Flash|Ignite|Smite|1|2|3)\b|هجمة\s*أساسية|أوتو\s*أتاك|وميض|فلاش|إشعال|سحق)/gi
+                      const pushTokenFromPart = (part: string, fullStep: string, joiner: '+' | '→'): boolean => {
+                        const spellbookPair = part.match(/\b(Q[QWE]|W[QWE]|E[QWE])\b|(?<!\d)([123]-[123])(?!\d)/i);
+                        if (spellbookPair) {
+                          const code = spellbookPair[0].toUpperCase();
+                          const first = code[0];
+                          const slotIdx = first === 'Q' || first === '1' ? 1 : first === 'W' || first === '2' ? 2 : 3;
+                          resolvedTokens.push({
+                            id: `${combo.id}-tok-${resolvedTokens.length}`,
+                            iconUrl: abilitiesList[slotIdx]?.icon,
+                            isAutoAttack: false,
+                            badge: code,
+                            label: fullStep,
+                            desc: abilitiesList[slotIdx]?.desc,
+                            joiner,
+                          });
+                          return true;
+                        }
+                        const primaryMatch = part.match(
+                          /(?:\b(?:Q[123]?|W[123]?|E[123]?|R[123]?|Ult(?:imate)?|Passive|P|AA|Auto\s*Attack|Auto|Flash|Ignite|Smite|Exhaust|Ghost|Heal|Barrier|F|IG|SM|EX|GH|HL|BR|1|2|3|4)\b|مهارة\s*[1234]|هجمة\s*أساسية|ضربات\s*عادية|ضربة\s*عادية|أوتو\s*أتاك|وميض|فلاش|إشعال|سحق|ألتميت|باسيف)/i
                         );
-                        if (directMatches && directMatches.length > 0) {
-                          for (const tok of directMatches) {
-                            if (resolvedTokens.length >= 10) break;
-                            const up = tok.toUpperCase().trim();
-                            let iconUrl: string | undefined;
-                            let isAutoAttack = false;
-                            let badge = tok;
-                            let label = tok;
-                            let desc: string | undefined;
-                            if (up === 'PASSIVE' || up === 'P') {
-                              iconUrl = abilitiesList[0]?.icon;
-                              badge = 'P';
-                              label = abilitiesList[0]?.name || 'Passive';
-                              desc = abilitiesList[0]?.desc;
-                            } else if (up.startsWith('Q') || up === '1') {
-                              iconUrl = abilitiesList[1]?.icon;
-                              badge = game === 'wild-rift' ? '1' : up;
-                              label = abilitiesList[1]?.name || badge;
-                              desc = abilitiesList[1]?.desc;
-                            } else if (up.startsWith('W') || up === '2') {
-                              iconUrl = abilitiesList[2]?.icon;
-                              badge = game === 'wild-rift' ? '2' : up;
-                              label = abilitiesList[2]?.name || badge;
-                              desc = abilitiesList[2]?.desc;
-                            } else if (up.startsWith('E') || up === '3') {
-                              iconUrl = abilitiesList[3]?.icon;
-                              badge = game === 'wild-rift' ? '3' : up;
-                              label = abilitiesList[3]?.name || badge;
-                              desc = abilitiesList[3]?.desc;
-                            } else if (up.startsWith('R') || up === 'ULT') {
-                              iconUrl = abilitiesList[4]?.icon;
-                              badge = game === 'wild-rift' ? '4' : up;
-                              label = abilitiesList[4]?.name || badge;
-                              desc = abilitiesList[4]?.desc;
-                            } else if (up === 'FLASH' || tok === 'وميض' || tok === 'فلاش') {
-                              iconUrl = getSpellIcon('SummonerFlash', liveVersion, game);
-                              badge = lang !== 'en' ? 'وميض' : 'Flash';
-                              label = badge;
-                            } else if (up === 'IGNITE' || tok === 'إشعال') {
-                              iconUrl = getSpellIcon('SummonerDot', liveVersion, game);
-                              badge = lang !== 'en' ? 'إشعال' : 'Ignite';
-                              label = badge;
-                            } else if (up === 'SMITE' || tok === 'سحق') {
-                              iconUrl = getSpellIcon('SummonerSmite', liveVersion, game);
-                              badge = lang !== 'en' ? 'سحق' : 'Smite';
-                              label = badge;
-                            } else {
-                              isAutoAttack = true;
-                              badge = 'AA';
-                              label = lang !== 'en' ? 'هجمة أساسية (Auto Attack)' : 'Auto Attack';
-                            }
-                            resolvedTokens.push({ id: `${combo.id}-tok-${resolvedTokens.length}`, iconUrl, isAutoAttack, badge, label, desc });
-                          }
+                        if (!primaryMatch) return false;
+                        const tok = primaryMatch[0];
+                        const up = tok.toUpperCase().trim();
+                        let iconUrl: string | undefined;
+                        let isAutoAttack = false;
+                        let badge = tok;
+                        let label = fullStep;
+                        let desc: string | undefined;
+                        if (up === 'PASSIVE' || up === 'P' || tok === 'باسيف') {
+                          iconUrl = abilitiesList[0]?.icon;
+                          badge = 'P';
+                          label = fullStep !== tok ? fullStep : abilitiesList[0]?.name || 'Passive';
+                          desc = abilitiesList[0]?.desc;
+                        } else if (up.startsWith('Q') || up === '1' || /مهارة\s*1/.test(tok)) {
+                          iconUrl = abilitiesList[1]?.icon;
+                          badge = game === 'wild-rift' ? '1' : up.startsWith('Q') ? up : 'Q';
+                          label = fullStep !== tok ? fullStep : abilitiesList[1]?.name || badge;
+                          desc = abilitiesList[1]?.desc;
+                        } else if (up.startsWith('W') || up === '2' || /مهارة\s*2/.test(tok)) {
+                          iconUrl = abilitiesList[2]?.icon;
+                          badge = game === 'wild-rift' ? '2' : up.startsWith('W') ? up : 'W';
+                          label = fullStep !== tok ? fullStep : abilitiesList[2]?.name || badge;
+                          desc = abilitiesList[2]?.desc;
+                        } else if (up.startsWith('E') || up === '3' || /مهارة\s*3/.test(tok)) {
+                          iconUrl = abilitiesList[3]?.icon;
+                          badge = game === 'wild-rift' ? '3' : up.startsWith('E') ? up : 'E';
+                          label = fullStep !== tok ? fullStep : abilitiesList[3]?.name || badge;
+                          desc = abilitiesList[3]?.desc;
+                        } else if (up.startsWith('R') || up.startsWith('ULT') || up === '4' || tok === 'ألتميت' || /مهارة\s*4/.test(tok)) {
+                          iconUrl = abilitiesList[4]?.icon;
+                          badge = game === 'wild-rift' ? '4' : up.startsWith('R') ? up : 'R';
+                          label = fullStep !== tok ? fullStep : abilitiesList[4]?.name || badge;
+                          desc = abilitiesList[4]?.desc;
+                        } else if (up === 'FLASH' || up === 'F' || tok === 'وميض' || tok === 'فلاش') {
+                          iconUrl = getSpellIcon('SummonerFlash', liveVersion, game);
+                          badge = 'F';
+                          label = fullStep;
+                        } else if (up === 'IGNITE' || up === 'IG' || tok === 'إشعال') {
+                          iconUrl = getSpellIcon('SummonerDot', liveVersion, game);
+                          badge = 'IG';
+                          label = fullStep;
+                        } else if (up === 'SMITE' || up === 'SM' || tok === 'سحق') {
+                          iconUrl = getSpellIcon('SummonerSmite', liveVersion, game);
+                          badge = 'SM';
+                          label = fullStep;
+                        } else if (up === 'EXHAUST' || up === 'EX') {
+                          iconUrl = getSpellIcon('SummonerExhaust', liveVersion, game);
+                          badge = 'EX';
+                          label = fullStep;
+                        } else if (up === 'GHOST' || up === 'GH') {
+                          iconUrl = getSpellIcon('SummonerHaste', liveVersion, game);
+                          badge = 'GH';
+                          label = fullStep;
+                        } else if (up === 'HEAL' || up === 'HL') {
+                          iconUrl = getSpellIcon('SummonerHeal', liveVersion, game);
+                          badge = 'HL';
+                          label = fullStep;
+                        } else if (up === 'BARRIER' || up === 'BR') {
+                          iconUrl = getSpellIcon('SummonerBarrier', liveVersion, game);
+                          badge = 'BR';
+                          label = fullStep;
                         } else {
+                          isAutoAttack = true;
+                          badge = 'AA';
+                          label = fullStep !== tok ? fullStep : (lang !== 'en' ? 'هجمة أساسية (Auto Attack)' : 'Auto Attack');
+                        }
+                        resolvedTokens.push({ id: `${combo.id}-tok-${resolvedTokens.length}`, iconUrl, isAutoAttack, badge, label, desc, joiner });
+                        return true;
+                      };
+
+                      for (let sIdx = 0; sIdx < combo.steps.length && resolvedTokens.length < 14; sIdx++) {
+                        const step = String(combo.steps[sIdx] || '').trim();
+                        const arrowParts = step.split(/\s*→\s*/).map((p) => p.trim()).filter(Boolean);
+                        let matchedAny = false;
+                        for (let aIdx = 0; aIdx < arrowParts.length && resolvedTokens.length < 14; aIdx++) {
+                          const subParts = arrowParts[aIdx].split(/\s*\+\s*/).map((p) => p.trim()).filter(Boolean);
+                          for (let pIdx = 0; pIdx < subParts.length && resolvedTokens.length < 14; pIdx++) {
+                            if (pushTokenFromPart(subParts[pIdx], step, pIdx > 0 ? '+' : '→')) {
+                              matchedAny = true;
+                            }
+                          }
+                        }
+                        if (!matchedAny) {
                           const slotIdx = matchAbilitySlot(step);
                           if (slotIdx >= 0) {
                             const slotBadges = game === 'wild-rift' ? ['P', '1', '2', '3', '4'] : ['P', 'Q', 'W', 'E', 'R'];
@@ -2065,6 +2257,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               badge: slotBadges[slotIdx] || abilitiesList[slotIdx]?.key || '?',
                               label: abilitiesList[slotIdx]?.name || step,
                               desc: abilitiesList[slotIdx]?.desc,
+                              joiner: '→',
                             });
                           }
                         }
@@ -2089,12 +2282,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </div>
 
                           {tokens.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-1.5 py-1" dir="ltr">
+                            <div className="flex flex-wrap items-center gap-1.5 py-1.5" dir="ltr">
                               {tokens.map((t, i) => {
                                 const stepTile = (
                                   <div
-                                    className="relative w-10 h-10 horus-icon-bevel overflow-hidden flex items-center justify-center shrink-0 shadow-sm cursor-help"
-                                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                                    className="relative w-11 h-11 rounded-lg border overflow-hidden flex items-center justify-center shrink-0 shadow-sm cursor-help"
+                                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                                   >
                                     {t.iconUrl ? (
                                       <img
@@ -2113,7 +2306,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                     )}
                                     <span
                                       className="absolute bottom-0 inset-x-0 text-[9px] font-black text-center leading-tight py-[1px]"
-                                      style={{ backgroundColor: 'rgba(10,13,18,0.85)', color: '#fff' }}
+                                      style={{ backgroundColor: 'rgba(10,13,18,0.88)', color: '#fff' }}
                                     >
                                       {t.badge}
                                     </span>
@@ -2121,6 +2314,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 );
                                 return (
                                   <React.Fragment key={t.id}>
+                                    {i > 0 && (
+                                      <span
+                                        className="text-xs font-black px-0.5 select-none"
+                                        style={{ color: t.joiner === '+' ? 'var(--amber-text)' : accentText, opacity: t.joiner === '+' ? 0.95 : 0.6 }}
+                                      >
+                                        {t.joiner || '→'}
+                                      </span>
+                                    )}
                                     {t.iconUrl ? (
                                       <ItemTooltip
                                         game={game}
@@ -2136,11 +2337,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       </ItemTooltip>
                                     ) : (
                                       stepTile
-                                    )}
-                                    {i < tokens.length - 1 && (
-                                      <span className="text-xs font-black opacity-50 px-0.5" style={{ color: accentText }}>
-                                        →
-                                      </span>
                                     )}
                                   </React.Fragment>
                                 );
@@ -2159,10 +2355,222 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 .join(' → ')}
                             </p>
                           )}
+
+                          {combo.detailIdx !== null && detailedCombos?.[combo.detailIdx] && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedComboIdx((prev) => (prev === combo.detailIdx ? null : combo.detailIdx))
+                              }
+                              className="w-full mt-1 py-2 px-3 rounded-lg text-[11px] font-bold flex items-center justify-between gap-2 border cursor-pointer transition-colors"
+                              style={{
+                                backgroundColor: expandedComboIdx === combo.detailIdx ? 'var(--bg-elevated)' : 'var(--bg-surface)',
+                                borderColor: expandedComboIdx === combo.detailIdx ? accent : 'var(--border-subtle)',
+                                color: expandedComboIdx === combo.detailIdx ? accentText : 'var(--text-primary)',
+                              }}
+                              aria-expanded={expandedComboIdx === combo.detailIdx}
+                            >
+                              <span>
+                                {lang !== 'en'
+                                  ? expandedComboIdx === combo.detailIdx
+                                    ? 'إخفاء التفاصيل خطوة بخطوة'
+                                    : 'التفاصيل خطوة بخطوة'
+                                  : expandedComboIdx === combo.detailIdx
+                                  ? 'Hide step-by-step details'
+                                  : 'Step-by-step details'}
+                              </span>
+                              <span aria-hidden="true">{expandedComboIdx === combo.detailIdx ? '▲' : '▼'}</span>
+                            </button>
+                          )}
                         </article>
                       );
                     })}
                   </div>
+
+                  {expandedComboIdx !== null && detailedCombos?.[expandedComboIdx] && (() => {
+                    const dc = detailedCombos[expandedComboIdx];
+                    const resolveVisualToken = (rawTok: string): { iconUrl?: string; isAutoAttack: boolean; badge: string } => {
+                      const up = String(rawTok || '').toUpperCase().trim();
+                      if (up === 'P' || up === 'PASSIVE') return { iconUrl: abilitiesList[0]?.icon, isAutoAttack: false, badge: 'P' };
+                      if (up.startsWith('Q') || up === '1') return { iconUrl: abilitiesList[1]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '1' : up };
+                      if (up.startsWith('W') || up === '2') return { iconUrl: abilitiesList[2]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '2' : up };
+                      if (up.startsWith('E') || up === '3') return { iconUrl: abilitiesList[3]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '3' : up };
+                      if (up.startsWith('R') || up === 'ULT' || up === '4') return { iconUrl: abilitiesList[4]?.icon, isAutoAttack: false, badge: game === 'wild-rift' ? '4' : up };
+                      if (up === 'F' || up === 'FLASH') return { iconUrl: getSpellIcon('SummonerFlash', liveVersion, game), isAutoAttack: false, badge: 'F' };
+                      if (up === 'IG' || up === 'IGNITE') return { iconUrl: getSpellIcon('SummonerDot', liveVersion, game), isAutoAttack: false, badge: 'IG' };
+                      if (up === 'SM' || up === 'SMITE') return { iconUrl: getSpellIcon('SummonerSmite', liveVersion, game), isAutoAttack: false, badge: 'SM' };
+                      if (up === 'EX' || up === 'EXHAUST') return { iconUrl: getSpellIcon('SummonerExhaust', liveVersion, game), isAutoAttack: false, badge: 'EX' };
+                      if (up === 'GH' || up === 'GHOST') return { iconUrl: getSpellIcon('SummonerHaste', liveVersion, game), isAutoAttack: false, badge: 'GH' };
+                      if (up === 'HL' || up === 'HEAL') return { iconUrl: getSpellIcon('SummonerHeal', liveVersion, game), isAutoAttack: false, badge: 'HL' };
+                      if (up === 'BR' || up === 'BARRIER') return { iconUrl: getSpellIcon('SummonerBarrier', liveVersion, game), isAutoAttack: false, badge: 'BR' };
+                      return { isAutoAttack: true, badge: 'AA' };
+                    };
+                    const renderMiniTile = (rawTok: string, keyStr: string, sizeCls = 'w-9 h-9') => {
+                      const vis = resolveVisualToken(rawTok);
+                      return (
+                        <span
+                          key={keyStr}
+                          className={`relative ${sizeCls} rounded-lg border overflow-hidden flex items-center justify-center shrink-0 shadow-sm`}
+                          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                        >
+                          {vis.iconUrl ? (
+                            <img loading="lazy" decoding="async" src={vis.iconUrl} alt={vis.badge} className="w-full h-full object-cover" />
+                          ) : vis.isAutoAttack ? (
+                            <Swords className="w-4 h-4 mb-2" style={{ color: accentText }} aria-hidden="true" />
+                          ) : (
+                            <span className="text-[10px] font-black" style={{ color: accentText }}>{vis.badge}</span>
+                          )}
+                          <span
+                            className="absolute bottom-0 inset-x-0 text-[8.5px] font-black text-center leading-tight py-[1px]"
+                            style={{ backgroundColor: 'rgba(10,13,18,0.9)', color: '#fff' }}
+                          >
+                            {vis.badge}
+                          </span>
+                        </span>
+                      );
+                    };
+                    return (
+                      <div
+                        className="rounded-xl p-4 sm:p-5 border space-y-4 text-sm leading-relaxed"
+                        style={{ backgroundColor: 'var(--bg-elevated)', borderColor: accent }}
+                        dir={lang !== 'en' ? 'rtl' : 'ltr'}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                          <div className="space-y-2">
+                            <h3 className="text-base font-black" style={{ color: accentText }}>
+                              {lang !== 'en'
+                                ? dc.t
+                                : expandedComboIdx === 0
+                                ? 'Core Combo'
+                                : expandedComboIdx === 1
+                                ? 'Full Combo'
+                                : `Combo ${expandedComboIdx + 1}`}
+                            </h3>
+                            {dc.k.length > 0 && (
+                              <div className="flex flex-wrap items-center gap-1.5" dir="ltr">
+                                {dc.k.map((stepTok, kIdx) => {
+                                  const seqParts = stepTok.split('→').map((p) => p.trim()).filter(Boolean);
+                                  return (
+                                    <React.Fragment key={`hd-${kIdx}`}>
+                                      {kIdx > 0 && (
+                                        <span className="text-xs font-black opacity-60 px-0.5" style={{ color: accentText }}>→</span>
+                                      )}
+                                      {seqParts.map((sp, spIdx) => {
+                                        const parts = sp.split('+').map((p) => p.trim()).filter(Boolean);
+                                        return (
+                                          <React.Fragment key={`hd-${kIdx}-${spIdx}`}>
+                                            {spIdx > 0 && (
+                                              <span className="text-xs font-black opacity-60 px-0.5" style={{ color: accentText }}>→</span>
+                                            )}
+                                            {parts.map((pt, pIdx) => (
+                                              <React.Fragment key={`hd-${kIdx}-${spIdx}-${pIdx}`}>
+                                                {pIdx > 0 && (
+                                                  <span className="text-xs font-black" style={{ color: 'var(--amber-text)' }}>+</span>
+                                                )}
+                                                {renderMiniTile(pt, `hd-t-${kIdx}-${spIdx}-${pIdx}`, 'w-9 h-9')}
+                                              </React.Fragment>
+                                            ))}
+                                          </React.Fragment>
+                                        );
+                                      })}
+                                    </React.Fragment>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedComboIdx(null)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer"
+                            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                          >
+                            {lang !== 'en' ? 'إغلاق ✕' : 'Close ✕'}
+                          </button>
+                        </div>
+
+                        {dc.s.length > 0 && (
+                          <div className="space-y-2.5">
+                            <div className="text-xs font-black" style={{ color: 'var(--text-primary)' }}>
+                              {lang !== 'en' ? 'الخطوات بالتفصيل (كل صورة مع شرحها)' : 'Step-by-step breakdown'}
+                            </div>
+                            <ol className="space-y-2.5">
+                              {dc.s.map((st, idx) => {
+                                const stepTok = dc.k[idx] || '';
+                                const seqParts = stepTok ? stepTok.split('→').map((p) => p.trim()).filter(Boolean) : [];
+                                return (
+                                  <li
+                                    key={idx}
+                                    className="flex items-start gap-3 rounded-lg p-2.5 border"
+                                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                                  >
+                                    <span
+                                      className="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 mt-1.5"
+                                      style={{ backgroundColor: 'var(--bg-muted)', color: accentText }}
+                                    >
+                                      {idx + 1}
+                                    </span>
+                                    {seqParts.length > 0 && (
+                                      <div className="flex flex-wrap items-center gap-1 shrink-0" dir="ltr">
+                                        {seqParts.map((sp, spIdx) => {
+                                          const parts = sp.split('+').map((p) => p.trim()).filter(Boolean);
+                                          return (
+                                            <React.Fragment key={`st-${idx}-${spIdx}`}>
+                                              {spIdx > 0 && (
+                                                <span className="text-[11px] font-black opacity-60" style={{ color: accentText }}>→</span>
+                                              )}
+                                              {parts.map((pt, pIdx) => (
+                                                <React.Fragment key={`st-${idx}-${spIdx}-${pIdx}`}>
+                                                  {pIdx > 0 && (
+                                                    <span className="text-[11px] font-black" style={{ color: 'var(--amber-text)' }}>+</span>
+                                                  )}
+                                                  {renderMiniTile(pt, `st-t-${idx}-${spIdx}-${pIdx}`, 'w-9 h-9')}
+                                                </React.Fragment>
+                                              ))}
+                                            </React.Fragment>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                    <p className="text-xs sm:text-[13px] leading-relaxed flex-1 pt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                                      {st}
+                                    </p>
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          </div>
+                        )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
+                          {dc.w && (
+                            <div className="rounded-lg p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                              <div className="font-black" style={{ color: accentText }}>
+                                {lang !== 'en' ? 'ليه الترتيب ده' : 'Why this order'}
+                              </div>
+                              <p style={{ color: 'var(--text-secondary)' }}>{dc.w}</p>
+                            </div>
+                          )}
+                          {dc.m && (
+                            <div className="rounded-lg p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                              <div className="font-black" style={{ color: accentText }}>
+                                {lang !== 'en' ? 'المستوى والمانا والانتظار' : 'Level, mana & cooldowns'}
+                              </div>
+                              <p style={{ color: 'var(--text-secondary)' }}>{dc.m}</p>
+                            </div>
+                          )}
+                          {dc.f && (
+                            <div className="rounded-lg p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                              <div className="font-black" style={{ color: accentText }}>
+                                {lang !== 'en' ? 'لو خطوة خابت تعمل إيه' : 'If a step misses'}
+                              </div>
+                              <p style={{ color: 'var(--text-secondary)' }}>{dc.f}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </section>
               )}
 
@@ -2439,7 +2847,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               const icon = getWrRuneIcon(runeName);
                               return (
                                 <ItemTooltip key={runeName} game={game} name={runeName} nameAr={getWrRuneNameAr(runeName)} customNoteAr={getWrRuneDesc(runeName, 'ar')} customNoteEn={getWrRuneDesc(runeName, 'en')} customIconSrc={icon} categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'} lang={lang}>
-                                  <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}>
+                                  <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}>
                                     {icon && <span className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center" style={{ backgroundColor: `${color}99` }}><img loading="lazy" decoding="async" src={icon} alt="" className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-surface)' }} /></span>}
                                     <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}</span>
                                   </div>
@@ -2475,7 +2883,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           categoryLabel={lang !== 'en' ? 'رونة أساسية (Keystone)' : 'Keystone'}
                           lang={lang}
                         >
-                          <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'rgba(10,14,22,0.62)', borderColor: `${accent}88` }}>
+                          <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: `${accent}88` }}>
                             {getWrRuneIcon(currentBuild.keystone) && <img loading="lazy" decoding="async" src={getWrRuneIcon(currentBuild.keystone)} alt="" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />}
                             <div className="min-w-0">
                               <div className="text-[10px] font-black uppercase tracking-wide" style={{ color: accent }}>{lang !== 'en' ? 'المفتاح' : 'Keystone'}</div>
@@ -2564,7 +2972,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           >
                             <div
                               className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl border cursor-help transition-colors hover:border-opacity-80"
-                              style={{ backgroundColor: 'rgba(10,14,22,0.72)', borderColor: `${pColor}60` }}
+                              style={{ backgroundColor: 'var(--bg-elevated)', borderColor: `${pColor}60` }}
                             >
                               {getRuneIcon(currentBuild.keystone) && (
                                 <span
@@ -2607,7 +3015,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 onClick={() => setExpandedPrimaryRunes((prev) => !prev)}
                                 className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all"
                                 style={{
-                                  backgroundColor: expandedPrimaryRunes ? `${pColor}1c` : 'rgba(10,14,22,0.55)',
+                                  backgroundColor: expandedPrimaryRunes ? `${pColor}1c` : 'var(--bg-elevated)',
                                   borderColor: expandedPrimaryRunes ? `${pColor}75` : 'var(--border-subtle)',
                                 }}
                               >
@@ -2695,7 +3103,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           lang={lang}
                                         >
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
-                                            style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
+                                            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
                                           >
                                             {rIcon && (
                                               <span
@@ -2741,7 +3149,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 onClick={() => setExpandedSecondaryRunes((prev) => !prev)}
                                 className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all"
                                 style={{
-                                  backgroundColor: expandedSecondaryRunes ? `${sColor}1c` : 'rgba(10,14,22,0.55)',
+                                  backgroundColor: expandedSecondaryRunes ? `${sColor}1c` : 'var(--bg-elevated)',
                                   borderColor: expandedSecondaryRunes ? `${sColor}75` : 'var(--border-subtle)',
                                 }}
                               >
@@ -2829,7 +3237,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           lang={lang}
                                         >
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
-                                            style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
+                                            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
                                           >
                                             {rIcon && (
                                               <span
@@ -3352,7 +3760,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       }}
                       className="block text-start cursor-pointer space-y-2.5"
                     >
-                      <div className="relative w-full overflow-hidden rounded-lg aspect-[4/5]">
+                      <div
+                        className="relative w-full overflow-hidden rounded-lg aspect-[4/5]"
+                        style={{ backgroundColor: 'var(--bg-elevated)' }}
+                      >
                         <img
                           src={
                             game === 'wild-rift'
@@ -3410,7 +3821,21 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         });
 
         return (
-          <div className="space-y-5">
+          <div className="space-y-6">
+            <MetaAndCompsSection
+              game={game}
+              lang={lang}
+              liveVersion={liveVersion}
+              accent={accent}
+              accentText={accentText}
+              onSelectChampion={(champId) => {
+                const found = allChampions.find(
+                  (c) => c.id.toLowerCase() === champId.toLowerCase() || c.name.toLowerCase() === champId.toLowerCase()
+                );
+                if (found) openChampion(found, 'builds');
+              }}
+            />
+
             <div className="flex flex-wrap items-center gap-2">
               {[
                 { id: 'all', ar: 'كل المسارات', en: 'All Lanes' },
@@ -3644,9 +4069,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
                       {renderSkillPriorityIcons(
                         selectedBuildCard.skillPriority,
-                        selectedBuildDetail
-                          ? buildAbilitiesForChamp(selectedBuildDetail, selectedBuildCard.championKey, liveVersion, game, lang)
-                          : []
+                        buildAbilitiesForChamp(selectedBuildDetail, selectedBuildCard.championKey, liveVersion, game, lang)
                       )}
                       <div className="flex items-center gap-2 pt-1">
                         {selectedBuildCard.spells.map((sp) => {
@@ -3748,9 +4171,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       {subTab === 'spells' && (
         <div className="space-y-6">
           <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en'
-              ? 'جميع التعاويذ الأساسية مع فترة التبريد والشرح'
-              : 'All core Summoner Spells with cooldowns and descriptions'}
+            {game === 'wild-rift'
+              ? lang !== 'en'
+                ? 'جميع التعاويذ الأساسية مع الشرح واستخدامها في وايلد ريفت'
+                : 'All core Summoner Spells with descriptions and usage in Wild Rift'
+              : lang !== 'en'
+                ? 'جميع التعاويذ الأساسية مع فترة التبريد والشرح'
+                : 'All core Summoner Spells with cooldowns and descriptions'}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {allSpells
@@ -3981,38 +4408,342 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
       {/* TAB 4: PATCHES */}
       {subTab === 'patches' && (
-        <div className="space-y-4">
-          {gamePatches.map((p) => (
-            <div key={p.id} className="riot-card p-6 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-3">
-                  <span className="px-3 py-0.5 text-xs font-extrabold border" style={{ borderColor: accent, color: accentText }}>
-                    {patchLabel(p.patch)}
-                  </span>
-                  <span className="text-sm font-bold">{lang !== 'en' ? p.seasonAr : p.seasonEn}</span>
+        <div className="space-y-5">
+          {gamePatches.map((p) => {
+            const hasStructured = Boolean(
+              (p.champions && p.champions.length > 0) ||
+                (p.items && p.items.length > 0) ||
+                (p.highlights && p.highlights.length > 0)
+            );
+            const allEntries = [...(p.champions || []), ...(p.items || [])];
+            const buffCount = allEntries.filter((e) => e.kind === 'buff').length;
+            const nerfCount = allEntries.filter((e) => e.kind === 'nerf').length;
+            const adjustCount = allEntries.filter((e) => e.kind === 'adjust').length;
+            const visibleChamps = (p.champions || []).filter(
+              (c) => patchKindFilter === 'all' || c.kind === patchKindFilter
+            );
+            const visibleItems = (p.items || []).filter(
+              (it) => patchKindFilter === 'all' || it.kind === patchKindFilter
+            );
+            const kindMeta = (kind: 'buff' | 'nerf' | 'adjust') =>
+              kind === 'buff'
+                ? {
+                    label: lang !== 'en' ? '↑ باف' : '↑ Buff',
+                    border: 'rgba(16, 185, 129, 0.32)',
+                    bg: 'rgba(16, 185, 129, 0.08)',
+                    text: '#34d399',
+                  }
+                : kind === 'nerf'
+                  ? {
+                      label: lang !== 'en' ? '↓ نيرف' : '↓ Nerf',
+                      border: 'rgba(244, 63, 94, 0.32)',
+                      bg: 'rgba(244, 63, 94, 0.08)',
+                      text: '#fb7185',
+                    }
+                  : {
+                      label: lang !== 'en' ? '⇄ تعديل' : '⇄ Adjust',
+                      border: 'rgba(217, 168, 78, 0.35)',
+                      bg: 'rgba(217, 168, 78, 0.08)',
+                      text: 'var(--amber-text)',
+                    };
+            const resolveChampImg = (id?: string) => {
+              if (!id) return null;
+              if (game === 'wild-rift') {
+                return getWildRiftOfficialImage(id) || getChampIcon(id);
+              }
+              return getChampIcon(id);
+            };
+            const openPatchChamp = (id?: string) => {
+              if (!id) return;
+              const hit = allChampions.find((c) => c.id.toLowerCase() === id.toLowerCase());
+              if (hit) {
+                setChampReturnTab('all');
+                setActiveChamp(hit);
+                window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+              } else {
+                navigateRoute(`/${game}/all/${encodeURIComponent(id)}`);
+              }
+            };
+
+            return (
+              <article key={p.id} className="riot-card p-5 sm:p-6 space-y-5">
+                {/* Header */}
+                <div className="space-y-3 border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span
+                        className="px-3 py-0.5 text-xs font-extrabold border rounded"
+                        style={{ borderColor: accent, color: accentText }}
+                      >
+                        {patchLabel(p.patch)}
+                      </span>
+                      <span className="text-sm font-bold">{lang !== 'en' ? p.seasonAr : p.seasonEn}</span>
+                    </div>
+                    <span className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+                      <Calendar className="w-3.5 h-3.5" />
+                      {patchDateLabel(p.date, lang)}
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-extrabold leading-snug">
+                    {lang !== 'en' ? p.headlineAr : p.headlineEn}
+                  </h3>
+                  {hasStructured && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                        {buffCount > 0 && (
+                          <span className="px-2.5 py-1 rounded border" style={{ color: '#34d399', borderColor: 'rgba(16,185,129,0.32)', backgroundColor: 'rgba(16,185,129,0.08)' }}>
+                            {lang !== 'en' ? `↑ ${buffCount} باف` : `↑ ${buffCount} Buff`}
+                          </span>
+                        )}
+                        {adjustCount > 0 && (
+                          <span className="px-2.5 py-1 rounded border" style={{ color: 'var(--amber-text)', borderColor: 'rgba(217,168,78,0.35)', backgroundColor: 'rgba(217,168,78,0.08)' }}>
+                            {lang !== 'en' ? `⇄ ${adjustCount} تعديل` : `⇄ ${adjustCount} Adjust`}
+                          </span>
+                        )}
+                        {nerfCount > 0 && (
+                          <span className="px-2.5 py-1 rounded border" style={{ color: '#fb7185', borderColor: 'rgba(244,63,94,0.32)', backgroundColor: 'rgba(244,63,94,0.08)' }}>
+                            {lang !== 'en' ? `↓ ${nerfCount} نيرف` : `↓ ${nerfCount} Nerf`}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        {([
+                          { id: 'all', ar: 'الكل', en: 'All' },
+                          { id: 'buff', ar: 'باف', en: 'Buff' },
+                          { id: 'adjust', ar: 'تعديل', en: 'Adjust' },
+                          { id: 'nerf', ar: 'نيرف', en: 'Nerf' },
+                        ] as const).map((opt) => {
+                          const active = patchKindFilter === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setPatchKindFilter(opt.id)}
+                              className="px-2.5 py-1 rounded border font-bold cursor-pointer transition-colors"
+                              style={{
+                                borderColor: active ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                                backgroundColor: active ? 'rgba(217,168,78,0.16)' : 'transparent',
+                                color: active ? 'var(--amber-text)' : 'var(--text-secondary)',
+                              }}
+                            >
+                              {lang !== 'en' ? opt.ar : opt.en}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <span className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
-                  <Calendar className="w-3.5 h-3.5" />
-                  {patchDateLabel(p.date, lang)}
-                </span>
-              </div>
-              <h3 className="text-base font-bold">{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="p-3.5 border border-emerald-500/20 bg-emerald-500/[0.05] space-y-1">
-                  <div className="text-emerald-400 font-bold">{lang !== 'en' ? '+ إضافات:' : '+ Added:'}</div>
-                  {(lang !== 'en' ? p.addedAr : p.addedEn).map((item, i) => (
-                    <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
-                  ))}
-                </div>
-                <div className="p-3.5 border border-rose-500/20 bg-rose-500/[0.05] space-y-1">
-                  <div className="text-rose-400 font-bold">{lang !== 'en' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
-                  {(lang !== 'en' ? p.removedOrChangedAr : p.removedOrChangedEn).map((item, i) => (
-                    <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+
+                {/* Optional Ranked / Season Alert */}
+                {(p.bannerNoteAr || p.bannerNoteEn) && (
+                  <div
+                    className="flex items-start gap-2.5 px-4 py-3 rounded-lg border text-xs sm:text-sm font-semibold leading-relaxed"
+                    style={{
+                      borderColor: 'rgba(217, 168, 78, 0.35)',
+                      backgroundColor: 'rgba(217, 168, 78, 0.08)',
+                      color: 'var(--amber-text)',
+                    }}
+                  >
+                    <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{lang !== 'en' ? p.bannerNoteAr : p.bannerNoteEn}</span>
+                  </div>
+                )}
+
+                {hasStructured ? (
+                  <div className="space-y-5">
+                    {/* Champions Grid */}
+                    {visibleChamps.length > 0 && (
+                      <section className="space-y-3">
+                        <div className="flex items-center gap-2 text-sm font-extrabold">
+                          <Swords className="w-4 h-4" style={{ color: accentText }} />
+                          <span>{lang !== 'en' ? `تغييرات الأبطال (${visibleChamps.length})` : `Champion Changes (${visibleChamps.length})`}</span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {visibleChamps.map((c) => {
+                            const m = kindMeta(c.kind);
+                            const img = resolveChampImg(c.champId);
+                            return (
+                              <button
+                                key={`${p.id}-c-${c.name}`}
+                                type="button"
+                                onClick={() => openPatchChamp(c.champId)}
+                                className="text-start flex items-start gap-3 p-3.5 rounded-lg border transition-colors hover:bg-white/[0.04] cursor-pointer"
+                                style={{ borderColor: m.border, backgroundColor: 'var(--bg-muted)' }}
+                              >
+                                {img && (
+                                  <img
+                                    src={img}
+                                    alt={c.name}
+                                    width={48}
+                                    height={48}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-12 h-12 rounded-lg object-cover shrink-0 border"
+                                    style={{ borderColor: m.border }}
+                                    onError={(e) => {
+                                      const el = e.currentTarget;
+                                      const fallback = c.champId ? getChampIcon(c.champId) : '';
+                                      if (fallback && el.src !== fallback) el.src = fallback;
+                                    }}
+                                  />
+                                )}
+                                <div className="min-w-0 flex-1 space-y-1.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="font-extrabold text-sm" dir="ltr">
+                                      {c.name}
+                                    </span>
+                                    <span
+                                      className="px-2 py-0.5 rounded text-[10px] font-extrabold border shrink-0"
+                                      style={{ color: m.text, borderColor: m.border, backgroundColor: m.bg }}
+                                    >
+                                      {m.label}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                    {(lang !== 'en' ? c.detailsAr : c.detailsEn).map((line, i) => (
+                                      <li key={i}>• {line}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    )}
+
+                    {/* Items Grid */}
+                    {visibleItems.length > 0 && (
+                      <section className="space-y-3">
+                        <div className="flex items-center gap-2 text-sm font-extrabold">
+                          <Package className="w-4 h-4" style={{ color: 'var(--amber-text)' }} />
+                          <span>{lang !== 'en' ? `تغييرات الأدوات (${visibleItems.length})` : `Item Changes (${visibleItems.length})`}</span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                          {visibleItems.map((it) => {
+                            const m = kindMeta(it.kind);
+                            const img = it.itemId ? getItemIcon(it.itemId, liveVersion) : null;
+                            return (
+                              <a
+                                key={`${p.id}-i-${it.name}`}
+                                href={`/items/${game}/${encodeURIComponent(it.itemSlug || it.itemId || it.name)}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigateRoute(`/items/${game}/${encodeURIComponent(it.itemSlug || it.itemId || it.name)}`);
+                                }}
+                                className="flex items-start gap-3 p-3.5 rounded-lg border transition-colors hover:bg-white/[0.04] cursor-pointer"
+                                style={{ borderColor: m.border, backgroundColor: 'var(--bg-muted)' }}
+                              >
+                                {img && (
+                                  <img
+                                    src={img}
+                                    alt={it.name}
+                                    width={44}
+                                    height={44}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-11 h-11 rounded-lg object-cover shrink-0 border"
+                                    style={{ borderColor: m.border }}
+                                  />
+                                )}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                    <span className="font-extrabold text-sm" dir="ltr">
+                                      {it.name}
+                                    </span>
+                                    <span
+                                      className="px-2 py-0.5 rounded text-[10px] font-extrabold border shrink-0"
+                                      style={{ color: m.text, borderColor: m.border, backgroundColor: m.bg }}
+                                    >
+                                      {m.label}
+                                    </span>
+                                  </div>
+                                  <div className="space-y-0.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                    {(lang !== 'en' ? it.detailsAr : it.detailsEn).map((line, i) => (
+                                      <div key={i}>{line}</div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    )}
+
+                    {/* Highlights / Skins / Modes */}
+                    {p.highlights && p.highlights.length > 0 && patchKindFilter === 'all' && (
+                      <section className="space-y-3">
+                        <div className="flex items-center gap-2 text-sm font-extrabold">
+                          <Sparkles className="w-4 h-4" style={{ color: accentText }} />
+                          <span>{lang !== 'en' ? 'إضافات وأنظمة ومظاهر' : 'Modes, Systems & Skins'}</span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {p.highlights.map((h, hi) => (
+                            <div
+                              key={`${p.id}-h-${hi}`}
+                              className="p-3.5 rounded-lg border space-y-2"
+                              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+                            >
+                              <div className="font-bold text-xs sm:text-sm" style={{ color: 'var(--text-primary)' }}>
+                                {lang !== 'en' ? h.titleAr : h.titleEn}
+                              </div>
+                              {h.champIds && h.champIds.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  {h.champIds.map((cid) => {
+                                    const img = resolveChampImg(cid);
+                                    return img ? (
+                                      <img
+                                        key={cid}
+                                        src={img}
+                                        alt={cid}
+                                        title={cid}
+                                        width={32}
+                                        height={32}
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="w-8 h-8 rounded-md object-cover border"
+                                        style={{ borderColor: 'var(--border-subtle)' }}
+                                      />
+                                    ) : null;
+                                  })}
+                                </div>
+                              )}
+                              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                {lang !== 'en' ? h.textAr : h.textEn}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+
+                    {visibleChamps.length === 0 && visibleItems.length === 0 && (
+                      <div className="text-xs text-center py-4" style={{ color: 'var(--text-secondary)' }}>
+                        {lang !== 'en' ? 'مفيش عناصر بالفلتر ده في الباتش ده.' : 'No entries match this filter in this patch.'}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div className="p-3.5 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.05] space-y-1">
+                      <div className="text-emerald-400 font-bold">{lang !== 'en' ? '+ إضافات:' : '+ Added:'}</div>
+                      {(lang !== 'en' ? p.addedAr : p.addedEn).map((item, i) => (
+                        <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
+                      ))}
+                    </div>
+                    <div className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/[0.05] space-y-1">
+                      <div className="text-rose-400 font-bold">{lang !== 'en' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
+                      {(lang !== 'en' ? p.removedOrChangedAr : p.removedOrChangedEn).map((item, i) => (
+                        <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

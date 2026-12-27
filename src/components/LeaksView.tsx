@@ -100,7 +100,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       {liveVersions.length > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
+            {lang !== 'en' ? 'إصدارات Data Dragon (موسم 2026 = 26.xx)' : 'Data Dragon versions (2026 season = 26.xx)'}
           </span>
           {liveVersions.map((ver, idx) => (
             <span

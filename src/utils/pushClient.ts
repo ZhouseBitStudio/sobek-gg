@@ -105,6 +105,20 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return outputArray;
 }
 
+export function isStandaloneInstalledApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return (
+      Boolean(window.matchMedia?.('(display-mode: standalone)').matches) ||
+      Boolean(window.matchMedia?.('(display-mode: window-controls-overlay)').matches) ||
+      (navigator as unknown as { standalone?: boolean }).standalone === true ||
+      /SobekDesktopApp\//i.test(navigator.userAgent || '')
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function isWebPushSupported(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -126,11 +140,16 @@ export async function registerHorusServiceWorker(): Promise<ServiceWorkerRegistr
 export async function showDeviceNotification(
   title: string,
   body: string,
-  icon = '/logo.png',
+  icon = 'https://sobekgg.com/icons/icon-512.png',
   url = '/streamers/all',
-  tag = 'horus-live-notif'
+  tag = `sobek-live-${Date.now()}`
 ): Promise<boolean> {
   if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') {
+    return false;
+  }
+  // Notifications are strictly scoped to the installed desktop/mobile app —
+  // never fire browser-tab notifications from the regular website.
+  if (!isStandaloneInstalledApp()) {
     return false;
   }
   try {
@@ -139,20 +158,28 @@ export async function showDeviceNotification(
       if (reg && 'showNotification' in reg) {
         await reg.showNotification(title, {
           body,
-          icon,
-          badge: '/favicon.png',
+          icon: 'https://sobekgg.com/icons/icon-512.png',
+          badge: 'https://sobekgg.com/icons/icon-192.png',
+          image: icon || 'https://sobekgg.com/icons/icon-512.png',
           tag,
-          renotify: false,
-          requireInteraction: false,
+          renotify: true,
+          requireInteraction: true,
+          silent: false,
           vibrate: [200, 100, 200],
           dir: 'rtl',
           lang: 'ar',
+          timestamp: Date.now(),
           data: { url },
         } as NotificationOptions);
         return true;
       }
     }
-    const n = new Notification(title, { body, icon, tag });
+    const n = new Notification(title, {
+      body,
+      icon: 'https://sobekgg.com/icons/icon-512.png',
+      tag,
+      requireInteraction: true,
+    });
     n.onclick = () => {
       window.focus();
       n.close();
@@ -182,7 +209,20 @@ async function waitForActiveServiceWorker(reg: ServiceWorkerRegistration): Promi
 }
 
 export async function subscribeToFavoriteLivePush(favorites: string[]): Promise<PushSubscribeResult> {
-  if (typeof window === 'undefined' || !('Notification' in window)) {
+  if (typeof window === 'undefined') {
+    return { ok: false, reason: 'unsupported' };
+  }
+  if (!isStandaloneInstalledApp()) {
+    return {
+      ok: false,
+      reason: 'ios-pwa',
+      messageAr:
+        'الإشعارات بتشتغل جوه التطبيق المثبّت بس (مش من تاب الموقع العادي). ثبّت SOBEK GG وافتحه من أيقونته عشان تفعّل الإشعارات.',
+      messageEn:
+        'Notifications only run inside the installed app (not in regular browser tabs). Install SOBEK GG and open it from its app icon to enable alerts.',
+    };
+  }
+  if (!('Notification' in window)) {
     const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
     return {
       ok: false,
@@ -251,30 +291,69 @@ export async function subscribeToFavoriteLivePush(favorites: string[]): Promise<
       });
     }
 
-    const res = await fetch('/api/push-subscribe', {
+    const effectiveFavorites = favorites.length > 0 ? favorites : ['*'];
+    const subRes = await fetch('/api/push-subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subscription: sub.toJSON(), favorites }),
+      body: JSON.stringify({
+        subscription: sub.toJSON(),
+        favorites: effectiveFavorites,
+        appOnly: true,
+      }),
     });
-    return { ok: true, pushActive: res.ok };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : '';
-    return {
-      ok: true,
-      pushActive: false,
-      messageAr:
-        /push service/i.test(msg)
-          ? 'تم تفعيل التنبيهات جوه الموقع. (لو بتستخدم Brave فعّل "Use Google services for push messaging" من الإعدادات عشان إشعارات الخلفية).'
-          : undefined,
-    };
+    const subJson = (await subRes.json().catch(() => null)) as { ok?: boolean } | null;
+    if (!subRes.ok || !subJson?.ok) {
+      return {
+        ok: true,
+        pushActive: false,
+        messageAr: 'تم تفعيل الإشعارات داخل التطبيق (تعذّر تسجيل إشعارات الخلفية مؤقتاً).',
+        messageEn: 'In-app alerts enabled (background push registration temporarily unavailable).',
+      };
+    }
+    return { ok: true, pushActive: true };
+  } catch {
+    return { ok: true, pushActive: false };
+  }
+}
+
+export async function autoSyncAppPushSubscription(favorites: string[]): Promise<void> {
+  if (typeof window === 'undefined' || !isStandaloneInstalledApp()) return;
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  try {
+    const reg = await registerHorusServiceWorker();
+    if (!reg) return;
+    const readyReg = await waitForActiveServiceWorker(reg);
+    let sub = await readyReg.pushManager.getSubscription();
+    if (!sub) {
+      const keyRes = await fetch('/api/push-vapid-key');
+      const keyJson = (await keyRes.json().catch(() => null)) as { ok?: boolean; publicKey?: string } | null;
+      if (!keyJson?.publicKey) return;
+      sub = await readyReg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(keyJson.publicKey) as unknown as BufferSource,
+      });
+    }
+    const effectiveFavorites = favorites.length > 0 ? favorites : ['*'];
+    await fetch('/api/push-subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        subscription: sub.toJSON(),
+        favorites: effectiveFavorites,
+        appOnly: true,
+      }),
+    });
+  } catch {
+    // non-fatal background sync failure
   }
 }
 
 export async function unsubscribeFromLivePush(): Promise<void> {
-  if (!isWebPushSupported()) return;
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
   try {
     const reg = await navigator.serviceWorker.getRegistration('/');
-    const sub = await reg?.pushManager.getSubscription();
+    const sub = await reg?.pushManager?.getSubscription();
     if (sub) {
       await fetch('/api/push-unsubscribe', {
         method: 'POST',
@@ -284,24 +363,29 @@ export async function unsubscribeFromLivePush(): Promise<void> {
       await sub.unsubscribe().catch(() => undefined);
     }
   } catch {
-    // ignore
+    // ignore unsubscribe errors
   }
 }
 
 export async function syncPushFavorites(favorites: string[]): Promise<void> {
-  if (!isWebPushSupported()) return;
+  if (typeof window === 'undefined' || !isStandaloneInstalledApp()) return;
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
   try {
-    if (Notification.permission !== 'granted') return;
-    if (localStorage.getItem('horus_live_notify_enabled') !== '1') return;
     const reg = await navigator.serviceWorker.getRegistration('/');
-    const sub = await reg?.pushManager.getSubscription();
+    const sub = await reg?.pushManager?.getSubscription();
     if (!sub) return;
+    const effectiveFavorites = favorites.length > 0 ? favorites : ['*'];
     await fetch('/api/push-favorites', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subscription: sub.toJSON(), favorites }),
+      body: JSON.stringify({
+        endpoint: sub.endpoint,
+        favorites: effectiveFavorites,
+        appOnly: true,
+      }),
     });
   } catch {
-    // ignore
+    // ignore transient sync errors
   }
 }

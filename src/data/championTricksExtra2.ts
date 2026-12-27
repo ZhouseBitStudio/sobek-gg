@@ -188,17 +188,17 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'لعمل Shurima Shuffle: حط جندي W، اندفع بـ E، وفي نص الطريق اضغط Q للخلف قبل ما توصل للجندي عشان تطير لمسافة مضاعفة ثم R!',
-        'في التيم فايت العادي، مش دايماً لازم تعمل Shuffle — أحياناً الأفضل تقف ورا وتحمي نفسك وتضرب بـ 3 جنود من بعيد.',
-        'احفظ جندي W دايماً في جيبك لو مش شايف الجنجلر عشان تهرب بـ E-Q فوراً.'
+        'لعمل Shurima Shuffle: حط جندي W، اندفع بـ E، وفي نص الطريق اضغط Q عشان تطير مسافة أطول ثم R — وافتكر إن E لو خبطت في بطل بتقف وتديك شحنة W جاهزة.',
+        'مفيش بونص سرعة هجوم من 3 جنود (اتشال من 13.5) — قيمة وجود أكتر من جندي هي تغطية مساحة أكبر وضرر أعلى من بعيد.',
+        'جدار R بيزق الأعداء أثناء اندفاعه بس؛ بعد ما يثبت بيمنع المشي لكن الداش الطويل والبلينك يقدروا يعدوه زي أي حيط.'
       ],
       tipsEn: [
-        'Shurima Shuffle: W → E → Q mid-dash to extend flight range → R enemies into your team.',
-        'Don’t force suicidal Shuffles when front-to-back 3-soldier DPS wins the fight safely.',
-        'Keep one W charge ready for E-Q escapes.'
+        'Shurima Shuffle: W → E → Q mid-dash to extend flight range → R. Hitting a champion with E stops your dash and refunds a W charge.',
+        'The 3-soldier attack speed bonus was removed in patch 13.5 — multiple soldiers mainly expand coverage and zone control.',
+        'Azir R only knocks back while moving; once stationary, long dashes and blinks can cross it like a normal wall.'
       ],
-      summaryAr: 'التوازن بين Shurima Shuffle والضرب الآمن بـ 3 جنود هو مفتاح احتراف Azir.',
-      summaryEn: 'Balancing front-to-back soldier DPS with clutch Shurima Shuffles wins games.'
+      summaryAr: 'التوازن بين Shurima Shuffle والضرب الآمن بالجنود (بدون بونص سرعة 3 جنود القديم) هو مفتاح احتراف Azir.',
+      summaryEn: 'Balancing safe soldier spacing with well-timed Shurima Shuffles wins games.'
     }
   },
   Bard: {
@@ -1123,22 +1123,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Ryze: {
     lol: {
-      titleAr: 'تريكة Q-E-Q-W-Q-E-Q والـ Phase Rush للهروب',
-      titleEn: 'Ryze E-Q Flux Spread & Phase Rush Kiting',
+      titleAr: 'تريكة Q-E-Q-W-Q-E-Q وانتشار Flux وسرعة Stormraider’s Surge',
+      titleEn: 'Ryze E-Q Flux Spread & Stormraider’s Surge Kiting',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'للكومبو الكامل: Q → E → Q → W → Q → E → Q (كل E أو W بتصفر الـ Q فوراً!).',
-        'استخدم E-W لتثبيت الخصم بسرعة وتفعيل Phase Rush للهروب من أي Gank.',
-        'في القتال المتوسط، ادفع المينيونز بـ E-E-Q أو E-Q واستخدم R لنقل فريقك ورا الخصم أو للبارون.'
+        'للكومبو الكامل: Q → E → Q → W → Q → E → Q (كل E أو W بتصفر الـ Q فوراً، لكن Q بتستهلك الـ Flux فلازم تعيد E قبل W لو عايز تثبيت).',
+        'Phase Rush اتشالت في باتش 26.09 واتبدلت بـ Stormraider’s Surge — بتتفعل لما تعمل ضرر 25% من صحة البطل القصوى خلال 3 ثواني، مش بمجرد 3 ضربات.',
+        'في القتال المتوسط، ادفع المينيونز بـ E-Q أو E-E-Q واستخدم R لنقل فريقك ورا الخصم أو للبارون.'
       ],
       tipsEn: [
-        'Max DPS combo: Q → E → Q → W → Q → E → Q (every W/E resets Q cooldown).',
-        'Cast E-W for an instant root to proc Phase Rush and escape ganks.',
+        'Max DPS combo: Q → E → Q → W → Q → E → Q (every W/E resets Q; Q consumes Flux so re-apply E before W to root).',
+        'Phase Rush was removed in patch 26.09 and replaced by Stormraider’s Surge (procs at 25% max HP damage within 3s, not 3 hits).',
         'Use R creatively to flank behind fights or rush Baron.'
       ],
-      summaryAr: 'تصفير Q بين كل E و W والتموضع بسرعة Phase Rush أساس الاحتراف بـ Ryze.',
-      summaryEn: 'Clean Q resets between E/W casts and Phase Rush kiting carry as Ryze.'
+      summaryAr: 'تصفير Q بين كل E وW وتفعيل Stormraider’s Surge (25% من صحة الخصم في 3 ثواني) أساس احتراف Ryze.',
+      summaryEn: 'Clean Q resets between E/W casts and Stormraider’s Surge kiting carry as Ryze.'
     }
   },
   Sejuani: {

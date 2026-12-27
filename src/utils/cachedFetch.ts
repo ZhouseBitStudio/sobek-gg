@@ -35,7 +35,7 @@ export interface SiteBootstrapPayload {
   } | null;
 }
 
-const R2_BOOTSTRAP_URL = 'https://audio.sobekgg.com/live/bootstrap.json';
+const R2_BOOTSTRAP_URL = 'https://live.sobekgg.com/bootstrap.json';
 const memCache = new Map<string, CacheEntry<unknown>>();
 const inFlight = new Map<string, Promise<unknown>>();
 

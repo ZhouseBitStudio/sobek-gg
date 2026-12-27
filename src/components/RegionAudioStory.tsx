@@ -747,7 +747,8 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                   <span
                     dir={activeIsAr ? 'rtl' : 'ltr'}
-                    className="inline-flex items-center gap-1.5 truncate text-zinc-100"
+                    className="inline-flex items-center gap-1.5 truncate"
+                  style={{ color: '#f4f4f5' }}
                   >
                     <Headphones className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
                     <span className="truncate">

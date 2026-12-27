@@ -1167,7 +1167,7 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+10 Ability Haste",
       "+30 Magic Resistance"
     ],
-    "passive": "Guiding Light: Upon Casting your ultimate ability, you Transcend, increasing your Max Health by 10% for 6s. While Transcended, you and allied champions within 1200 units of you heal for 2.5% of your max Health per second over the duration (60s Cooldown). ( Heals reduced by 50% for ranged champions)",
+    "passive": "Guiding Light: Upon Casting your ultimate ability, you Transcend, increasing your Max Health by 10% for 6s. While Transcended, you and allied champions within 1200 units of you heal for 2% of your max Health per second over the duration (60s Cooldown). ( Heals reduced by 50% for ranged champions)",
     "shortDescription": "Support durability",
     "bestFor": "Engage tanks and utility frontliners with reliable fight-starting ultimates.",
     "from": [
@@ -1189,7 +1189,7 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+200 Health",
       "+10 Ability Haste"
     ],
-    "passive": "SACRIFICE: When your Worthy ally is nearby, 12% of the damage they take is redirected to you, and you are healed for 10% of the damage they deal to champions. • PLEDGE: When you buy the item, you can designate an ally champion who is Worthy. (You can re-designate another champion by selling and repurchasing the item)",
+    "passive": "SACRIFICE: When your Worthy ally is nearby, 10% of the damage they take is redirected to you, and you are healed for 10% of the damage they deal to champions. • PLEDGE: When you buy the item, you can designate an ally champion who is Worthy. (You can re-designate another champion by selling and repurchasing the item)",
     "shortDescription": "Support protection",
     "bestFor": "Tank supports and protective frontliners with enough durability to absorb redirected damage.",
     "from": [
@@ -1569,7 +1569,7 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
     "name": "Stormsurge",
     "category": "completed",
     "tier": "upgraded",
-    "gold": 2800,
+    "gold": 2900,
     "iconUrl": "/wr-items/stormsurge.png",
     "stats": [
       "+90 Ability Power",
@@ -1590,10 +1590,10 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
     "name": "Shurelya's Battlesong",
     "category": "completed",
     "tier": "upgraded",
-    "gold": 2450,
+    "gold": 2500,
     "iconUrl": "/wr-items/shurelyas-battlesong.png",
     "stats": [
-      "+35 Ability Power",
+      "+55 Ability Power",
       "+20 Ability Haste",
       "+50% Base Mana Regeneration",
       "+4% Movement Speed"

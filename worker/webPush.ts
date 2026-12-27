@@ -150,7 +150,8 @@ export async function sendWebPushNotification(
       return 'error';
     }
     return 'ok';
-  } catch {
+  } catch (err) {
+    console.warn('webPush exception', err instanceof Error ? err.message : String(err));
     return 'error';
   }
 }

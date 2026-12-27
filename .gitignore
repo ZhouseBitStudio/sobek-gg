@@ -41,3 +41,12 @@ work/
 # Local lore audio (hosted on R2 in production; never commit mp3s)
 public/lore-audio/
 local-assets/
+
+# Private signing keys and local vendor binaries
+android-app/
+desktop-app/vendor/
+desktop-app/publish/
+desktop-notifier/publish/
+desktop-notifier/bin/
+desktop-notifier/obj/
+.wrangler-dry/

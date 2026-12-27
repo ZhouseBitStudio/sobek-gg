@@ -52,6 +52,24 @@ export function getWildRiftOfficialImage(champId: string): string | null {
   return WILD_RIFT_IMAGES[slug] || null;
 }
 
+export interface PatchChangeEntry {
+  name: string;
+  kind: 'buff' | 'nerf' | 'adjust';
+  champId?: string;
+  itemId?: string;
+  itemSlug?: string;
+  detailsAr: string[];
+  detailsEn: string[];
+}
+
+export interface PatchHighlight {
+  titleAr: string;
+  titleEn: string;
+  textAr: string;
+  textEn: string;
+  champIds?: string[];
+}
+
 export interface PatchEvent {
   id: string;
   game: 'lol-pc' | 'wild-rift' | 'valorant';
@@ -62,6 +80,11 @@ export interface PatchEvent {
   seasonEn: string;
   headlineAr: string;
   headlineEn: string;
+  bannerNoteAr?: string;
+  bannerNoteEn?: string;
+  champions?: PatchChangeEntry[];
+  items?: PatchChangeEntry[];
+  highlights?: PatchHighlight[];
   addedAr: string[];
   addedEn: string[];
   removedOrChangedAr: string[];
@@ -89,6 +112,154 @@ export interface ValorantReleaseMeta {
 }
 
 export const PATCH_TIMELINE: PatchEvent[] = [
+  {
+    id: 'wr-7-3i',
+    game: 'wild-rift',
+    patch: '7.3i',
+    date: '23 ديسمبر 2026',
+    seasonAr: 'وايلد ريفت 7.3',
+    seasonEn: 'Wild Rift 7.3',
+    headlineAr: 'تحديث التوازن 7.3i: تعديل 8 أبطال وإضعاف Stormsurge وRadiant Virtue وKnight\'s Vow',
+    headlineEn: 'Patch 7.3i balance update: 8 champion changes and nerfs to Stormsurge, Radiant Virtue, and Knight\'s Vow',
+    champions: [
+      {
+        name: 'Kayle',
+        kind: 'buff',
+        champId: 'Kayle',
+        detailsAr: ['Passive: مدى الهجوم من مستوى 5: 525 ← 550', 'من مستوى 13: 575 ← 600'],
+        detailsEn: ['Passive: Attack range at level 5: 525 → 550', 'At level 13: 575 → 600'],
+      },
+      {
+        name: 'Milio',
+        kind: 'buff',
+        champId: 'Milio',
+        detailsAr: ['المهارة 3: نسبة AP في الدرع 30% ← 40%'],
+        detailsEn: ['Skill 3: Shield AP ratio 30% → 40%'],
+      },
+      {
+        name: 'Ziggs',
+        kind: 'buff',
+        champId: 'Ziggs',
+        detailsAr: ['نمو Armor لكل مستوى: 4 ← 5'],
+        detailsEn: ['Armor growth per level: 4 → 5'],
+      },
+      {
+        name: 'Seraphine',
+        kind: 'buff',
+        champId: 'Seraphine',
+        detailsAr: [
+          'المهارة 1: الضرر 60/75/90/105 (+45% AP) ← 60/85/110/135 (+45% AP)',
+          'المهارة 1: الكولداون 11/9/7/5 ← 9/8/7/6 ثواني',
+          'المهارة 3: مدة الإبطاء 1 ← 1.2 ثانية',
+        ],
+        detailsEn: [
+          'Skill 1: Damage 60/75/90/105 (+45% AP) → 60/85/110/135 (+45% AP)',
+          'Skill 1: Cooldown 11/9/7/5s → 9/8/7/6s',
+          'Skill 3: Slow duration 1s → 1.2s',
+        ],
+      },
+      {
+        name: 'Alistar',
+        kind: 'buff',
+        champId: 'Alistar',
+        detailsAr: [
+          'سرعة الحركة: 3.4 ← 3.45',
+          'Passive: علاجه لنفسه 27–160 ← 30–226',
+          'Passive: علاج الحلفاء 54–320 ← 45–339 حسب المستوى',
+        ],
+        detailsEn: [
+          'Move Speed: 3.4 → 3.45',
+          'Passive: Self-heal 27–160 → 30–226',
+          'Passive: Ally heal 54–320 → 45–339 by level',
+        ],
+      },
+      {
+        name: 'Diana',
+        kind: 'buff',
+        champId: 'Diana',
+        detailsAr: ['المهارة 2: الدرع الأساسي 50/70/90/110 ← 50/80/110/140'],
+        detailsEn: ['Skill 2: Base shield 50/70/90/110 → 50/80/110/140'],
+      },
+      {
+        name: 'Ezreal',
+        kind: 'adjust',
+        champId: 'Ezreal',
+        detailsAr: [
+          'المهارة 1: النسبة +135% AD / +30% AP ← +125% AD / +40% AP',
+          'المهارة 2: الكولداون 10 ← 7 ثواني',
+          'المهارة 2: النسبة +60% Bonus AD / +75–90% AP ← +85% Bonus AD / +90% AP',
+        ],
+        detailsEn: [
+          'Skill 1: Ratio +135% AD / +30% AP → +125% AD / +40% AP',
+          'Skill 2: Cooldown 10s → 7s',
+          'Skill 2: Ratio +60% bonus AD / +75–90% AP → +85% bonus AD / +90% AP',
+        ],
+      },
+      {
+        name: 'Fizz',
+        kind: 'nerf',
+        champId: 'Fizz',
+        detailsAr: ['Passive: الضرر على الوحوش 100% ← 85% (نيرف جانجل)'],
+        detailsEn: ['Passive: Monster damage 100% → 85% (jungle nerf)'],
+      },
+    ],
+    items: [
+      {
+        name: 'Stormsurge',
+        kind: 'nerf',
+        itemId: 'stormsurge',
+        itemSlug: 'stormsurge',
+        detailsAr: ['السعر: 2800 ← 2900 ذهب'],
+        detailsEn: ['Cost: 2800 → 2900 gold'],
+      },
+      {
+        name: 'Radiant Virtue',
+        kind: 'nerf',
+        itemId: 'radiant-virtue',
+        itemSlug: 'radiant-virtue',
+        detailsAr: ['العلاج كل ثانية: 2.5% ← 2% من أقصى صحة'],
+        detailsEn: ['Heal per second: 2.5% → 2% max Health'],
+      },
+      {
+        name: "Knight's Vow",
+        kind: 'nerf',
+        itemId: 'knights-vow',
+        itemSlug: 'knights-vow',
+        detailsAr: ['الضرر المتحول من الحليف: 12% ← 10%'],
+        detailsEn: ['Damage redirected from ally: 12% → 10%'],
+      },
+    ],
+    addedAr: [
+      'Kayle (باف): Passive مدى الهجوم من مستوى 5: 525 ← 550، ومن مستوى 13: 575 ← 600.',
+      'Milio (باف): المهارة 3 نسبة AP في الدرع 30% ← 40%.',
+      'Ziggs (باف): نمو Armor لكل مستوى 4 ← 5.',
+      'Seraphine (باف مع ملحوظة): المهارة 1 الضرر 60/75/90/105 (+45% AP) ← 60/85/110/135 (+45% AP)، والكولداون 11/9/7/5 ← 9/8/7/6 ثواني؛ المهارة 3 مدة الإبطاء 1 ← 1.2 ثانية.',
+      'Alistar (باف مع ملحوظة): سرعة الحركة 3.4 ← 3.45؛ Passive علاجه لنفسه 27–160 ← 30–226، وعلاج الحلفاء 54–320 ← 45–339 حسب المستوى.',
+      'Diana (باف): المهارة 2 الدرع الأساسي 50/70/90/110 ← 50/80/110/140.',
+      'Ezreal (تعديل): المهارة 1 النسبة +135% AD / +30% AP ← +125% AD / +40% AP؛ المهارة 2 الكولداون 10 ← 7 ثواني والنسبة +60% Bonus AD / +75–90% AP ← +85% Bonus AD / +90% AP.',
+    ],
+    addedEn: [
+      'Kayle (Buff): Passive attack range at level 5: 525 → 550; at level 13: 575 → 600.',
+      'Milio (Buff): Skill 3 shield AP ratio 30% → 40%.',
+      'Ziggs (Buff): Armor growth per level 4 → 5.',
+      'Seraphine (Buff/Adjust): Skill 1 damage 60/75/90/105 (+45% AP) → 60/85/110/135 (+45% AP), cooldown 11/9/7/5s → 9/8/7/6s; Skill 3 slow duration 1s → 1.2s.',
+      'Alistar (Buff/Adjust): Move Speed 3.4 → 3.45; Passive self-heal 27–160 → 30–226 and ally heal 54–320 → 45–339 by level.',
+      'Diana (Buff): Skill 2 base shield 50/70/90/110 → 50/80/110/140.',
+      'Ezreal (Adjust): Skill 1 ratio +135% AD / +30% AP → +125% AD / +40% AP; Skill 2 cooldown 10s → 7s and ratio +60% bonus AD / +75–90% AP → +85% bonus AD / +90% AP.',
+    ],
+    removedOrChangedAr: [
+      'Fizz (نيرف جانجل): Passive الضرر على الوحوش 100% ← 85%.',
+      'Stormsurge (نيرف): السعر ارتفع من 2800 ← 2900 ذهب.',
+      'Radiant Virtue (نيرف): العلاج كل ثانية 2.5% ← 2% من أقصى صحة.',
+      'Knight\'s Vow (نيرف): الضرر المتحول من الحليف 12% ← 10%.',
+    ],
+    removedOrChangedEn: [
+      'Fizz (Jungle Nerf): Passive monster damage 100% → 85%.',
+      'Stormsurge (Nerf): Cost increased from 2800 → 2900 gold.',
+      'Radiant Virtue (Nerf): Heal per second reduced from 2.5% → 2% max Health.',
+      'Knight\'s Vow (Nerf): Damage redirected reduced from 12% → 10%.',
+    ],
+  },
   {
     id: 'wr-8-0',
     game: 'wild-rift',
@@ -132,22 +303,226 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     id: 'lol-26-24',
     game: 'lol-pc',
     patch: '26.24',
-    sourceUrl: 'https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/',
-    date: 'ديسمبر 2026',
-    seasonAr: 'الموسم 16',
-    seasonEn: 'Season 16',
-    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والأدوات ونمط Mayhem',
-    headlineEn: 'Final 2026 patch: champion, item, and Mayhem updates',
+    date: '9 ديسمبر 2026',
+    seasonAr: 'الموسم 16 (آخر باتش في 2026)',
+    seasonEn: 'Season 16 (Final 2026 Patch)',
+    headlineAr: 'باتش 26.24 كامل: 17 بطل (بينهم Ivern)، Iceborn Gauntlet، ونهاية الموسم 3 يوم 6 يناير',
+    headlineEn: 'Full Patch 26.24: 17 champions (including Ivern), Iceborn Gauntlet, and Season 3 ending Jan 6',
+    bannerNoteAr: 'تنبيه الرانكد: Season 3 لعام 2026 بيخلص يوم 2027-01-06 الساعة 23:59 بتوقيت السيرفر — باتش 27.01 يوم 2027-01-06 و27.02 يوم 2027-01-26.',
+    bannerNoteEn: 'Ranked notice: 2026 Season 3 ends 2027-01-06 at 23:59 local server time — Patch 27.01 lands 2027-01-06 and 27.02 on 2027-01-26.',
+    champions: [
+      {
+        name: 'Akshan',
+        kind: 'buff',
+        champId: 'Akshan',
+        detailsAr: ['E: الضرر 8–40 (+25% AD) ← 12–48', 'E: تأثيرات On-Hit من 25% ← 30% (وإصلاح Hurricane)', 'R: الطلقات بتطبق On-Hit بنسبة 30%'],
+        detailsEn: ['E: Damage 8–40 (+25% AD) → 12–48', 'E: On-Hit 25% → 30% (Hurricane fix)', 'R: Shots now apply On-Hit at 30%'],
+      },
+      {
+        name: 'Ivern',
+        kind: 'adjust',
+        champId: 'Ivern',
+        detailsAr: ['Q: نسبة AP من 70% ← 80%', 'W: ضرر On-Hit من 20/27.5/35/42.5/50 (+20% AP) ← 20/30/40/50/60 (+30% AP)', 'E: الدرع 75–235 (+50% AP) ← 75–215 (+60% AP)'],
+        detailsEn: ['Q: AP ratio 70% → 80%', 'W: On-Hit 20/27.5/35/42.5/50 (+20% AP) → 20/30/40/50/60 (+30% AP)', 'E: Shield 75–235 (+50% AP) → 75–215 (+60% AP)'],
+      },
+      {
+        name: 'Kennen',
+        kind: 'buff',
+        champId: 'Kennen',
+        detailsAr: ['E: مدة سرعة الهجوم 4 ← 5 ثواني والزيادة 50–90% ← 50–110%', 'R: الضربة 40/80/120 ← 50/85/120 (أقصى 300/600/900 ← 375/637.5/900)'],
+        detailsEn: ['E: AS duration 4s → 5s and bonus 50–90% → 50–110%', 'R: Bolt 40/80/120 → 50/85/120 (max 300/600/900 → 375/637.5/900)'],
+      },
+      {
+        name: 'Neeko',
+        kind: 'buff',
+        champId: 'Neeko',
+        detailsAr: ['سرعة الهجوم الأساسية: 0.67 ← 0.7', 'W: ضرر On-Hit بقى +30% Bonus AD', 'E: أقل مدة تثبيت 0.7–1.5 ← 0.9–1.7 ثانية'],
+        detailsEn: ['Base AS ratio: 0.67 → 0.7', 'W: On-Hit adds +30% bonus AD', 'E: Minimum root 0.7–1.5s → 0.9–1.7s'],
+      },
+      {
+        name: 'Nocturne',
+        kind: 'buff',
+        champId: 'Nocturne',
+        detailsAr: ['نمو AD: 2.6 ← 3', 'نمو Armor: 4.2 ← 4.6 | MR: 1.55 ← 2.05'],
+        detailsEn: ['AD growth: 2.6 → 3', 'Armor growth: 4.2 → 4.6 | MR: 1.55 → 2.05'],
+      },
+      {
+        name: 'Rumble',
+        kind: 'buff',
+        champId: 'Rumble',
+        detailsAr: ['R: نسبة AP لكل 0.25 ثانية 10% ← 12%', 'أقصى ضرر: 200% ← 240% AP'],
+        detailsEn: ['R: AP ratio per 0.25s 10% → 12%', 'Max ratio: 200% → 240% AP'],
+      },
+      {
+        name: 'Ryze',
+        kind: 'buff',
+        champId: 'Ryze',
+        detailsAr: ['Q: نسبة AP من 55% ← 60%', 'E: نسبة AP من 50% ← 60%'],
+        detailsEn: ['Q: AP ratio 55% → 60%', 'E: AP ratio 50% → 60%'],
+      },
+      {
+        name: 'Vayne',
+        kind: 'buff',
+        champId: 'Vayne',
+        detailsAr: ['Q: الضرر الإضافي 75–115% AD ← 85–125% AD'],
+        detailsEn: ['Q: Bonus damage 75–115% AD → 85–125% AD'],
+      },
+      {
+        name: 'Ziggs',
+        kind: 'adjust',
+        champId: 'Ziggs',
+        detailsAr: ['المانا الأساسية: 480 (+23.5/مستوى) ← 420 (+40/مستوى)', 'W: الضرر الأساسي 70–210 ← 70–250'],
+        detailsEn: ['Base Mana: 480 (+23.5/lvl) → 420 (+40/lvl)', 'W: Base damage 70–210 → 70–250'],
+      },
+      {
+        name: 'Briar',
+        kind: 'nerf',
+        champId: 'Briar',
+        detailsAr: ['Q: نسبة Bonus AD من 80% ← 60%', 'E: الحائط 140–440 (+240%) ← 120–380 (+200%)، الأقصى 220–660 (+340%) ← 200–600 (+300%)'],
+        detailsEn: ['Q: Bonus AD ratio 80% → 60%', 'E: Wall slam 140–440 (+240%) → 120–380 (+200%), max 220–660 (+340%) → 200–600 (+300%)'],
+      },
+      {
+        name: 'Darius',
+        kind: 'nerf',
+        champId: 'Darius',
+        detailsAr: ['Passive: Bonus AD لكل ستاك 30% ← 25%', 'الحد الأقصى: 150% ← 125% Bonus AD'],
+        detailsEn: ['Passive: Bonus AD per stack 30% → 25%', 'Max: 150% → 125% bonus AD'],
+      },
+      {
+        name: 'Ekko',
+        kind: 'nerf',
+        champId: 'Ekko',
+        detailsAr: ['نمو المانا: 70 ← 60/مستوى', 'تجديد الصحة: 9 ← 8 كل 5 ثواني'],
+        detailsEn: ['Mana growth: 70 → 60/lvl', 'Base HP regen: 9 → 8 per 5s'],
+      },
+      {
+        name: "Kai'Sa",
+        kind: 'nerf',
+        champId: 'Kaisa',
+        detailsAr: ['Q: الصاروخ 40–100 (+20% AP) ← 35–95 (+15% AP)', 'أقصى هدف واحد: 90–225 ← 78.75–213.75 (وبعد التطوير 150–375 ← 131.25–356.25)'],
+        detailsEn: ['Q: Missile 40–100 (+20% AP) → 35–95 (+15% AP)', 'Single-target max: 90–225 → 78.75–213.75 (evolved 150–375 → 131.25–356.25)'],
+      },
+      {
+        name: 'Leona',
+        kind: 'nerf',
+        champId: 'Leona',
+        detailsAr: ['Armor الأساسي: 43 ← 38'],
+        detailsEn: ['Base Armor: 43 → 38'],
+      },
+      {
+        name: 'Shaco',
+        kind: 'adjust',
+        champId: 'Shaco',
+        detailsAr: ['Passive: 15–50 (+10% AP) ← 15–30 (+10% AP +10% Bonus AD)', 'W: نسبة AP 12% ← 10% متعدد و18% ← 15% هدف واحد'],
+        detailsEn: ['Passive: 15–50 (+10% AP) → 15–30 (+10% AP +10% bonus AD)', 'W: AP ratio 12% → 10% AoE and 18% → 15% single-target'],
+      },
+      {
+        name: 'Wukong',
+        kind: 'nerf',
+        champId: 'MonkeyKing',
+        detailsAr: ['W: ضرر النسخة 40–60% ← 35–55%', 'R: الكولداون 130/110/90 ← 130/120/110 ثانية'],
+        detailsEn: ['W: Clone damage 40–60% → 35–55%', 'R: Cooldown 130/110/90s → 130/120/110s'],
+      },
+      {
+        name: 'Xayah',
+        kind: 'nerf',
+        champId: 'Xayah',
+        detailsAr: ['نمو AD: 3.5 ← 3/مستوى'],
+        detailsEn: ['AD growth: 3.5 → 3/lvl'],
+      },
+    ],
+    items: [
+      {
+        name: 'Iceborn Gauntlet',
+        kind: 'buff',
+        itemId: '6662',
+        itemSlug: 'iceborngauntlet',
+        detailsAr: ['Ability Haste: 15 ← 20 (بدون أي تغيير على الرونز)'],
+        detailsEn: ['Ability Haste: 15 → 20 (zero rune changes)'],
+      },
+    ],
+    highlights: [
+      {
+        titleAr: 'السكنات الجديدة (9 ديسمبر 2026)',
+        titleEn: 'New Skins (Dec 9, 2026)',
+        textAr: 'Santa Yorick — Snow Day Volibear — Victorious Riven — Winter Wonder Nami',
+        textEn: 'Santa Yorick — Snow Day Volibear — Victorious Riven — Winter Wonder Nami',
+        champIds: ['Yorick', 'Volibear', 'Riven', 'Nami'],
+      },
+      {
+        titleAr: 'ARAM: Mayhem',
+        titleEn: 'ARAM: Mayhem',
+        textAr: 'تحديث 9 أوجمنتس (Hands Off The Talent، Brass Blast، Upgrade Sundered Sky، Ultra Hydra نيرف، Take \'em Down، Titan\'s Resolve، Big Shot، One-Hit Wonder جديد، Surge Field معاد تصميمه) + 20 إصلاح أخطاء.',
+        textEn: '9 augment updates (Hands Off The Talent, Brass Blast, Upgrade Sundered Sky, Ultra Hydra nerf, Take \'em Down, Titan\'s Resolve, Big Shot, new One-Hit Wonder, reworked Surge Field) + 20 bug fixes.',
+      },
+      {
+        titleAr: 'League Classic (آخر باتش)',
+        titleEn: 'League Classic (Final Patch)',
+        textAr: 'تحديث Urgot (سرعة الضربة 1300 ← 1600، درع W، كولداون وتكلفة R) + إصلاحات Aatrox وFizz وWukong.',
+        textEn: 'Urgot update (missile speed 1300 → 1600, W shield, R cooldown & cost) plus Aatrox, Fizz, and Wukong fixes.',
+        champIds: ['Urgot', 'Aatrox', 'Fizz', 'MonkeyKing'],
+      },
+      {
+        titleAr: 'الأنظمة والرانكد',
+        titleEn: 'Systems & Ranked',
+        textAr: 'توقف نقل السيرفرات مؤقتاً قبل نهاية السيزون، إطارات التحميل تعرض الأعلى بين رانكك الحالي وإنهاء 2026، والشات الافتراضي للحسابات الجديدة Everyone.',
+        textEn: 'Server transfers pause before season end, loading borders show the higher of current vs 2026 end rank, and new-account chat defaults to Everyone.',
+      },
+    ],
     addedAr: [
-      'تغييرات توازن شملت Akshan وBriar وDarius وEkko وKai\'Sa وKennen وLeona وNeeko وNocturne وRumble وRyze وShaco وVayne وWukong وXayah وZiggs.',
-      'تحديثات لنمط ARAM: Mayhem، وتغييرات خاصة بنمط League Classic.',
+      'تنبيه الرانكد: Season 3 لعام 2026 بيخلص يوم 2027-01-06 الساعة 23:59 بتوقيت السيرفر؛ باتش 27.01 يوم 2027-01-06 و27.02 يوم 2027-01-26.',
+      'Akshan (باف): E الضرر 8–40 (+25% AD) ← 12–48 مع On-Hit من 25% ← 30% (وإصلاح Hurricane)؛ R الطلقات بتطبق On-Hit بنسبة 30%.',
+      'Ivern (تعديل): Q نسبة AP 70% ← 80%؛ W ضرر On-Hit 20/27.5/35/42.5/50 (+20% AP) ← 20/30/40/50/60 (+30% AP)؛ E الدرع 75–235 (+50% AP) ← 75–215 (+60% AP).',
+      'Kennen (باف): E مدة سرعة الهجوم 4 ← 5 ثواني والزيادة 50–90% ← 50–110%؛ R الضربة 40/80/120 ← 50/85/120 (أقصى ضرر 300/600/900 ← 375/637.5/900).',
+      'Neeko (باف): سرعة الهجوم الأساسية 0.67 ← 0.7؛ W ضرر On-Hit بقى +30% Bonus AD؛ E أقل مدة تثبيت 0.7–1.5 ← 0.9–1.7 ثانية.',
+      'Nocturne (باف): نمو AD 2.6 ← 3 | Armor 4.2 ← 4.6 | MR 1.55 ← 2.05.',
+      'Rumble (باف): R نسبة AP لكل 0.25 ثانية 10% ← 12% (أقصى ضرر 200% ← 240% AP).',
+      'Ryze (باف): Q نسبة AP 55% ← 60%؛ E نسبة AP 50% ← 60%.',
+      'Vayne (باف): Q الضرر الإضافي 75–115% AD ← 85–125% AD.',
+      'Ziggs (تعديل): المانا الأساسية 480 (+23.5/مستوى) ← 420 (+40/مستوى)؛ W الضرر الأساسي 70–210 ← 70–250.',
+      'Iceborn Gauntlet (باف): Ability Haste من 15 ← 20 (بدون أي تغيير على الرونز).',
+      'السكنات (9 ديسمبر 2026): Santa Yorick، Snow Day Volibear، Victorious Riven، Winter Wonder Nami.',
     ],
     addedEn: [
-      'Balance updates for Akshan, Briar, Darius, Ekko, Kai\'Sa, Kennen, Leona, Neeko, Nocturne, Rumble, Ryze, Shaco, Vayne, Wukong, Xayah, and Ziggs.',
-      'ARAM: Mayhem updates and a final set of changes for League Classic.',
+      'Ranked notice: 2026 Season 3 ends 2027-01-06 at 23:59 local server time; Patch 27.01 lands 2027-01-06 and 27.02 on 2027-01-26.',
+      'Akshan (Buff): E damage 8–40 (+25% AD) → 12–48 and On-Hit 25% → 30% (Hurricane fix); R shots now apply On-Hit at 30%.',
+      'Ivern (Adjust): Q AP ratio 70% → 80%; W On-Hit 20/27.5/35/42.5/50 (+20% AP) → 20/30/40/50/60 (+30% AP); E shield 75–235 (+50% AP) → 75–215 (+60% AP).',
+      'Kennen (Buff): E AS duration 4s → 5s and bonus 50–90% → 50–110%; R bolt 40/80/120 → 50/85/120 (max 300/600/900 → 375/637.5/900).',
+      'Neeko (Buff): Base AS ratio 0.67 → 0.7; W On-Hit adds +30% bonus AD; E minimum root 0.7–1.5s → 0.9–1.7s.',
+      'Nocturne (Buff): AD growth 2.6 → 3 | Armor growth 4.2 → 4.6 | MR growth 1.55 → 2.05.',
+      'Rumble (Buff): R AP ratio per 0.25s 10% → 12% (max 200% → 240% AP).',
+      'Ryze (Buff): Q AP ratio 55% → 60%; E AP ratio 50% → 60%.',
+      'Vayne (Buff): Q bonus damage 75–115% AD → 85–125% AD.',
+      'Ziggs (Adjust): Base Mana 480 (+23.5/lvl) → 420 (+40/lvl); W base damage 70–210 → 70–250.',
+      'Iceborn Gauntlet (Buff): Ability Haste 15 → 20 (zero rune changes).',
+      'Skins (Dec 9, 2026): Santa Yorick, Snow Day Volibear, Victorious Riven, Winter Wonder Nami.',
     ],
-    removedOrChangedAr: ['زاد Ability Haste في Iceborn Gauntlet من 15 إلى 20.'],
-    removedOrChangedEn: ['Iceborn Gauntlet Ability Haste increased from 15 to 20.'],
+    removedOrChangedAr: [
+      'Briar (نيرف): Q نسبة Bonus AD 80% ← 60%؛ E ضرر الحائط 140–440 (+240% Bonus AD) ← 120–380 (+200%) وأقصى ضرر 220–660 (+340%) ← 200–600 (+300%).',
+      'Darius (نيرف): Passive Bonus AD لكل ستاك 30% ← 25% (الحد الأقصى 150% ← 125%).',
+      'Ekko (نيرف): نمو المانا 70 ← 60/مستوى؛ تجديد الصحة 9 ← 8 كل 5 ثواني.',
+      'Kai\'Sa (نيرف): Q الضرر 40–100 (+20% AP) ← 35–95 (+15% AP)؛ أقصى ضرر هدف واحد قبل التطوير 90–225 ← 78.75–213.75 وبعده 150–375 ← 131.25–356.25.',
+      'Leona (نيرف): Armor الأساسي 43 ← 38.',
+      'Shaco (تعديل): Passive 15–50 (+10% AP) ← 15–30 (+10% AP +10% Bonus AD)؛ W نسبة AP 12% ← 10% متعدد و18% ← 15% هدف واحد.',
+      'Wukong (نيرف): W ضرر النسخة 40–60% ← 35–55%؛ R الكولداون 130/110/90 ← 130/120/110.',
+      'Xayah (نيرف): نمو AD 3.5 ← 3/مستوى.',
+      'ARAM Mayhem: تحديث 9 أوجمنتس (Hands Off The Talent، Brass Blast، Sundered Sky، Ultra Hydra نيرف، Take \'em Down، Titan\'s Resolve، Big Shot، One-Hit Wonder جديد، Surge Field معاد تصميمه) + 20 إصلاح أخطاء.',
+      'League Classic (آخر باتش): تحديث Urgot (سرعة الضربة 1300 ← 1600، درع W، كولداون وتكلفة R) وإصلاحات Aatrox وFizz وWukong.',
+      'الأنظمة والرانكد: توقف نقل السيرفرات مؤقتاً قبل نهاية السيزون، إطارات التحميل تعرض الأعلى بين رانكك الحالي وإنهاء 2026، والشات الافتراضي للحسابات الجديدة Everyone.',
+    ],
+    removedOrChangedEn: [
+      'Briar (Nerf): Q bonus AD ratio 80% → 60%; E wall slam 140–440 (+240% bonus AD) → 120–380 (+200%) and max 220–660 (+340%) → 200–600 (+300%).',
+      'Darius (Nerf): Passive bonus AD per stack 30% → 25% (max 150% → 125%).',
+      'Ekko (Nerf): Mana growth 70 → 60/lvl; base HP regen 9 → 8 per 5s.',
+      'Kai\'Sa (Nerf): Q missile 40–100 (+20% AP) → 35–95 (+15% AP); single-target max pre-evolve 90–225 → 78.75–213.75, evolved 150–375 → 131.25–356.25.',
+      'Leona (Nerf): Base Armor 43 → 38.',
+      'Shaco (Adjust): Passive 15–50 (+10% AP) → 15–30 (+10% AP +10% bonus AD); W AP ratio 12% → 10% AoE and 18% → 15% single-target.',
+      'Wukong (Nerf): W clone damage 40–60% → 35–55%; R cooldown 130/110/90s → 130/120/110s.',
+      'Xayah (Nerf): AD growth 3.5 → 3/lvl.',
+      'ARAM Mayhem: 9 augment updates (Hands Off The Talent, Brass Blast, Upgrade Sundered Sky, Ultra Hydra nerf, Take \'em Down, Titan\'s Resolve, Big Shot, new One-Hit Wonder, reworked Surge Field) + 20 bug fixes.',
+      'League Classic (final patch): Urgot updates (missile speed 1300 → 1600, W shield, R cooldown & cost) plus Aatrox, Fizz, and Wukong fixes.',
+      'Systems & Ranked: Server transfers pause before season end, loading borders show the higher of current vs 2026 end rank, and new-account chat defaults to Everyone.',
+    ],
   },
   {
     id: 'wr-7-3h',
@@ -159,6 +534,26 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     seasonEn: 'Wild Rift 7.3',
     headlineAr: 'توازن الأبطال والأدوات وتعديل تعويذة الانتقال الآني',
     headlineEn: 'Champion and item balance; Teleport adjustment',
+    champions: [
+      { name: 'Tryndamere', kind: 'buff', champId: 'Tryndamere', detailsAr: ['تعديلات تحسين في 7.3h'], detailsEn: ['Buffed in 7.3h'] },
+      { name: 'Fizz', kind: 'buff', champId: 'Fizz', detailsAr: ['تعديلات Armor ومهارة 2 والـ Ult'], detailsEn: ['Armor, Skill 2, and Ult buffs'] },
+      { name: 'Viego', kind: 'buff', champId: 'Viego', detailsAr: ['تعديلات تحسين في 7.3h'], detailsEn: ['Buffed in 7.3h'] },
+      { name: 'Lulu', kind: 'buff', champId: 'Lulu', detailsAr: ['تعديلات تحسين في 7.3h'], detailsEn: ['Buffed in 7.3h'] },
+      { name: 'Yunara', kind: 'buff', champId: 'Yunara', detailsAr: ['تعديلات تحسين في 7.3h'], detailsEn: ['Buffed in 7.3h'] },
+      { name: 'Nasus', kind: 'buff', champId: 'Nasus', detailsAr: ['ستاكات المهارة 1: 5 ← 6'], detailsEn: ['Skill 1 stacks: 5 → 6'] },
+      { name: "Rek'Sai", kind: 'buff', champId: 'RekSai', detailsAr: ['تعديلات تحسين في 7.3h'], detailsEn: ['Buffed in 7.3h'] },
+      { name: 'Hwei', kind: 'nerf', champId: 'Hwei', detailsAr: ['الصحة الأساسية: 630 ← 600'], detailsEn: ['Base Health: 630 → 600'] },
+      { name: 'Vladimir', kind: 'nerf', champId: 'Vladimir', detailsAr: ['تعديلات إضعاف في 7.3h'], detailsEn: ['Nerfed in 7.3h'] },
+      { name: 'Tristana', kind: 'adjust', champId: 'Tristana', detailsAr: ['المدى: 5.45 ← 5.75 ونمو AD أقل'], detailsEn: ['Range: 5.45 → 5.75, lower AD growth'] },
+      { name: 'Nocturne', kind: 'nerf', champId: 'Nocturne', detailsAr: ['نيرف صافي في 7.3h'], detailsEn: ['Net nerf in 7.3h'] },
+    ],
+    items: [
+      { name: 'Blade of the Ruined King', kind: 'buff', itemId: 'blade-of-the-ruined-king', itemSlug: 'blade-of-the-ruined-king', detailsAr: ['ضرر الميلي: 8% ← 9%'], detailsEn: ['Melee damage: 8% → 9%'] },
+      { name: 'Fated Ashes', kind: 'adjust', itemId: 'fated-ashes', itemSlug: 'fated-ashes', detailsAr: ['السعر: 900 ← 800 ذهب | AP: 40 ← 30'], detailsEn: ['Cost: 900 → 800 gold | AP: 40 → 30'] },
+    ],
+    highlights: [
+      { titleAr: 'تعويذة Teleport والأنظمة', titleEn: 'Teleport & Systems', textAr: 'كولداون Teleport ارتفع 150 ← 180 ثانية، تخفيف نظام الـ Bounty، وتحديثات AAA ARAM.', textEn: 'Teleport cooldown 150s → 180s, bounty adjustments, and AAA ARAM updates.' },
+    ],
     addedAr: [
       'تعديلات توازن على Tryndamere وFizz وViego وLulu وTristana وYunara وNasus وHwei وVladimir وNocturne وRek\'Sai.',
       'تحسين Blade of the Ruined King للأبطال القريبين وخفض سعر Fated Ashes وقوة المهارات فيه.',

@@ -109,9 +109,9 @@ function agentEnglishName(agent: ValorantApiAgent): string {
 }
 
 const ABILITY_SLOT_META: Record<string, { ar: string; en: string; key?: string }> = {
-  Ability1: { ar: 'القدرة الأولى', en: 'Ability 1', key: 'C' },
-  Ability2: { ar: 'القدرة الثانية', en: 'Ability 2', key: 'Q' },
-  Grenade: { ar: 'القدرة المميزة', en: 'Signature', key: 'E' },
+  Grenade: { ar: 'القدرة الأساسية', en: 'Basic', key: 'C' },
+  Ability1: { ar: 'القدرة الأولى', en: 'Ability 1', key: 'Q' },
+  Ability2: { ar: 'القدرة المميزة', en: 'Signature', key: 'E' },
   Ultimate: { ar: 'القدرة القاضية', en: 'Ultimate', key: 'X' },
   Passive: { ar: 'قدرة سلبية', en: 'Passive' },
 };
@@ -226,7 +226,10 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   React.useEffect(() => {
     if (!activeAgent) return;
     const previous = document.title;
-    document.title = `${activeAgent.displayName} — VALORANT | SOBEK GG`;
+    // Preserve richer SSR titles when already matching the agent name.
+    if (!document.title.toLowerCase().includes(activeAgent.displayName.toLowerCase())) {
+      document.title = `${activeAgent.displayName} — VALORANT | SOBEK GG`;
+    }
     return () => {
       document.title = previous;
     };
@@ -1177,7 +1180,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <code dir="ltr" className="flex-1 min-w-0 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code break-all sm:break-normal sm:truncate text-left">
+                <code dir="ltr" className="flex-1 min-w-0 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] font-mono-code break-all sm:break-normal sm:truncate text-left" style={{ color: '#e2e8f0' }}>
                   {ch.code}
                 </code>
                 <button
@@ -1203,27 +1206,27 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#9b1c28]/20 text-[var(--game-val-text)]">
                     {patchLabel(p.patch)}
                   </span>
-                  <span className="text-sm font-bold text-white">
+                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                     {lang !== 'en' ? p.seasonAr : p.seasonEn}
                   </span>
                 </div>
-                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <span className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
                   <Calendar className="w-3.5 h-3.5" />
                   {patchDateLabel(p.date, lang)}
                 </span>
               </div>
-              <h3 className="text-base font-bold text-slate-100">{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>
+              <h3 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="p-3.5 rounded-xl bg-emerald-500/[0.06] space-y-1.5">
-                  <div className="text-emerald-400 font-bold">{lang !== 'en' ? '+ إضافات:' : '+ Added:'}</div>
+                <div className="p-3.5 rounded-xl bg-emerald-500/[0.08] space-y-1.5">
+                  <div className="font-bold" style={{ color: 'var(--emerald-text)' }}>{lang !== 'en' ? '+ إضافات:' : '+ Added:'}</div>
                   {(lang !== 'en' ? p.addedAr : p.addedEn).map((item, i) => (
-                    <div key={i} className="text-slate-300">• {item}</div>
+                    <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
                   ))}
                 </div>
-                <div className="p-3.5 rounded-xl bg-rose-500/[0.06] space-y-1.5">
-                  <div className="text-rose-400 font-bold">{lang !== 'en' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
+                <div className="p-3.5 rounded-xl bg-rose-500/[0.08] space-y-1.5">
+                  <div className="font-bold" style={{ color: 'var(--red-text)' }}>{lang !== 'en' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
                   {(lang !== 'en' ? p.removedOrChangedAr : p.removedOrChangedEn).map((item, i) => (
-                    <div key={i} className="text-slate-300">• {item}</div>
+                    <div key={i} style={{ color: 'var(--text-secondary)' }}>• {item}</div>
                   ))}
                 </div>
               </div>

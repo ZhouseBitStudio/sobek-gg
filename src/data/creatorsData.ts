@@ -893,7 +893,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/jskillz_lol', label: 'Twitch (jskillz_lol)' },
       { platform: 'Kick', url: 'https://kick.com/jskillz_lol', label: 'Kick (jskillz_lol)' },
-      { platform: 'YouTube', url: 'https://www.youtube.com/@jskillz_lol', label: 'YouTube (@jskillz_lol)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/results?search_query=JSkillz_lol', label: 'YouTube (JSkillz_lol)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@khaledessamjs', label: 'TikTok (@khaledessamjs)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/JusTSkiLLzZ', label: 'Facebook' },
     ],

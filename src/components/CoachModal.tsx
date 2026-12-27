@@ -1,6 +1,6 @@
 import { navigateRoute } from '../utils/navigation';
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, History, ImagePlus, Loader2, Maximize2, MessageSquare, Mic, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
+import { Check, Copy, History, ImagePlus, Loader2, Maximize2, MessageSquare, Mic, Plus, Send, Settings, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
 import { MatchAnalyzerPanel, type MatchAnalysisResult } from './MatchAnalyzerPanel';
 import { fetchBootstrapSlice } from '../utils/cachedFetch';
@@ -17,6 +17,14 @@ import {
   type CoachValorantCounts,
 } from '../utils/coachKnowledge';
 import { getPlayerProfileLine, learnFromUserMessage, recordCoachFeedback } from '../utils/coachMemory';
+import {
+  buildDirectSystemPrompt,
+  callUserGeminiDirect,
+  getInstantGreetingReply,
+  getSavedUserGeminiKey,
+} from '../utils/directAiClient';
+import { CoachSettingsModal } from './CoachSettingsModal';
+import { fetchDeferredCoachThreads } from '../utils/authClient';
 import {
   splitTextWithEntities,
   type CoachChampInfo,
@@ -42,6 +50,7 @@ interface CoachModalProps {
   audioPlayerOpen?: boolean;
   onToggleExpand?: () => void;
   lang: Lang;
+  accountId?: string | null;
   defaultGame?: CoachGameScope;
   liveTwitchMap?: Record<string, LiveTwitchStreamInfo>;
   liveKickMap?: Record<string, LiveTwitchStreamInfo>;
@@ -367,7 +376,9 @@ function renderInlineParts(
 }
 
 function detectTextDir(text: string): 'rtl' | 'ltr' {
-  return /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
+  const arCount = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const latCount = (text.match(/[A-Za-z]/g) || []).length;
+  return arCount > latCount ? 'rtl' : 'ltr';
 }
 
 function renderFormattedText(
@@ -455,6 +466,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   audioPlayerOpen = false,
   onToggleExpand,
   lang,
+  accountId = null,
   defaultGame = 'all',
   liveTwitchMap,
   liveKickMap,
@@ -464,6 +476,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const [game, setGame] = useState<CoachGameScope>(defaultGame);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [userGeminiKey, setUserGeminiKey] = useState(() => getSavedUserGeminiKey(accountId));
+  useEffect(() => {
+    setUserGeminiKey(getSavedUserGeminiKey(accountId));
+  }, [accountId]);
+  const [showKeySetup, setShowKeySetup] = useState(false);
+  const [keyNotice, setKeyNotice] = useState<string | null>(null);
   const [threads, setThreads] = useState<CoachThread[]>(() => loadSavedThreads());
   const [activeThreadId, setActiveThreadId] = useState<string>(() => {
     const initial = loadSavedThreads();
@@ -748,33 +766,84 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     navigateInSite(`/items/${targetGame}/${encodeURIComponent(item.name)}`);
   };
 
+  const didInitThreadsRef = useRef(false);
+  const deferredThreadsFetchedRef = useRef(false);
+
+  // Lazily pull deferred cloud chat history once when opening Sobek AI on a
+  // fresh browser (so normal page loads stay tiny without 385 KB inline JSON).
   useEffect(() => {
+    if (!open || !accountId || deferredThreadsFetchedRef.current) return;
+    let isDeferred = false;
     try {
+      isDeferred = sessionStorage.getItem('sobek_coach_threads_deferred') === '1';
+    } catch {
+      isDeferred = false;
+    }
+    if (!isDeferred) return;
+    deferredThreadsFetchedRef.current = true;
+    void fetchDeferredCoachThreads().then((cloudThreads) => {
+      if (!cloudThreads || cloudThreads.length === 0) return;
+      try {
+        sessionStorage.removeItem('sobek_coach_threads_deferred');
+      } catch {
+        // ignore
+      }
+      const valid = cloudThreads.filter(
+        (t): t is CoachThread =>
+          Boolean(t && typeof (t as CoachThread).id === 'string' && Array.isArray((t as CoachThread).messages))
+      );
+      if (valid.length === 0) return;
       setThreads((prev) => {
-        const idx = prev.findIndex((t) => t.id === activeThreadId);
-        let next: CoachThread[];
-        if (messages.length === 0) {
-          next = idx >= 0 ? prev.filter((t) => t.id !== activeThreadId) : prev;
-        } else {
-          const updatedThread: CoachThread = {
-            id: activeThreadId,
-            title: makeThreadTitle(messages, lang === 'ar' ? 'محادثة جديدة' : 'New chat'),
-            game,
-            messages: messages.slice(-40),
-            ...(activeMatchAnalysis ? { matchAnalysis: activeMatchAnalysis } : {}),
-            ...(activeMatchNote ? { matchNote: activeMatchNote } : {}),
-            updatedAt: Date.now(),
-          };
-          next = [updatedThread, ...prev.filter((t) => t.id !== activeThreadId)].slice(0, 25);
+        const mergedMap = new Map<string, CoachThread>();
+        for (const t of valid) mergedMap.set(t.id, t);
+        for (const t of prev) {
+          if (!mergedMap.has(t.id)) mergedMap.set(t.id, t);
         }
-        if (next.length === 0) {
-          localStorage.removeItem(COACH_THREADS_KEY);
-        } else {
-          localStorage.setItem(COACH_THREADS_KEY, JSON.stringify(next));
+        const merged = Array.from(mergedMap.values()).slice(0, 25);
+        try {
+          localStorage.setItem(COACH_THREADS_KEY, JSON.stringify(merged));
+        } catch {
+          // ignore
         }
-        window.dispatchEvent(new Event('horus:cloud-sync-needed'));
-        return next;
+        return merged;
       });
+    });
+  }, [open, accountId]);
+
+  useEffect(() => {
+    if (!didInitThreadsRef.current) {
+      didInitThreadsRef.current = true;
+      return;
+    }
+    const idx = threads.findIndex((t) => t.id === activeThreadId);
+    let next: CoachThread[];
+    if (messages.length === 0) {
+      if (idx < 0) return;
+      next = threads.filter((t) => t.id !== activeThreadId);
+    } else {
+      const updatedThread: CoachThread = {
+        id: activeThreadId,
+        title: makeThreadTitle(messages, lang === 'ar' ? 'محادثة جديدة' : 'New chat'),
+        game,
+        messages: messages.slice(-40),
+        ...(activeMatchAnalysis ? { matchAnalysis: activeMatchAnalysis } : {}),
+        ...(activeMatchNote ? { matchNote: activeMatchNote } : {}),
+        updatedAt: Date.now(),
+      };
+      next = [updatedThread, ...threads.filter((t) => t.id !== activeThreadId)].slice(0, 25);
+    }
+    setThreads(next);
+    try {
+      if (next.length === 0) {
+        localStorage.removeItem(COACH_THREADS_KEY);
+      } else {
+        localStorage.setItem(COACH_THREADS_KEY, JSON.stringify(next));
+      }
+      window.dispatchEvent(
+        new CustomEvent('horus:cloud-sync-needed', {
+          detail: { coachThreads: true, clearCoachThreads: next.length === 0 },
+        })
+      );
     } catch {
       // Ignore storage quota errors
     }
@@ -814,7 +883,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       } else {
         localStorage.setItem(COACH_THREADS_KEY, JSON.stringify(remaining));
       }
-      window.dispatchEvent(new Event('horus:cloud-sync-needed'));
+      window.dispatchEvent(
+        new CustomEvent('horus:cloud-sync-needed', {
+          detail: { coachThreads: true, clearCoachThreads: remaining.length === 0 },
+        })
+      );
     } catch {
       // ignore
     }
@@ -834,6 +907,25 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         setActiveMatchNote('');
       }
     }
+  };
+
+  const clearAllThreads = () => {
+    try {
+      localStorage.removeItem(COACH_THREADS_KEY);
+      localStorage.removeItem(COACH_LEGACY_KEY);
+      window.dispatchEvent(
+        new CustomEvent('horus:cloud-sync-needed', {
+          detail: { coachThreads: true, clearCoachThreads: true },
+        })
+      );
+    } catch {
+      // ignore
+    }
+    setThreads([]);
+    setActiveThreadId(`t-${Date.now()}`);
+    setMessages([]);
+    setActiveMatchAnalysis(null);
+    setActiveMatchNote('');
   };
 
   const clearCoachMemory = () => {
@@ -984,6 +1076,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       const suppressProfile = profileSuppressedRef.current;
       if (suppressProfile) profileSuppressedRef.current = false;
       const profileLine = suppressProfile ? '' : getPlayerProfileLine();
+      const effectiveLang: 'ar' | 'en' = lang;
       const currentPageLine = `[USER CURRENT PAGE]: path="${window.location.pathname}" title="${document.title}"`;
       let analyzedMatchBlock = '';
       const threadMatches = messages.filter((m) => Boolean(m.matchAnalysis)).slice(-3);
@@ -1001,31 +1094,133 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         analyzedMatchBlock = `[ANALYZED MATCH SCREENSHOT IN THIS CHAT THREAD]:\n${JSON.stringify(activeMatchAnalysis)}${activeMatchNote ? `\nPlayer note: ${activeMatchNote}` : ''}`;
       }
       const context = [currentPageLine, profileLine, analyzedMatchBlock, baseContext].filter(Boolean).join('\n');
+      const inferredGame = game === 'all' ? inferCoachGame(text) || game : game;
+      const instantReply = !analyzedMatchBlock ? getInstantGreetingReply(text, effectiveLang) : null;
+      if (instantReply) {
+        setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', content: instantReply }]);
+        return;
+      }
+      const isLiveOrServerQuery = /(live|stream|لايف|مباشر|بث|ستريم|فاتح|شغال|طالع|اوفلاين|أوفلاين|offline|ماتش|ماتشات|مبارا|الآن|دلوقتي|مباريات|صفح[ةه]|فين|واقف|current\s*page|video|videos|youtube|فيديو|فديو|يوتيوب|مقطع|دايركت\s*لينك)/i.test(text);
+      const isSingleTurnCacheable = messages.length === 0 && !analyzedMatchBlock && !isLiveOrServerQuery;
+      const clientCacheKey = `${inferredGame}|${effectiveLang}|${text.toLowerCase().trim().replace(/\s+/g, ' ')}`;
+      if (isSingleTurnCacheable) {
+        try {
+          const rawStore = localStorage.getItem('sobek_coach_qcache_v1');
+          const store = rawStore ? (JSON.parse(rawStore) as Record<string, { reply: string; exp: number }>) : {};
+          const hit = store[clientCacheKey];
+          if (hit && hit.reply && Date.now() < hit.exp) {
+            setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', content: hit.reply }]);
+            return;
+          }
+        } catch {
+          // ignore localStorage errors
+        }
+      }
+      const saveClientCache = (val: string) => {
+        if (!isSingleTurnCacheable || !val.trim()) return;
+        try {
+          const rawStore = localStorage.getItem('sobek_coach_qcache_v1');
+          const store = rawStore ? (JSON.parse(rawStore) as Record<string, { reply: string; exp: number }>) : {};
+          const now = Date.now();
+          for (const k of Object.keys(store)) {
+            if (!store[k] || now >= store[k].exp) delete store[k];
+          }
+          const keys = Object.keys(store);
+          if (keys.length >= 80) {
+            keys.slice(0, keys.length - 79).forEach((k) => delete store[k]);
+          }
+          store[clientCacheKey] = { reply: val, exp: now + 12 * 60 * 60 * 1000 };
+          localStorage.setItem('sobek_coach_qcache_v1', JSON.stringify(store));
+        } catch {
+          // ignore quota errors
+        }
+      };
+      const sanitizeReply = (txt: string) =>
+        effectiveLang === 'ar'
+          ? txt
+              .replace(/[\u0400-\u04FF\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '')
+              .replace(/[ \t]{2,}/g, ' ')
+              .trim()
+          : txt.trim();
+
+      // Bring-Your-Own-Key: if the visitor saved their own Gemini key in localStorage,
+      // call Google directly from the browser (0 Cloudflare requests, 0 site quota deducted).
+      if (!analyzedMatchBlock && !isLiveOrServerQuery && userGeminiKey) {
+        const directSys = buildDirectSystemPrompt(inferredGame, effectiveLang, context, 'auto');
+        const hist = messages.slice(-6).map((m) => ({ role: m.role, content: m.content }));
+        const gRes = await callUserGeminiDirect(userGeminiKey, directSys, hist, text, effectiveLang, 'auto');
+        if (gRes.ok) {
+          const cleanReply = sanitizeReply(gRes.reply);
+          saveClientCache(cleanReply);
+          setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', content: cleanReply }]);
+          return;
+        }
+        setKeyNotice(gRes.message);
+        if (gRes.errorType === 'invalid_key' || gRes.errorType === 'quota') {
+          setShowKeySetup(true);
+        }
+        setMessages((prev) => [...prev, { id: `e-${Date.now()}`, role: 'assistant', content: gRes.message }]);
+        return;
+      }
+
       const res = await fetch('/api/coach', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          game: game === 'all' ? inferCoachGame(text) || game : game,
-          lang,
+          game: inferredGame,
+          lang: effectiveLang,
           context,
           history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
         }),
         // Generous enough for the provider fallback chain, which now keeps
         // itself under a 20s server-side budget.
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(45000),
       });
       const json = (await res.json()) as {
         ok?: boolean;
         reply?: string;
+        error?: string;
+        quota?: { used: number; limit: number; kind: string };
       };
+      const isDailyLimit =
+        res.status === 429 && (json.quota?.kind === 'chat' || /daily|خلصت|limit/i.test(json.error || ''));
+      if (isDailyLimit) {
+        const limitMsg =
+          lang === 'ar'
+            ? [
+                'خلصت الـ 15 سؤال المجانيين بتوعك النهارده يا بطل!',
+                '',
+                'أفضل طريقة عشان تكمّل براحتك من غير ما تستنى لبكرة (مجانية 100% ومفتاحك محفوظ في جهازك بس):',
+                '1. افتح Google AI Studio: https://aistudio.google.com/apikey',
+                '2. سجّل دخول بحساب جوجل بتاعك ودوس Create API key.',
+                '3. انسخ الـ API key، وادخل على خانة الإعدادات (Settings) في أعلى الشات وحطه هناك ودوس حفظ.',
+                '',
+                'أول ما تحفظه، سوبك هيكمّل معاك فوراً بنفس الروح والسرعة على حصتك المجانية من جوجل!',
+              ].join('\n')
+            : [
+                "You've used your 15 free questions for today!",
+                '',
+                'Best way to keep chatting right now (100% free, stored only in your browser):',
+                '1. Open Google AI Studio: https://aistudio.google.com/apikey',
+                '2. Sign in with your Google account and click Create API key.',
+                '3. Copy the API key, open the Settings tab at the top of the chat, paste it there, and click Save.',
+                '',
+                'Once saved, Sobek keeps chatting immediately on your own free Google quota!',
+              ].join('\n');
+        setKeyNotice(limitMsg);
+        setShowKeySetup(true);
+        setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: 'assistant', content: limitMsg }]);
+        return;
+      }
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
           ? 'سوبك مشغول ثانية، جرب تسأل تاني يا بطل!'
           : 'Sobek is catching a breath — try asking again!');
-      const replyText = lang === 'ar'
-        ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
-        : rawReplyText;
+      const replyText = sanitizeReply(rawReplyText);
+      if (res.ok && json.ok && json.reply?.trim()) {
+        saveClientCache(replyText);
+      }
       setMessages((prev) => [
         ...prev,
         {
@@ -1216,6 +1411,33 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               {isExpanded && <span className="hidden sm:inline">{lang === 'ar' ? 'جديد' : 'New'}</span>}
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              setShowKeySetup((v) => !v);
+              setKeyNotice(null);
+            }}
+            aria-label={lang === 'ar' ? 'إعدادات AI' : 'AI settings'}
+            title={
+              userGeminiKey
+                ? lang === 'ar'
+                  ? 'إعدادات AI — شغال بمفتاحك المجاني من جوجل'
+                  : 'AI settings — using your free Google key'
+                : lang === 'ar'
+                ? 'إعدادات AI — أضف مفتاح Gemini المجاني'
+                : 'AI settings — add your free Gemini key'
+            }
+            className="h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center relative"
+            style={{ color: userGeminiKey ? '#86efac' : showKeySetup ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
+          >
+            <Settings className="w-3.5 h-3.5" />
+            {userGeminiKey && (
+              <span
+                className="w-1.5 h-1.5 rounded-full absolute top-1.5 end-1.5"
+                style={{ backgroundColor: '#22c55e' }}
+              />
+            )}
+          </button>
           {!isExpanded && (
             <button
               type="button"
@@ -1285,6 +1507,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             setViewingAnalysis(null);
             setViewingPreviewUrl(null);
             setAnalyzerKey((k) => k + 1);
+          }}
+          onLimitReached={(msg) => {
+            setKeyNotice(msg);
+            setShowKeySetup(true);
           }}
           onAnalysisSaved={(result, noteText, savedPreviewUrl) => {
             setActiveMatchAnalysis(result);
@@ -1473,6 +1699,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             return (
             <div
               key={m.id}
+              aria-live={m.role === 'assistant' ? 'polite' : undefined}
               className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
@@ -1631,6 +1858,19 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           </button>
         </div>
       )}
+      <CoachSettingsModal
+        open={showKeySetup}
+        onClose={() => setShowKeySetup(false)}
+        lang={lang}
+        accountId={accountId}
+        userGeminiKey={userGeminiKey}
+        onUserGeminiKeyChange={(nextKey) => setUserGeminiKey(nextKey)}
+        initialNotice={keyNotice}
+        threadsCount={threads.length}
+        memoryCleared={memoryCleared}
+        onClearMemory={clearCoachMemory}
+        onClearAllThreads={clearAllThreads}
+      />
       <form
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         onSubmit={(e) => {

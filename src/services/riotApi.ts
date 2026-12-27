@@ -523,6 +523,55 @@ export async function fetchAllLolChampions(
     if (!res.ok) return [];
     const json = await res.json();
     const champions = Object.values(json.data) as DDragonChampionSummary[];
+    const hasNorra = champions.some((c) => c.id.toLowerCase() === 'norra');
+    if (!hasNorra) {
+      champions.push({
+        id: 'Norra',
+        key: 'wr-norra',
+        name: locale === 'en_US' ? 'Norra' : 'نورا',
+        nameEn: 'Norra',
+        title: locale === 'en_US' ? 'the Portal Mistress' : 'سيدة البوابات',
+        blurb:
+          locale === 'en_US'
+            ? 'Wild Rift exclusive long-range artillery mage who conjures mystical portals and trinkets.'
+            : 'بطلة حصرية في وايلد ريفت، ساحرة بعيدة المدى تستدعي البوابات السحرية والتحف لإرباك الأعداء.',
+        tags: ['Mage', 'Support'],
+        partype: 'Mana',
+        version,
+        image: {
+          full: 'Norra.png',
+          sprite: '',
+          group: 'champion',
+          x: 0,
+          y: 0,
+          w: 48,
+          h: 48,
+        },
+        info: { attack: 2, defense: 4, magic: 9, difficulty: 6 },
+        stats: {
+          hp: 590,
+          hpperlevel: 95,
+          mp: 480,
+          mpperlevel: 30,
+          movespeed: 335,
+          armor: 22,
+          armorperlevel: 4.1,
+          spellblock: 30,
+          spellblockperlevel: 1.3,
+          attackrange: 550,
+          hpregen: 6,
+          hpregenperlevel: 0.6,
+          mpregen: 8,
+          mpregenperlevel: 0.8,
+          crit: 0,
+          critperlevel: 0,
+          attackdamage: 52,
+          attackdamageperlevel: 3,
+          attackspeedperlevel: 2,
+          attackspeed: 0.625,
+        },
+      } as DDragonChampionSummary);
+    }
     if (locale === 'en_US') return champions.map((c) => ({ ...c, nameEn: c.name }));
     if (!enRes || !enRes.ok) return champions;
     try {

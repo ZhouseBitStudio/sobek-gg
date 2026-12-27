@@ -104,12 +104,27 @@ const historicalWorlds = (
   sourceLabel: 'Liquipedia',
 });
 
+const VALORANT_EVENT_AR: Record<string, string> = {
+  'Masters Reykjavík': 'ماسترز ريكيافيك',
+  'Masters Berlin': 'ماسترز برلين',
+  'Masters Copenhagen': 'ماسترز كوبنهاغن',
+  'Masters Tokyo': 'ماسترز طوكيو',
+  'Masters Madrid': 'ماسترز مدريد',
+  'Masters Shanghai': 'ماسترز شنغهاي',
+  'Masters Bangkok': 'ماسترز بانكوك',
+  'Masters Toronto': 'ماسترز تورونتو',
+  'Masters Santiago': 'ماسترز سانتياغو',
+  'Masters London': 'ماسترز لندن',
+  'LOCK//IN': 'لوك إن ساو باولو',
+  Champions: 'بطولة العالم (Champions)',
+};
+
 const historicalValorantEvent = (year: string, event: string, winner: string): TournamentRecord => ({
   id: `val-${year}-${event.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
   seriesKey: event.startsWith('Masters') ? 'val-masters' : undefined,
   game: 'valorant',
   scope: 'global',
-  nameAr: `بطولة فالورانت ${year} (${event})`,
+  nameAr: `فالورانت ${VALORANT_EVENT_AR[event] || event} ${year}`,
   nameEn: `VCT ${event} ${year}`,
   year,
   location: 'Global event',
@@ -364,7 +379,7 @@ const TOURNAMENTS_DATA_BASE: TournamentRecord[] = [
     notesEn: 'Summary of the 2024 LCK Summer title and HLE’s inaugural LCK Cup and First Stand titles in 2025.',
     roster: [],
     participatingTeams: ['Hanwha Life Esports'],
-    officialSourceUrl: 'https://www.youtube.com/@HLEofficial',
+    officialSourceUrl: 'https://lolesports.com/',
     sourceLabel: 'Hanwha Life Esports official channel',
   },
   {

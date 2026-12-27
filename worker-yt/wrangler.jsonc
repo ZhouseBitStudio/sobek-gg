@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "sobek-yt-sync",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
+  "previews": {},
+  "r2_buckets": [
+    {
+      "binding": "LIVE_DATA",
+      "bucket_name": "sobek-live-data"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { EXTRA_CHAMPION_TRICKS } from './championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from './championTricksExtra2';
+import { VERIFIED_LOL_CHAMPS, VERIFIED_WR_CHAMPS } from './verifiedChampionData';
 
 export interface ChampionProTrick {
   titleAr: string;
@@ -12,17 +13,8 @@ export interface ChampionProTrick {
   summaryEn: string;
 }
 
-export const CURATED_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?: ChampionProTrick }> = {
+export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; wr?: ChampionProTrick }> = {
   Norra: {
-    lol: {
-      titleAr: 'الخيط الأول وبعدين الصاعقة المشحونة',
-      titleEn: 'Thread First, Then the Charged Bolt',
-      level: 'متوسط', levelEn: 'Intermediate',
-      tipsAr: ['ابدأ بالمهارة 3 عشان تكبر حجم العدو وتبطأه، وبعدها صاعقة المهارة 1 المشحونة هتصيب أسهل وتعمل ضرر إضافي على الموسومين.', 'احفظ المهارة 2 للي بيقفز عليك: نفيه لعالم تاني بيوقف هجومه ويدي فريقك فرصة.', 'في القتال الجماعي اقف ورا فريقك واضرب مقذوفات القدرة الخارقة الأربعة على التجمع، والرابع ضرره أعلى.'],
-      tipsEn: ['Open with Skill 3 to enlarge and slow the target, then the charged Skill 1 bolt lands easier and hits marked enemies harder.', 'Save Skill 2 for divers: banishing them stops their engage and buys your team time.', 'In teamfights stay behind your frontline and fire all four ultimate bolts into the grouped enemies; the fourth hits hardest.'],
-      summaryAr: 'نورا ساحرة مدى طويل: كبّر الهدف بالخيط الأول وبعدين اضرب من بعيد.',
-      summaryEn: 'Norra is a long-range artillery mage: enlarge the target with Thread first, then strike from afar.'
-    },
     wr: {
       titleAr: 'الخيط الأول وبعدين الصاعقة المشحونة',
       titleEn: 'Thread First, Then the Charged Bolt',
@@ -1085,19 +1077,27 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr
   }
 };
 
-const ALL_CURATED_MAP: Record<string, { lol: ChampionProTrick; wr?: ChampionProTrick }> = {
+const ALL_CURATED_MAP: Record<string, { lol?: ChampionProTrick; wr?: ChampionProTrick }> = {
   ...CURATED_CHAMPION_TRICKS,
   ...EXTRA_CHAMPION_TRICKS,
   ...EXTRA_CHAMPION_TRICKS_2,
 };
 
-const ALL_CURATED_BY_LOWER = new Map<string, { lol: ChampionProTrick; wr?: ChampionProTrick }>(
+const ALL_CURATED_BY_LOWER = new Map<string, { lol?: ChampionProTrick; wr?: ChampionProTrick }>(
   Object.entries(ALL_CURATED_MAP).map(([k, v]) => [k.toLowerCase(), v])
 );
 
-export function findCuratedChampionTrick(champId: string): { lol: ChampionProTrick; wr?: ChampionProTrick } | undefined {
+export function findCuratedChampionTrick(champId: string): { lol?: ChampionProTrick; wr?: ChampionProTrick } | undefined {
   const cleanId = champId.replace(/[^a-zA-Z0-9]/g, '');
   return ALL_CURATED_MAP[cleanId] || ALL_CURATED_BY_LOWER.get(cleanId.toLowerCase());
+}
+
+export function getVerifiedChampCombos(champId: string, game: 'lol-pc' | 'wild-rift'): string[][] | null {
+  const cleanId = champId.replace(/[^a-zA-Z0-9]/g, '');
+  const map = game === 'wild-rift' ? VERIFIED_WR_CHAMPS : VERIFIED_LOL_CHAMPS;
+  const key = Object.keys(map).find((k) => k.toLowerCase() === cleanId.toLowerCase());
+  const entry = map[cleanId] || (key ? map[key] : undefined);
+  return entry && entry.c.length > 0 ? entry.c : null;
 }
 
 export function getChampionTricks(
@@ -1108,12 +1108,43 @@ export function getChampionTricks(
   game: 'lol-pc' | 'wild-rift',
   lang: 'ar' | 'en' | 'eg',
 ): ChampionProTrick[] {
+  const cleanId = champId.replace(/[^a-zA-Z0-9]/g, '');
   const curated = findCuratedChampionTrick(champId);
-  if (curated && game !== 'wild-rift') return [curated.lol];
-  // Wild Rift: use its own variant when it exists, otherwise fall through and
-  // generate a Wild Rift trick from the Wild Rift kit instead of showing the
-  // LoL PC trick on a Wild Rift page.
-  if (curated?.wr) return [curated.wr];
+  const verifiedMap = game === 'wild-rift' ? VERIFIED_WR_CHAMPS : VERIFIED_LOL_CHAMPS;
+  const verifiedKey = Object.keys(verifiedMap).find((k) => k.toLowerCase() === cleanId.toLowerCase());
+  const verified = verifiedMap[cleanId] || (verifiedKey ? verifiedMap[verifiedKey] : undefined);
+
+  if (game !== 'wild-rift') {
+    if (verified && verified.a.length > 0) {
+      const base = curated?.lol;
+      return [{
+        titleAr: verified.t,
+        titleEn: base?.titleEn || `${champId} Core Tricks`,
+        level: base?.level || 'متوسط',
+        levelEn: base?.levelEn || 'Intermediate',
+        tipsAr: verified.a,
+        tipsEn: base?.tipsEn || verified.a,
+        summaryAr: verified.s || base?.summaryAr || '',
+        summaryEn: base?.summaryEn || verified.s || '',
+      }];
+    }
+    if (curated?.lol) return [curated.lol];
+  } else {
+    if (verified && verified.a.length > 0) {
+      const base = curated?.wr;
+      return [{
+        titleAr: verified.t,
+        titleEn: base?.titleEn || `${champId} Wild Rift Tricks`,
+        level: base?.level || 'متوسط',
+        levelEn: base?.levelEn || 'Intermediate',
+        tipsAr: verified.a,
+        tipsEn: base?.tipsEn || verified.a,
+        summaryAr: verified.s || base?.summaryAr || '',
+        summaryEn: base?.summaryEn || verified.s || '',
+      }];
+    }
+    if (curated?.wr) return [curated.wr];
+  }
 
   const primaryTag = tags[0] || 'Fighter';
   const s1 = spellNames[0] || (game === 'wild-rift' ? (lang !== 'en' ? 'المهارة 1' : 'Skill 1') : 'Q');

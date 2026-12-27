@@ -220,9 +220,21 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const archiveStoriesForSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
     if (query.length < 2) return [];
-    return getArchiveChampionStories().filter((story) =>
+    const hits = getArchiveChampionStories().filter((story) =>
       [story.id, story.nameAr, story.titleAr, story.epithetAr].some((value) => normalizeLoreName(value).includes(query))
-    ).slice(0, 10);
+    );
+    const hasNorra = hits.some((s) => s.id.toLowerCase() === 'norra');
+    if (!hasNorra && (normalizeLoreName('norra').includes(query) || normalizeLoreName('نورا').includes(query))) {
+      hits.unshift({
+        id: 'Norra',
+        nameAr: 'نورا',
+        titleAr: 'سيدة البوابات',
+        epithetAr: 'سيدة البوابات',
+        regionId: 'bandle',
+        paragraphsAr: [],
+      } as ReturnType<typeof getArchiveChampionStories>[number]);
+    }
+    return hits.slice(0, 10);
   }, [storyQuery]);
   const archiveRegionSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
@@ -405,7 +417,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             type="button"
             onClick={closeChampionStory}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-extrabold cursor-pointer transition-colors hover:bg-white/[0.06]"
-            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(9,13,22,0.5)', color: 'var(--text-primary)' }}
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)' }}
           >
             <span>{ar ? '→ رجوع لعالم رونتيرا' : '← Back to Runeterra'}</span>
           </button>
@@ -462,7 +474,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           defaultExpanded
           fallback={
             ar && activeArchiveStory && !CHAMPION_LORE_STORIES[storySlug] ? (
-              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
                 <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                   <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{activeArchiveStory.titleAr}</h4>
                   <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{activeArchiveStory.epithetAr}</p>
@@ -472,7 +484,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 ))}
               </article>
             ) : CHAMPION_LORE_STORIES[storySlug] ? (
-              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${storyRegion.color}55`, backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
                 <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${storyDisplayName}` : `${storyDisplayName}’s story`}</h4>
                 {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
                   const story = CHAMPION_LORE_STORIES[storySlug];
@@ -598,7 +610,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-muted)', color: 'var(--brand-gold)' }}
             >
               <Sparkles className="w-3 h-3" />
-              {ar ? '١٣ منطقة' : '13 regions'}
+              {ar ? '14 منطقة' : '14 regions'}
             </span>
           </div>
 

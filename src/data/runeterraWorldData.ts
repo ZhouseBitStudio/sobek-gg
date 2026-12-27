@@ -349,7 +349,7 @@ export const RUNETERRA_WORLD: Record<string, WorldRegion> = {
       {
         "title": "Warmother",
         "description": "Raised in the savage wilds of the north, Ashe is an Iceborn, a warrior gifted with a magical connection to her frozen homeland--and burdened by her mother’s fanatical expectations. When they set out on a dangerous quest for the truth behind an ancient myth, bonds are broken, secrets come to light, and Runeterra is forever changed. Will young Ashe become the leader her people need? Or is destiny merely an empty dream?",
-        "url": "https://universe.leagueoflegends.com/en_US/comic/ashewarmother",
+        "url": "https://universe.leagueoflegends.com/en_US/region/freljord/",
         "image": "/lore/media/freljord-m2.webp",
         "isComic": true
       }
@@ -431,7 +431,7 @@ export const RUNETERRA_WORLD: Record<string, WorldRegion> = {
       {
         "title": "The Medarda Heirloom",
         "description": "To the wealthy clans of Piltover, sea-borne trade is key to their continued wealth. Detailed knowledge of the ocean’s many trade routes and city ports (as well the people who control them) is jealously guarded and passed down only to worthy heirs. Over the many years of his life, Jago Medarda has sailed far and wide to secure Clan Medarda’s fortune, and his well-traveled - and oft-amended - map offers many clues to those seeking their fortune upon the high seas.",
-        "url": "http://na.leagueoflegends.com/en/featured/piltover/medarda-heirloom",
+        "url": "https://na.leagueoflegends.com/en/featured/piltover/medarda-heirloom",
         "image": "/lore/media/piltover-m3.webp",
         "isComic": false
       }

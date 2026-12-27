@@ -1,4 +1,4 @@
-import { getBrowserUnlockGuide, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
+import { getBrowserUnlockGuide, isStandaloneInstalledApp, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { getRouteParts, getRouteQueryParam, navigateRoute } from '../utils/navigation';
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
@@ -253,10 +253,10 @@ export const stripYearFromTitle = (value: string) =>
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[–-]\s*$/, '')
-    // A conjunction whose second half was a year ("Cup 2021 و2022") is left
-    // dangling once the years go, so the title reads as cut off. Drop it.
-    .replace(/\s+و\s*$/, '')
-    .replace(/\s+(?:and|&)\s*$/i, '')
+    // A conjunction or preposition whose object was a year ("لعام 2026", "Cup 2021 و2022")
+    // is left dangling once the years go, so drop it cleanly.
+    .replace(/\s+(?:لعام|لسنة|في|و)\s*$/u, '')
+    .replace(/\s+(?:and|&|in)\s*$/i, '')
     .trim()
     // Whatever the input shape, never render a bracket that opens and does not
     // close: the visible title is worse than the extra character.
@@ -266,11 +266,13 @@ export const stripYearFromTitle = (value: string) =>
 function tournamentTitleForLanguage(tournament: TournamentRecord, lang: Lang): string {
   const localized = stripYearFromTitle(lang !== 'en' ? tournament.nameAr : tournament.nameEn);
   if (lang === 'en') return localized;
-  // Arabic card titles should not break an optional English alias onto a second
-  // line. Keep the Arabic title as one writing system; use English only when the
-  // record has no Arabic wording at all.
+  // Keep distinguishing series acronyms/event names (MSI, Masters, Champions, LOCK//IN)
+  // so sibling editions never collapse into identical generic titles.
+  const hasDistinguishingLatin = /\((?:MSI|Masters|Champions|LOCK\/\/IN|Resilience|Worlds|LCK|LPL|LEC|VCT|PCS|VCS|ICONS|EWC)[^)]*\)/i.test(localized);
+  if (hasDistinguishingLatin) return localized;
   const arabicTitle = localized
     .replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')
+    .replace(/\s+(?:لعام|لسنة|في|و)\s*$/u, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
   return /[\u0600-\u06FF]/.test(arabicTitle) ? arabicTitle : stripYearFromTitle(tournament.nameEn);
@@ -587,7 +589,10 @@ function tournamentChampionLabel(tournament: TournamentRecord, teamName: string,
   );
   const label = lang !== 'en' ? record?.labelAr || tournament.nameAr : record?.labelEn || tournament.nameEn;
   if (lang === 'en') return stripYearFromTitle(label);
-  const arabicLabel = stripYearFromTitle(label).replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').trim();
+  const arabicLabel = stripYearFromTitle(label)
+    .replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')
+    .replace(/\s+(?:لعام|لسنة|في|و)\s*$/u, '')
+    .trim();
   return /[\u0600-\u06FF]/.test(arabicLabel) ? arabicLabel : stripYearFromTitle(label);
 }
 
@@ -841,7 +846,15 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       setMainTab('tournaments');
     }
   }, [mode, mainTab]);
-  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>(initialMatchSubTab ?? 'live');
+  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>(() => {
+    try {
+      const qTab = new URLSearchParams(window.location.search).get('tab');
+      if (qTab === 'results' || qTab === 'upcoming' || qTab === 'live') return qTab;
+    } catch {
+      // ignore
+    }
+    return initialMatchSubTab ?? 'live';
+  });
   const [liveOnly, setLiveOnly] = useState(false);
   const [notifyPromptCreator, setNotifyPromptCreator] = useState<CreatorProfile | null>(null);
   const [notifyFeedback, setNotifyFeedback] = useState<string | null>(null);
@@ -912,15 +925,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       return;
     }
     const targetIds = notifyCreatorIds.length > 0 ? notifyCreatorIds : savedIds;
-    setNotifyEnabled(true);
     const res = await subscribeToFavoriteLivePush(targetIds);
     if (res.ok) {
       try { localStorage.setItem('horus_live_notify_enabled', '1'); } catch {}
       setNotifyEnabled(true);
-      if (res.messageAr || res.messageEn) {
-        // Success toast suppressed
-      }
     } else {
+      setNotifyEnabled(false);
       if (res.reason === 'denied') { setShowDeniedPopup(true); } else { setNotifyFeedback(lang !== 'en' ? (res.messageAr || 'تعذر تفعيل الإشعارات') : (res.messageEn || 'Could not enable notifications')); }
     }
   };
@@ -991,7 +1001,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       slug = safeDecodeSegment(parts[4]);
     }
     if (!slug) return null;
-    const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
+    const cleanSlug = slug.toLowerCase().replace(/^creator-/, '');
+    const found = creators.find((c) => {
+      const cid = c.id.toLowerCase();
+      return cid === slug.toLowerCase() || cid.replace(/^creator-/, '') === cleanSlug || c.name.toLowerCase() === slug.toLowerCase();
+    });
     if (!found) {
       // A team that is not in the curated list still gets a page: the name comes
       // from the link, and the crest, roster and history come from the API. Only
@@ -1080,7 +1094,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   // once, unless the route asked for a specific tab.
   const autoPickedMatchTab = React.useRef(false);
   React.useEffect(() => {
-    if (initialMatchSubTab || autoPickedMatchTab.current) return;
+    let urlTab: string | null = null;
+    try {
+      urlTab = new URLSearchParams(window.location.search).get('tab');
+    } catch {
+      urlTab = null;
+    }
+    if (initialMatchSubTab || urlTab === 'results' || urlTab === 'upcoming' || urlTab === 'live' || autoPickedMatchTab.current) return;
     const has = (list: EsportsMatchEntry[]) => list.some((m) => m.team1 && m.team2);
     if (!has(matchCenter.live)) {
       if (has(matchCenter.upcoming)) {
@@ -1132,7 +1152,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         }
       }
     } else {
+    // Preserve richer SSR titles on initial mount of profile pages.
+    if (activeProfile && !document.title.includes(activeProfile.name)) {
       document.title = `${activeProfile.name} | SOBEK GG`;
+    }
     }
   }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange]);
 
@@ -1190,7 +1213,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           }
           return;
         }
-        const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
+        const cleanSlug = slug.toLowerCase().replace(/^creator-/, '');
+    const found = creators.find((c) => {
+      const cid = c.id.toLowerCase();
+      return cid === slug.toLowerCase() || cid.replace(/^creator-/, '') === cleanSlug || c.name.toLowerCase() === slug.toLowerCase();
+    });
         if (found) {
           const relatedTournaments = TOURNAMENTS_DATA.filter(
             (t) =>
@@ -1224,7 +1251,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         if (parts[3] === 'profile' && parts[4]) {
           const slug = safeDecodeSegment(parts[4]);
-          const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
+          const cleanSlug = slug.toLowerCase().replace(/^creator-/, '');
+    const found = creators.find((c) => {
+      const cid = c.id.toLowerCase();
+      return cid === slug.toLowerCase() || cid.replace(/^creator-/, '') === cleanSlug || c.name.toLowerCase() === slug.toLowerCase();
+    });
           if (found) {
             const relatedTournaments = TOURNAMENTS_DATA.filter(
               (t) =>
@@ -1449,10 +1480,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       // Open the profile on the game the visitor is already looking at. A VALORANT
       // team card used to land on its LoL roster because that was listed first.
       const targetGame = matchedCreator.games.includes(gameFilter) ? gameFilter : matchedCreator.games[0] || gameFilter;
+      const cleanProfileId = matchedCreator.id.replace(/^creator-/, '');
       const profileHash =
         mode === 'streamers'
-          ? `/streamers/${targetGame}/${encodeURIComponent(matchedCreator.id)}`
-          : `/esports/${mainTab}/${targetGame}/profile/${encodeURIComponent(matchedCreator.id)}`;
+          ? `/streamers/${targetGame}/${encodeURIComponent(cleanProfileId)}`
+          : `/esports/${mainTab}/${targetGame}/profile/${encodeURIComponent(cleanProfileId)}`;
       if (window.location.pathname !== profileHash) {
         navigateRoute(profileHash);
       }
@@ -2203,11 +2235,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {lang !== 'en' ? 'أو اختر لعبة محددة:' : 'or pick a game:'}
           </span>
           <div className="ms-auto flex items-center gap-2">
+            {isStandaloneInstalledApp() && (
             <button
               type="button"
               onClick={toggleLiveNotifications}
               aria-pressed={notifyEnabled}
-              title={lang !== 'en' ? 'إشعار المتصفح أول ما ستريمر يطلع لايف' : 'Browser alert when a streamer goes live'}
+              title={lang !== 'en' ? 'إشعار التطبيق أول ما ستريمر يطلع لايف' : 'App alert when a streamer goes live'}
               className="px-3.5 py-2 min-h-[40px] rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors border"
               style={{
                 backgroundColor: notifyEnabled ? 'rgba(245, 158, 11, 0.16)' : 'var(--bg-surface)',
@@ -2218,6 +2251,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {notifyEnabled ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
               <span>{lang !== 'en' ? (notifyEnabled ? 'الإشعارات مفعلة' : 'تنبيه البث') : notifyEnabled ? 'Alerts On' : 'Live Alerts'}</span>
             </button>
+            )}
             <button
             type="button"
             onClick={() => setLiveOnly((v) => !v)}
@@ -2400,9 +2434,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   style={{ borderColor: 'var(--border-subtle)', color: gameColor }}
                 >
                   <span>
-                    {lang !== 'en'
-                      ? `بطولات ${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'}`
-                      : `${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'} Tournaments`}
+                    {streamersShowAll
+                      ? lang !== 'en'
+                        ? 'بطولات كل الألعاب'
+                        : 'All Games Tournaments'
+                      : lang !== 'en'
+                        ? `بطولات ${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'}`
+                        : `${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'} Tournaments`}
                   </span>
                   <span>
                     {lang !== 'en'
@@ -3119,7 +3157,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ? []
           : matchCenter.live.filter((m) => m.game !== gameFilter && isRealFixture(m));
         const GAME_TITLE: Record<string, string> = { 'lol-pc': 'LoL PC', 'wild-rift': 'Wild Rift', valorant: 'VALORANT' };
-        const upList = filterList(matchCenter.upcoming);
+        const upList = filterList(matchCenter.upcoming).slice().sort((a, b) => {
+          const ta = a.startsAt ? Date.parse(a.startsAt) : Number.POSITIVE_INFINITY;
+          const tb = b.startsAt ? Date.parse(b.startsAt) : Number.POSITIVE_INFINITY;
+          return (Number.isFinite(ta) ? ta : Number.POSITIVE_INFINITY) - (Number.isFinite(tb) ? tb : Number.POSITIVE_INFINITY);
+        });
         const resList = filterList(matchCenter.results);
         const activeList = matchSubTab === 'live' ? liveList : matchSubTab === 'upcoming' ? upList : resList;
 
@@ -3515,7 +3557,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
           const isFavCreator = savedIds.includes(creator.id);
           const creatorGame = creator.games[0] || gameFilter;
-          const profileHref = `/streamers/${creatorGame}/${encodeURIComponent(creator.id)}`;
+          const profileHref = `/streamers/${creatorGame}/${encodeURIComponent(creator.id.replace(/^creator-/, ''))}`;
           return (
             <div
               key={creator.id}
@@ -3614,7 +3656,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     );
                   })}
                 </div>
-                {onSetNotifyCreator && (
+                {isStandaloneInstalledApp() && onSetNotifyCreator && (
                   <button
                     type="button"
                     onClick={() => onSetNotifyCreator(creator.id, !notifyCreatorIds.includes(creator.id))}
@@ -3656,6 +3698,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           );
         };
 
+        const belongsToSection = (c: CreatorProfile, secKey: 'wild-rift' | 'lol-pc' | 'valorant') =>
+          mode === 'streamers' && streamersShowAll ? c.games[0] === secKey : c.games.includes(secKey);
+
         const creatorSections = (
           [
             {
@@ -3663,21 +3708,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               titleAr: 'صناع محتوى Wild Rift',
               titleEn: 'Wild Rift Content Creators',
               color: '#0284c7',
-              items: filteredCreators.filter((c) => c.games.includes('wild-rift') && (!liveOnly || isCreatorLive(c))),
+              items: filteredCreators.filter((c) => belongsToSection(c, 'wild-rift') && (!liveOnly || isCreatorLive(c))),
             },
             {
               key: 'lol-pc' as const,
               titleAr: 'صناع محتوى LoL PC',
               titleEn: 'League of Legends PC Creators',
               color: '#8c661c',
-              items: filteredCreators.filter((c) => c.games.includes('lol-pc') && (!liveOnly || isCreatorLive(c))),
+              items: filteredCreators.filter((c) => belongsToSection(c, 'lol-pc') && (!liveOnly || isCreatorLive(c))),
             },
             {
               key: 'valorant' as const,
               titleAr: 'صناع محتوى Valorant',
               titleEn: 'VALORANT Creators',
               color: '#9b1c28',
-              items: filteredCreators.filter((c) => c.games.includes('valorant') && (!liveOnly || isCreatorLive(c))),
+              items: filteredCreators.filter((c) => belongsToSection(c, 'valorant') && (!liveOnly || isCreatorLive(c))),
             },
           ]
         )
@@ -3744,7 +3789,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         );
       })()}
 
-      {notifyPromptCreator && (
+      {isStandaloneInstalledApp() && notifyPromptCreator && (
         <div
           className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setNotifyPromptCreator(null)}
@@ -3808,7 +3853,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
       )}
 
-      {showDeniedPopup && (
+      {isStandaloneInstalledApp() && showDeniedPopup && (
         <div
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowDeniedPopup(false)}

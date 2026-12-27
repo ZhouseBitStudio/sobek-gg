@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BRAND_MARK } from './brandMark';
 import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Download, ExternalLink, Globe, Lightbulb, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
-import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
+import { isStandaloneInstalledApp, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { loginAccount, registerAccount, type AuthUser, type UserCloudData } from '../utils/authClient';
 const CoachModal = lazy(() =>
   import('./CoachModal').then((m) => ({ default: m.CoachModal }))
@@ -42,6 +42,7 @@ interface AppShellProps {
   onAuthSuccess?: (user: AuthUser, data?: UserCloudData) => void;
   onLogout?: () => Promise<void> | void;
   getLocalSyncSnapshot?: () => Partial<UserCloudData>;
+  isAppInstalled?: boolean;
   children: React.ReactNode;
 }
 
@@ -68,6 +69,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   onAuthSuccess,
   onLogout,
   getLocalSyncSnapshot,
+  isAppInstalled = false,
   children,
 }) => {
   const [showSupportModal, setShowSupportModal] = useState(false);
@@ -357,54 +359,6 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const drawerSearchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<{
-    prompt: () => Promise<void>;
-    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-  } | null>(null);
-  const [isAppInstalled, setIsAppInstalled] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(display-mode: standalone)').matches;
-  });
-  const [showIosInstallHint, setShowIosInstallHint] = useState(false);
-  const isIosSafari = React.useMemo(() => {
-    if (typeof navigator === 'undefined') return false;
-    const ua = navigator.userAgent || '';
-    return /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
-  }, []);
-
-  useEffect(() => {
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredInstallPrompt(e as unknown as {
-        prompt: () => Promise<void>;
-        userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-      });
-    };
-    const onAppInstalled = () => {
-      setDeferredInstallPrompt(null);
-      setIsAppInstalled(true);
-    };
-    window.addEventListener('beforeinstallprompt', onBeforeInstall);
-    window.addEventListener('appinstalled', onAppInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
-      window.removeEventListener('appinstalled', onAppInstalled);
-    };
-  }, []);
-
-  const handleInstallApp = async () => {
-    if (deferredInstallPrompt) {
-      await deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice.outcome === 'accepted') {
-        setDeferredInstallPrompt(null);
-      }
-      return;
-    }
-    if (isIosSafari) {
-      setShowIosInstallHint((v) => !v);
-    }
-  };
   const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
@@ -723,6 +677,28 @@ export const AppShell: React.FC<AppShellProps> = ({
                         </a>
                       );
                     })}
+                    <a
+                      href="/download"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectSection('download');
+                        setMoreMenuOpen(false);
+                      }}
+                      className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5 border-t mt-1 pt-2"
+                      style={{
+                        borderColor: 'var(--border-subtle)',
+                        backgroundColor: activeSection === 'download' ? 'var(--bg-elevated)' : 'transparent',
+                        color: activeSection === 'download' ? 'var(--brand-gold)' : 'var(--text-primary)',
+                      }}
+                    >
+                      <span
+                        className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--brand-gold)' }}
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                      </span>
+                      <span>{lang !== 'en' ? 'تثبيت التطبيق' : 'Download App'}</span>
+                    </a>
                   </div>
                 </>
               )}
@@ -1162,11 +1138,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                   )}
                 </button>
 
-                {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
+                {!isAppInstalled && (
                   <div className="mt-2">
-                    <button
-                      type="button"
-                      onClick={handleInstallApp}
+                    <a
+                      href="/download"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileMenuOpen(false);
+                        onSelectSection('download');
+                      }}
                       className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                       style={{
                         backgroundColor: 'var(--bg-elevated)',
@@ -1179,18 +1159,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                         <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
                         <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
                           {lang !== 'en'
-                            ? 'افتح SOBEK GG مباشرة من الشاشة الرئيسية.'
-                            : 'Open SOBEK GG directly from your home screen.'}
+                            ? 'ويندوز • أندرويد • آيفون — بتحديث تلقائي.'
+                            : 'Windows • Android • iPhone — auto-updating.'}
                         </span>
                       </span>
-                    </button>
-                    {showIosInstallHint && isIosSafari && (
-                      <p className="mt-1.5 px-2 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                        {lang !== 'en'
-                          ? 'على آيفون: اضغط زر المشاركة (Share) بالأسفل ثم اختر «إضافة إلى الشاشة الرئيسية».'
-                          : 'On iPhone: tap Share below, then choose "Add to Home Screen".'}
-                      </p>
-                    )}
+                    </a>
                   </div>
                 )}
                 <button
@@ -1510,13 +1483,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
-              {/* Live Notifications */}
+              {/* Live Notifications — installed apps only */}
+              {isStandaloneInstalledApp() && (
               <div className="p-3.5 rounded-xl border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold">{lang !== 'en' ? 'إشعارات البث المباشر' : 'Live Stream Alerts'}</div>
+                    <div className="text-xs font-extrabold">{lang !== 'en' ? 'إشعارات اللايف والمباريات المباشرة' : 'Live Stream & Match Alerts'}</div>
                     <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                      {lang !== 'en' ? 'تنبيه أول ما ستريمر من المفضلة يطلع لايف' : 'Alert when a favorite streamer goes live'}
+                      {lang !== 'en' ? 'تنبيه أول ما ستريمر أو مباراة مباشرة تبدأ' : 'Alert when a streamer or live match starts'}
                     </div>
                   </div>
                   <button
@@ -1562,6 +1536,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   </p>
                 )}
               </div>
+              )}
 
               {/* Theme & Language */}
               <div className="grid grid-cols-2 gap-2.5">
@@ -1913,7 +1888,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      {!fabHidden && !showCoachModal && showHorusTip && horusTipText && (() => {
+      {!fabHidden && activeSection !== 'download' && !showCoachModal && showHorusTip && horusTipText && (() => {
         const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
         const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
         const safeFabY = audioPlayerOpen
@@ -1959,7 +1934,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         );
       })()}
 
-      {!fabHidden && !(showCoachModal && coachFullPage) && (
+      {!fabHidden && activeSection !== 'download' && !(showCoachModal && coachFullPage) && (
         <button
           type="button"
           onPointerDown={(e) => {
@@ -2096,6 +2071,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         <Suspense fallback={null}>
           <CoachModal
             open={showCoachModal}
+            accountId={authUser?.id || null}
             onClose={() => {
               setShowCoachModal(false);
               setCoachFullPage(false);

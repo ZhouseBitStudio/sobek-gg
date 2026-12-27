@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Lang } from '../types';
+import { getLoreAudioVersion } from '../data/loreAudioVersions';
 
 export interface FullLoreStoryPayload {
   key: string;
@@ -21,8 +22,10 @@ export interface FullLoreStoryPayload {
   regionEn: string;
   ar: string[];
   en: string[];
+  de?: string[];
   arWords: number;
   enWords: number;
+  deWords?: number;
 }
 
 interface SavedVocabItem {
@@ -249,7 +252,9 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     Record<string, { text?: string; loading?: boolean; error?: boolean; open: boolean }>
   >({});
 
-  const audioSrc = slug ? `https://audio.sobekgg.com/${slug}/${storyLang}.mp3` : '';
+  const audioVer = slug ? getLoreAudioVersion(slug, storyLang) : '';
+  const verQuery = audioVer ? `?v=${encodeURIComponent(audioVer)}` : '';
+  const audioSrc = slug ? `https://audio.sobekgg.com/${slug}/${storyLang}.mp3${verQuery}` : '';
 
   useEffect(() => {
     setStoryLang(lang === 'en' ? 'en' : 'ar');
@@ -284,7 +289,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
         : null;
     const loadSync = async (): Promise<SyncData | null> => {
       try {
-        const r2Res = await fetch(`https://audio.sobekgg.com/${slug}/${storyLang}.json`);
+        const r2Res = await fetch(`https://audio.sobekgg.com/${slug}/${storyLang}.json${verQuery}`);
         if (r2Res.ok) {
           const parsed = parseSync((await r2Res.json()) as SyncPayload);
           if (parsed) return parsed;
@@ -293,7 +298,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
         // Fallback to local static timestamps
       }
       try {
-        const localRes = await fetch(`/lore-sync/${cacheKey}.json`);
+        const localRes = await fetch(`/lore-sync/${cacheKey}.json${verQuery}`);
         if (localRes.ok) {
           const parsed = parseSync((await localRes.json()) as SyncPayload);
           if (parsed) return parsed;
@@ -313,7 +318,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [slug, storyLang]);
+  }, [slug, storyLang, verQuery]);
 
   // Helper keys for persisting exact playback position across navigation/reloads
   const getAudioPosKey = (s: string | null, l: string) =>
@@ -392,7 +397,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
         }
       }
     };
-  }, [slug, storyLang]);
+  }, [slug, storyLang, verQuery]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -525,7 +530,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     setPlaybackRate(next);
   };
 
-  const activeStudyLang: 'en' | 'de' = storyLang === 'de' ? 'de' : 'en';
+  const activeStudyLang: 'en' | 'de' = storyLang === 'de' && Boolean(story?.de?.length) ? 'de' : 'en';
 
   const handleWordClick = async (rawToken: string) => {
     const clean = rawToken.replace(/^[^\p{L}'-]+|[^\p{L}'-]+$/gu, '');
@@ -608,11 +613,26 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
   // German audio over English paragraphs), fall back to the segment's
   // proportional position by character count. Segment text itself is
   // never rendered as story text.
-  const storyParagraphsForSync = story ? (storyLang === 'ar' ? story.ar : story.en) : [];
+  const storyParagraphsForSync = story
+    ? storyLang === 'ar'
+      ? story.ar
+      : storyLang === 'de' && story.de?.length
+        ? story.de
+        : story.en
+    : [];
   const paragraphSync = useMemo(() => {
     const segToPara: number[] = [];
     const paraStart: Array<number | null> = storyParagraphsForSync.map(() => null);
     if (!scaledSegments || storyParagraphsForSync.length === 0) {
+      return { segToPara, paraStart };
+    }
+    // Exact 1-to-1 mapping when segment count equals paragraph count
+    // (avoids phonetic AR text collapsing two segments onto one paragraph).
+    if (scaledSegments.length === storyParagraphsForSync.length) {
+      for (let i = 0; i < scaledSegments.length; i += 1) {
+        segToPara[i] = i;
+        paraStart[i] = scaledSegments[i].start;
+      }
       return { segToPara, paraStart };
     }
     const normParas = storyParagraphsForSync.map((para) => normalizeForMatch(para));
@@ -672,11 +692,16 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
   // Smoothly scroll the currently spoken paragraph into view while audio plays
   useEffect(() => {
     if (!isPlaying || !autoScroll || activeParaIdx < 0) return;
-    const node = segmentRefs.current[activeParaIdx];
-    if (node) {
-      node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!expanded && !defaultExpanded && activeParaIdx >= 5) {
+      setExpanded(true);
+      return;
     }
-  }, [activeParaIdx, isPlaying, autoScroll]);
+    const node = segmentRefs.current[activeParaIdx];
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const tall = rect.height > window.innerHeight * 0.55;
+    node.scrollIntoView({ behavior: 'smooth', block: tall ? 'start' : 'center' });
+  }, [activeParaIdx, isPlaying, autoScroll, expanded, defaultExpanded]);
 
   const handleJumpToSegment = (startSec: number) => {
     const el = audioRef.current;
@@ -718,7 +743,13 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
   }
 
   const activeIsAr = storyLang === 'ar';
-  const paragraphs = activeIsAr ? story.ar : story.en;
+  const hasGermanText = Boolean(story.de?.length);
+  const paragraphs = activeIsAr
+    ? story.ar
+    : storyLang === 'de' && hasGermanText
+      ? story.de!
+      : story.en;
+  const showingEnglishForGerman = storyLang === 'de' && !hasGermanText;
   const needsClamp = !defaultExpanded && paragraphs.length > 5;
   const visibleParagraphs = expanded || !needsClamp ? paragraphs : paragraphs.slice(0, 5);
   const displayedTime = isDraggingSeek ? dragSeekTime : currentTime;
@@ -739,7 +770,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
 
   return (
     <article
-      className={`riot-panel relative rounded-xl px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-52 lg:pb-32' : ''}`}
+      className={`riot-panel sobek-story-shell relative rounded-xl px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-52 lg:pb-32' : ''}`}
       style={{
         borderTopColor: accentColor || 'rgba(217,168,78,0.55)',
         backgroundImage: `radial-gradient(ellipse 75% 40% at 50% 0%, ${accentColor || '#d9a84e'}1f, transparent 65%), linear-gradient(155deg, rgba(22, 30, 46, 0.92) 0%, rgba(11, 16, 28, 0.95) 55%, rgba(17, 24, 39, 0.94) 100%)`,
@@ -763,7 +794,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
               className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: activeIsAr ? '#d9a84e' : 'transparent',
-                color: activeIsAr ? '#f8fafc' : 'var(--text-secondary)',
+                color: activeIsAr ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
               العربية
@@ -778,7 +809,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
               className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: storyLang === 'en' ? '#d9a84e' : 'transparent',
-                color: storyLang === 'en' ? '#f8fafc' : 'var(--text-secondary)',
+                color: storyLang === 'en' ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
               English
@@ -793,7 +824,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
               className="min-h-[44px] px-2 inline-flex items-center border-b-2 transition-colors cursor-pointer"
               style={{
                 borderColor: storyLang === 'de' ? '#d9a84e' : 'transparent',
-                color: storyLang === 'de' ? '#f8fafc' : 'var(--text-secondary)',
+                color: storyLang === 'de' ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
               Deutsch
@@ -805,9 +836,9 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 aria-pressed={showVocab}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
                 style={{
-                  borderColor: showVocab ? '#d9a84e' : 'rgba(255,255,255,0.14)',
-                  color: showVocab ? '#f3cf7a' : 'var(--text-secondary)',
-                  backgroundColor: showVocab ? 'rgba(217,168,78,0.12)' : 'transparent',
+                  borderColor: showVocab ? '#d9a84e' : 'var(--border-subtle)',
+                  color: showVocab ? 'var(--brand-gold)' : 'var(--text-secondary)',
+                  backgroundColor: showVocab ? 'rgba(217,168,78,0.14)' : 'transparent',
                 }}
               >
                 <Bookmark className="w-3 h-3" />
@@ -827,9 +858,9 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 title={activeIsAr ? 'المتابعة التلقائية مع الصوت' : 'Auto-scroll with audio'}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
                 style={{
-                  borderColor: autoScroll ? 'rgba(217,168,78,0.55)' : 'rgba(255,255,255,0.14)',
-                  backgroundColor: autoScroll ? 'rgba(217,168,78,0.12)' : 'transparent',
-                  color: autoScroll ? '#f3cf7a' : 'var(--text-secondary)',
+                  borderColor: autoScroll ? 'rgba(217,168,78,0.65)' : 'var(--border-subtle)',
+                  backgroundColor: autoScroll ? 'rgba(217,168,78,0.14)' : 'transparent',
+                  color: autoScroll ? 'var(--brand-gold)' : 'var(--text-secondary)',
                 }}
               >
                 <Headphones className="w-3 h-3" />
@@ -845,8 +876,8 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                   aria-pressed={fontSize === sz}
                   className="w-7 h-7 rounded-md transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: fontSize === sz ? 'rgba(255,255,255,0.09)' : 'transparent',
-                    color: fontSize === sz ? '#f8fafc' : 'var(--text-secondary)',
+                    backgroundColor: fontSize === sz ? 'var(--bg-elevated)' : 'transparent',
+                    color: fontSize === sz ? 'var(--text-primary)' : 'var(--text-secondary)',
                   }}
                 >
                   {sz === 'sm' ? 'A-' : sz === 'lg' ? 'A+' : 'A'}
@@ -861,7 +892,14 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
           <p className="text-[11.5px] mb-5 flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
             <Languages className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
             <span>
-              اضغط على <strong className="text-zinc-200">{storyLang === 'de' ? 'أي كلمة ألمانية' : 'أي كلمة إنجليزية'}</strong> لمعرفة معناها ونطقها وحفظها، أو اضغط أيقونة <strong className="text-zinc-200">الترجمة</strong> جنب أي جملة لترجمتها تحتها.
+              اضغط على <strong className="text-zinc-200">{storyLang === 'de' && hasGermanText ? 'أي كلمة ألمانية' : 'أي كلمة إنجليزية'}</strong> لمعرفة معناها ونطقها وحفظها، أو اضغط أيقونة <strong className="text-zinc-200">الترجمة</strong> جنب أي جملة لترجمتها تحتها.
+              {showingEnglishForGerman && (
+                <span className="block mt-1 text-amber-300/90">
+                  {lang !== 'en'
+                    ? 'ملاحظة: النص الألماني المكتوب لهذه القصة غير متاح حالياً، فيُعرض النص الإنجليزي مؤقتاً.'
+                    : 'Note: Written German text is not available for this story yet, so the English text is shown for now.'}
+                </span>
+              )}
             </span>
           </p>
         )}
@@ -870,7 +908,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
         {showVocab && (
           <div
             className="mb-6 rounded-xl border p-4 space-y-3"
-            style={{ borderColor: 'rgba(217,168,78,0.35)', backgroundColor: 'rgba(9,13,22,0.75)' }}
+            style={{ borderColor: 'rgba(217,168,78,0.35)', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)' }}
           >
             <div className="flex items-center justify-between gap-2">
               <h5 className="text-xs font-black text-[#f3cf7a] flex items-center gap-1.5">
@@ -951,12 +989,10 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
             const canSeek = paraStart !== null && paraStart !== undefined && audioAvailable;
             const sentences = !activeIsAr ? splitSentences(paragraph) : [];
             const textColor = isActive
-              ? '#ffffff'
+              ? 'var(--text-primary)'
               : activeParaIdx >= 0
-                ? 'rgba(203,213,225,0.72)'
-                : pIdx === 0
-                  ? '#f8fafc'
-                  : '#d8dde6';
+                ? 'var(--text-secondary)'
+                : 'var(--text-primary)';
             return (
               <div
                 key={pIdx}
@@ -970,7 +1006,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                   handleJumpToSegment(paraStart as number);
                 }}
                 title={canSeek ? (activeIsAr ? 'اضغط لتشغيل الصوت من هنا' : 'Play audio from here') : undefined}
-                className={`group relative space-y-2.5 ps-3 pe-1 py-1.5 transition-colors duration-300 border-s-2 ${canSeek ? 'cursor-pointer' : ''}`}
+                className={`group relative scroll-mt-28 lg:scroll-mt-20 space-y-2.5 ps-3 pe-1 py-1.5 transition-colors duration-300 border-s-2 ${canSeek ? 'cursor-pointer' : ''}`}
                 style={{
                   borderColor: isActive || pIdx === 0 ? '#d9a84e' : 'transparent',
                   backgroundColor: isActive ? 'rgba(217,168,78,0.07)' : 'transparent',
@@ -1047,7 +1083,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                           style={{
                             borderColor: '#d9a84e',
                             backgroundColor: 'rgba(217,168,78,0.08)',
-                            color: '#f1f5f9',
+                            color: 'var(--text-primary)',
                           }}
                         >
                           {st.loading ? (
@@ -1269,7 +1305,8 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                 <span
                   dir={activeIsAr ? 'rtl' : 'ltr'}
-                  className="inline-flex items-center gap-1.5 truncate text-zinc-100"
+                  className="inline-flex items-center gap-1.5 truncate"
+                  style={{ color: '#f4f4f5' }}
                 >
                   <Headphones className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
                   <span className="truncate">

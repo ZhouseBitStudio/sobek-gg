@@ -1,4 +1,5 @@
 import { matchesSearch, normalizeSearchQuery } from '../utils/searchMatch';
+import { navigateRoute } from '../utils/navigation';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
@@ -29,25 +30,28 @@ import { LEAKS_DATA } from '../data/leaksData';
 // Keep the Home patch strip lightweight instead of importing the entire 460 KB patch+champion bundle
 const HOME_PATCH_SUMMARIES = [
   {
+    id: 'wr-7-3i',
+    game: 'wild-rift' as const,
+    patch: '7.3i',
+    date: '23 ديسمبر 2026',
+    headlineAr: 'وايلد ريفت 7.3i: تعديل 8 أبطال وإضعاف Stormsurge وRadiant Virtue وKnight\'s Vow',
+    headlineEn: 'Wild Rift 7.3i: 8 champion changes and nerfs to Stormsurge, Radiant Virtue & Knight\'s Vow',
+  },
+  {
+    id: 'lol-26-24',
+    game: 'lol-pc' as const,
+    patch: '26.24',
+    date: '9 ديسمبر 2026',
+    headlineAr: 'LoL PC 26.24: تعديل 17 بطل (بينهم Ivern) وIceborn Gauntlet ونهاية الموسم 3 يوم 6 يناير',
+    headlineEn: 'LoL PC 26.24: 17 champions (incl. Ivern), Iceborn Gauntlet & Season 3 ends Jan 6',
+  },
+  {
     id: 'wr-8-0',
+    game: 'wild-rift' as const,
     patch: '8.0',
     date: 'ديسمبر 2026',
     headlineAr: 'تحديث 8.0: إطلاق «سوق الكنوز» ونظام جوائز جديد مع مظهر نادر مجاني كل شهر',
     headlineEn: 'Patch 8.0: Treasure Mall launch, a new reward track, and a free Rare skin every month',
-  },
-  {
-    id: 'lol-26-24',
-    patch: '26.24',
-    date: 'ديسمبر 2026',
-    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والأدوات ونمط Mayhem',
-    headlineEn: 'Final 2026 patch: champion, item, and Mayhem updates',
-  },
-  {
-    id: 'wr-7-3h',
-    patch: '7.3h',
-    date: 'ديسمبر 2026',
-    headlineAr: 'توازن الأبطال والأدوات وتعديل تعويذة الانتقال الآني',
-    headlineEn: 'Champion and item balance; Teleport adjustment',
   },
 ] as const;
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
@@ -288,7 +292,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           fetchPriority="high"
           width={1215}
           height={717}
-          src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renekton_0.jpg"
+          src="/hero/renekton-hero.webp"
           alt="Renekton — SOBEK GG"
           className={`absolute inset-0 w-full h-full object-cover object-[62%_22%] ${
             theme === 'dark' ? 'opacity-60' : 'opacity-70'
@@ -313,13 +317,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           }}
         />
 
-        <div className="relative z-10 page-wrap py-7 sm:py-9 space-y-4">
+        <div className="relative z-10 page-wrap py-7 sm:py-9 space-y-4 min-h-[180px] sm:min-h-[200px] flex flex-col justify-end">
           <div className={`space-y-1 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
             <h1 dir="ltr" className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase leading-none text-white inline-flex items-baseline gap-1.5">
               <span>SOBEK</span>
               <span style={{ color: 'var(--brand-gold)' }}>GG</span>
             </h1>
-            <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-300">
+            <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: '#e2e8f0' }}>
               {t3(
                 lang,
                 'دليل اللاعب العربي لـ League of Legends وWild Rift وVALORANT — بيلدات، أبطال، وبطولات.',
@@ -403,7 +407,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       <div className="page-wrap space-y-10">
         {/* 1.5. Selected Game & Live Status Ticker (Cardless HLTV/VLR Broadcast Strip) */}
         <section
-          className="border-y py-2.5 flex flex-wrap items-center justify-between gap-3"
+          className="border-y py-2.5 min-h-[56px] flex flex-wrap items-center justify-between gap-3"
           style={{ borderColor: 'var(--border-subtle)' }}
           aria-label={lang !== 'en' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
         >
@@ -450,9 +454,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {upcomingCount > 0 && resultsCount > 0 && <span style={{ color: 'var(--border-subtle)' }}>·</span>}
 
                 {resultsCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('matches')}
+                <a
+                  href="/esports/matches/all?tab=results"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState({}, '', '/esports/matches/all?tab=results');
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
                   <span className="w-2 h-2 rounded-full bg-white/25" />
@@ -462,7 +470,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <span className="font-display font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
                     {resultsCount}
                   </span>
-                </button>
+                </a>
                 )}
               </div>
             );
@@ -795,7 +803,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 return (
                   <a
                     key={tm.id}
-                    href={`/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
+                    href={`/esports/teams/${mainGame}/profile/${encodeURIComponent(tm.id.replace(/^creator-/, ''))}`}
                     className="riot-panel px-4 py-3.5 min-h-[60px] flex items-center justify-between gap-3 text-start cursor-pointer transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -1067,10 +1075,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
 
             <a
-              href={homeNewsTab === 'patches' ? '/wild-rift/all' : '/leaks'}
+              href={homeNewsTab === 'patches' ? '/wild-rift/patches' : '/leaks'}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks');
+                if (homeNewsTab === 'patches') navigateRoute('/wild-rift/patches');
+                else onNavigate('leaks');
               }}
               className="min-h-[44px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer hover:opacity-80"
               style={{ color: 'var(--text-secondary)' }}
@@ -1082,9 +1091,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           {homeNewsTab === 'patches' ? (
             <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               {HOME_PATCH_SUMMARIES.map((p) => (
-                <button
+                <a
                   key={p.id}
-                  onClick={() => onNavigate('wild-rift')}
+                  href={`/${p.game}/patches`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateRoute(`/${p.game}/patches`);
+                  }}
                   className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
                 >
                   <div className="flex items-baseline gap-3 min-w-0">
@@ -1092,7 +1105,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang !== 'en' ? p.headlineAr : p.headlineEn}</span>
                   </div>
                   <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchDateLabel(p.date, lang)}</span>
-                </button>
+                </a>
               ))}
             </div>
           ) : (

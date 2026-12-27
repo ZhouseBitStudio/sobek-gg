@@ -16,10 +16,6 @@ export const CHAMPION_VIDEOS: Record<string, BilingualVideoGuide> = {
     ar: { videoId: 'BoeXPGxccu8', titleAr: 'شرح Lee Sin كامل بالعربي', titleEn: 'Lee Sin Arabic Guide' },
     en: { videoId: 'e6SleHuJjLo', titleAr: 'فيديو Spotlight الرسمي لـ Lee Sin', titleEn: 'Lee Sin Official Champion Spotlight' },
   },
-  Yasuo: {
-    ar: { videoId: '2UH3fLUViOk', titleAr: 'شرح Yasuo وميكانيكس بالعربي', titleEn: 'Yasuo Arabic Mechanics Guide' },
-    en: { videoId: 'fkM20LgOdKQ', titleAr: 'فيديو Spotlight الرسمي لـ Yasuo', titleEn: 'Yasuo Official Champion Spotlight' },
-  },
   Lux: {
     ar: { videoId: 'rRg7JleKM1s', titleAr: 'شرح Lux كامل بالعربي', titleEn: 'Lux Arabic Guide' },
     en: { videoId: '_De0uYORQ7Y', titleAr: 'فيديو Wild Rift Spotlight لـ Lux', titleEn: 'Lux Wild Rift Spotlight' },

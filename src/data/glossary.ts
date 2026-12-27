@@ -418,11 +418,17 @@ export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY):
   const q = String(query || '').trim();
   if (!q) return terms;
   if (!normalizeSearchQuery(q)) return [];
+  const isShortAscii = /^[a-z0-9]{1,5}$/i.test(q);
+  const wordRe = isShortAscii ? new RegExp(`\\b${q}\\b`, 'i') : null;
   return terms
     .map((t, index) => {
       const fields = [t.term, t.ar || '', t.short, t.detail || '', t.shortEn, t.detailEn || ''];
       const score = fields.reduce(
-        (best, field) => (matchesSearch(field, q) ? Math.max(best, scoreSearchMatch(field, q)) : best),
+        (best, field) => {
+          if (!matchesSearch(field, q)) return best;
+          if (wordRe && !wordRe.test(field)) return best;
+          return Math.max(best, scoreSearchMatch(field, q));
+        },
         0
       );
       return { t, index, score };

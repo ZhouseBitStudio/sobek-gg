@@ -16,6 +16,8 @@ import {
   getWrRuneNameAr,
   wrRuneMatchKey,
 } from '../data/wildRiftRunesData';
+import { getSimpleWrRuneGuide } from '../data/simpleWrRunesGuide';
+import { SimpleGuideCard } from './ColoredGuideText';
 import type { Lang } from '../types';
 
 interface RuneTreeBrowserProps {
@@ -393,13 +395,15 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 >
                                   {ar ? r.nameAr : r.nameEn}
                                 </span>
-                                <bdi
-                                  dir="ltr"
-                                  className="text-[11px] font-medium"
-                                  style={{ color: 'var(--text-secondary)' }}
-                                >
-                                  {ar ? r.nameEn : r.nameAr}
-                                </bdi>
+                                {!(ar ? r.nameAr.toLowerCase().includes(r.nameEn.toLowerCase()) : r.nameEn.toLowerCase().includes(r.nameAr.toLowerCase())) && (
+                                  <bdi
+                                    dir="ltr"
+                                    className="text-[11px] font-medium"
+                                    style={{ color: 'var(--text-secondary)' }}
+                                  >
+                                    {ar ? r.nameEn : r.nameAr}
+                                  </bdi>
+                                )}
                               </div>
                             </div>
 
@@ -410,13 +414,29 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                           </button>
 
                           {isOpen && (
-                            <div className="pb-3.5 ps-14 pe-4 space-y-2">
-                              <p
-                                className="text-[13px] leading-relaxed max-w-3xl"
-                                style={{ color: 'var(--text-secondary)' }}
-                              >
-                                {desc || (ar ? 'مفيش شرح متاح للرونة دي حالياً.' : 'No description available yet.')}
-                              </p>
+                            <div className="pb-3.5 ps-14 pe-4 space-y-2.5">
+                              {(() => {
+                                const simpleRune =
+                                  ar && game === 'wild-rift' ? getSimpleWrRuneGuide(r.nameEn) : null;
+                                if (simpleRune) {
+                                  return (
+                                    <SimpleGuideCard
+                                      entry={simpleRune}
+                                      game="wild-rift"
+                                      accentColor={tree.color}
+                                      compact
+                                    />
+                                  );
+                                }
+                                return (
+                                  <p
+                                    className="text-[13px] leading-relaxed max-w-3xl"
+                                    style={{ color: 'var(--text-secondary)' }}
+                                  >
+                                    {desc || (ar ? 'مفيش شرح متاح للرونة دي حالياً.' : 'No description available yet.')}
+                                  </p>
+                                );
+                              })()}
                               {game === 'wild-rift' && champs.length > 0 && (
                                 <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
                                   <span className="font-bold" style={{ color: tree.color }}>

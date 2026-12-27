@@ -5,11 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SOBEK GG | سوبك GG — منصة الإيسبورتس والألعاب</title>
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#090c11" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SOBEK GG" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090c11" id="theme-color-meta" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rift_val_theme') || localStorage.getItem('sobek_theme');
+          if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+          var theme = t === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var m = document.getElementById('theme-color-meta');
+          if (m) m.setAttribute('content', theme === 'light' ? '#f8fafc' : '#090c11');
+        } catch (e) {}
+        try {
+          var u = new URL(window.location.href);
+          if (u.searchParams.has('_r')) {
+            u.searchParams.delete('_r');
+            window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+          }
+        } catch (e) {}
+        var healed = false;
+        function selfHeal() {
+          if (healed) return;
+          healed = true;
+          try {
+            var last = Number(sessionStorage.getItem('sobek_boot_heal') || '0');
+            if (last && Date.now() - last < 20000) return;
+            sessionStorage.setItem('sobek_boot_heal', String(Date.now()));
+            var u = new URL(window.location.href);
+            u.searchParams.set('_r', String(Date.now()));
+            window.location.replace(u.toString());
+          } catch (e) {}
+        }
+        window.addEventListener('error', function (ev) {
+          var el = ev && ev.target;
+          if (!el || el === window) return;
+          var tag = el.tagName;
+          var src = el.src || el.href || '';
+          if ((tag === 'SCRIPT' || tag === 'LINK') && src.indexOf('/assets/') !== -1) {
+            selfHeal();
+          }
+        }, true);
+        window.setTimeout(function () {
+          var r = document.getElementById('root');
+          if (r && !window.__SOBEK_MOUNTED__ && (r.childNodes.length === 0 || r.querySelector('[data-seo-fallback]'))) selfHeal();
+        }, 5500);
+      })();
+    </script>
+    <meta name="google-adsense-account" content="ca-pub-1028410625356944" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1028410625356944" crossorigin="anonymous"></script>
     <meta name="description" content="SOBEK GG — منصة الإيسبورتس والألعاب لبيلدات وأبطال Wild Rift و LoL PC و Valorant والبطولات وصناع المحتوى" />
     <meta property="og:title" content="SOBEK GG | سوبك GG — منصة الإيسبورتس والألعاب" />
@@ -23,15 +75,15 @@
     <link rel="canonical" href="https://sobekgg.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
     <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
     <link rel="preconnect" href="https://valorant-api.com" crossorigin />
+    <link rel="preconnect" href="https://media.valorant-api.com" crossorigin />
+    <link rel="preconnect" href="https://cmsassets.rgpub.io" crossorigin />
   </head>
   <body class="antialiased selection:bg-[#fabc4d]/30 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Cloudflare Web Analytics -->
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8e143352947b4893bc8d49c13112c2fb"}'></script>
-    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
 

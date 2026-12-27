@@ -194,7 +194,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Malphite: 'ixtal', Milio: 'ixtal', Neeko: 'ixtal', Nidalee: 'ixtal', Qiyana: 'ixtal', Rengar: 'ixtal', Zyra: 'ixtal',
 
   Corki: 'bandle', Lulu: 'bandle', Rumble: 'bandle', Teemo: 'bandle',
-  Tristana: 'bandle', Veigar: 'bandle', Yuumi: 'bandle',
+  Norra: 'bandle', Tristana: 'bandle', Veigar: 'bandle', Yuumi: 'bandle',
 };
 
 const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; related?: string[]; summaryAr: string; summaryEn: string; relationshipsAr?: string; relationshipsEn?: string }> = {

@@ -627,10 +627,12 @@ export function buildCoachContext(
     const trickEntry = findCuratedChampionTrick(champId);
     if (trickEntry && game !== 'valorant') {
       const picked = game === 'wild-rift' && trickEntry.wr ? trickEntry.wr : trickEntry.lol;
-      const tips = lang === 'ar' ? picked.tipsAr : picked.tipsEn;
-      chunks.push(
-        `[Pro Tricks: ${champId} (${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'})] ${lang === 'ar' ? picked.titleAr : picked.titleEn}: ${tips.join(' | ')} | SitePage: /${game === 'wild-rift' ? 'wild-rift' : 'lol-pc'}/all/${champId}`
-      );
+      if (picked) {
+        const tips = lang === 'ar' ? picked.tipsAr : picked.tipsEn;
+        chunks.push(
+          `[Pro Tricks: ${champId} (${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'})] ${lang === 'ar' ? picked.titleAr : picked.titleEn}: ${tips.join(' | ')} | SitePage: /${game === 'wild-rift' ? 'wild-rift' : 'lol-pc'}/all/${champId}`
+        );
+      }
     }
     const wrProf = WILD_RIFT_PROFILES[champId];
     if (wrProf && (game === 'wild-rift' || game === 'all')) {

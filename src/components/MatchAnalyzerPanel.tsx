@@ -247,6 +247,7 @@ interface MatchAnalyzerPanelProps {
   initialPreviewUrl?: string | null;
   onAnalysisSaved?: (analysis: MatchAnalysisResult, noteText: string, previewUrl?: string | null) => void;
   onAnalyzeAnother?: () => void;
+  onLimitReached?: (message: string) => void;
 }
 
 function compressImageToJpeg(file: File, maxDim = 1920, quality = 0.9): Promise<{ dataUrl: string; base64: string; mimeType: string }> {
@@ -339,6 +340,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
   initialPreviewUrl,
   onAnalysisSaved,
   onAnalyzeAnother,
+  onLimitReached,
 }) => {
   const ar = lang !== 'en';
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -640,16 +642,28 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
           lang: ar ? 'ar' : 'en',
           note: (noteOverride !== undefined ? noteOverride : note).trim(),
         }),
+        signal: AbortSignal.timeout(45000),
       });
-      const json = (await res.json()) as {
+      const json = (await res.json().catch(() => null)) as {
         ok?: boolean;
         error?: string;
         model?: string;
         analysis?: MatchAnalysisResult;
         rawText?: string;
-      };
-      if (!res.ok || !json.ok) {
-        setError(json.error || (ar ? 'تعذر تحليل الصورة حالياً.' : 'Failed to analyze screenshot.'));
+        quota?: { used: number; limit: number; kind: string };
+      } | null;
+      if (!res.ok || !json?.ok) {
+        if (res.status === 429 && (json?.quota?.kind === 'image' || /خلصت|limit|daily/i.test(json?.error || ''))) {
+          const msg =
+            json?.error ||
+            (ar
+              ? 'خلصت تحاليل الصور المجانية النهارده (3 صور). ارجع بكرة، أو ضيف مفتاح Gemini المجاني بتاعك وكمّل بحصتك المجانية من جوجل.'
+              : "You've reached today's free image analysis limit (3). Come back tomorrow or add your own free Gemini key.");
+          setError(msg);
+          onLimitReached?.(msg);
+          return;
+        }
+        setError(json?.error || (ar ? 'تعذر تحليل الصورة حالياً.' : 'Failed to analyze screenshot.'));
         return;
       }
       if (json.model) setAnalysisModel(json.model);
@@ -1398,14 +1412,14 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                           <button type="button" onClick={() => { if (allyIdx >= 0) { setEditingSlot({ team: 'myTeam', idx: allyIdx }); setChampSearch(''); document.getElementById('roster-edit-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }} title={ar ? 'اضغط لتغيير البطل' : 'Tap to swap champion'} className="shrink-0 rounded-full ring-1 ring-white/10 hover:ring-2 hover:ring-[var(--brand-gold)] cursor-pointer transition-all"><EntityAvatar name={mu.ally} game={analysis.detectedGame} valIcons={valIcons} size={32} /></button>
                           <div className="min-w-0">
                             <div className="text-[10px] text-emerald-400/80 font-semibold">{ar ? 'فريقك' : 'Ally'}</div>
-                            <div className="font-bold text-zinc-100 truncate">{mu.ally || '—'}</div>
+                            <div className="font-bold truncate" style={{ color: 'var(--text-primary)' }}>{mu.ally || '—'}</div>
                           </div>
                         </div>
                         <span className="text-[10px] font-black text-zinc-500 px-1">VS</span>
                         <div className="flex items-center justify-end gap-2 min-w-0 text-end">
                           <div className="min-w-0">
                             <div className="text-[10px] text-rose-400/80 font-semibold">{ar ? 'الخصم' : 'Enemy'}</div>
-                            <div className="font-bold text-zinc-100 truncate">{mu.enemy || '—'}</div>
+                            <div className="font-bold truncate" style={{ color: 'var(--text-primary)' }}>{mu.enemy || '—'}</div>
                           </div>
                           <button type="button" onClick={() => { if (enemyIdx >= 0) { setEditingSlot({ team: 'enemyTeam', idx: enemyIdx }); setChampSearch(''); document.getElementById('roster-edit-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }} title={ar ? 'اضغط لتغيير البطل' : 'Tap to swap champion'} className="shrink-0 rounded-full ring-1 ring-white/10 hover:ring-2 hover:ring-[var(--brand-gold)] cursor-pointer transition-all"><EntityAvatar name={mu.enemy} game={analysis.detectedGame} valIcons={valIcons} size={32} /></button>
                         </div>

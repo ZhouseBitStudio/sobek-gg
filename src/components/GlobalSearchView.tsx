@@ -6,6 +6,7 @@ import { RUNETERRA_REGIONS } from '../data/championLoreData';
 import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, type ValorantApiMap, type ValorantApiWeapon, fetchValorantMaps, fetchValorantWeapons, getDDragonChampSquare } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import { matchesSearch, normalizeSearchQuery, scoreSearchMatch } from '../utils/searchMatch';
+import { lolItemUrlSegment } from '../data/lolItemSlugs';
 
 export interface SearchSuggestion {
   id: string;
@@ -211,7 +212,7 @@ export function buildGlobalSearchMatches(
       category: 'item',
       title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
       subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
-      href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
+      href: `/items/lol-pc/${encodeURIComponent(lolItemUrlSegment(id))}`,
     });
   }
 
@@ -234,8 +235,8 @@ export function buildGlobalSearchMatches(
           ? `صانع محتوى • ${c.handle}`
           : `Content Creator • ${c.handle}`,
       href: isTeam
-        ? `/esports/tournaments/${g}/profile/${encodeURIComponent(c.id)}`
-        : `/streamers/${g}/${encodeURIComponent(c.id)}`,
+        ? `/esports/teams/${g}/profile/${encodeURIComponent(c.id.replace(/^creator-/, ''))}`
+        : `/streamers/${g}/${encodeURIComponent(c.id.replace(/^creator-/, ''))}`,
       image: c.avatarUrl,
     });
   }
@@ -259,7 +260,7 @@ export function buildGlobalSearchMatches(
     pushScored(score, { id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game} • ${t.year}` : `${t.game} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
     const rosterTeam = creators.find((c) => c.kind === 'team' && c.games.includes(t.game) && matchesSearch(c.name, t.winner));
     if (rosterTeam) {
-      pushScored(score, { id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
+      pushScored(score, { id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/teams/${t.game}/profile/${encodeURIComponent(rosterTeam.id.replace(/^creator-/, ''))}`, image: rosterTeam.avatarUrl });
     }
     if (seenPlayers.size >= limitPerGroup) break;
   }
@@ -398,7 +399,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     <div className="page-wrap py-8 sm:py-10 page-stack">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a
-          href="/"
+          href={lang === 'en' ? '/en' : '/'}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('home');
@@ -436,7 +437,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             onChange={(e) => {
               const next = e.target.value;
               onSearchChange(next);
-              window.history.replaceState(null, '', next.trim() ? `/search/${encodeURIComponent(next.trim())}` : '/search');
+              const prefix = lang === 'en' ? '/en/search' : '/search';
+              window.history.replaceState(null, '', next.trim() ? `${prefix}/${encodeURIComponent(next.trim())}` : prefix);
             }}
             aria-label={lang !== 'en' ? 'بحث شامل في الموقع' : 'Search the whole site'}
             placeholder={lang !== 'en' ? 'ابحث عن بطل، عميل، أداة، صانع محتوى، أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
@@ -475,7 +477,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                 type="button"
                 onClick={() => {
                   onSearchChange(s.q);
-                  window.history.replaceState(null, '', `/search/${encodeURIComponent(s.q)}`);
+                  window.history.replaceState(null, '', `${lang === 'en' ? '/en/search' : '/search'}/${encodeURIComponent(s.q)}`);
                 }}
                 className="px-3.5 py-2 min-h-9 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80"
                 style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
@@ -529,7 +531,23 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                   {list.map((item) => (
                     <a
                       key={item.id}
-                      href={item.href}
+                      href={
+                        lang === 'en' && item.href.startsWith('/') && !item.href.startsWith('/en/') && item.href !== '/en'
+                          ? `/en${item.href}`
+                          : item.href
+                      }
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        const target =
+                          lang === 'en' && item.href.startsWith('/') && !item.href.startsWith('/en/') && item.href !== '/en'
+                            ? `/en${item.href}`
+                            : item.href;
+                        if (target.startsWith('/')) {
+                          e.preventDefault();
+                          window.history.pushState(null, '', target);
+                          window.dispatchEvent(new PopStateEvent('popstate'));
+                        }
+                      }}
                       className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[var(--amber-text)]/50 transition-colors"
                     >
                       {item.image ? (

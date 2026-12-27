@@ -1,4 +1,4 @@
-Contact: mailto:security@horus-gg.workers.dev
+Contact: mailto:security@sobekgg.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: ar, en
 Canonical: https://sobekgg.com/.well-known/security.txt

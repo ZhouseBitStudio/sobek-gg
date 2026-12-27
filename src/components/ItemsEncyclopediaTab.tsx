@@ -6,16 +6,25 @@ import { WILD_RIFT_ITEMS_DB, WR_ITEM_AR_NAMES, type WildRiftItemMeta } from '../
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import { getItemProTip } from '../data/itemProTips';
+import { getSimpleItemGuide } from '../data/simpleItemsGuide';
+import { SimpleGuideCard } from './ColoredGuideText';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
 import { DragScrollRow } from './DragScrollRow';
 import { ItemTooltip } from './ItemTooltip';
 import { matchesSearch } from '../utils/searchMatch';
+import { lolItemUrlSegment, resolveLolItemId } from '../data/lolItemSlugs';
 
 // --- Item description rendering -------------------------------------------
 // Values are coloured the way the game's own tooltips colour them: one colour
 // per stat or damage type, so a stat block reads at a glance.
+// Arena-only 6-digit Prismatics (66xxxx), ARAM Guardian starters, Swarm items, and champion-locked trinkets
+const NON_RIFT_LOL_IDS = new Set([
+  '1086', '1120', '2051', '2141', '3112', '3177', '3184', '3330', '3599', '3600', '323070',
+]);
+const isNonRiftLolItem = (id: string) => /^66\d{4}$/.test(id) || NON_RIFT_LOL_IDS.has(id);
+
 const STAT_COLORS: Array<[RegExp, string]> = [
   [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
   [/اختراق السحر|magic pen/i, 'var(--stat-mpen)'],
@@ -62,10 +71,18 @@ function normalizeStatLabel(raw: string, lang: Lang): string {
   if (/armor|الدروع|دروع/.test(low)) return 'الدروع';
   if (/ability haste|تسريع المهارات|تسارع/.test(low)) return 'تسريع المهارات';
   if (/move|سرعة الحركة/.test(low)) return 'سرعة الحركة';
-  if (/omnivamp|الامتصاص الشامل/.test(low)) return 'الامتصاص الشامل';
-  if (/life ?steal|سرقة الحياة/.test(low)) return 'سرقة الحياة';
+  if (/physical\s*vamp|سرقة\s*حياة\s*جسدية|مصاص\s*دم\s*جسدي/.test(low)) return 'سرقة الحياة الجسدية';
+  if (/omnivamp|الامتصاص الشامل|سرقة\s*حياة\s*شاملة|مصاص\s*دم\s*شامل/.test(low)) return 'الامتصاص الشامل';
+  if (/life ?steal|سرقة الحياة|سرقة\s*حياة/.test(low)) return 'سرقة الحياة';
   if (/heal and shield|قوة العلاج والدرع/.test(low)) return 'قوة العلاج والدرع';
-  if (/tenacity|الصلابة/.test(low)) return 'الصلابة';
+  if (/tenacity|الصلابة|صلابة/.test(low)) return 'الصلابة';
+  if (/base\s*ad|هجوم\s*أساسي/.test(low)) return 'ضرر الهجوم الأساسي';
+  if (/adaptive/.test(low)) return 'قوة متكيفة';
+  if (/flat\s*armor\s*pen|lethality/.test(low)) return 'اختراق الدروع الثابت';
+  if (/max\s*health|أقصى\s*صحة/.test(low)) return 'الصحة القصوى';
+  if (/base\s*mana\s*regen/.test(low)) return 'استعادة المانا الأساسية';
+  if (/base\s*health\s*regen/.test(low)) return 'استعادة الصحة الأساسية';
+  if (/slow\s*resist/.test(low)) return 'مقاومة الإبطاء';
   return s;
 }
 
@@ -518,10 +535,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     if (!initialItemKey) {
       scrollBeforeItemRef.current = window.scrollY;
     }
+    const urlSeg = game === 'lol-pc' ? lolItemUrlSegment(item.id) : item.id;
     if (onNavigateItem) {
-      onNavigateItem(item.id);
+      onNavigateItem(urlSeg);
     } else {
-      navigateRoute(`/items/${game}/${encodeURIComponent(item.id)}`);
+      navigateRoute(`/items/${game}/${encodeURIComponent(urlSeg)}`);
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
@@ -608,7 +626,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       Object.entries(allItems).forEach(([id, it]) => {
         if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return;
         if (it.maps && it.maps['11'] === false) return;
-        if (isVariantDuplicate(id, it.name)) return;
+        if (isNonRiftLolItem(id) || isVariantDuplicate(id, it.name)) return;
         const key = it.name.trim().toLowerCase();
         if (seenName.has(key)) return;
         seenName.add(key);
@@ -675,11 +693,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       return;
     }
     const rawKey = initialItemKey.trim();
+    const resolvedId = game === 'lol-pc' ? resolveLolItemId(rawKey) : rawKey;
     const key = rawKey.toLowerCase();
     const baseKey = key.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
     const normalizedKey = baseKey.replace(/-/g, ' ');
     const candidates = [key, baseKey, normalizedKey, `${normalizedKey}s`, normalizedKey.replace(/s$/, '')];
-    const byId = allItemsLookup.get(rawKey) || allItemsLookup.get(key);
+    const byId = allItemsLookup.get(resolvedId) || allItemsLookup.get(rawKey) || allItemsLookup.get(key);
     if (byId) {
       setSelectedItem(byId);
       setInspectedComponent(null);
@@ -745,6 +764,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       .filter(([id, it]) => {
         if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return false;
         if (it.maps && it.maps['11'] === false) return false;
+        if (isNonRiftLolItem(id)) return false;
         if (itemCatFilter === 'Basic') {
           if (it.gold.total > 1300 || it.tags?.includes('Consumable') || it.tags?.includes('Trinket')) return false;
         } else if (itemCatFilter === 'Consumable') {
@@ -856,7 +876,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <img loading="lazy" decoding="async"
                   src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
                   alt={selectedItem.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
                 />
               </div>
             )}
@@ -930,46 +950,66 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
           )}
 
-          {/* What it does: one block per passive, so long items stay readable */}
-          <div className="space-y-3">
-            <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-              {lang !== 'en' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
-            </div>
-            <div>
-              <div className="space-y-4 max-w-[68ch]">
-                {(selectedItem.passive
-                  ? splitPassiveSections(selectedItem.passive)
-                  : [
-                      {
-                        name: '',
-                        text: selectedItem.stats.length > 0
-                          ? lang !== 'en'
-                            ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
-                            : `Component item granting: ${selectedItem.stats.join(' • ')}`
-                          : lang !== 'en'
-                          ? 'أداة أساسية لرفع القوة القتالية.'
-                          : 'Core combat item.',
-                      },
-                    ]
-                ).map((section, idx) => (
-                  <div
-                    key={idx}
-                    className={idx > 0 ? 'pt-4 border-t' : ''}
-                    style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
-                  >
-                    {section.name && (
-                      <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
-                        {section.name}
-                      </div>
-                    )}
-                    <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
-                      <RichText text={section.text} />
-                    </p>
+          {/* Official details FIRST, followed cleanly by the simple color-coded Arabic guide */}
+          {(() => {
+            const simpleGuide = lang !== 'en' ? getSimpleItemGuide(game, selectedItem.name, selectedItem.id) : null;
+            return (
+              <div className="space-y-6">
+                {/* 1. Official Effect & Passive (always visible first!) */}
+                <div className="space-y-3">
+                  <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en' ? 'التفاصيل والأرقام الرسمية' : 'Official Effect & Passive'}
                   </div>
-                ))}
+                  <div className="space-y-4 max-w-[68ch]">
+                    {(selectedItem.passive
+                      ? splitPassiveSections(selectedItem.passive)
+                      : [
+                          {
+                            name: '',
+                            text: selectedItem.stats.length > 0
+                              ? lang !== 'en'
+                                ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
+                                : `Component item granting: ${selectedItem.stats.join(' • ')}`
+                              : lang !== 'en'
+                              ? 'أداة أساسية لرفع القوة القتالية.'
+                              : 'Core combat item.',
+                          },
+                        ]
+                    ).map((section, idx) => (
+                      <div
+                        key={idx}
+                        className={idx > 0 ? 'pt-4 border-t' : ''}
+                        style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
+                      >
+                        {section.name && (
+                          <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
+                            {section.name}
+                          </div>
+                        )}
+                        <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
+                          <RichText text={section.text} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 2. Simple color-coded explanation underneath */}
+                {simpleGuide && (
+                  <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
+                      بتعمل إيه الأداة دي ببساطة؟
+                    </div>
+                    <SimpleGuideCard
+                      entry={simpleGuide}
+                      game={game}
+                      accentColor={accentText}
+                    />
+                  </div>
+                )}
               </div>
-            </div>
-          </div>
+            );
+          })()}
 
           {/* Pro Tip sits cleanly below the item's core effect */}
           <div
@@ -990,267 +1030,438 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           </div>
 
           {/* Interactive In-Game Crafting Tree (Builds Into & Builds From) */}
-          {(selectedItem.into.length > 0 || selectedItem.from.length > 0) && (
-            <div
-              className="p-4 sm:p-5 rounded-2xl space-y-4"
-              style={{ backgroundColor: 'var(--bg-muted)' }}
-            >
-              <div
-                className="text-xs font-extrabold uppercase flex items-center gap-1.5"
-                style={{ color: game === 'lol-pc' ? 'var(--brand-gold)' : 'var(--game-wr)' }}
-              >
-                <GitBranch className="w-4 h-4" />
-                <span>{lang !== 'en' ? 'المكونات والتطويرات' : 'Components & Upgrades'}</span>
-              </div>
+          {(selectedItem.into.length > 0 || selectedItem.from.length > 0) && (() => {
+            const directComponents = selectedItem.from
+              .filter((id) => id !== selectedItem.id)
+              .map((id) => allItemsLookup.get(id))
+              .filter((x): x is UnifiedItem => Boolean(x));
+            const sumComponentsGold = directComponents.reduce((acc, c) => acc + (c.gold || 0), 0);
+            const combineCost =
+              directComponents.length > 0 && selectedItem.gold > sumComponentsGold
+                ? selectedItem.gold - sumComponentsGold
+                : 0;
+            const treeAccent = game === 'lol-pc' ? 'var(--brand-gold)' : 'var(--game-wr)';
+            const lineColor = `color-mix(in srgb, ${treeAccent} 48%, var(--border-subtle))`;
 
-              {selectedItem.into.length > 0 && (
-                <div className="space-y-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'تتطور إلى:' : 'Builds Into:'}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedItem.into
+            const renderTreeNode = (
+              node: UnifiedItem,
+              depth: number,
+              keySuffix: string,
+              posInSiblings: { idx: number; total: number }
+            ): React.ReactNode => {
+              const subChildren =
+                depth < (fullTree ? 5 : 1)
+                  ? node.from
+                      .filter((id) => id !== node.id)
                       .map((id) => allItemsLookup.get(id))
                       .filter((x): x is UnifiedItem => Boolean(x))
-                      .map((up, idx) => (
-                        <button
-                          key={`${up.id}-${idx}`}
-                          onClick={() => openItem(up)}
-                          className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-transform hover:-translate-y-0.5"
-                          style={{ backgroundColor: 'var(--bg-surface)' }}
-                        >
-                          {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
-                          <div className="text-start">
-                            <div className="text-xs font-bold leading-tight">{lang !== 'en' ? up.nameAr || up.name : up.name}</div>
-                            <div className="text-[10px] font-bold text-[var(--amber-text)]">
-                              {up.gold} {lang !== 'en' ? 'ذهب' : 'g'}
-                              {up.stats[0] ? ` • ${up.stats[0]}` : ''}
-                            </div>
-                          </div>
-                        </button>
-                      ))}
+                  : [];
+              const isRoot = depth === 0;
+              const isSelected = isRoot || inspectedComponent?.id === node.id;
+              const { idx, total } = posInSiblings;
+              const hasLeftLine = depth > 0 && idx > 0;
+              const hasRightLine = depth > 0 && idx < total - 1;
+              const iconCls = isRoot
+                ? 'w-14 h-14 rounded-lg'
+                : depth === 1
+                  ? 'w-11 h-11 rounded-lg'
+                  : 'w-9 h-9 rounded-md';
+
+              return (
+                <div
+                  key={`${node.id}-${keySuffix}`}
+                  className="relative flex flex-col items-center shrink-0"
+                >
+                  {/* Exact horizontal sibling rail (stops cleanly at child centers!) */}
+                  {depth > 0 && (
+                    <div className="relative w-full h-4 flex items-end justify-center">
+                      {hasLeftLine && (
+                        <span
+                          aria-hidden
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            right: '50%',
+                            height: '1.5px',
+                            backgroundColor: lineColor,
+                          }}
+                        />
+                      )}
+                      {hasRightLine && (
+                        <span
+                          aria-hidden
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: '50%',
+                            right: 0,
+                            height: '1.5px',
+                            backgroundColor: lineColor,
+                          }}
+                        />
+                      )}
+                      <span
+                        aria-hidden
+                        style={{
+                          width: '1.5px',
+                          height: '16px',
+                          backgroundColor: lineColor,
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  {/* Node tile */}
+                  <button
+                    type="button"
+                    onClick={() => (!isRoot ? setInspectedComponent((prev) => (prev?.id === node.id ? null : node)) : undefined)}
+                    className={`group flex flex-col items-center gap-1.5 w-[108px] sm:w-[120px] py-1.5 px-2 rounded-xl transition-all ${
+                      !isRoot ? 'cursor-pointer hover:bg-white/[0.04]' : 'cursor-default'
+                    }`}
+                  >
+                    <div
+                      className="relative p-[2px] rounded-[10px] transition-transform group-hover:-translate-y-0.5"
+                      style={{
+                        border: `2px solid ${isSelected ? treeAccent : 'var(--border-subtle)'}`,
+                        backgroundColor: 'var(--bg-muted)',
+                        boxShadow: isRoot ? `0 0 0 4px color-mix(in srgb, ${treeAccent} 14%, transparent)` : undefined,
+                      }}
+                    >
+                      {node.iconUrl ? (
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={node.iconUrl}
+                          alt={node.name}
+                          className={`${iconCls} object-cover block`}
+                        />
+                      ) : (
+                        <div className={`${iconCls} flex items-center justify-center text-xs font-black`} style={{ color: 'var(--text-secondary)' }}>
+                          ?
+                        </div>
+                      )}
+                    </div>
+                    <bdi
+                      dir="auto"
+                      className={`text-center leading-tight line-clamp-2 ${
+                        isRoot ? 'text-[11.5px] font-black' : 'text-[10.5px] font-bold'
+                      }`}
+                      style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)' }}
+                    >
+                      {lang !== 'en' ? node.nameAr || node.name : node.name}
+                    </bdi>
+                    <span
+                      dir="ltr"
+                      className="inline-flex items-center gap-0.5 text-[10px] font-extrabold tabular-nums px-1.5 py-0.5 rounded"
+                      style={{
+                        color: 'var(--amber-text)',
+                        backgroundColor: 'color-mix(in srgb, var(--brand-gold) 10%, transparent)',
+                      }}
+                    >
+                      {node.gold}g
+                    </span>
+                  </button>
+
+                  {/* Downward stem into children */}
+                  {subChildren.length > 0 && (
+                    <>
+                      <span
+                        aria-hidden
+                        style={{
+                          width: '1.5px',
+                          height: '14px',
+                          backgroundColor: lineColor,
+                        }}
+                      />
+                      <div className="flex flex-nowrap items-start justify-center">
+                        {subChildren.map((child, ci) =>
+                          renderTreeNode(child, depth + 1, `${depth}-${ci}`, {
+                            idx: ci,
+                            total: subChildren.length,
+                          })
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              );
+            };
+
+            const renderRow = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
+              const subChildren =
+                depth < (fullTree ? 5 : 1)
+                  ? node.from
+                      .filter((id) => id !== node.id)
+                      .map((id) => allItemsLookup.get(id))
+                      .filter((x): x is UnifiedItem => Boolean(x))
+                  : [];
+              const isRoot = depth === 0;
+              const isActive = isRoot || inspectedComponent?.id === node.id;
+              return (
+                <div
+                  key={`${node.id}-${keySuffix}`}
+                  style={{
+                    marginInlineStart: depth === 0 ? 0 : 18,
+                    borderInlineStart: depth === 0 ? undefined : `1.5px solid ${lineColor}`,
+                    paddingInlineStart: depth === 0 ? 0 : 10,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => (!isRoot ? setInspectedComponent((prev) => (prev?.id === node.id ? null : node)) : undefined)}
+                    className={`relative w-full flex items-center gap-2.5 rounded-lg px-2.5 border ${
+                      depth === 0 ? 'py-2.5' : 'py-2'
+                    } text-start transition-colors ${!isRoot ? 'cursor-pointer' : 'cursor-default'}`}
+                    style={{
+                      borderColor: isActive ? treeAccent : 'var(--border-subtle)',
+                      backgroundColor: isActive
+                        ? `color-mix(in srgb, ${treeAccent} 10%, var(--bg-surface))`
+                        : 'var(--bg-muted)',
+                    }}
+                  >
+                    {depth > 0 && (
+                      <span
+                        aria-hidden
+                        style={{
+                          position: 'absolute',
+                          insetInlineStart: -11,
+                          top: '50%',
+                          width: 11,
+                          borderTop: `1.5px solid ${lineColor}`,
+                        }}
+                      />
+                    )}
+                    {node.iconUrl && (
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        width={36}
+                        height={36}
+                        src={node.iconUrl}
+                        alt={node.name}
+                        className="w-9 h-9 rounded-md shrink-0 object-cover border"
+                        style={{ borderColor: isActive ? treeAccent : 'var(--border-subtle)' }}
+                      />
+                    )}
+                    <span className="min-w-0 flex-1 flex items-center justify-between gap-2">
+                      <bdi
+                        dir="auto"
+                        className={`font-bold leading-snug break-words ${
+                          depth === 0 ? 'text-xs' : 'text-[11px]'
+                        }`}
+                      >
+                        {lang !== 'en' ? node.nameAr || node.name : node.name}
+                      </bdi>
+                      <span dir="ltr" className="text-[10.5px] font-extrabold tabular-nums shrink-0" style={{ color: 'var(--amber-text)' }}>
+                        {node.gold}g
+                      </span>
+                    </span>
+                  </button>
+                  {subChildren.length > 0 && (
+                    <div className="mt-1.5 space-y-1.5">
+                      {subChildren.map((child, idx) => renderRow(child, depth + 1, `${depth}-${idx}`))}
+                    </div>
+                  )}
+                </div>
+              );
+            };
+
+            return (
+              <div
+                className="rounded-xl border p-4 sm:p-5 space-y-5"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+              >
+                {/* Header */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold" style={{ color: treeAccent }}>
+                    <GitBranch className="w-4 h-4 shrink-0" />
+                    <span>{lang !== 'en' ? 'شجرة الأدوات والتطويرات' : 'Crafting Tree & Upgrades'}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {combineCost > 0 && (
+                      <span
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border tabular-nums"
+                        style={{
+                          borderColor: 'rgba(217,168,78,0.32)',
+                          backgroundColor: 'rgba(217,168,78,0.08)',
+                          color: 'var(--amber-text)',
+                        }}
+                      >
+                        <Coins className="w-3 h-3" />
+                        <span>
+                          {lang !== 'en' ? `تكلفة التجميع: +${combineCost} ذهب` : `Combine: +${combineCost}g`}
+                        </span>
+                      </span>
+                    )}
+                    {selectedItem.from.some((id) => (allItemsLookup.get(id)?.from.length ?? 0) > 0) && (
+                      <button
+                        type="button"
+                        onClick={() => setFullTree((v) => !v)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer border transition-colors hover:bg-white/[0.04]"
+                        style={{
+                          borderColor: 'var(--border-subtle)',
+                          backgroundColor: 'var(--bg-muted)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${fullTree ? 'rotate-180' : ''}`} />
+                        <span>
+                          {fullTree
+                            ? lang !== 'en' ? 'عرض أقل' : 'Show less'
+                            : lang !== 'en' ? 'عرض كل المستويات' : 'Show all levels'}
+                        </span>
+                      </button>
+                    )}
                   </div>
                 </div>
-              )}
 
-              {selectedItem.from.length > 0 && (
-                <div className="space-y-2">
-                  {(() => {
-                    const renderNode = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
-                      const subChildren = depth < (fullTree ? 5 : 1)
-                        ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
-                        : [];
-
-                      return (
-                        <div key={`${node.id}-${keySuffix}`} className="hidden sm:flex flex-col items-center">
+                {/* Builds Into */}
+                {selectedItem.into.length > 0 && (
+                  <div className="space-y-2.5">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                      {lang !== 'en' ? 'تتطور إلى' : 'Builds Into'}
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                      {selectedItem.into
+                        .map((id) => allItemsLookup.get(id))
+                        .filter((x): x is UnifiedItem => Boolean(x))
+                        .map((up, idx) => (
                           <button
-                            onClick={() => (node.id !== selectedItem.id ? setInspectedComponent(node) : undefined)}
-                            title={
-                              node.id !== selectedItem.id
-                                ? lang !== 'en'
-                                  ? `${node.nameAr || node.name}`
-                                  : node.name
-                                : undefined
-                            }
-                            className={`flex flex-col items-center gap-1 p-1.5 sm:p-2.5 rounded-xl transition-all ${
-                              node.id !== selectedItem.id ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'
-                            }`}
-                            style={{
-                              backgroundColor:
-                                node.id === selectedItem.id || inspectedComponent?.id === node.id
-                                  ? `${accent}22`
-                                  : 'var(--bg-surface)',
-                            }}
+                            key={`${up.id}-${idx}`}
+                            type="button"
+                            onClick={() => openItem(up)}
+                            className="flex items-center gap-2.5 p-2 rounded-lg border text-start cursor-pointer transition-all hover:-translate-y-0.5 hover:bg-white/[0.04]"
+                            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
                           >
-                            {node.iconUrl && (
-                              <img loading="lazy" decoding="async"
-                                src={node.iconUrl}
-                                alt={node.name}
-                                className={depth === 0 ? 'w-12 h-12 rounded-lg' : depth === 1 ? 'w-10 h-10 rounded-lg' : 'w-8 h-8 rounded-md'}
-                              />
-                            )}
-                            <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight text-center">
-                              {lang !== 'en' ? node.nameAr || node.name : node.name}
-                            </bdi>
-                            <span className="text-[10px] font-extrabold text-[var(--amber-text)]">
-                              {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
-                            </span>
-                            {node.stats[0] && (
-                              <span className="hidden sm:block text-[9px] font-semibold max-w-[104px] truncate text-center" style={{ color: 'var(--text-secondary)' }}>
-                                {node.stats[0]}
-                              </span>
-                            )}
-                          </button>
-
-                          {subChildren.length > 0 && (
-                            <div className="flex flex-col items-center w-full">
-                              <div className="w-px h-3 bg-white/25" />
-                              <div className="flex flex-wrap sm:flex-nowrap items-start justify-center gap-1 sm:gap-3 relative pt-2 border-t border-white/25">
-                                {subChildren.map((child, idx) => renderNode(child, depth + 1, `${depth}-${idx}`))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    };
-
-                    // Mobile: indented vertical tree. Cannot overlap at any depth or width.
-                    const renderRow = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
-                      const subChildren = depth < (fullTree ? 5 : 1)
-                        ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
-                        : [];
-                      const isActive = node.id === selectedItem.id || inspectedComponent?.id === node.id;
-                      return (
-                        <div
-                          key={`${node.id}-${keySuffix}`}
-                          style={{
-                            marginInlineStart: depth === 0 ? 0 : 18,
-                            borderInlineStart: depth === 0 ? undefined : `1.5px solid ${accent}55`,
-                            paddingInlineStart: depth === 0 ? 0 : 10,
-                          }}
-                        >
-                          <button
-                            onClick={() => (node.id !== selectedItem.id ? setInspectedComponent(node) : undefined)}
-                            className={`relative w-full flex items-center gap-2.5 rounded-xl px-2 ${
-                              depth === 0 ? 'py-2.5' : 'py-1.5'
-                            } text-start transition-colors ${
-                              node.id !== selectedItem.id ? 'cursor-pointer' : 'cursor-default'
-                            }`}
-                            style={{ backgroundColor: isActive ? `${accent}22` : 'var(--bg-surface)' }}
-                          >
-                            {depth > 0 && (
-                              <span
-                                aria-hidden
-                                style={{
-                                  position: 'absolute',
-                                  insetInlineStart: -10,
-                                  top: '50%',
-                                  width: 10,
-                                  borderTop: `1.5px solid ${accent}55`,
-                                }}
-                              />
-                            )}
-                            {node.iconUrl && (
+                            {up.iconUrl && (
                               <img
                                 loading="lazy"
                                 decoding="async"
-                                width={40}
-                                height={40}
-                                src={node.iconUrl}
-                                alt={node.name}
-                                className="w-10 h-10 rounded-lg shrink-0 object-cover"
+                                src={up.iconUrl}
+                                alt={up.name}
+                                className="w-9 h-9 rounded-md shrink-0 object-cover border"
+                                style={{ borderColor: 'var(--border-subtle)' }}
                               />
                             )}
-                            <span className="min-w-0 flex-1">
-                              <bdi
-                                dir="auto"
-                                className={`block font-bold leading-snug break-words ${
-                                  depth === 0 ? 'text-xs' : depth === 1 ? 'text-[11px]' : 'text-[10.5px]'
-                                }`}
-                              >
-                                {lang !== 'en' ? node.nameAr || node.name : node.name}
-                              </bdi>
-                              <span
-                                className={`block font-extrabold text-[var(--amber-text)] ${
-                                  depth === 0 ? 'text-[11px]' : 'text-[10px]'
-                                }`}
-                              >
-                                {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
-                              </span>
-                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[11.5px] font-bold leading-tight truncate">
+                                {lang !== 'en' ? up.nameAr || up.name : up.name}
+                              </div>
+                              <div dir="ltr" className="text-[10px] font-extrabold tabular-nums mt-0.5" style={{ color: 'var(--amber-text)' }}>
+                                {up.gold}g
+                              </div>
+                            </div>
                           </button>
-                          {subChildren.length > 0 && (
-                            <div className="mt-1 space-y-1">
-                              {subChildren.map((child, idx) => renderRow(child, depth + 1, `${depth}-${idx}`))}
+                        ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Builds From Tree */}
+                {selectedItem.from.length > 0 && (
+                  <div className={`space-y-3 ${selectedItem.into.length > 0 ? 'pt-4 border-t' : ''}`} style={selectedItem.into.length > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}>
+                    <div className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                      {lang !== 'en' ? 'تتكوّن من (اضغط على أي قطعة للتفاصيل)' : 'Recipe (click any component)'}
+                    </div>
+
+                    {/* Desktop centered tree */}
+                    <div
+                      dir="ltr"
+                      className="hidden sm:flex justify-center overflow-x-auto py-4 px-2 rounded-xl border"
+                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+                    >
+                      {renderTreeNode(selectedItem, 0, 'root', { idx: 0, total: 1 })}
+                    </div>
+
+                    {/* Mobile indented vertical tree */}
+                    <div className="w-full sm:hidden space-y-1.5">
+                      {renderRow(selectedItem, 0, 'root')}
+                    </div>
+
+                    {/* Inspected Component Card */}
+                    {inspectedComponent && (
+                      <div
+                        className="p-4 rounded-xl border space-y-2.5"
+                        style={{
+                          borderColor: treeAccent,
+                          backgroundColor: `color-mix(in srgb, ${treeAccent} 6%, var(--bg-muted))`,
+                        }}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            {inspectedComponent.iconUrl && (
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                src={inspectedComponent.iconUrl}
+                                alt={inspectedComponent.name}
+                                className="w-11 h-11 rounded-lg border shrink-0 object-cover"
+                                style={{ borderColor: treeAccent }}
+                              />
+                            )}
+                            <div className="min-w-0">
+                              <div className="text-xs sm:text-sm font-black truncate">
+                                {lang !== 'en' && inspectedComponent.nameAr
+                                  ? `${inspectedComponent.nameAr} • ${inspectedComponent.name}`
+                                  : inspectedComponent.name}
+                              </div>
+                              <div className="flex items-center gap-2 mt-0.5">
+                                <span dir="ltr" className="text-[11px] font-extrabold tabular-nums" style={{ color: 'var(--amber-text)' }}>
+                                  {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => openItem(inspectedComponent)}
+                                  className="text-[10.5px] font-bold underline cursor-pointer hover:opacity-80"
+                                  style={{ color: treeAccent }}
+                                >
+                                  {lang !== 'en' ? 'افتح صفحة الأداة' : 'Open item page'}
+                                </button>
+                              </div>
                             </div>
-                          )}
-                        </div>
-                      );
-                    };
-
-                    return (
-                      <>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-                            {lang !== 'en' ? 'بتتكون من:' : 'Builds From:'}
                           </div>
-                          {selectedItem.from.some((id) => (allItemsLookup.get(id)?.from.length ?? 0) > 0) && (
-                            <button
-                              type="button"
-                              onClick={() => setFullTree((v) => !v)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer border"
-                              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-                            >
-                              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${fullTree ? 'rotate-180' : ''}`} />
-                              <span>
-                                {fullTree
-                                  ? lang !== 'en' ? 'عرض أقل' : 'Show less'
-                                  : lang !== 'en' ? 'عرض كل المستويات' : 'Show all levels'}
-                              </span>
-                            </button>
-                          )}
-                        </div>
-                        <div className="w-full py-2">
-                          <div className="mx-auto w-full max-w-full px-1 hidden sm:flex justify-center overflow-x-auto">
-                            {renderNode(selectedItem, 0, 'root')}
-                          </div>
-                          <div className="w-full sm:hidden">
-                            {renderRow(selectedItem, 0, 'root')}
-                          </div>
-                        </div>
-
-                        {inspectedComponent && (
-                          <div
-                            className="mt-3 p-4 rounded-xl space-y-2.5"
-                            style={{ backgroundColor: 'var(--bg-surface)' }}
+                          <button
+                            type="button"
+                            onClick={() => setInspectedComponent(null)}
+                            className="p-1.5 rounded-full hover:bg-white/10 cursor-pointer shrink-0"
+                            title={lang !== 'en' ? 'إغلاق' : 'Close'}
                           >
-                            <div className="flex items-center justify-between gap-3">
-                              <div className="flex items-center gap-3">
-                                {inspectedComponent.iconUrl && (
-                                  <img loading="lazy" decoding="async" src={inspectedComponent.iconUrl} alt={inspectedComponent.name} className="w-10 h-10 rounded-lg" />
-                                )}
-                                <div>
-                                  <div className="text-xs sm:text-sm font-black">
-                                    {lang !== 'en' && inspectedComponent.nameAr
-                                      ? `${inspectedComponent.nameAr} • ${inspectedComponent.name}`
-                                      : inspectedComponent.name}
-                                  </div>
-                                  <div className="text-[11px] font-bold text-[var(--amber-text)]">
-                                    {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
-                                  </div>
-                                </div>
-                              </div>
-                              <button
-                                onClick={() => setInspectedComponent(null)}
-                                className="p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
-                                title={lang !== 'en' ? 'إغلاق' : 'Close'}
-                              >
-                                <X className="w-4 h-4" />
-                              </button>
-                            </div>
-                            {inspectedComponent.stats.length > 0 && (
-                              <div className="flex flex-wrap gap-1.5">
-                                {inspectedComponent.stats.map((st, i) => (
-                                  <span key={i} className="px-2.5 py-0.5 rounded-lg text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                                    {st}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                            {inspectedComponent.passive && (
-                              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                {inspectedComponent.passive}
-                              </p>
-                            )}
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                        {inspectedComponent.stats.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {inspectedComponent.stats.map((st, i) => {
+                              const { value, label } = splitStatChip(st, lang);
+                              return (
+                                <span
+                                  key={i}
+                                  className="px-2.5 py-0.5 rounded-md text-[11px] font-bold border"
+                                  style={{
+                                    backgroundColor: 'var(--bg-surface)',
+                                    borderColor: 'var(--border-subtle)',
+                                    color: statColor(label),
+                                  }}
+                                >
+                                  {value ? `${value} ${label}` : label}
+                                </span>
+                              );
+                            })}
                           </div>
                         )}
-                      </>
-                    );
-                  })()}
-                </div>
-              )}
-            </div>
-          )}
+                        {inspectedComponent.passive && (
+                          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                            {inspectedComponent.passive}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Best With (Who uses it) */}
           <div
@@ -1421,70 +1632,195 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         </div>
       </div>
 
-      {/* Items Display: Grid or List View */}
-      {viewMode === 'grid' ? (
-        // Clean icon-only directory grid with perfect row alignment; full details live in the tooltip & detail view.
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(54px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2 sm:gap-2.5">
-          {visibleItems.map((it) => {
-            const { badge, tip } = getItemCardStyle(it, lang);
-            const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
-            const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
-            return (
-              <ItemTooltip
-                key={it.id}
-                game={game}
-                itemId={it.id}
-                name={it.name}
-                nameAr={arName}
-                itemData={game === 'lol-pc' ? allItems[it.id] : undefined}
-                wrItemData={game === 'wild-rift' ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
-                customNoteAr={tip}
-                customNoteEn={tip}
-                categoryLabel={lang !== 'en' ? badge.labelAr : badge.labelEn}
-                lang={lang}
-                className="w-full"
+      {/* Items Display: Grouped by Category with Gold Borders for Completed Items */}
+      {(() => {
+        const wrCatById = new Map<string, string>(WILD_RIFT_ALL_ITEMS.map((w) => [w.id, w.category]));
+        const wrTierById = new Map<string, string>(WILD_RIFT_ALL_ITEMS.map((w) => [w.id, w.tier]));
+
+        const LOL_SUPPORT_IDS = new Set([
+          '1004', '2065', '2524', '2526', '3050', '3107', '3109', '3190', '3222',
+          '3504', '3865', '3866', '3867', '3869', '3870', '3871', '3876', '3877',
+          '4005', '4642', '6616', '6617', '6620', '6621',
+        ]);
+        const WR_SUPPORT_IDS = new Set([
+          'ancient-coin', 'spectral-sickle', 'relic-shield', 'talisman-of-ascension',
+          'black-mist-scythe', 'bulwark-of-the-mountain', 'ardent-censer', 'harmonic-echo',
+          'staff-of-flowing-waters', 'staff-of-flowing-water', 'imperial-mandate',
+          'knights-vow', 'protectors-vow', 'zekes-convergence', 'redemption',
+          'locket-of-the-iron-solari', 'locket-enchant', 'redeeming-enchant',
+        ]);
+        const LOL_BOOT_IDS = new Set(['1001', '3006', '3008', '3009', '3020', '3047', '3111', '3158', '3168', '3170', '3171', '3172', '3173', '3174', '3175', '3176', '3010', '3013']);
+        const LOL_BOOT_UPGRADE_IDS = new Set(['3013', '3168', '3170', '3171', '3172', '3173', '3174', '3175', '3176']);
+        const LOL_WARD_IDS = new Set(['2055', '3340']);
+        const LOL_SCANNER_IDS = new Set(['3363', '3364']);
+        const LOL_JUNGLE_IDS = new Set(['1101', '1102', '1103']);
+
+        const isBootUpgradeItem = (it: UnifiedItem): boolean => {
+          if (game === 'lol-pc') return LOL_BOOT_UPGRADE_IDS.has(it.id);
+          return false;
+        };
+
+        const isCompletedItem = (it: UnifiedItem): boolean => {
+          if (game === 'wild-rift') {
+            const cat = wrCatById.get(it.id);
+            const tier = wrTierById.get(it.id);
+            if (cat === 'completed') return true;
+            if (cat === 'boots') return tier === 'upgraded' || it.gold >= 900;
+            return false;
+          }
+          const tags = allItems[it.id]?.tags || [];
+          if (LOL_WARD_IDS.has(it.id) || LOL_SCANNER_IDS.has(it.id) || LOL_JUNGLE_IDS.has(it.id)) return false;
+          if (tags.includes('Consumable') || tags.includes('Trinket')) return false;
+          if (LOL_BOOT_IDS.has(it.id) || tags.includes('Boots')) return it.gold >= 900;
+          if (['3869', '3870', '3871', '3876', '3877'].includes(it.id)) return true; // Final Support Quest Upgrades
+          if (tags.includes('Jungle') || tags.includes('Lane') || it.gold <= 500) return false;
+          return it.into.length === 0 && it.gold >= 1400;
+        };
+
+        type ItemSectionKey = 'physical' | 'magic' | 'defense' | 'support' | 'boots' | 'jungle' | 'wards' | 'scanners' | 'consumables';
+        const classifyItemSection = (it: UnifiedItem): ItemSectionKey => {
+          const tags = game === 'lol-pc' ? allItems[it.id]?.tags || [] : [];
+          const stats = it.tags.join(' ').toLowerCase();
+          const wrCat = game === 'wild-rift' ? wrCatById.get(it.id) : undefined;
+
+          if (game === 'lol-pc') {
+            if (LOL_JUNGLE_IDS.has(it.id) || tags.includes('Jungle')) {
+              if (!tags.includes('Consumable') && !tags.includes('Trinket')) return 'jungle';
+            }
+            if (LOL_WARD_IDS.has(it.id)) return 'wards';
+            if (LOL_SCANNER_IDS.has(it.id) || tags.includes('Trinket')) return 'scanners';
+            if (tags.includes('Consumable')) return 'consumables';
+            if (LOL_BOOT_IDS.has(it.id) || tags.includes('Boots')) return 'boots';
+            if (LOL_SUPPORT_IDS.has(it.id)) return 'support';
+          } else {
+            if (wrCat === 'boots' || tags.includes('Boots')) return 'boots';
+            if (WR_SUPPORT_IDS.has(it.id)) return 'support';
+          }
+
+          const hasPureAd =
+            stats.includes('attack damage') ||
+            stats.includes('armor penetration') ||
+            stats.includes('critical') ||
+            tags.includes('Damage') ||
+            tags.includes('CriticalStrike') ||
+            tags.includes('LifeSteal') ||
+            tags.includes('ArmorPenetration');
+
+          const hasAp =
+            stats.includes('ability power') ||
+            stats.includes('magic penetration') ||
+            tags.includes('SpellDamage') ||
+            tags.includes('MagicPenetration') ||
+            tags.includes('SpellVamp');
+
+          const hasAttackSpeed = stats.includes('attack speed') || tags.includes('AttackSpeed');
+
+          const hasDefense =
+            stats.includes('armor') ||
+            stats.includes('magic resistance') ||
+            stats.includes('health') ||
+            tags.includes('Armor') ||
+            tags.includes('SpellBlock') ||
+            tags.includes('MagicResist') ||
+            tags.includes('Health') ||
+            tags.includes('HealthRegen') ||
+            tags.includes('Tenacity');
+
+          // Specific component / starter edge cases on LoL PC
+          if (game === 'lol-pc') {
+            if (['1054', '3801'].includes(it.id)) return 'defense'; // Doran's Shield, Crystalline Bracer
+            if (['1055', '1083'].includes(it.id)) return 'physical'; // Doran's Blade, Cull
+            if (['1056', '1082', '1027', '3070', '2022', '3057'].includes(it.id)) return 'magic'; // Doran's Ring, Dark Seal, Sapphire, Tear, Glowing Mote, Sheen
+          }
+
+          if (hasAp && !hasPureAd) return 'magic';
+          if (hasPureAd || (hasAttackSpeed && !hasDefense)) return 'physical';
+          if (hasAttackSpeed && tags.includes('SpellBlock') && !tags.includes('Health') && !tags.includes('Armor')) return 'physical';
+          if (hasDefense) return 'defense';
+          return 'magic';
+        };
+
+        const renderGridCard = (it: UnifiedItem) => {
+          const { badge, tip } = getItemCardStyle(it, lang);
+          const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
+          const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
+          const completed = isCompletedItem(it);
+          const bootUpgrade = isBootUpgradeItem(it);
+          return (
+            <ItemTooltip
+              key={it.id}
+              game={game}
+              itemId={it.id}
+              name={it.name}
+              nameAr={arName}
+              itemData={game === 'lol-pc' ? allItems[it.id] : undefined}
+              wrItemData={game === 'wild-rift' ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
+              customNoteAr={tip}
+              customNoteEn={tip}
+              categoryLabel={lang !== 'en' ? badge.labelAr : badge.labelEn}
+              lang={lang}
+              className="w-full"
+            >
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openItem(it, false);
+                }}
+                aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
+                className="cv-auto group relative w-full aspect-square rounded-lg overflow-hidden border cursor-pointer transition-transform duration-150 hover:scale-105 hover:z-10 focus-visible:outline-2 focus-visible:outline-[var(--brand-gold)]"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderWidth: bootUpgrade ? '2.5px' : undefined,
+                  borderColor: bootUpgrade
+                    ? 'rgba(218, 185, 110, 0.95)'
+                    : completed
+                    ? 'rgba(205, 174, 110, 0.65)'
+                    : 'var(--border-subtle)',
+                  boxShadow: bootUpgrade
+                    ? '0 0 0 1px rgba(218, 185, 110, 0.28), inset 0 0 0 1px rgba(218, 185, 110, 0.28)'
+                    : completed
+                    ? 'inset 0 0 0 1px rgba(205, 174, 110, 0.16)'
+                    : undefined,
+                }}
               >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openItem(it, false);
-                  }}
-                  aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
-                  className="cv-auto group relative w-full aspect-square rounded-lg overflow-hidden border cursor-pointer transition-transform duration-150 hover:scale-105 hover:z-10 focus-visible:outline-2 focus-visible:outline-[var(--brand-gold)]"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  {iconSrc ? (
-                    <img
-                      src={iconSrc}
-                      alt={it.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span
-                      className="w-full h-full flex items-center justify-center text-xs font-extrabold"
-                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
-                    >
-                      {it.name.slice(0, 2)}
-                    </span>
-                  )}
-                </button>
-              </ItemTooltip>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="space-y-2">
-          {visibleItems.map((it) => (
+                {iconSrc ? (
+                  <img
+                    src={iconSrc}
+                    alt={it.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span
+                    className="w-full h-full flex items-center justify-center text-xs font-extrabold"
+                    style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                  >
+                    {it.name.slice(0, 2)}
+                  </span>
+                )}
+              </button>
+            </ItemTooltip>
+          );
+        };
+
+        const renderListRow = (it: UnifiedItem) => {
+          const completed = isCompletedItem(it);
+          const bootUpgrade = isBootUpgradeItem(it);
+          return (
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
               className="cv-auto ui-card w-full p-2.5 sm:p-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
+              style={{
+                borderWidth: bootUpgrade ? '2px' : undefined,
+                borderColor: bootUpgrade
+                  ? 'rgba(218, 185, 110, 0.85)'
+                  : completed
+                  ? 'rgba(205, 174, 110, 0.5)'
+                  : undefined,
+              }}
             >
               <div className="flex items-center gap-3 min-w-0">
                 {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
@@ -1493,12 +1829,32 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     alt={it.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-10 h-10 rounded-lg shrink-0"
+                    className="w-10 h-10 rounded-lg shrink-0 border"
+                    style={{
+                      borderWidth: bootUpgrade ? '2.5px' : undefined,
+                      borderColor: bootUpgrade
+                        ? 'rgba(218, 185, 110, 0.95)'
+                        : completed
+                        ? 'rgba(205, 174, 110, 0.6)'
+                        : 'transparent',
+                    }}
                   />
                 )}
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="font-bold text-[13px] leading-tight truncate">
-                    {lang !== 'en' && it.nameAr ? it.nameAr : it.name}
+                  <div className="font-bold text-[13px] leading-tight truncate flex items-center gap-1.5">
+                    <span className="truncate">{lang !== 'en' && it.nameAr ? it.nameAr : it.name}</span>
+                    {completed && (
+                      <span
+                        className="px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0"
+                        style={{
+                          backgroundColor: 'rgba(205, 174, 110, 0.14)',
+                          color: 'var(--brand-gold)',
+                          border: '1px solid rgba(205, 174, 110, 0.35)',
+                        }}
+                      >
+                        {lang !== 'en' ? 'كاملة' : 'Full'}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {it.stats.slice(0, 3).map((st, idx) => (
@@ -1522,9 +1878,119 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <span>{it.gold}</span>
               </div>
             </button>
-          ))}
-        </div>
-      )}
+          );
+        };
+
+        const renderCollection = (items: UnifiedItem[]) =>
+          viewMode === 'grid' ? (
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-1.5 sm:gap-2">
+              {items.map(renderGridCard)}
+            </div>
+          ) : (
+            <div className="space-y-2">{items.map(renderListRow)}</div>
+          );
+
+        const orderCompletedThenBasic = (items: UnifiedItem[]) => {
+          const full: UnifiedItem[] = [];
+          const basic: UnifiedItem[] = [];
+          for (const it of items) {
+            if (isCompletedItem(it)) full.push(it);
+            else basic.push(it);
+          }
+          return { full, basic };
+        };
+
+        const shouldGroup = itemCatFilter === 'all' || itemCatFilter === 'Completed';
+        if (!shouldGroup) {
+          const { full, basic } = orderCompletedThenBasic(visibleItems);
+          return renderCollection([...full, ...basic]);
+        }
+
+        const sections: Array<{
+          key: ItemSectionKey;
+          ar: string;
+          en: string;
+          color: string;
+        }> = [
+          { key: 'physical', ar: 'الهجوم الجسدي', en: 'Physical Damage (AD / Crit / AS)', color: 'var(--stat-ad)' },
+          { key: 'magic', ar: 'السحر والقدرات', en: 'Magic Damage (AP / Mana / Haste)', color: 'var(--stat-ap)' },
+          { key: 'defense', ar: 'الدفاع والصحة', en: 'Defense & Health', color: 'var(--stat-hp)' },
+          { key: 'support', ar: 'أدوات الدعم', en: 'Support Items', color: 'var(--emerald-text)' },
+          { key: 'boots', ar: game === 'wild-rift' ? 'الأحذية والتطويرات' : 'الأحذية', en: game === 'wild-rift' ? 'Boots & Enchantments' : 'Boots', color: 'var(--brand-gold)' },
+          { key: 'jungle', ar: 'أدوات الجنجل (الأحمر والأزرق والأخضر)', en: 'Jungle Companions', color: '#22c55e' },
+          { key: 'wards', ar: 'الووردز', en: 'Wards', color: '#eab308' },
+          { key: 'scanners', ar: 'الكاشفات', en: 'Scanners & Trinkets', color: '#38bdf8' },
+          { key: 'consumables', ar: 'المستهلكات والجرعات', en: 'Consumables & Potions', color: '#f472b6' },
+        ];
+
+        const buckets: Record<ItemSectionKey, UnifiedItem[]> = {
+          physical: [],
+          magic: [],
+          defense: [],
+          support: [],
+          boots: [],
+          jungle: [],
+          wards: [],
+          scanners: [],
+          consumables: [],
+        };
+        for (const it of visibleItems) {
+          buckets[classifyItemSection(it)].push(it);
+        }
+
+        return (
+          <div className="space-y-6">
+            {sections.map((sec) => {
+              const items = buckets[sec.key];
+              if (items.length === 0) return null;
+              const { full, basic } = orderCompletedThenBasic(items);
+              const showSplit = full.length > 0 && basic.length > 0;
+              return (
+                <section key={sec.key} className="space-y-3">
+                  <div
+                    className="flex items-center justify-between gap-2 pb-1.5 border-b"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: sec.color }}
+                      />
+                      <h3 className="text-xs sm:text-sm font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                        {lang !== 'en' ? sec.ar : sec.en}
+                      </h3>
+                    </div>
+                    <span
+                      dir="ltr"
+                      className="text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums"
+                      style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                    >
+                      {items.length}
+                    </span>
+                  </div>
+                  {showSplit ? (
+                    <div className="space-y-3">
+                      {renderCollection(full)}
+                      <div className="pt-1 space-y-2">
+                        <div
+                          className="text-[11px] font-bold flex items-center gap-2"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
+                          <span>{lang !== 'en' ? 'الأساسيات والمكونات' : 'Basic & Components'}</span>
+                          <span className="h-px flex-1" style={{ backgroundColor: 'var(--border-subtle)' }} />
+                        </div>
+                        {renderCollection(basic)}
+                      </div>
+                    </div>
+                  ) : (
+                    renderCollection([...full, ...basic])
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        );
+      })()}
 
     </div>
   );

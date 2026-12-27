@@ -9,7 +9,8 @@ export interface AuthUser {
 export interface UserCloudData {
   favorites: string[];
   notifyIds: string[];
-  coachThreads: unknown[];
+  coachThreads?: unknown[];
+  clearCoachThreads?: boolean;
   prefs: Record<string, unknown>;
 }
 
@@ -18,6 +19,7 @@ export interface AuthResponse {
   user?: AuthUser | null;
   isAdmin?: boolean;
   data?: UserCloudData;
+  coachThreadsDeferred?: boolean;
   error?: string;
 }
 
@@ -53,6 +55,19 @@ function setAuthHint(signedIn: boolean): void {
 }
 
 export async function fetchAuthMe(): Promise<AuthResponse> {
+  // Fast path: consume auth state embedded in the initial HTML by the Worker
+  // so BOTH anonymous and signed-in visitors take literally 1 Worker request total!
+  if (typeof window !== 'undefined') {
+    const win = window as unknown as { __SOBEK_AUTH__?: AuthResponse };
+    if (win.__SOBEK_AUTH__ !== undefined) {
+      const embedded = win.__SOBEK_AUTH__;
+      delete win.__SOBEK_AUTH__;
+      if (embedded?.user) setAuthHint(true);
+      else if (embedded?.ok && !embedded.user) setAuthHint(false);
+      return embedded;
+    }
+  }
+
   // Skip calling /api/auth/me completely for anonymous visitors (99% of traffic)
   // unless they have signed in before or are returning from Google OAuth.
   let shouldCheck = false;
@@ -94,13 +109,22 @@ export async function fetchAuthMe(): Promise<AuthResponse> {
     }
   }
 
-  const cached = await cachedJsonFetch<AuthResponse>('/api/auth/me', 5 * 60 * 1000, { timeoutMs: 4000 });
-  if (cached?.user) {
-    setAuthHint(true);
-  } else if (cached && cached.ok && !cached.user) {
-    setAuthHint(false);
+  try {
+    sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
+    const freshRes = await fetch('/api/auth/me', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    const fresh = (await freshRes.json().catch(() => null)) as AuthResponse | null;
+    if (fresh?.user) {
+      setAuthHint(true);
+    } else if (fresh && fresh.ok && !fresh.user) {
+      setAuthHint(false);
+    }
+    return fresh || { ok: false, user: null };
+  } catch {
+    return { ok: false, user: null };
   }
-  return cached || { ok: false, user: null };
 }
 
 export async function loginAccount(email: string, password: string): Promise<AuthResponse> {
@@ -142,8 +166,14 @@ export async function logoutAccount(): Promise<{ ok: boolean }> {
 
 export async function syncUserCloudData(data: Partial<UserCloudData>): Promise<{ ok: boolean; error?: string }> {
   try {
+    sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
+  } catch {
+    // ignore
+  }
+  try {
     return await requestJson<{ ok: boolean; error?: string }>('/api/user/sync', {
       method: 'POST',
+      keepalive: true,
       body: JSON.stringify(data),
     });
   } catch {
@@ -151,8 +181,32 @@ export async function syncUserCloudData(data: Partial<UserCloudData>): Promise<{
   }
 }
 
+export async function fetchDeferredCoachThreads(): Promise<unknown[] | null> {
+  try {
+    const res = await fetch('/api/auth/me', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    const json = (await res.json().catch(() => null)) as AuthResponse | null;
+    if (json?.ok && Array.isArray(json.data?.coachThreads)) {
+      return json.data.coachThreads;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchSiteOverrides(): Promise<{ ok: boolean; creators: unknown[]; champions: unknown[] }> {
-  // Cache overrides for 10 minutes per tab to avoid repeated Worker + D1 reads.
+  // Read the static R2 snapshot first (0 Worker invocations per visitor!),
+  // and silently fall back to /api/site-overrides if unavailable.
+  const r2 = await cachedJsonFetch<{ ok: boolean; creators: unknown[]; champions: unknown[] }>(
+    'https://live.sobekgg.com/overrides.json',
+    10 * 60 * 1000,
+    { timeoutMs: 3500 }
+  );
+  if (r2 && r2.ok && Array.isArray(r2.creators)) return r2;
+
   const data = await cachedJsonFetch<{ ok: boolean; creators: unknown[]; champions: unknown[] }>(
     '/api/site-overrides',
     10 * 60 * 1000,

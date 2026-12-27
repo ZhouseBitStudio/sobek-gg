@@ -40,7 +40,7 @@
   /* Item tooltip stat/damage colors. */
   --stat-ap: #c084fc;
   --stat-mpen: #a78bfa;
-  --stat-mr: #0284c7;
+  --stat-mr: #38bdf8;
   --stat-ad: #fb923c;
   --stat-arpen: #f97316;
   --stat-as: #fbbf24;
@@ -58,6 +58,23 @@
   --stat-true: #f8fafc;
   --stat-default: #e2e8f0;
   --stat-shield: #93c5fd;
+  /* Simple item/rune guide palette (exact requested hexes in Dark Mode) */
+  --guide-hp: #1db954;
+  --guide-true: #ffffff;
+  --guide-phys: #ff7a3c;
+  --guide-magic: #b45cff;
+  --guide-ap: #7b9bff;
+  --guide-armor: #f2c14e;
+  --guide-mr: #2fd4c4;
+  --guide-mana: #3b8bff;
+  --guide-haste: #7fd4ff;
+  --guide-as: #ffe14d;
+  --guide-crit: #f87171;
+  --guide-vamp: #ff4d6d;
+  --guide-shield: #c9d1d9;
+  --guide-ms: #8be04e;
+  --guide-gold: #ffd700;
+  --guide-heal: #3ddc84;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -127,21 +144,38 @@
   --stat-mr: #0369a1;
   --stat-ad: #b45309;
   --stat-arpen: #c2410c;
-  --stat-as: #a16207;
-  --stat-crit: #b91c1c;
+  --stat-as: #854d0e;
+  --stat-crit: #dc2626;
   --stat-hp: #15803d;
   --stat-manaregen: #0369a1;
   --stat-mana: #1d4ed8;
-  --stat-armor: #a16207;
+  --stat-armor: #854d0e;
   --stat-haste: #0f766e;
-  --stat-ms: #4d7c0f;
+  --stat-ms: #3f6212;
   --stat-lifesteal: #be123c;
   --stat-tenacity: #475569;
   --stat-heal: #047857;
-  --stat-gold: #a16207;
+  --stat-gold: #854d0e;
   --stat-true: #0f172a;
   --stat-default: #334155;
   --stat-shield: #1d4ed8;
+  /* High-contrast light-mode equivalents for simple item/rune guides */
+  --guide-hp: #15803d;
+  --guide-true: #0f172a;
+  --guide-phys: #c2410c;
+  --guide-magic: #7e22ce;
+  --guide-ap: #1d4ed8;
+  --guide-armor: #92400e;
+  --guide-mr: #0f766e;
+  --guide-mana: #1d4ed8;
+  --guide-haste: #0369a1;
+  --guide-as: #a16207;
+  --guide-crit: #dc2626;
+  --guide-vamp: #be123c;
+  --guide-shield: #475569;
+  --guide-ms: #3f6212;
+  --guide-gold: #a16207;
+  --guide-heal: #047857;
   --panel-shadow: none;
 }
 
@@ -642,7 +676,7 @@ button:focus-visible,
 .dmg-magic { color: #7c3aed; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
 .dmg-true { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
 .dmg-phys { color: #c2410c; background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.35); }
-.dmg-crit { color: #b91c1c; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
+.dmg-crit { color: #dc2626; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
 [data-theme='dark'] .dmg-magic { color: #c4b5fd; background: rgba(196, 181, 253, 0.14); border-color: rgba(196, 181, 253, 0.32); }
 [data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
 [data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
@@ -851,5 +885,122 @@ html[data-theme="dark"] #root {
 @media (max-width: 1023px) {
   body.has-lore-audio-player {
     padding-bottom: calc(180px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Light-mode readability guards for hardcoded pale utility colors on light surfaces */
+[data-theme='light'] .riot-panel {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+[data-theme='light'] .sobek-story-shell {
+  background-image: none !important;
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme='light'] main .text-zinc-100,
+[data-theme='light'] main .text-slate-100 {
+  color: var(--text-primary);
+}
+[data-theme='light'] main .text-zinc-200,
+[data-theme='light'] main .text-zinc-300,
+[data-theme='light'] main .text-slate-200,
+[data-theme='light'] main .text-slate-300 {
+  color: var(--text-secondary);
+}
+[data-theme='light'] main .bg-black\/60 .text-zinc-200,
+[data-theme='light'] main .bg-black\/60 .text-zinc-300,
+[data-theme='light'] main .bg-black\/60 .text-zinc-400,
+[data-theme='light'] main .bg-black\/50 .text-zinc-300,
+[data-theme='light'] main [class*="from-black"] .text-zinc-200,
+[data-theme='light'] main [class*="from-black"] .text-zinc-300,
+[data-theme='light'] main [class*="bg-black"] .text-white,
+[data-theme='light'] main [class*="bg-black"] .text-zinc-100,
+[data-theme='light'] main [class*="bg-[#0"] .text-zinc-100,
+[data-theme='light'] main [class*="bg-[#0"] .text-slate-100,
+[data-theme='light'] main [class*="bg-[#0"] .text-slate-200,
+[data-theme='light'] main [class*="bg-[#0"] .text-slate-300 {
+  color: #f4f4f5;
+}
+[data-theme='light'] main input::placeholder {
+  color: #64748b;
+}
+/* Make white/grey Valorant weapon icons clearly visible in Light mode */
+[data-theme='light'] img[src*="media.valorant-api.com/weapons/"] {
+  filter: invert(0.88) hue-rotate(180deg) contrast(1.1);
+}
+
+/* Extra Light-mode contrast for cards, runes, and Sobek AI bubbles */
+[data-theme='light'] .riot-card {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+[data-theme='light'] main .text-zinc-400,
+[data-theme='light'] main .text-slate-400,
+[data-theme='light'] header .text-zinc-300,
+[data-theme='light'] header .text-zinc-400,
+[data-theme='light'] footer .text-zinc-300,
+[data-theme='light'] footer .text-zinc-400,
+[data-theme='light'] [role="dialog"] .text-zinc-100,
+[data-theme='light'] [role="dialog"] .text-zinc-200,
+[data-theme='light'] [role="dialog"] .text-zinc-300,
+[data-theme='light'] [role="dialog"] .text-zinc-400,
+[data-theme='light'] [role="dialog"] .text-slate-100,
+[data-theme='light'] [role="dialog"] .text-slate-200,
+[data-theme='light'] [role="dialog"] .text-slate-300,
+[data-theme='light'] [role="dialog"] .text-slate-400 {
+  color: var(--text-secondary);
+}
+[data-theme='light'] [role="dialog"] .text-zinc-100,
+[data-theme='light'] [role="dialog"] .text-slate-100 {
+  color: var(--text-primary);
+}
+[data-theme='light'] main .text-amber-400,
+[data-theme='light'] [role="dialog"] .text-amber-400,
+[data-theme='light'] header .text-amber-400 {
+  color: var(--amber-text);
+}
+[data-theme='light'] main .text-emerald-400,
+[data-theme='light'] [role="dialog"] .text-emerald-400 {
+  color: var(--emerald-text);
+}
+[data-theme='light'] main .text-red-400,
+[data-theme='light'] [role="dialog"] .text-red-400 {
+  color: var(--red-text);
+}
+[data-theme='light'] main input::placeholder,
+[data-theme='light'] [role="dialog"] input::placeholder {
+  color: #475569;
+}
+[data-theme='light'] .bg-black\/60 .text-zinc-400,
+[data-theme='light'] .bg-black\/50 .text-zinc-400,
+[data-theme='light'] [class*="bg-black"] .text-zinc-400,
+[data-theme='light'] [class*="bg-black"] .text-amber-400,
+[data-theme='light'] [class*="bg-black"] .text-emerald-400 {
+  color: revert-layer;
+}
+
+/* Smooth fade-in reveal for images once fully decoded (prevents ugly top-to-bottom scanline tearing) */
+@keyframes sobekImgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+img.sobek-img-loading {
+  opacity: 0 !important;
+}
+img.sobek-img-ready {
+  animation: sobekImgFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  img.sobek-img-loading {
+    opacity: 1 !important;
+  }
+  img.sobek-img-ready {
+    animation: none;
   }
 }

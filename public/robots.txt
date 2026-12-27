@@ -22,5 +22,9 @@ Disallow: /
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /settings
+Disallow: /en/settings
+Disallow: /search
+Disallow: /en/search
 
 Sitemap: https://sobekgg.com/sitemap.xml
