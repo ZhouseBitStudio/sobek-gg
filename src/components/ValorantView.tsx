@@ -624,8 +624,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       e.preventDefault();
                       openAgent(agent);
                     }}
-                    className="group relative rounded-lg overflow-hidden border text-start transition-all cursor-pointer aspect-[3/4] hover:-translate-y-0.5"
-                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                    className="riot-card group relative overflow-hidden text-start transition-all cursor-pointer aspect-[3/4] hover:-translate-y-0.5"
                   >
                     <img
                       src={`/agents/${agent.uuid}.webp`}

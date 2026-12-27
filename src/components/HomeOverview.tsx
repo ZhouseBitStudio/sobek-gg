@@ -751,8 +751,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   e.preventDefault();
                   onNavigate(g.id);
                 }}
-                className="group relative h-[180px] sm:h-[200px] rounded-lg overflow-hidden flex items-end justify-start border transition-all duration-200 hover:border-white/25"
-                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                className="riot-card group relative h-[180px] sm:h-[200px] overflow-hidden flex items-end justify-start transition-all duration-200"
               >
                 <img
                   src={g.img}

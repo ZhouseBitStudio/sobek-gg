@@ -2,16 +2,16 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #0a0a0a;
-  --bg-surface: #141414;
-  --bg-elevated: #1c1c1c;
-  --bg-muted: #171717;
+  --bg-base: #090d16;
+  --bg-surface: #0e1422;
+  --bg-elevated: #161e2e;
+  --bg-muted: #111827;
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --tooltip-bg: #141414;
-  --header-bg: #0a0a0a;
+  --border-subtle: rgba(205, 174, 110, 0.22);
+  --border-strong: rgba(205, 174, 110, 0.48);
+  --tooltip-bg: #0e1422;
+  --header-bg: rgba(9, 13, 22, 0.96);
   --brand-gold: #d9a84e;
   --accent-blue: #d9a84e;
   --gold: #d9a84e;
@@ -86,10 +86,10 @@
   --section-gap: 28px;
   --card-pad: 16px;
   --row-gap: 12px;
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --r-data: 4px;
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-data: 2px;
   --r-pill: 999px;
   --fs-h1: clamp(1.65rem, 1.12rem + 2.1vw, 2.75rem);
   --fs-h2: clamp(1.25rem, 1.04rem + 0.85vw, 1.75rem);
@@ -249,25 +249,34 @@ h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Unified flat modern esports surfaces: consistent across Dark & Light mode */
+/* Unified sharp-edged esports Hextech surfaces across Dark & Light mode */
 .riot-panel,
-.rounded-2xl.border:not([role="dialog"]),
-.rounded-xl.border:not([role="dialog"]),
-.rounded-lg.border:not([role="dialog"]) {
-  border-radius: var(--r-lg) !important;
+.ui-panel,
+.rounded-2xl.border,
+.rounded-xl.border,
+.rounded-lg.border,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-xl,
+.rounded-lg,
+.rounded-md {
+  border-radius: 2px !important;
 }
 
-.rounded-lg.border:not([role="dialog"]) {
-  border-radius: var(--r-md) !important;
-}
-
-.riot-panel {
+.riot-panel,
+.ui-panel {
   position: relative;
   background-color: var(--bg-surface);
-  background-image: none;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
-  box-shadow: none !important;
+  background-image: linear-gradient(
+    155deg,
+    rgba(22, 30, 46, 0.92) 0%,
+    rgba(11, 14, 22, 0.96) 55%,
+    rgba(17, 24, 39, 0.94) 100%
+  );
+  border: 1px solid rgba(205, 174, 110, 0.22);
+  border-top: 2px solid rgba(205, 174, 110, 0.48);
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35) !important;
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
@@ -276,30 +285,38 @@ h3, h4 {
   content: none;
 }
 
-.riot-card {
+.riot-card,
+.ui-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
-  box-shadow: none !important;
+  background-image: linear-gradient(
+    155deg,
+    rgba(20, 28, 44, 0.9) 0%,
+    rgba(11, 15, 24, 0.95) 100%
+  );
+  border: 1px solid rgba(205, 174, 110, 0.2);
+  border-top: 2px solid rgba(205, 174, 110, 0.42);
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .riot-card:hover {
-  background-color: var(--bg-elevated);
+  border-color: rgba(205, 174, 110, 0.38);
+  border-top-color: rgba(217, 168, 78, 0.78);
 }
 
-/* Unified esports button geometry: crisp 6px everywhere */
+/* Unified sharp esports button & icon geometry */
 .horus-btn-chamfer,
 .horus-btn-angled,
 .horus-btn-soft {
-  border-radius: var(--r-md);
+  border-radius: 2px !important;
   transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
 }
 
 /* Team crest backing so white/monochrome logos stay crisp in both Dark and Light themes */
 .crest-plate {
-  background-color: #1c1e24;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #161e2e;
+  border: 1px solid rgba(205, 174, 110, 0.22);
 }
 .horus-btn-chamfer:hover,
 .horus-btn-angled:hover,
@@ -318,7 +335,7 @@ h3, h4 {
 .horus-icon-bevel {
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 2px !important;
 }
 
 /* Compact horizontal tab/filter strips stay comfortable to tap on phones. */
@@ -528,12 +545,17 @@ h3, h4 {
   position: relative;
   isolation: isolate;
   margin-top: clamp(2rem, 4vw, 4rem);
-  background: var(--bg-base);
-  border-top: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 10%, transparent), transparent 58%),
+    var(--bg-base);
 }
 
 .site-footer::before {
-  content: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  content: '';
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-gold) 60%, transparent), transparent);
 }
 
 .site-footer a,
@@ -544,9 +566,10 @@ h3, h4 {
 .site-footer__columns > div {
   min-width: 0;
   padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
-  background: var(--bg-surface);
+  border: 1px solid rgba(205, 174, 110, 0.22);
+  border-top: 2px solid rgba(205, 174, 110, 0.45);
+  border-radius: 2px;
+  background-image: linear-gradient(155deg, rgba(22, 30, 46, 0.9), rgba(11, 14, 22, 0.96));
 }
 
 .site-footer a:focus-visible,
@@ -649,14 +672,18 @@ button:focus-visible,
 /* Unified card primitives match .riot-panel / .riot-card everywhere */
 .ui-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
+  background-image: linear-gradient(155deg, rgba(20, 28, 44, 0.9) 0%, rgba(11, 15, 24, 0.95) 100%);
+  border: 1px solid rgba(205, 174, 110, 0.2);
+  border-top: 2px solid rgba(205, 174, 110, 0.42);
+  border-radius: 2px;
 }
 
 .ui-panel {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
+  background-image: linear-gradient(155deg, rgba(22, 30, 46, 0.92) 0%, rgba(11, 14, 22, 0.96) 55%, rgba(17, 24, 39, 0.94) 100%);
+  border: 1px solid rgba(205, 174, 110, 0.22);
+  border-top: 2px solid rgba(205, 174, 110, 0.48);
+  border-radius: 2px;
   padding: var(--card-pad);
 }
 
@@ -813,30 +840,54 @@ main img {
   animation: horusImgFadeIn 220ms ease-out both;
 }
 
-/* Unified surface & dialog radii everywhere (8px panels/modals, 6px cards/controls) */
-[data-theme='light'] .riot-panel {
+/* Unified sharp esports Hextech light mode (thick gold top stripe on cards/panels only, not buttons/inputs) */
+[data-theme='light'] .riot-panel,
+[data-theme='light'] .ui-panel,
+[data-theme='light'] .riot-card,
+[data-theme='light'] .ui-card,
+[data-theme='light'] .site-footer__columns > div {
+  background-color: var(--bg-surface);
   background-image: none;
   border-color: var(--border-subtle);
+  border-top: 2px solid var(--brand-gold);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
 }
 
-.rounded-2xl.border,
-.rounded-xl.border,
-.rounded-2xl,
-.rounded-3xl {
-  border-radius: var(--r-lg) !important;
-}
-.rounded-lg.border,
-.rounded-xl {
-  border-radius: var(--r-md) !important;
+/* Give all bordered cards/sections inside dark mode the same sharp gold top stripe where not already styled */
+[data-theme='dark'] main section.rounded-lg.border,
+[data-theme='dark'] main section.rounded-xl.border,
+[data-theme='dark'] main section.rounded-2xl.border,
+[data-theme='dark'] main article.rounded-lg.border,
+[data-theme='dark'] main article.rounded-xl.border,
+[data-theme='dark'] main article.rounded-2xl.border {
+  border-radius: 2px !important;
+  border-top: 2px solid rgba(205, 174, 110, 0.45);
 }
 
-/* Keep .keep-round aligned with the unified 6-8px esports radius system */
+[data-theme='light'] main section.rounded-lg.border,
+[data-theme='light'] main section.rounded-xl.border,
+[data-theme='light'] main section.rounded-2xl.border,
+[data-theme='light'] main article.rounded-lg.border,
+[data-theme='light'] main article.rounded-xl.border,
+[data-theme='light'] main article.rounded-2xl.border {
+  border-radius: 2px !important;
+  border-top: 2px solid var(--brand-gold);
+}
+
+/* Ensure rounded-md buttons/badges inside the sharp theme are also crisp 2px */
+button.rounded-md,
+a.rounded-md,
+span.rounded-md,
+code.rounded-md,
+div.rounded-md {
+  border-radius: 2px !important;
+}
+
+/* Keep .keep-round sharp too so the entire site shares one unified esports geometry */
 .keep-round .rounded-xl.border,
-.keep-round .rounded-lg.border {
-  border-radius: var(--r-md) !important;
-}
+.keep-round .rounded-lg.border,
 .keep-round .rounded-2xl.border {
-  border-radius: var(--r-lg) !important;
+  border-radius: 2px !important;
 }
 
 @keyframes horusPopupIn {
@@ -859,10 +910,15 @@ main img {
 .ui-card, .ui-panel, .riot-panel { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
 #root main .grid > * { min-width: 0; }
 #root main article, #root main section, #root main header { min-width: 0; max-width: 100%; }
-/* Unified clean canvas background in Dark & Light modes */
+/* Living esports ambient background */
 html[data-theme="dark"] body {
-  background-color: var(--bg-base);
-  background-image: none;
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 18% -10%, rgba(14, 165, 233, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 86% 6%, rgba(217, 168, 78, 0.12), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 108%, rgba(239, 68, 68, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b101b 0%, #090d16 45%, #0c1220 100%);
+  background-attachment: fixed;
 }
 html[data-theme="dark"] #root {
   min-height: 100vh;
