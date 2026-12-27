@@ -317,8 +317,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           }}
         />
 
-        <div className="relative z-10 page-wrap py-7 sm:py-9 space-y-4 min-h-[180px] sm:min-h-[200px] flex flex-col justify-end">
-          <div className={`space-y-1 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
+                <div className="relative z-10 page-wrap py-7 sm:py-9 space-y-4 min-h-[180px] sm:min-h-[200px] flex flex-col justify-end">
+          <div className={`space-y-1 max-w-2xl min-h-[78px] sm:min-h-[96px] ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
             <h1 dir="ltr" className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase leading-none text-white inline-flex items-baseline gap-1.5">
               <span>SOBEK</span>
               <span style={{ color: 'var(--brand-gold)' }}>GG</span>
@@ -761,8 +761,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     if (fb && e.currentTarget.src !== fb) e.currentTarget.src = fb;
                   }}
                   alt=""
-                  loading="lazy"
-                  className={`absolute inset-0 w-full h-full object-cover ${(g as { imgPos?: string }).imgPos || 'object-top'} opacity-70 group-hover:opacity-85 group-hover:scale-[1.03] transition-all duration-300`}
+                  loading="eager"
+                  decoding="async"
+                  width={560}
+                  height={315}
+                  className={`absolute inset-0 w-full h-full object-cover ${(g as { imgPos?: string }).imgPos || 'object-top'} opacity-70 group-hover:opacity-85 group-hover:scale-[1.03] transition-opacity duration-200`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <h3 className="relative z-10 p-5 text-xl sm:text-2xl font-black text-white flex items-center gap-2.5 drop-shadow-md">
@@ -981,7 +984,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {homeDisplayedTournaments.map((t) => {
                   const gameBadge =
                     t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'فالورانت' : 'VALORANT');
-                  const gameColor = getGameColors(t.game, theme).accent;
+                  const gameTextColor = (g: 'lol-pc' | 'wild-rift' | 'valorant') =>
+    g === 'lol-pc' ? 'var(--game-lol-text)' : g === 'wild-rift' ? 'var(--game-wr-text)' : 'var(--game-val-text)';
                   const statusLabel =
                     t.status === 'ongoing'
                       ? lang !== 'en'
@@ -1014,7 +1018,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         <div className="flex items-center gap-2.5 shrink-0">
                           <span
                             className="font-display text-[11px] font-bold uppercase tracking-wider min-w-[66px]"
-                            style={{ color: gameColor }}
+                            style={{ color: gameTextColor(t.game) }}
                           >
                             {gameBadge}
                           </span>

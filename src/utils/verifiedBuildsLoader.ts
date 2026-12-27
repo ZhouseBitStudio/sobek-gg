@@ -38,7 +38,7 @@ const inflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, Ve
 const comboCache: Partial<Record<string, Record<string, DetailedComboEntry[]>>> = {};
 const comboInflight: Partial<Record<string, Promise<Record<string, DetailedComboEntry[]>>>> = {};
 
-const DATA_VER = '20261227f';
+const DATA_VER = '20261227g';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',
@@ -73,34 +73,30 @@ export async function loadDetailedCombos(
   lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<DetailedComboEntry[] | null> {
   if (!championId) return null;
-  const isEn = lang === 'en';
-  const cacheKey = `${game}-${isEn ? 'en' : 'ar'}`;
-  let data = comboCache[cacheKey];
-  if (!data) {
-    if (!comboInflight[cacheKey]) {
-      const file =
-        game === 'wild-rift'
-          ? isEn
-            ? '/data/detailed-combos-wr-en.json'
-            : '/data/detailed-combos-wr.json'
-          : isEn
-          ? '/data/detailed-combos-pc-en.json'
-          : '/data/detailed-combos-pc.json';
-      comboInflight[cacheKey] = fetch(`${file}?v=${DATA_VER}`)
-        .then((res) => (res.ok ? res.json() : {}))
-        .then((json) => {
-          comboCache[cacheKey] = json as Record<string, DetailedComboEntry[]>;
-          return comboCache[cacheKey]!;
-        })
-        .catch(() => {
-          delete comboInflight[cacheKey];
-          return {};
-        });
-    }
-    data = await comboInflight[cacheKey];
-  }
-  if (!data) return null;
   const raw = String(championId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const hit = data[raw] || data[SLUG_ALIASES[raw] || raw];
+  const slug = SLUG_ALIASES[raw] || raw;
+  const folder = `${game === 'wild-rift' ? 'wr' : 'pc'}-${lang === 'en' ? 'en' : 'ar'}`;
+  const cacheKey = `${folder}/${slug}`;
+
+  const cachedEntry = comboCache[folder]?.[slug];
+  if (cachedEntry) return cachedEntry;
+
+  if (!comboInflight[cacheKey]) {
+    const url = `/data/combos/${folder}/${slug}.json?v=${DATA_VER}`;
+    comboInflight[cacheKey] = fetch(url)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((json) => {
+        const list = Array.isArray(json) ? (json as DetailedComboEntry[]) : [];
+        if (!comboCache[folder]) comboCache[folder] = {};
+        comboCache[folder]![slug] = list;
+        return { [slug]: list };
+      })
+      .catch(() => {
+        delete comboInflight[cacheKey];
+        return {};
+      });
+  }
+  const map = await comboInflight[cacheKey];
+  const hit = map?.[slug];
   return Array.isArray(hit) && hit.length > 0 ? hit : null;
 }

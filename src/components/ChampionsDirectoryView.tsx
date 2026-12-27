@@ -10,7 +10,6 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
-  Compass,
   ExternalLink,
   Gem,
   History,
@@ -53,12 +52,10 @@ import { getChampionTricks, getVerifiedChampCombos } from '../data/championTrick
 import { loadDetailedCombos, loadVerifiedBuild, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
 import { lolItemUrlSegment } from '../data/lolItemSlugs';
 import { fetchBootstrapSlice } from '../utils/cachedFetch';
+const ChampionLoreTab = lazyWithRetry(() =>
+  import('./ChampionLoreTab').then((m) => ({ default: m.ChampionLoreTab }))
+);
 import { getChampionLoreProfile } from '../data/championLoreData';
-import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
-import { ChampionFullStory } from './ChampionFullStory';
-import { getArchiveChampionStory } from '../data/runeterraArchive';
-import { StoryRelationshipCards } from './StoryRelationshipCards';
-import { getStoryRelationshipEntries } from '../utils/storyRelationshipEntries';
 import { CHAMPION_VS_TIPS } from '../data/championVsTips';
 import {
   type DDragonChampionDetail,
@@ -130,12 +127,12 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
   color,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [loadedUrl, setLoadedUrl] = useState('');
+  const [shownFor, setShownFor] = useState('');
   const [failedUrl, setFailedUrl] = useState('');
-  const [hiddenFor, setHiddenFor] = useState('');
+  const [loadedUrl, setLoadedUrl] = useState('');
+  const open = shownFor === abilityKey;
   const ready = loadedUrl === url;
   const failed = failedUrl === url;
-  const open = hiddenFor !== abilityKey;
 
   return (
     <div className="space-y-2">
@@ -145,10 +142,9 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
           onClick={() => {
             if (open) {
               videoRef.current?.pause();
-              setHiddenFor(abilityKey);
+              setShownFor('');
             } else {
-              setHiddenFor('');
-              if (ready) videoRef.current?.play().catch(() => {});
+              setShownFor(abilityKey);
             }
           }}
           aria-expanded={open}
@@ -165,36 +161,38 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
             : 'Official video'}
         </button>
       </div>
-      {!ready && !failed && (
+      {open && !ready && !failed && (
         <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
           {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
         </p>
       )}
-      {failed && (
+      {open && failed && (
         <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
           {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
         </p>
       )}
-      <video
-        ref={videoRef}
-        src={url || undefined}
-        controls
-        autoPlay={ready && open}
-        playsInline
-        preload="metadata"
-        dir="ltr"
-        muted
-        onLoadedMetadata={(event) => {
-          if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
-          setLoadedUrl(url);
-          if (open) event.currentTarget.play().catch(() => {});
-        }}
-        onError={(event) => {
-          if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
-        }}
-        className={`${ready && open ? 'block' : 'hidden'} w-full rounded-xl border`}
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
-      />
+      {open && (
+        <video
+          ref={videoRef}
+          src={url || undefined}
+          controls
+          autoPlay
+          playsInline
+          preload="none"
+          dir="ltr"
+          muted
+          onLoadedMetadata={(event) => {
+            if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
+            setLoadedUrl(url);
+            event.currentTarget.play().catch(() => {});
+          }}
+          onError={(event) => {
+            if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
+          }}
+          className="block w-full rounded-xl border"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
+        />
+      )}
     </div>
   );
 };
@@ -1352,6 +1350,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const stripHtml = (html: string) => html.replace(/<[^>]+>/g, '');
 
   // FULL-PAGE CHAMPION SHOWCASE (Riot Universe / LeagueOfLegends.com style)
+  const pendingRouteChampSlug = getRouteParts()[2];
+  if (!activeChamp && pendingRouteChampSlug && loadingChampions) {
+    return (
+      <div className="pb-16 min-h-[100vh]" style={{ backgroundColor: 'var(--bg-base)' }}>
+        <div className="relative min-h-[380px] sm:min-h-[440px] border-b flex items-end" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+          <div className="page-wrap pb-7 pt-10 flex items-center gap-4">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl animate-pulse" style={{ backgroundColor: 'var(--bg-elevated)' }} />
+            <div className="space-y-2.5">
+              <div className="h-7 w-40 rounded animate-pulse" style={{ backgroundColor: 'var(--bg-elevated)' }} />
+              <div className="h-4 w-56 rounded animate-pulse" style={{ backgroundColor: 'var(--bg-elevated)' }} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (activeChamp) {
     const multiBuilds =
       game === 'wild-rift'
@@ -1514,11 +1528,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return (
       <div className="pb-16">
         {/* Clean Editorial Champion Hero */}
-        <section className="relative min-h-[380px] sm:min-h-[440px] flex flex-col justify-between border-b overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
-          <img loading="lazy" decoding="async"
+        <section className="relative min-h-[380px] sm:min-h-[440px] flex flex-col justify-between border-b overflow-hidden" style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#06080d' }}>
+          <img loading="eager" decoding="async" fetchPriority="high" width={1215} height={717}
             src={activeChamp.id === 'Norra' ? 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d8d9c469381457eaf7387d10a79451bfd6b7a143-1280x720.jpg?accountingTag=WR' : getDDragonSplash(activeChamp.id, selectedSkinNum)}
             alt={activeChamp.name}
-            className="absolute inset-0 w-full h-full object-cover object-[60%_20%] transition-all duration-500"
+            className="absolute inset-0 w-full h-full object-cover object-[60%_20%]"
           />
           <div
             className="absolute inset-0"
@@ -1532,7 +1546,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <div className="relative z-10 page-wrap pt-5 flex items-center justify-between gap-3">
             <button
               onClick={closeChampion}
-              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-full border border-white/20 bg-black/75 hover:bg-black/90 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <BackIcon className="w-4 h-4" />
               <span>
@@ -1555,7 +1569,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   });
                 }}
                 className="horus-btn-chamfer px-4 py-2 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
-                style={{ backgroundColor: accent, color: game === 'wild-rift' ? '#ffffff' : '#090d14' }}
+                style={{ backgroundColor: game === 'wild-rift' ? '#0369a1' : '#d9a84e', color: game === 'wild-rift' ? '#ffffff' : '#090d14' }}
               >
                 <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{lang !== 'en' ? 'فيديو الشرح' : 'Video Guide'}</span>
@@ -1566,7 +1580,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {/* Champion Title + Clean Inline Metrics */}
           <div className="relative z-10 page-wrap pb-7 pt-10 sm:pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="flex items-center sm:items-end gap-3.5 sm:gap-5">
-              <img loading="lazy" decoding="async"
+              <img loading="eager" decoding="async" width={96} height={96}
                 src={
                   game === 'wild-rift'
                     ? getWildRiftOfficialImage(activeChamp.id) || getDDragonChampSquare(liveVersion, activeChamp.id)
@@ -1607,7 +1621,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {/* Right Hero Metrics: Live Win/Pick/Ban + Base Stats (Symmetric Mobile-First) */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
               {champStat && (
-                <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
+                <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/75 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
                     <div dir="ltr" className={`text-sm sm:text-base font-black tabular-nums ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
@@ -1626,7 +1640,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               )}
 
               {pcChampionStat?.winRate != null && (
-                <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
+                <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/75 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز — PC' : 'Win Rate — PC'}</div>
                     <div dir="ltr" className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
@@ -1642,7 +1656,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   presenting them as Wild Rift stats; both games get their own
                   win-rate panel above. */}
               {champDetail && game === 'lol-pc' && (
-                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/75 border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {(() => {
                       const pt = (champDetail.partype || '').toLowerCase();
@@ -1684,7 +1698,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
               {wildRiftChampionBaseStat && game === 'wild-rift' && (
-                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/75 border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {(() => {
                       const wrCid = (activeChamp.id || '').toLowerCase();
@@ -2886,9 +2900,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           lang={lang}
                         >
                           <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: `${accent}88` }}>
-                            {getWrRuneIcon(currentBuild.keystone) && <img loading="lazy" decoding="async" src={getWrRuneIcon(currentBuild.keystone)} alt="" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />}
+                            {getWrRuneIcon(currentBuild.keystone) && <img loading="lazy" decoding="async" width={48} height={48} src={getWrRuneIcon(currentBuild.keystone)} alt="" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />}
                             <div className="min-w-0">
-                              <div className="text-[10px] font-black uppercase tracking-wide" style={{ color: accent }}>{lang !== 'en' ? 'المفتاح' : 'Keystone'}</div>
+                              <div className="text-[10px] font-black uppercase tracking-wide" style={{ color: accentText }}>{lang !== 'en' ? 'المفتاح' : 'Keystone'}</div>
                               <div className="text-xs sm:text-sm font-black" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(currentBuild.keystone) : currentBuild.keystone}</div>
                             </div>
                           </div>
@@ -3452,134 +3466,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             </>
           )}
 
-          {/* TAB 2: CHAMPION LORE */}
-          {champViewTab === 'lore' && (() => {
-            const loreProfile = getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name);
-            const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
-            const championStory = CHAMPION_LORE_STORIES[activeChamp.id];
-            const relationshipCopy = lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn;
-            const authoredStoryText = championStory
-              ? [
-                  lang === 'en' ? championStory.openingEn : championStory.openingAr,
-                  lang === 'en' ? championStory.turningPointEn : championStory.turningPointAr,
-                  lang === 'en' ? championStory.presentEn : championStory.presentAr,
-                ]
-              : lang !== 'en'
-                ? archiveStory?.paragraphsAr || []
-                : [];
-            const relationshipCandidates = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])]
-              .flatMap((id) => {
-                const champion = allChampions.find((item) => item.id.toLowerCase() === id.toLowerCase());
-                if (!champion) return [];
-                return [{
-                  id: champion.id,
-                  name: champion.name,
-                  nameAr: getArchiveChampionStory(champion.id, champion.name)?.nameAr,
-                }];
-              });
-            const relationshipEntries = getStoryRelationshipEntries(
-              relationshipCandidates.map((champion) => champion.id),
-              relationshipCandidates,
-              [relationshipCopy, ...authoredStoryText]
-            );
-            const hasRelationshipSection = relationshipEntries.length > 0;
-            return (
-            <div className="space-y-6">
-              <section className="riot-panel p-4 sm:p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <div>
-                    <h2 className="text-base sm:text-lg font-black flex items-center gap-2" style={{ color: accentText }}>
-                      <BookOpen className="w-4 h-4" />
-                      <span>{lang !== 'en' ? `قصة ${activeChamp.name}` : `${activeChamp.name} Lore`}</span>
-                    </h2>
-                    <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                      {activeChamp.title}
-                    </div>
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold border" style={{ borderColor: `${loreProfile.region.color}55`, color: loreProfile.region.color, backgroundColor: `${loreProfile.region.color}14` }}>
-                    {lang !== 'en' ? loreProfile.region.nameAr : loreProfile.region.nameEn}
-                  </span>
+          {/* TAB 2: CHAMPION LORE (lazy-loaded so guide pages stay fast on mobile) */}
+          {champViewTab === 'lore' && (
+            <Suspense
+              fallback={
+                <div className="riot-panel p-8 flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <Loader2 className="w-4 h-4 animate-spin" style={{ color: accentText }} />
+                  <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
                 </div>
-
-                <ChampionFullStory
-                  championKey={activeChamp.id}
-                  championName={activeChamp.name}
-                  accentColor={loreProfile.region.color}
-                  lang={lang}
-                  defaultExpanded
-                  fallback={
-                    lang !== 'en' && archiveStory && !championStory ? (
-                      <article className="mx-auto max-w-[72ch] py-2 space-y-5">
-                        <div className="pb-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.09)' }}>
-                          <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--text-primary)' }}>{archiveStory.titleAr}</h3>
-                          <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{archiveStory.epithetAr}</p>
-                        </div>
-                        <div className="space-y-5">
-                          {archiveStory.paragraphsAr.map((paragraph, index) => (
-                            <p key={index} className="text-[16px] leading-[2.1]" style={{ color: '#d8dde6' }}>{paragraph}</p>
-                          ))}
-                        </div>
-                      </article>
-                    ) : championStory ? (
-                      <article className="mx-auto max-w-[72ch] py-2 space-y-6">
-                        {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
-                          const copy = championStory[`${part}${lang === 'en' ? 'En' : 'Ar'}`];
-                          const labelsAr = ['البداية', 'اللحظة الفاصلة', 'حكايته الآن'];
-                          const labelsEn = ['Where it begins', 'The turning point', 'Where the story stands'];
-                          return (
-                            <section key={part} className="space-y-2">
-                              <h4 className="text-xs font-black" style={{ color: loreProfile.region.color }}>{lang !== 'en' ? labelsAr[index] : labelsEn[index]}</h4>
-                              {copy.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
-                                <p key={paragraphIndex} className="text-[16px] leading-[2.1]" style={{ color: '#d8dde6' }}>{paragraph}</p>
-                              ))}
-                            </section>
-                          );
-                        })}
-                      </article>
-                    ) : (
-                      <div className="mx-auto max-w-[72ch] py-2 space-y-3">
-                        <p className="text-[16px] font-medium leading-[2.0]" style={{ color: '#f8fafc' }}>
-                          {lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}
-                        </p>
-                        {loadingDetail ? (
-                          <div className="py-3 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
-                          </div>
-                        ) : (
-                          <p className="text-[15px] leading-[2.0]" style={{ color: '#d8dde6' }}>
-                            {champDetail?.lore || activeChamp.blurb}
-                          </p>
-                        )}
-                      </div>
-                    )
-                  }
-                />
-
-                {hasRelationshipSection && (
-                  <StoryRelationshipCards
-                    entries={relationshipEntries}
-                    lang={lang === 'en' ? 'en' : 'ar'}
-                    onOpen={openChampById}
-                    accentColor={loreProfile.region.color}
-                  />
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => navigateRoute(`/lore/${loreProfile.region.id}`)}
-                  className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-black cursor-pointer transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0d12' }}
-                >
-                  <Compass className="w-4 h-4" />
-                  {lang !== 'en' ? 'استكشف العالم' : 'Explore the world'}
-                </button>
-
-              </section>
-
-            </div>
-            );
-          })()}
+              }
+            >
+              <ChampionLoreTab
+                activeChamp={activeChamp}
+                allChampions={allChampions}
+                champDetail={champDetail}
+                loadingDetail={loadingDetail}
+                accentText={accentText}
+                lang={lang}
+                onOpenChampById={openChampById}
+              />
+            </Suspense>
+          )}
 
         </div>
       </div>
