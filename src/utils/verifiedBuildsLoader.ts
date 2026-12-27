@@ -9,6 +9,12 @@ export interface VerifiedBuildOverride {
   boots?: VerifiedItemRef;
 }
 
+export interface ChampionGuideEntry {
+  skills: { k: string; d: string }[];
+  tricks: string[];
+  tips: string[];
+}
+
 export interface DetailedComboEntry {
   /** title */
   t: string;
@@ -38,7 +44,10 @@ const inflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, Ve
 const comboCache: Partial<Record<string, Record<string, DetailedComboEntry[]>>> = {};
 const comboInflight: Partial<Record<string, Promise<Record<string, DetailedComboEntry[]>>>> = {};
 
-const DATA_VER = '20261227j';
+const guideCache: Partial<Record<string, Record<string, ChampionGuideEntry>>> = {};
+const guideInflight: Partial<Record<string, Promise<Record<string, ChampionGuideEntry>>>> = {};
+
+const DATA_VER = '20261227k';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',
@@ -99,4 +108,39 @@ export async function loadDetailedCombos(
   const map = await comboInflight[cacheKey];
   const hit = map?.[slug];
   return Array.isArray(hit) && hit.length > 0 ? hit : null;
+}
+
+export async function loadChampionGuide(
+  game: 'lol-pc' | 'wild-rift',
+  championId: string
+): Promise<ChampionGuideEntry | null> {
+  if (!championId) return null;
+  const raw = String(championId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const slug = SLUG_ALIASES[raw] || raw;
+  const folder = game === 'wild-rift' ? 'wr' : 'pc';
+  const cacheKey = `${folder}/${slug}`;
+
+  const cachedEntry = guideCache[folder]?.[slug];
+  if (cachedEntry) return cachedEntry;
+
+  if (!guideInflight[cacheKey]) {
+    const url = `/data/guides/${folder}/${slug}.json?v=${DATA_VER}`;
+    guideInflight[cacheKey] = fetch(url)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        const entry = json && typeof json === 'object' ? (json as ChampionGuideEntry) : null;
+        if (entry) {
+          if (!guideCache[folder]) guideCache[folder] = {};
+          guideCache[folder]![slug] = entry;
+          return { [slug]: entry };
+        }
+        return {};
+      })
+      .catch(() => {
+        delete guideInflight[cacheKey];
+        return {};
+      });
+  }
+  const map = await guideInflight[cacheKey];
+  return map?.[slug] || null;
 }

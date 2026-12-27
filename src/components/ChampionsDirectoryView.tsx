@@ -49,7 +49,7 @@ import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks, getVerifiedChampCombos } from '../data/championTricksData';
-import { loadDetailedCombos, loadVerifiedBuild, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
+import { loadChampionGuide, loadDetailedCombos, loadVerifiedBuild, type ChampionGuideEntry, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
 import { lolItemUrlSegment } from '../data/lolItemSlugs';
 import { fetchBootstrapSlice } from '../utils/cachedFetch';
 const ChampionLoreTab = lazyWithRetry(() =>
@@ -864,6 +864,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [verifiedBuild, setVerifiedBuild] = useState<VerifiedBuildOverride | null>(null);
   const [detailedCombos, setDetailedCombos] = useState<DetailedComboEntry[] | null>(null);
+  const [championGuide, setChampionGuide] = useState<ChampionGuideEntry | null>(null);
   const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -878,6 +879,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     if (!activeChamp?.id) {
       setVerifiedBuild(null);
       setDetailedCombos(null);
+      setChampionGuide(null);
       return;
     }
     let alive = true;
@@ -887,6 +889,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     loadDetailedCombos(game, activeChamp.id, lang).then((dc) => {
       if (alive) setDetailedCombos(dc);
     });
+    if (lang !== 'en') {
+      loadChampionGuide(game, activeChamp.id).then((cg) => {
+        if (alive) setChampionGuide(cg);
+      });
+    } else {
+      setChampionGuide(null);
+    }
     return () => {
       alive = false;
     };
@@ -3349,8 +3358,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 });
                 const matchedCurated = [...directCurated, ...challengerMentioned];
                 const spellSlotTokens = game === 'wild-rift' ? ['1', '2', '3', '4'] : ['Q', 'W', 'E', 'R'];
+                const hasVerifiedGuideAr =
+                  lang !== 'en' &&
+                  Boolean(
+                    championGuide &&
+                      (championGuide.tricks.length > 0 || championGuide.skills.length > 0)
+                  );
                 const generatedTricks =
-                  directCurated.length > 0
+                  directCurated.length > 0 || hasVerifiedGuideAr
                     ? []
                     : getChampionTricks(
                         activeChamp.id,
@@ -3417,6 +3432,77 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </div>
                         </article>
                       ))}
+
+                      {hasVerifiedGuideAr && championGuide && (
+                        <article
+                          key={`${activeChamp.id}-verified-guide-ar`}
+                          className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
+                          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                        >
+                          {championGuide.skills.length > 0 && (
+                            <div className="space-y-2.5">
+                              <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
+                                {game === 'wild-rift'
+                                  ? `ملخص مهارات ${activeChamp.name} (وايلد ريفت)`
+                                  : `ملخص مهارات ${activeChamp.name} (LoL PC)`}
+                              </h3>
+                              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13px] sm:text-sm leading-7">
+                                {championGuide.skills.map((sk, sIdx) => (
+                                  <li
+                                    key={sIdx}
+                                    className="rounded-lg border px-3 py-2 flex items-start gap-2.5"
+                                    style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+                                  >
+                                    <span
+                                      className="shrink-0 px-2 py-0.5 mt-0.5 rounded-md text-[11px] font-black"
+                                      style={{ backgroundColor: `${accent}22`, color: accentText }}
+                                    >
+                                      {sk.k}
+                                    </span>
+                                    <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
+                                      {sk.d}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {championGuide.tricks.length > 0 && (
+                            <div className="space-y-2">
+                              <h3 className="text-sm sm:text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                                {`أهم تركات ${activeChamp.name}`}
+                              </h3>
+                              <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
+                                {championGuide.tricks.map((tipLine, tIdx) => (
+                                  <li key={tIdx} className="flex gap-2 items-start">
+                                    <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
+                                    <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
+                                      {tipLine}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {championGuide.tips.length > 0 && (
+                            <div
+                              className="rounded-lg px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed border space-y-1.5"
+                              style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+                            >
+                              <div className="font-bold" style={{ color: 'var(--gold-text)' }}>
+                                {`نصايح اللعب بـ ${activeChamp.name}:`}
+                              </div>
+                              {championGuide.tips.map((tip, i) => (
+                                <p key={i} style={{ color: 'var(--text-primary)' }}>
+                                  {tip}
+                                </p>
+                              ))}
+                            </div>
+                          )}
+                        </article>
+                      )}
 
                       {generatedTricks.map((gt, idx) => (
                         <article

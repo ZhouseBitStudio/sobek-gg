@@ -1533,8 +1533,19 @@ export function injectSeoMeta(
         };
         if (statEn[m[2]]) statsParts.push(`${m[1]} ${statEn[m[2]]}`);
       }
+      const gameLabel = entry.k === 'wr-item' ? 'Wild Rift (Patch 7.3i)' : 'LoL PC (Patch 26.24)';
+      const enItemName = entityNameFromPath(entry.p).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const passiveHint = rawB.includes('الهدم:') || rawB.includes('الفك:')
+        ? 'Features an aura passive that amplifies magic damage taken by nearby enemy champions.'
+        : rawB.includes('نشطة')
+        ? 'Includes an active effect — trigger it deliberately during skirmishes and teamfights.'
+        : statsParts.length > 0
+        ? 'Core itemization stats are listed above; compare situational swaps against enemy armor, magic resist, healing, or burst.'
+        : 'Foundational component item that upgrades into completed mid- and late-game gear.';
+      sections.push(`<h2>Item Overview (${gameLabel})</h2><p>${esc(enItemName)} is a ${esc(gameLabel)} item tracked on ${SITE_NAME} with verified patch stats, recipe path, and champion build synergy.</p>`);
       if (gold) sections.push(`<h2>Gold Cost</h2><p>${esc(gold)} gold.</p>`);
       if (statsParts.length > 0) sections.push(`<h2>Stats</h2><ul>${statsParts.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`);
+      sections.push(`<h2>When to Build &amp; Usage</h2><p>${esc(passiveHint)}</p>`);
     } else if (entry.k === 'valorant-agent') {
       const role = extract(/الدور:\s*([^.]+)\./);
       const maps = extract(/أفضل الخرائط:\s*([^.]+)\./);
