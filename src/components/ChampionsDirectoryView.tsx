@@ -137,6 +137,8 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
   const ready = loadedUrl === url;
   const failed = failedUrl === url;
   const released = releasedUrl === url;
+  const releasedRef = useRef(released);
+  releasedRef.current = released;
   const activeSrc = open && !released && deferredUrl === url ? url : undefined;
 
   const releaseVideo = () => {
@@ -168,24 +170,31 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
   }, [url, abilityKey]);
 
   // Smart viewport pause & release: pause immediately when scrolled off-screen,
-  // and release the MP4 buffer after 1.8s off-screen to save CPU/RAM/bandwidth.
+  // release the MP4 buffer after 1.8s off-screen, and silently resume when back in view.
   useEffect(() => {
     const node = containerRef.current;
-    if (!node || !open || !url || released || typeof IntersectionObserver === 'undefined') return;
+    if (!node || !open || !url || typeof IntersectionObserver === 'undefined') return;
     let releaseTimer: number | undefined;
     const obs = new IntersectionObserver(
       (entries) => {
-        const visible = entries[0]?.isIntersecting;
+        const visible = Boolean(entries[0]?.isIntersecting);
         if (visible) {
           if (releaseTimer) {
             window.clearTimeout(releaseTimer);
             releaseTimer = undefined;
           }
-        } else {
+          if (releasedRef.current) {
+            setReleasedUrl('');
+            setDeferredUrl(url);
+          } else {
+            videoRef.current?.play().catch(() => {});
+          }
+        } else if (!releasedRef.current) {
           videoRef.current?.pause();
           if (!releaseTimer) {
             releaseTimer = window.setTimeout(() => {
               releaseVideo();
+              setLoadedUrl((prev) => (prev === url ? '' : prev));
               setReleasedUrl(url);
             }, 1800);
           }
@@ -198,7 +207,7 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
       if (releaseTimer) window.clearTimeout(releaseTimer);
       obs.disconnect();
     };
-  }, [open, url, released]);
+  }, [open, url]);
 
   // Pause automatically when switching away to another browser tab.
   useEffect(() => {
@@ -215,7 +224,7 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
         <button
           type="button"
           onClick={() => {
-            if (open && !released) {
+            if (open) {
               releaseVideo();
               setHiddenFor(abilityKey);
             } else {
@@ -225,19 +234,15 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
               setDeferredUrl(url);
             }
           }}
-          aria-expanded={open && !released}
+          aria-expanded={open}
           className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-85 cursor-pointer"
           style={{ borderColor: color, color }}
         >
           <Play className="w-3 h-3" />
-          {open && !released
+          {open
             ? lang !== 'en'
               ? 'إخفاء الفيديو'
               : 'Hide video'
-            : released
-            ? lang !== 'en'
-              ? 'تشغيل الفيديو تاني'
-              : 'Resume video'
             : lang !== 'en'
             ? 'فيديو رسمي'
             : 'Official video'}
@@ -251,23 +256,19 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
           {released ? (
             <button
               type="button"
+              aria-label={lang !== 'en' ? 'تشغيل الفيديو' : 'Play video'}
               onClick={() => {
                 setReleasedUrl('');
                 setDeferredUrl(url);
               }}
-              className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center cursor-pointer transition-opacity hover:opacity-90"
+              className="w-full h-full flex items-center justify-center cursor-pointer transition-opacity hover:opacity-90"
               style={{ color: '#e2e8f0', backgroundColor: '#090d16' }}
             >
               <span
-                className="w-11 h-11 rounded-full border flex items-center justify-center"
+                className="w-12 h-12 rounded-full border flex items-center justify-center"
                 style={{ borderColor: color, color }}
               >
                 <Play className="w-5 h-5" />
-              </span>
-              <span className="text-xs font-bold">
-                {lang !== 'en'
-                  ? 'تم إيقاف الفيديو تلقائيًا لتخفيف الجهاز — اضغط للتشغيل'
-                  : 'Video paused off-screen to save resources — tap to play'}
               </span>
             </button>
           ) : (
