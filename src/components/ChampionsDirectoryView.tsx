@@ -127,12 +127,22 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
   color,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [shownFor, setShownFor] = useState('');
+  const [hiddenFor, setHiddenFor] = useState('');
   const [failedUrl, setFailedUrl] = useState('');
   const [loadedUrl, setLoadedUrl] = useState('');
-  const open = shownFor === abilityKey;
+  const [deferredUrl, setDeferredUrl] = useState('');
+  const open = hiddenFor !== abilityKey;
   const ready = loadedUrl === url;
   const failed = failedUrl === url;
+  const activeSrc = open && deferredUrl === url ? url : undefined;
+
+  // Let the champion hero, text, and combos paint first on mobile before
+  // starting the single active ability video (Passive on initial open).
+  useEffect(() => {
+    if (!open || !url) return;
+    const t = window.setTimeout(() => setDeferredUrl(url), 250);
+    return () => window.clearTimeout(t);
+  }, [open, url]);
 
   return (
     <div className="space-y-2">
@@ -142,9 +152,10 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
           onClick={() => {
             if (open) {
               videoRef.current?.pause();
-              setShownFor('');
+              setHiddenFor(abilityKey);
             } else {
-              setShownFor(abilityKey);
+              setHiddenFor('');
+              setDeferredUrl(url);
             }
           }}
           aria-expanded={open}
@@ -161,37 +172,49 @@ const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; colo
             : 'Official video'}
         </button>
       </div>
-      {open && !ready && !failed && (
-        <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
-        </p>
-      )}
-      {open && failed && (
-        <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
-        </p>
-      )}
       {open && (
-        <video
-          ref={videoRef}
-          src={url || undefined}
-          controls
-          autoPlay
-          playsInline
-          preload="none"
-          dir="ltr"
-          muted
-          onLoadedMetadata={(event) => {
-            if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
-            setLoadedUrl(url);
-            event.currentTarget.play().catch(() => {});
-          }}
-          onError={(event) => {
-            if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
-          }}
-          className="block w-full rounded-xl border"
+        <div
+          className="relative w-full aspect-video rounded-xl border overflow-hidden"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
-        />
+        >
+          {!ready && !failed && (
+            <div
+              className="absolute inset-0 flex items-center justify-center text-[11px] pointer-events-none"
+              role="status"
+              style={{ color: '#cbd5e1' }}
+            >
+              {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
+            </div>
+          )}
+          {failed && (
+            <div
+              className="absolute inset-0 flex items-center justify-center text-[11px] px-3 text-center"
+              role="status"
+              style={{ color: '#cbd5e1' }}
+            >
+              {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
+            </div>
+          )}
+          <video
+            ref={videoRef}
+            src={activeSrc}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            dir="ltr"
+            muted
+            onLoadedMetadata={(event) => {
+              if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
+              setLoadedUrl(url);
+              event.currentTarget.play().catch(() => {});
+            }}
+            onError={(event) => {
+              if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
+            }}
+            className={`w-full h-full object-contain ${failed ? 'hidden' : 'block'}`}
+          />
+        </div>
       )}
     </div>
   );
