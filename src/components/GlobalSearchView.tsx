@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Crosshair, Globe2, Map as MapIcon, Pac
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 import { RUNETERRA_REGIONS } from '../data/championLoreData';
-import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, type ValorantApiMap, type ValorantApiWeapon, fetchValorantMaps, fetchValorantWeapons, getDDragonChampSquare } from '../services/riotApi';
+import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, type ValorantApiMap, type ValorantApiWeapon, fetchValorantMaps, fetchValorantWeapons } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import { matchesSearch, normalizeSearchQuery, scoreSearchMatch } from '../utils/searchMatch';
 import { lolItemUrlSegment } from '../data/lolItemSlugs';
@@ -86,7 +86,7 @@ export function buildGlobalSearchMatches(
       title: c.name,
       subtitle: c.id === 'Norra' ? (lang !== 'en' ? 'بطلة وايلد ريفت' : 'Wild Rift champion') : lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
       href: c.id === 'Norra' ? '/wild-rift/all/Norra' : `/lol-pc/all/${c.id}`,
-      image: getDDragonChampSquare('16.24.1', c.id),
+      image: `/champs/${c.id}.webp`,
     });
     if (queryHasStoryIntent && c.id !== 'Norra') {
       pushScored(score, {
@@ -95,7 +95,7 @@ export function buildGlobalSearchMatches(
         title: lang !== 'en' ? `قصة ${c.name}` : `${c.nameEn || c.name} Story`,
         subtitle: lang !== 'en' ? 'قصة البطل في رونتيرا' : 'Champion story in Runeterra',
         href: `/lore/champion/${encodeURIComponent(c.id)}`,
-        image: getDDragonChampSquare('16.24.1', c.id),
+        image: `/champs/${c.id}.webp`,
       });
     }
   }
@@ -103,7 +103,7 @@ export function buildGlobalSearchMatches(
   if (queryHasBuildIntent) {
     const ahri = allChampions.find((c) => /^(ahri|آري|أهري)$/i.test(c.nameEn || c.name || c.id));
     if (ahri && matchesSearch('Ahri آري أهري اهري', queryWithoutBuildIntent)) {
-      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id), score: 100 });
+      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: `/champs/${ahri.id}.webp`, score: 100 });
     }
   }
 
@@ -551,7 +551,18 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                       className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[var(--amber-text)]/50 transition-colors"
                     >
                       {item.image ? (
-                        <img src={item.image} alt={item.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          width={40}
+                          height={40}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                          className="w-10 h-10 rounded-sm object-cover object-top shrink-0"
+                        />
                       ) : (
                         <div
                           className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"

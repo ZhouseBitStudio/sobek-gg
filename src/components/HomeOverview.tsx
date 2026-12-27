@@ -372,21 +372,47 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
                 <div
-                  className="p-3 rounded-2xl backdrop-blur-md border flex flex-wrap items-center gap-2"
+                  className="p-2.5 rounded-sm border flex flex-wrap items-center gap-2"
                   style={{
-                    backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,10,15,0.9)',
+                    backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,13,22,0.96)',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >
-                  {searchSuggestions.slice(0, 6).map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.href}
-                      className="horus-btn-angled px-3 py-1.5 min-h-[36px] text-xs font-bold inline-flex items-center gap-1.5 bg-[var(--amber-text)]/15 text-[var(--amber-text)] hover:bg-[var(--amber-text)]/25"
-                    >
-                      <span>{s.title}</span>
-                    </a>
-                  ))}
+                  {searchSuggestions.slice(0, 6).map((s) => {
+                    const targetHref =
+                      lang === 'en' && s.href.startsWith('/') && !s.href.startsWith('/en/') && s.href !== '/en'
+                        ? `/en${s.href}`
+                        : s.href;
+                    return (
+                      <a
+                        key={s.id}
+                        href={targetHref}
+                        onClick={(e) => {
+                          if (targetHref.startsWith('/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                            e.preventDefault();
+                            navigateRoute(s.href);
+                          }
+                        }}
+                        className="px-2.5 py-1.5 min-h-[36px] rounded-sm text-xs font-bold inline-flex items-center gap-1.5 border bg-[var(--amber-text)]/10 border-[var(--amber-text)]/30 text-[var(--amber-text)] hover:bg-[var(--amber-text)]/20"
+                      >
+                        {s.image && (
+                          <img
+                            src={s.image}
+                            alt=""
+                            width={22}
+                            height={22}
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                            className="w-[22px] h-[22px] rounded-sm object-cover object-top shrink-0"
+                          />
+                        )}
+                        <span>{s.title}</span>
+                      </a>
+                    );
+                  })}
                   {onSubmitSearch && (
                     <button
                       type="submit"

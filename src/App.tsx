@@ -702,9 +702,9 @@ export function App() {
     });
   }, [needsAgents, agentsKey, lang]);
 
-  // Weapons/maps join global search lazily: fetched once per language when
-  // the search section opens or a query is typed, never on first paint.
-  const needsSearchCatalog = activeSection === 'search' || searchQuery.trim().length > 0;
+  // Weapons/maps join global search only on the full /search page so typing in
+  // the quick drawer/hero search never downloads ~900 KB of weapon skins on mobile.
+  const needsSearchCatalog = activeSection === 'search';
   const searchCatalogDoneRef = useRef('');
 
   useEffect(() => {
@@ -1102,12 +1102,15 @@ export function App() {
       return;
     }
     let active = true;
-    import('./components/GlobalSearchView').then(({ buildGlobalSearchMatches }) => {
-      if (!active) return;
-      setSearchSuggestions(buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, allCreators, 8, allWeapons, allMaps));
-    });
+    const timer = window.setTimeout(() => {
+      import('./components/GlobalSearchView').then(({ buildGlobalSearchMatches }) => {
+        if (!active) return;
+        setSearchSuggestions(buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, allCreators, 8, allWeapons, allMaps));
+      });
+    }, 90);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [searchQuery, lang, allChampions, allItems, allAgents, allCreators, allWeapons, allMaps]);
 

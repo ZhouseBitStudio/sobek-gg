@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { navigateRoute } from '../utils/navigation';
 import { BRAND_MARK } from './brandMark';
 import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Download, ExternalLink, Globe, Lightbulb, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
 import { isStandaloneInstalledApp, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
@@ -708,24 +709,6 @@ export const AppShell: React.FC<AppShellProps> = ({
           {/* Utility Cluster — Minimal Flat Controls */}
           <div className="flex items-center gap-1.5 justify-end shrink-0">
 
-            <a
-              href="/download"
-              onClick={(e) => {
-                e.preventDefault();
-                onSelectSection('download');
-              }}
-              aria-label={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
-              title={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
-              className="lg:hidden h-9 w-9 rounded-md flex items-center justify-center shrink-0 border transition-colors"
-              style={{
-                backgroundColor: activeSection === 'download' ? 'var(--bg-elevated)' : 'rgba(205,174,110,0.08)',
-                borderColor: activeSection === 'download' ? 'var(--brand-gold)' : 'rgba(205,174,110,0.32)',
-                color: 'var(--brand-gold)',
-              }}
-            >
-              <Download className="w-4 h-4 shrink-0" />
-            </a>
-
             <button
               type="button"
               onClick={openCoachFullPage}
@@ -759,19 +742,20 @@ export const AppShell: React.FC<AppShellProps> = ({
                 BETA
               </span>
             </button>
-            <div className="relative group hidden sm:inline-flex shrink-0">
+            <div className="relative group inline-flex shrink-0">
               <button
                 type="button"
                 onClick={() => setShowSupportModal(true)}
                 aria-label={lang !== 'en' ? 'ادعم المنصة' : 'Support SOBEK GG'}
-                className="inline-flex h-9 px-2.5 rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-amber-500/15"
+                title={lang !== 'en' ? 'ادعم المنصة' : 'Support SOBEK GG'}
+                className="inline-flex h-9 w-9 lg:w-auto lg:px-2.5 justify-center rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-amber-500/15"
                 style={{
                   borderColor: 'rgba(217, 168, 78, 0.45)',
                   color: 'var(--brand-gold)',
                   backgroundColor: 'rgba(217, 168, 78, 0.08)',
                 }}
               >
-                <Coffee className="w-3.5 h-3.5 shrink-0" />
+                <Coffee className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0" />
                 <span className="hidden lg:inline">{lang !== 'en' ? 'ادعم المنصة' : 'Support'}</span>
               </button>
               <div
@@ -960,19 +944,48 @@ export const AppShell: React.FC<AppShellProps> = ({
                     className="rounded-lg border p-1.5 space-y-1 max-h-56 overflow-y-auto"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
-                    {searchSuggestions.slice(0, 5).map((s) => (
-                      <a
-                        key={s.id}
-                        href={s.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white/5 transition-colors min-h-[44px]"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold truncate">{s.title}</div>
-                          <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{s.subtitle}</div>
-                        </div>
-                      </a>
-                    ))}
+                    {searchSuggestions.slice(0, 5).map((s) => {
+                      const targetHref =
+                        lang === 'en' && s.href.startsWith('/') && !s.href.startsWith('/en/') && s.href !== '/en'
+                          ? `/en${s.href}`
+                          : s.href;
+                      return (
+                        <a
+                          key={s.id}
+                          href={targetHref}
+                          onClick={(e) => {
+                            if (targetHref.startsWith('/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                              e.preventDefault();
+                              setMobileMenuOpen(false);
+                              navigateRoute(s.href);
+                              return;
+                            }
+                            setMobileMenuOpen(false);
+                          }}
+                          className="flex items-center gap-2.5 p-2 rounded-sm hover:bg-white/5 transition-colors min-h-[44px]"
+                        >
+                          {s.image && (
+                            <img
+                              src={s.image}
+                              alt=""
+                              width={32}
+                              height={32}
+                              loading="lazy"
+                              decoding="async"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                              className="w-8 h-8 rounded-sm object-cover object-top shrink-0 border"
+                              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)' }}
+                            />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-semibold truncate">{s.title}</div>
+                            <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{s.subtitle}</div>
+                          </div>
+                        </a>
+                      );
+                    })}
                     {onSubmitSearch && (
                       <button
                         type="submit"
@@ -987,32 +1000,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               </form>
 
               <nav className="flex flex-col gap-1">
-                <a
-                  href="/download"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    onSelectSection('download');
-                  }}
-                  className="w-full mb-2 px-3.5 py-2.5 min-h-[44px] rounded-md border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start"
-                  style={{
-                    backgroundColor: 'rgba(205,174,110,0.1)',
-                    borderColor: 'rgba(205,174,110,0.45)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <Download className="w-4 h-4 shrink-0 text-[var(--brand-gold)]" />
-                  <span className="min-w-0">
-                    <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
-                    <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
-                      {isAppInstalled
-                        ? (lang !== 'en' ? 'مفتوح كـ تطبيق — تحديث أو إعادة تحميل.' : 'Running as app — updates & links.')
-                        : (lang !== 'en'
-                          ? 'ويندوز • أندرويد • آيفون — بتحديث تلقائي.'
-                          : 'Windows • Android • iPhone — auto-updating.')}
-                    </span>
-                  </span>
-                </a>
                 <div className="px-2 pt-1 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en' ? 'الألعاب والصفحات' : 'Games & Pages'}
                 </div>
@@ -1182,13 +1169,40 @@ export const AppShell: React.FC<AppShellProps> = ({
                   )}
                 </button>
 
+                <a
+                  href="/download"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    onSelectSection('download');
+                  }}
+                  className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-sm border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'rgba(205, 174, 110, 0.35)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <Download className="w-4 h-4 shrink-0 text-[var(--brand-gold)]" />
+                  <span className="min-w-0">
+                    <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
+                    <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                      {isAppInstalled
+                        ? (lang !== 'en' ? 'مفتوح كـ تطبيق — تحديث أو إعادة تحميل.' : 'Running as app — updates & links.')
+                        : (lang !== 'en'
+                          ? 'ويندوز • أندرويد • آيفون — بتحديث تلقائي.'
+                          : 'Windows • Android • iPhone — auto-updating.')}
+                    </span>
+                  </span>
+                </a>
+
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     setShowSupportModal(true);
                   }}
-                  className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
+                  className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-sm border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
                     borderColor: 'rgba(245, 158, 11, 0.45)',
