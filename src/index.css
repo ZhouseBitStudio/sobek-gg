@@ -384,9 +384,9 @@ h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  main img {
+  img[data-fade-state] {
     opacity: 1 !important;
-    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -822,20 +822,15 @@ button:focus-visible,
   animation: horusSidebarInLtr 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes horusImgFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Universal lightweight GPU-composited image fade-in for EVERY <img> on the site
+   (portraits, skill icons, items, runes, spells, teams, modals, drawer, Sobek AI).
+   Triggers on actual image load AND src swaps, never overrides backdrop opacity-70/80. */
+img[data-fade-state="loading"] {
+  opacity: 0 !important;
+  transition: none !important;
 }
-
-/* Smooth lightweight opacity fade-in/out for images across the site (GPU-friendly, never stuck invisible) */
-main img {
-  opacity: 1;
-  animation: horusImgFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition: opacity 220ms ease-out;
+img[data-fade-state="loaded"] {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms ease;
 }
 
 [data-theme='light'] .role-class-icon {

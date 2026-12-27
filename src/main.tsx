@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { isChunkLoadError, tryReloadOnStaleChunk } from './utils/lazyWithRetry'
+import { initImageFade } from './utils/imageFade'
+
+initImageFade();
 
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();
