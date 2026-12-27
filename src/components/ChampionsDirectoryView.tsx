@@ -758,6 +758,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   }, [activeChamp]);
 
   useEffect(() => {
+    if (game !== 'wild-rift') return;
     let mounted = true;
     fetchBootstrapSlice<{ ok?: boolean; stats?: typeof liveStatsMap }>(
       'championStats',
@@ -774,15 +775,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [game]);
 
   useEffect(() => {
+    if (game !== 'wild-rift') return;
     let mounted = true;
     getWildRiftBaseStats()
       .then((stats) => { if (mounted) setWildRiftBaseStats(stats); })
       .catch(() => { if (mounted) setWildRiftBaseStats({}); });
     return () => { mounted = false; };
-  }, []);
+  }, [game]);
   const openItemInItemsPage = (itemName: string, itemId?: string) => {
     const slug = game === 'lol-pc' && itemId ? lolItemUrlSegment(itemId) : itemName;
     navigateRoute(`/items/${game}/${encodeURIComponent(slug)}`);

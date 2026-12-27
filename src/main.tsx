@@ -22,63 +22,6 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   });
 }
 
-// Smooth image reveal: hides progressive top-to-bottom network paint until decoded.
-if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
-  const revealImg = (img: HTMLImageElement) => {
-    if (!img.classList.contains('sobek-img-loading')) return;
-    window.requestAnimationFrame(() => {
-      img.classList.remove('sobek-img-loading');
-      img.classList.add('sobek-img-ready');
-    });
-  };
-  const bindImg = (img: HTMLImageElement) => {
-    const src = img.getAttribute('src') || '';
-    if (
-      !src ||
-      src.startsWith('data:') ||
-      img.getAttribute('fetchpriority') === 'high' ||
-      img.classList.contains('sobek-img-ready') ||
-      img.classList.contains('sobek-img-loading')
-    ) {
-      return;
-    }
-    if (img.complete && img.naturalWidth > 0) {
-      img.classList.add('sobek-img-ready');
-      return;
-    }
-    img.classList.add('sobek-img-loading');
-    const done = () => {
-      if (typeof img.decode === 'function') {
-        img.decode().catch(() => {}).finally(() => revealImg(img));
-      } else {
-        revealImg(img);
-      }
-    };
-    img.addEventListener('load', done, { once: true });
-    img.addEventListener('error', () => revealImg(img), { once: true });
-    window.setTimeout(() => revealImg(img), 1500);
-  };
-  document.querySelectorAll('img').forEach((node) => bindImg(node as HTMLImageElement));
-  const observer = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const node of m.addedNodes) {
-        if (node instanceof HTMLImageElement) bindImg(node);
-        else if (node instanceof Element) node.querySelectorAll('img').forEach((el) => bindImg(el as HTMLImageElement));
-      }
-      if (m.type === 'attributes' && m.target instanceof HTMLImageElement) {
-        m.target.classList.remove('sobek-img-ready', 'sobek-img-loading');
-        bindImg(m.target);
-      }
-    }
-  });
-  observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['src'],
-  });
-}
-
 class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; reloading: boolean }> {
   state = { hasError: false, reloading: false };
   static getDerivedStateFromError(): { hasError: boolean; reloading: boolean } {

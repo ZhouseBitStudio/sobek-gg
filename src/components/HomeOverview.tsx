@@ -714,11 +714,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'League of Legends',
                 subAr: t3(
                   lang,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} Champions, Lore & Builds`
+                  `${totalChampionsCount || '173'} بطل بالمهارات، القصص، والتجهيزات`,
+                  `${totalChampionsCount || '173'} بطل بالمهارات، القصص، والتجهيزات`,
+                  `${totalChampionsCount || '173'} Champions, Lore & Builds`
                 ),
-                subEn: `${totalChampionsCount || '169+'} Champions, Lore & Builds`,
+                subEn: `${totalChampionsCount || '173'} Champions, Lore & Builds`,
                 img: '/hero/zaahen-card.webp',
                 accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',

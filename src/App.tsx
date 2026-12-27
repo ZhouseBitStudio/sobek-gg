@@ -24,10 +24,10 @@ import {
 } from './services/riotApi';
 import type { CreatorProfile, CrosshairPreset, Lang, MobaBuild, NavSection, TrickEntry, ValorantSetup } from './types';
 import { getRouteParts, navigateRoute, replaceRoute, toCleanPath } from './utils/navigation';
+import { loadSiteBootstrap } from './utils/cachedFetch';
 import {
   autoSyncAppPushSubscription,
   isStandaloneInstalledApp,
-  registerHorusServiceWorker,
   subscribeToFavoriteLivePush,
   syncPushFavorites,
 } from './utils/pushClient';
@@ -161,7 +161,6 @@ export function App() {
   // home page, a footer link) kept the old scroll offset and dropped the visitor
   // into the middle, or the end, of the section they had just opened.
   useEffect(() => {
-    void registerHorusServiceWorker();
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -586,7 +585,6 @@ export function App() {
 
   useEffect(() => {
     if (championCatalogDoneRef.current === championCatalogKey) return;
-    let timer: number | undefined;
     const run = () => {
       if (championCatalogDoneRef.current === championCatalogKey) return;
       championCatalogDoneRef.current = championCatalogKey;
@@ -639,14 +637,8 @@ export function App() {
         setLoadingChampions(false);
       });
     };
-    if (isChampionScreen) {
-      run();
-    } else {
-      timer = window.setTimeout(run, 3500);
-    }
-    return () => {
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
+    if (!isChampionScreen) return;
+    run();
   }, [championCatalogKey, isChampionScreen, lang]);
 
   // First search only: pull the English champion names so searching "Wukong"
@@ -769,19 +761,16 @@ export function App() {
     if (!needsLivePoll) return;
     let active = true;
     const runLiveStreamsSync = () => {
-      // Read the server-published R2 snapshot directly from Cloudflare CDN:
-      // 0 Worker invocations per visitor, updated centrally by the server Cron!
-      fetch('https://live.sobekgg.com/bootstrap.json')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((snap: {
-          twitchLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
-          kickLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
-          youtubeLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> };
-        } | null) => {
+      // Reuse the shared cached R2 bootstrap snapshot so Home/Matches/Streamers
+      // never fire duplicate bootstrap.json requests.
+      void loadSiteBootstrap()
+        .then((snap) => {
           if (!active || !snap) return;
-          if (snap.twitchLive?.liveMap) setLiveTwitchMap(snap.twitchLive.liveMap);
-          if (snap.kickLive?.liveMap) setLiveKickMap(snap.kickLive.liveMap);
-          if (snap.youtubeLive?.liveMap) setLiveYoutubeMap(snap.youtubeLive.liveMap);
+          if (snap.twitchLive?.liveMap) setLiveTwitchMap(snap.twitchLive.liveMap as Record<string, LiveTwitchStreamInfo>);
+          const kickLive = (snap as { kickLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> } }).kickLive;
+          const youtubeLive = (snap as { youtubeLive?: { liveMap?: Record<string, LiveTwitchStreamInfo> } }).youtubeLive;
+          if (kickLive?.liveMap) setLiveKickMap(kickLive.liveMap);
+          if (youtubeLive?.liveMap) setLiveYoutubeMap(youtubeLive.liveMap);
           setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
         })
         .catch(() => {

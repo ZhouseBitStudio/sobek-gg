@@ -124,7 +124,7 @@ export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> 
   const cacheKey = 'site_bootstrap_v1';
   const now = Date.now();
   const cached = readStored<SiteBootstrapPayload>(cacheKey);
-  if (cached && now - cached.ts < 30 * 1000) {
+  if (cached && now - cached.ts < 45 * 1000) {
     return cached.data;
   }
   if (cached && typeof document !== 'undefined' && document.visibilityState === 'hidden') {

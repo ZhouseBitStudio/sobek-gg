@@ -1,9 +1,7 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `sobek-shell-${CACHE_VERSION}`;
 const PAGES_CACHE = `sobek-pages-${CACHE_VERSION}`;
 const ASSETS_CACHE = `sobek-assets-${CACHE_VERSION}`;
-const MEDIA_CACHE = `sobek-media-${CACHE_VERSION}`;
-const DATA_CACHE = `sobek-data-${CACHE_VERSION}`;
 
 const SHELL_PRECACHE = [
   '/offline',
@@ -13,10 +11,9 @@ const SHELL_PRECACHE = [
   '/favicon.png',
 ];
 
-const MAX_PAGES_ENTRIES = 30;
-const MAX_MEDIA_ENTRIES = 180;
-const MAX_DATA_ENTRIES = 80;
-const ACTIVE_CACHES = new Set([SHELL_CACHE, PAGES_CACHE, ASSETS_CACHE, MEDIA_CACHE, DATA_CACHE]);
+const MAX_PAGES_ENTRIES = 20;
+const ACTIVE_CACHES = new Set([SHELL_CACHE, PAGES_CACHE, ASSETS_CACHE]);
+let pagesWritesSinceTrim = 0;
 
 async function trimCache(cacheName, maxItems) {
   try {
@@ -30,31 +27,15 @@ async function trimCache(cacheName, maxItems) {
   }
 }
 
-async function cacheFirst(request, cacheName, maxItems) {
+async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
   if (response && response.ok && response.type === 'basic') {
-    await cache.put(request, response.clone());
-    if (maxItems) void trimCache(cacheName, maxItems);
+    void cache.put(request, response.clone()).catch(() => undefined);
   }
   return response;
-}
-
-async function staleWhileRevalidate(request, cacheName, maxItems) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  const networkPromise = fetch(request)
-    .then(async (response) => {
-      if (response && response.ok && response.type === 'basic') {
-        await cache.put(request, response.clone());
-        if (maxItems) void trimCache(cacheName, maxItems);
-      }
-      return response;
-    })
-    .catch(() => cached);
-  return cached || networkPromise;
 }
 
 self.addEventListener('install', (event) => {
@@ -93,11 +74,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only cache same-origin requests — never intercept live.sobekgg.com, Riot, Twitch, or AdSense.
+  // Only intercept same-origin requests — never touch external CDNs or live APIs.
   if (url.origin !== self.location.origin) return;
   const path = url.pathname;
 
-  // Never cache API routes, auth, push, or dynamic sitemap/robots/service worker.
+  // Never intercept API routes, dynamic XML/txt, or SW updates.
   if (
     path.startsWith('/api/') ||
     path === '/sw.js' ||
@@ -110,19 +91,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. HTML navigations: Network-First so site updates land immediately,
-  //    falling back to cached copy or branded offline page if offline.
+  // 1. HTML navigations: Network-First with cached copy / branded /offline fallback.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then(async (response) => {
-          if (response && response.ok) {
-            // Store only clean GET HTML pages (no query cache-busters)
-            if (!url.searchParams.has('_r')) {
-              const cache = await caches.open(PAGES_CACHE);
-              await cache.put(request, response.clone()).catch(() => undefined);
-              void trimCache(PAGES_CACHE, MAX_PAGES_ENTRIES);
-            }
+        .then((response) => {
+          if (response && response.ok && !url.searchParams.has('_r')) {
+            const copy = response.clone();
+            void caches.open(PAGES_CACHE).then((cache) => {
+              void cache.put(request, copy).catch(() => undefined);
+              if (++pagesWritesSinceTrim >= 8) {
+                pagesWritesSinceTrim = 0;
+                void trimCache(PAGES_CACHE, MAX_PAGES_ENTRIES);
+              }
+            });
           }
           return response;
         })
@@ -137,35 +119,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Immutable hashed JS/CSS bundles: Cache-First (instant repeat app loads!).
-  if (path.startsWith('/assets/')) {
-    event.respondWith(cacheFirst(request, ASSETS_CACHE, 120));
-    return;
-  }
-
-  // 3. Static game data JSONs: Stale-While-Revalidate (fast + self-updating!).
-  if (path.startsWith('/data/') || path.startsWith('/lore-stories/') || path.startsWith('/lore-sync/')) {
-    event.respondWith(staleWhileRevalidate(request, DATA_CACHE, MAX_DATA_ENTRIES));
-    return;
-  }
-
-  // 4. App icons, champion art, items, runes, spells, hero images: Stale-While-Revalidate (capped!).
-  if (
-    path.startsWith('/icons/') ||
-    path.startsWith('/brand/') ||
-    path.startsWith('/champs/') ||
-    path.startsWith('/hero/') ||
-    path.startsWith('/wr-items/') ||
-    path.startsWith('/wr-spells/') ||
-    path.startsWith('/runes/') ||
-    path.startsWith('/avatars/') ||
-    path.startsWith('/teams/') ||
-    path.startsWith('/tournaments/') ||
-    path === '/logo.png' ||
-    path === '/favicon.png'
-  ) {
-    event.respondWith(staleWhileRevalidate(request, MEDIA_CACHE, MAX_MEDIA_ENTRIES));
-    return;
+  // 2. Immutable hashed JS/CSS bundles & small PWA icons: Cache-First with zero extra work.
+  //    Regular images (/champs, /avatars, /teams, /wr-items, /runes, /hero, /data) are NOT
+  //    intercepted so the browser's native HTTP cache serves them directly with zero SW overhead.
+  if (path.startsWith('/assets/') || path.startsWith('/icons/') || path === '/manifest.webmanifest') {
+    event.respondWith(cacheFirst(request, ASSETS_CACHE));
   }
 });
 
