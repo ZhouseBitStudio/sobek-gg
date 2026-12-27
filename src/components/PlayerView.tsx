@@ -226,7 +226,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
                 href={facts.streamUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 mt-3 rounded-full bg-black/25 px-4 py-2 text-[13px] font-bold"
+                className="inline-flex items-center gap-2 mt-3 rounded-md bg-black/25 px-4 py-2 text-[13px] font-bold"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{ar ? 'قناته' : 'His channel'}</span>
@@ -244,7 +244,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
               <a
                 key={mate}
                 href={playerHash(mate, facts.team, facts.game)}
-                className="rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[#0284c7]"
+                className="rounded-md border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[#0284c7]"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               >
                 {mate}

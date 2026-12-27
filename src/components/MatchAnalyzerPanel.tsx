@@ -1120,10 +1120,10 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
             {/* Face-Off Scoreline */}
             {totalKills > 0 && (
               <div
-                className="rounded-lg border p-3.5 sm:p-4 space-y-2.5"
+                className="rounded-md border p-3.5 sm:p-4 space-y-2.5"
                 style={{
-                  background: '#0f0f0f',
-                  borderColor: 'rgba(255, 255, 255, 0.06)',
+                  background: 'var(--bg-surface)',
+                  borderColor: 'var(--border-subtle)',
                 }}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -1160,20 +1160,20 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
 
             {/* Simple Clean KPI Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div className="p-3 rounded-lg border" style={{ backgroundColor: '#0f0f0f', borderColor: 'rgba(255,255,255,0.06)' }}>
-                <div className="text-[10px] font-semibold text-slate-400">{ar ? 'قتلات فريقك' : 'Your Kills'}</div>
+              <div className="p-3 rounded-md border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'قتلات فريقك' : 'Your Kills'}</div>
                 <div dir="ltr" className="text-xl font-black tabular-nums text-emerald-400 mt-0.5">{totalKills > 0 ? myTotals.k : '—'}</div>
               </div>
-              <div className="p-3 rounded-lg border" style={{ backgroundColor: '#0f0f0f', borderColor: 'rgba(255,255,255,0.06)' }}>
-                <div className="text-[10px] font-semibold text-slate-400">{ar ? 'قتلات الخصم' : 'Enemy Kills'}</div>
+              <div className="p-3 rounded-md border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'قتلات الخصم' : 'Enemy Kills'}</div>
                 <div dir="ltr" className="text-xl font-black tabular-nums text-rose-400 mt-0.5">{totalKills > 0 ? enemyTotals.k : '—'}</div>
               </div>
-              <div className="p-3 rounded-lg border" style={{ backgroundColor: '#0f0f0f', borderColor: 'rgba(255,255,255,0.06)' }}>
-                <div className="text-[10px] font-semibold text-slate-400">{ar ? 'أخطاء حرجة' : 'Critical Issues'}</div>
+              <div className="p-3 rounded-md border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'أخطاء حرجة' : 'Critical Issues'}</div>
                 <div dir="ltr" className="text-xl font-black tabular-nums text-amber-400 mt-0.5">{criticalCount}</div>
               </div>
-              <div className="p-3 rounded-lg border" style={{ backgroundColor: '#0f0f0f', borderColor: 'rgba(255,255,255,0.06)' }}>
-                <div className="text-[10px] font-semibold text-slate-400">{ar ? 'أسباب رئيسية' : 'Primary Faults'}</div>
+              <div className="p-3 rounded-md border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'أسباب رئيسية' : 'Primary Faults'}</div>
                 <div dir="ltr" className="text-xl font-black tabular-nums mt-0.5" style={{ color: 'var(--brand-gold)' }}>{primaryFaultCount}</div>
               </div>
             </div>
@@ -1188,25 +1188,25 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                   p.champion && analysis.mvpPlayer!.toLowerCase().includes(p.champion.toLowerCase())
                 )?.champion;
                 return (
-                  <div className="p-3.5 rounded-lg border space-y-1.5" style={{ backgroundColor: '#141414', borderColor: 'rgba(255,255,255,0.06)' }}>
+                  <div className="p-3.5 rounded-md border space-y-1.5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                     <div className="text-[10px] font-bold uppercase" style={{ color: 'var(--brand-gold)' }}>{ar ? 'أفضل لاعب (MVP)' : 'Match MVP'}</div>
                     <div className="flex items-start gap-2.5">
                       {mvpChamp && <EntityAvatar name={mvpChamp} game={analysis.detectedGame} valIcons={valIcons} size={32} />}
-                      <p className="text-xs leading-relaxed text-zinc-200">{analysis.mvpPlayer}</p>
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>{analysis.mvpPlayer}</p>
                     </div>
                   </div>
                 );
               })()}
               {analysis.damageSplit && (
-                <div className="p-3.5 rounded-lg border space-y-1" style={{ backgroundColor: '#141414', borderColor: 'rgba(255,255,255,0.06)' }}>
+                <div className="p-3.5 rounded-md border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] font-bold uppercase" style={{ color: 'var(--brand-gold)' }}>{ar ? 'توزيع الضرر والمقاومة' : 'Damage Split'}</div>
-                  <p className="text-xs leading-relaxed text-zinc-200">{analysis.damageSplit}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>{analysis.damageSplit}</p>
                 </div>
               )}
               {analysis.winCondition && (
-                <div className="p-3.5 rounded-lg border space-y-1" style={{ backgroundColor: '#141414', borderColor: 'rgba(255,255,255,0.06)' }}>
+                <div className="p-3.5 rounded-md border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] font-bold uppercase text-emerald-400">{ar ? 'شرط الفوز الحقيقي' : 'Win Condition'}</div>
-                  <p className="text-xs leading-relaxed text-zinc-200">{analysis.winCondition}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>{analysis.winCondition}</p>
                 </div>
               )}
             </div>
@@ -1281,7 +1281,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                                     if (e.key === 'Escape') setEditingKda(null);
                                   }}
                                   className="w-20 h-7 px-1.5 rounded border text-xs font-mono-code text-center outline-none"
-                                  style={{ backgroundColor: '#0d0d0d', borderColor: 'var(--brand-gold)', color: '#fff' }}
+                                  style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--brand-gold)', color: 'var(--text-primary)' }}
                                 />
                               ) : (
                                 <button
@@ -1310,7 +1310,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                                 onChange={(e) => setChampSearch(e.target.value)}
                                 placeholder={ar ? 'اكتب اسم البطل الصح (مثال: Udyr)...' : 'Search champion (e.g. Udyr)...'}
                                 className="w-full h-8 px-2.5 rounded-md border text-xs outline-none"
-                                style={{ backgroundColor: '#0d0d0d', borderColor: 'rgba(217,168,78,0.45)', color: 'var(--text-primary)' }}
+                                style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'color-mix(in srgb, var(--brand-gold) 45%, transparent)', color: 'var(--text-primary)' }}
                               />
                               <div className="max-h-44 overflow-y-auto flex flex-wrap gap-1.5 py-1">
                                 {filteredNames.map((name) => (

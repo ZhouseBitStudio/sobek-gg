@@ -121,7 +121,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                 {ar ? 'أحسن أبطال دلوقتي' : 'Best Champions Right Now'}
               </h2>
               <span
-                className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border"
+                className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold border"
                 style={{ borderColor: `${accent}66`, color: accentText, backgroundColor: `${accent}14` }}
               >
                 {patchText}
@@ -139,7 +139,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                   key={role}
                   type="button"
                   onClick={() => setSelectedRole(role)}
-                  className="px-3 py-1.5 min-h-[38px] rounded-full text-xs font-extrabold cursor-pointer transition-colors border"
+                  className="px-3 py-1.5 min-h-[38px] rounded-md text-xs font-extrabold cursor-pointer transition-colors border"
                   style={{
                     backgroundColor: active ? accent : 'var(--bg-muted)',
                     borderColor: active ? accent : 'var(--border-subtle)',
@@ -170,7 +170,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
               >
                 {isTop && (
                   <span
-                    className="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full text-[10px] font-black"
+                    className="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-md text-[10px] font-black"
                     style={{ backgroundColor: 'rgba(245, 196, 81, 0.2)', color: '#d97706' }}
                   >
                     <Trophy className="w-3 h-3" />
@@ -276,7 +276,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                 {ar ? 'أفضل 10 تشكيلات فريق' : 'Top 10 Team Compositions'}
               </h2>
               <span
-                className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border"
+                className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold border"
                 style={{ borderColor: `${accent}66`, color: accentText, backgroundColor: `${accent}14` }}
               >
                 {patchText}
@@ -291,7 +291,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
           <button
             type="button"
             onClick={() => setShowAllComps((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold border cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-extrabold border cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-muted)',
               borderColor: 'var(--border-subtle)',
@@ -313,7 +313,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                   key={comp.id}
                   type="button"
                   onClick={() => setActiveCompIdx(idx)}
-                  className="px-3 py-1.5 rounded-full text-[11.5px] font-bold border cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-md text-[11.5px] font-bold border cursor-pointer transition-colors"
                   style={{
                     backgroundColor: active ? accent : 'var(--bg-muted)',
                     borderColor: active ? accent : 'var(--border-subtle)',
@@ -355,7 +355,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                 </div>
                 {displayDifficulty && (
                   <span
-                    className="px-2.5 py-1 rounded-full text-[11px] font-bold border"
+                    className="px-2.5 py-1 rounded-md text-[11px] font-bold border"
                     style={{
                       backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-subtle)',

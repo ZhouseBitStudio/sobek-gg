@@ -404,7 +404,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             e.preventDefault();
             onNavigate('home');
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-bold"
+          className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md text-sm font-bold"
           style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
           <BackIcon className="w-4 h-4" />
@@ -479,7 +479,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                   onSearchChange(s.q);
                   window.history.replaceState(null, '', `${lang === 'en' ? '/en/search' : '/search'}/${encodeURIComponent(s.q)}`);
                 }}
-                className="px-3.5 py-2 min-h-9 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80"
+                className="px-3.5 py-2 min-h-9 rounded-md text-xs font-bold border cursor-pointer hover:opacity-80"
                 style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
               >
                 {s.label}

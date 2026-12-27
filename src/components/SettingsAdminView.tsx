@@ -181,7 +181,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               <span>{isAr ? 'الحساب' : 'Account'}</span>
             </div>
             {isAdmin && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-400">
                 ADMIN
               </span>
             )}

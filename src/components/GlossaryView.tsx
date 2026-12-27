@@ -75,11 +75,11 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+                className="cursor-pointer rounded-md border px-3 py-1.5 text-[12px] font-semibold transition-colors"
                 style={{
-                  borderColor: active ? 'var(--accent-blue)' : 'var(--border-subtle)',
-                  color: active ? 'var(--accent-blue)' : 'var(--text-secondary)',
-                  backgroundColor: active ? 'rgba(56, 189, 248, 0.10)' : 'transparent',
+                  borderColor: active ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                  color: active ? 'var(--gold-text)' : 'var(--text-secondary)',
+                  backgroundColor: active ? 'color-mix(in srgb, var(--brand-gold) 14%, transparent)' : 'transparent',
                 }}
               >
                 {ar ? c.ar : c.en}

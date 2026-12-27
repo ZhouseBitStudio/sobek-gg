@@ -96,7 +96,7 @@ export const DownloadView: React.FC<DownloadViewProps> = ({
       <button
         type="button"
         onClick={onBackHome}
-        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full text-xs font-bold cursor-pointer border"
+        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-md text-xs font-bold cursor-pointer border"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-subtle)',
@@ -118,8 +118,8 @@ export const DownloadView: React.FC<DownloadViewProps> = ({
         </p>
       </div>
 
-      {/* 3 Simple Tabs */}
-      <div role="tablist" className="grid grid-cols-3 gap-2">
+      {/* 3 Simple Tabs matching site-wide underline tabs */}
+      <div role="tablist" className="grid grid-cols-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -129,11 +129,11 @@ export const DownloadView: React.FC<DownloadViewProps> = ({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className="py-3 px-2 rounded-xl border font-extrabold text-sm cursor-pointer flex items-center justify-center gap-2 transition-all"
+              className="py-3 px-2 border-b-2 font-extrabold text-sm cursor-pointer flex items-center justify-center gap-2 transition-colors"
               style={{
-                backgroundColor: active ? 'var(--bg-elevated)' : 'var(--bg-surface)',
-                borderColor: active ? 'var(--brand-gold)' : 'var(--border-subtle)',
-                color: active ? 'var(--amber-text)' : 'var(--text-primary)',
+                backgroundColor: 'transparent',
+                borderColor: active ? 'var(--brand-gold)' : 'transparent',
+                color: active ? 'var(--gold-text)' : 'var(--text-secondary)',
               }}
             >
               {tab.icon}

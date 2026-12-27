@@ -183,14 +183,14 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
     >
       <div className="flex items-center gap-2 flex-wrap justify-center">
         <span
-          className="px-3 py-1 rounded-full text-[11px] font-extrabold"
+          className="px-3 py-1 rounded-md text-[11px] font-extrabold"
           style={{ backgroundColor: `${accentColor}20`, color: accentTextColor || accentColor }}
         >
           {badgeText}
         </span>
         {savedSeconds > 0 && (
           <span
-            className="px-2.5 py-1 rounded-full text-[11px] font-bold"
+            className="px-2.5 py-1 rounded-md text-[11px] font-bold"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--emerald-text) 15%, transparent)',
               color: 'var(--emerald-text)',
@@ -214,7 +214,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
             setStartFromZero(false);
             setLoaded(true);
           }}
-          className="px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 transition-transform"
+          className="px-5 py-2.5 rounded-md font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 transition-transform"
           style={{ backgroundColor: accentColor, color: readableTextOn(accentColor) }}
         >
           <Play className="w-4 h-4 fill-current" />

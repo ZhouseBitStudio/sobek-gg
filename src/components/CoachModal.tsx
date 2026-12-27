@@ -210,7 +210,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectChamp(seg.champ)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(56, 189, 248, 0.10)',
@@ -238,7 +238,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectRune(seg.rune)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
@@ -266,7 +266,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectCreator(seg.creator)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(168, 85, 247, 0.12)',
@@ -1288,7 +1288,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             } ${dockSide === 'left' ? 'left-4' : 'right-4'} z-50 w-[calc(100vw-32px)] max-w-[340px] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
-        backgroundColor: isExpanded ? '#0d0d0d' : 'var(--bg-base)',
+        backgroundColor: 'var(--bg-base)',
         borderColor: 'var(--border-subtle)',
         color: 'var(--text-primary)',
         overscrollBehavior: 'contain',
@@ -1312,7 +1312,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         className="relative z-10 px-3 sm:px-4 h-12 border-b flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar"
-        style={{ borderColor: 'rgba(255,255,255,0.07)', backgroundColor: isExpanded ? '#0d0d0d' : '#0a0a0a' }}
+        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div className="flex items-center gap-2 min-w-0 shrink-0">
           <button
@@ -1467,7 +1467,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         <div
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
           className="sm:hidden px-3 py-1.5 flex items-center gap-1.5 border-b shrink-0 overflow-x-auto no-scrollbar"
-          style={{ borderColor: 'rgba(255,255,255,0.06)', backgroundColor: '#0d0d0d' }}
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
         >
           {(
             [

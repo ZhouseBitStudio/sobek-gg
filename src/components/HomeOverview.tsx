@@ -751,8 +751,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   e.preventDefault();
                   onNavigate(g.id);
                 }}
-                className="group relative h-[180px] sm:h-[200px] rounded-xl overflow-hidden flex items-end justify-start border transition-all duration-200 hover:border-white/25"
-                style={{ backgroundColor: '#0a0e15', borderColor: 'rgba(255,255,255,0.08)' }}
+                className="group relative h-[180px] sm:h-[200px] rounded-lg overflow-hidden flex items-end justify-start border transition-all duration-200 hover:border-white/25"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
               >
                 <img
                   src={g.img}
@@ -818,7 +818,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           height={36}
                           src={crestUrlForTeam(tm.name) || tm.avatarUrl}
                           alt=""
-                          className="w-9 h-9 rounded-lg object-contain bg-white/[0.06] p-1 ring-1 ring-white/10 shrink-0"
+                          className="w-9 h-9 rounded-md object-contain crest-plate p-1 shrink-0"
                           onError={(e) => {
                             const img = e.currentTarget;
                             img.style.display = 'none';
@@ -1158,7 +1158,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-2">
                 <span
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
+                  className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold"
                   style={{
                     backgroundColor: selectedMatch.game === 'valorant' ? 'rgba(255,70,85,0.15)' : 'rgba(200,170,110,0.15)',
                     color: selectedMatch.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent,

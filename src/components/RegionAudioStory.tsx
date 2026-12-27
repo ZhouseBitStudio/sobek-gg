@@ -376,10 +376,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
 
   return (
     <>
-      <article
-        className="riot-panel p-5 sm:p-6 space-y-5"
-        style={{ borderTop: `3px solid ${regionColor}` }}
-      >
+      <article className="riot-panel p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
             <BookOpen className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
@@ -390,7 +387,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
             <button
               type="button"
               onClick={() => setReaderOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white cursor-pointer transition-transform active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold text-white cursor-pointer transition-transform active:scale-95"
               style={{ backgroundColor: regionColor }}
             >
               <Headphones className="w-4 h-4" />

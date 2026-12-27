@@ -244,7 +244,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
           <span style={{ color: 'var(--text-secondary)' }}>{sourceLabel}</span>
           {feedItem?.status && (
             <span
-              className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+              className="px-2 py-0.5 rounded-md text-[10px] font-bold"
               style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}
             >
               {feedItem.status === 'ongoing'
@@ -388,7 +388,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             {detail.teams.map((team) => (
               <span
                 key={team.name}
-                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[11px] font-semibold"
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--bg-muted)' }}
               >
                 {team.logo && (

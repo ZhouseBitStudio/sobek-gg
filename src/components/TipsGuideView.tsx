@@ -29,7 +29,8 @@ const ChampAvatar: React.FC<{ champKey: string }> = ({ champKey }) => {
   return (
     <span
       title={label}
-      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 py-0.5 pe-2 ps-0.5 text-[11px] font-medium text-white/85"
+      className="inline-flex items-center gap-1.5 rounded-md border py-0.5 pe-2 ps-0.5 text-[11px] font-medium"
+      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)' }}
     >
       <img
         src={getChampIcon(champKey)}
@@ -212,8 +213,8 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
             )}
           </div>
           <span
-            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-black/25 transition-transform"
-            style={{ color: 'var(--text-secondary)' }}
+            className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-transform"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
           >
             {expanded ? (
               <ChevronUp className="h-4 w-4" />
@@ -224,7 +225,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
         </button>
 
         {expanded && (
-          <div className="border-t border-white/10 px-4 pb-5 pt-4 sm:px-5">
+          <div className="border-t px-4 pb-5 pt-4 sm:px-5" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="space-y-3">
               {paragraphs.map((p, idx) => (
                 <p
@@ -238,7 +239,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
             </div>
 
             {bullets && bullets.length > 0 && (
-              <ul className="mt-4 space-y-2 rounded-lg border border-white/10 bg-black/25 p-3.5 sm:p-4">
+              <ul className="mt-4 space-y-2 rounded-md border p-3.5 sm:p-4" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
                 {bullets.map((b, idx) => (
                   <li
                     key={idx}
@@ -256,10 +257,10 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
             )}
 
             {keyRule && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#d9a84e]/35 bg-[#d9a84e]/10 px-3.5 py-3">
-                <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#d9a84e]" />
+              <div className="mt-4 flex items-start gap-2.5 rounded-md border px-3.5 py-3" style={{ borderColor: 'color-mix(in srgb, var(--brand-gold) 35%, transparent)', backgroundColor: 'color-mix(in srgb, var(--brand-gold) 10%, transparent)' }}>
+                <Sparkles className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
                 <div className="text-[13px] leading-relaxed">
-                  <span className="font-bold text-[#f3cf7a]">
+                  <span className="font-bold" style={{ color: 'var(--gold-text)' }}>
                     {ar ? 'القاعدة الذهبية: ' : 'Key rule: '}
                   </span>
                   <span style={{ color: 'var(--text-primary)' }}>
@@ -279,8 +280,8 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                     key={tag}
                     type="button"
                     onClick={() => setQuery(tag)}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-white/10 bg-white/[0.04] px-3 py-0.5 text-[11px] font-medium transition-colors hover:border-[#d9a84e]/45 hover:text-[#f3cf7a]"
-                    style={{ color: 'var(--text-secondary)' }}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border px-3 py-0.5 text-[11px] font-medium transition-colors"
+                    style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
                   >
                     <bdi dir={/^[a-z0-9\s'-]+$/i.test(tag) ? 'ltr' : 'rtl'}>#{tag}</bdi>
                   </button>
@@ -295,10 +296,10 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
 
   return (
     <div className="page-wrap page-stack pb-16">
-      <header className="riot-panel rounded-xl px-5 py-6 sm:px-6 sm:py-7 mt-5">
+      <header className="riot-panel px-5 py-6 sm:px-6 sm:py-7 mt-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#d9a84e]/35 bg-[#d9a84e]/10 px-3 py-1 text-[11px] font-bold text-[#f3cf7a]">
+            <div className="inline-flex items-center gap-2 rounded-md border px-3 py-1 text-[11px] font-bold" style={{ borderColor: 'color-mix(in srgb, var(--brand-gold) 35%, transparent)', backgroundColor: 'color-mix(in srgb, var(--brand-gold) 10%, transparent)', color: 'var(--gold-text)' }}>
               <Lightbulb className="h-3.5 w-3.5" />
               <span>League of Legends</span>
             </div>
@@ -318,16 +319,16 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
             </p>
           </div>
           <div className="flex items-center gap-3 text-center">
-            <div className="rounded-lg border border-white/10 bg-black/30 px-3.5 py-2">
-              <div className="text-lg font-black tabular-nums text-[#f3cf7a]">
+            <div className="rounded-md border px-3.5 py-2" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)' }}>
+              <div className="text-lg font-black tabular-nums" style={{ color: 'var(--gold-text)' }}>
                 {LOL_TIPS_GUIDE.length}
               </div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                 {ar ? 'نصيحة' : 'Tips'}
               </div>
             </div>
-            <div className="rounded-lg border border-white/10 bg-black/30 px-3.5 py-2">
-              <div className="text-lg font-black tabular-nums text-[#38bdf8]">
+            <div className="rounded-md border px-3.5 py-2" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)' }}>
+              <div className="text-lg font-black tabular-nums" style={{ color: 'var(--game-wr-text)' }}>
                 {LOL_TIP_CATEGORIES.length}
               </div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -379,8 +380,8 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
             <button
               type="button"
               onClick={toggleAllVisible}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[12px] font-semibold transition-colors hover:border-[#d9a84e]/40"
-              style={{ color: 'var(--text-primary)' }}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3.5 py-2.5 text-[12px] font-semibold transition-colors"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               {allVisibleExpanded ? (
                 <>
@@ -401,7 +402,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
           <button
             type="button"
             onClick={() => setCategory('all')}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-[12px] font-semibold transition-colors"
             style={{
               borderColor:
                 category === 'all' ? 'var(--accent-gold, #d9a84e)' : 'var(--border-subtle)',
@@ -421,7 +422,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-[12px] font-semibold transition-colors"
                 style={{
                   borderColor: active ? `${c.color}90` : 'var(--border-subtle)',
                   color: active ? c.color : 'var(--text-secondary)',

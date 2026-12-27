@@ -1644,7 +1644,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               navigateRoute(baseHash);
               requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current, behavior: 'instant' as ScrollBehavior }));
             }}
-            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="px-4 py-2.5 min-h-[44px] rounded-md text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
             style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
             <BackIcon className="w-4 h-4" />
@@ -1662,7 +1662,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 // ignore
               }
             }}
-            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="px-4 py-2.5 min-h-[44px] rounded-md text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
             style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
             {copiedProfileLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4 text-[var(--amber-text)]" />}
@@ -1705,7 +1705,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   const historic = valorantTeamHistoric(activeProfile.name, gameFilter) || (gameFilter === 'lol-pc' ? historicLolTeam(activeProfile.name) : null);
                   if (!historic) return null;
                   return (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
                       {lang !== 'en'
                         ? `فريق تاريخي${historic.disbandedOn ? ` · انحل ${historic.disbandedOn}` : ''}`
                         : `Historic team${historic.disbandedOn ? ` · disbanded ${historic.disbandedOn}` : ''}`}
@@ -1721,14 +1721,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 {activeProfile.games.map((g) => (
                   <span
                     key={g}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                    className="px-2.5 py-0.5 rounded-md text-[11px] font-bold"
                     style={{ backgroundColor: 'var(--bg-muted)' }}
                   >
                     {g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'Valorant'}
                   </span>
                 ))}
                 {activeProfile.kind !== 'creator' && teamTitleCount > 0 && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold" style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--brand-gold)' }}>
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-extrabold" style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--brand-gold)' }}>
                     {lang !== 'en' ? `${teamTitleCount} لقبًا موثقًا` : `${teamTitleCount} recorded titles`}
                   </span>
                 )}
@@ -1747,7 +1747,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {activeList.map((entry) => (
                       <span
                         key={entry.platform}
-                        className="px-3 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-md text-xs font-extrabold inline-flex items-center gap-1.5"
                         style={{ backgroundColor: entry.bg, color: entry.text, boxShadow: `0 0 12px ${entry.color}66` }}
                       >
                         <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: entry.text }} />
@@ -2010,7 +2010,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 >
                   <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: 'var(--amber-text)', opacity: 0.12 }} />
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(245,158,11,0.12)' }}>
+                    <span className="inline-flex min-h-7 items-center rounded-md px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(245,158,11,0.12)' }}>
                       {t.year}
                     </span>
                     {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
@@ -2223,7 +2223,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           <button
             type="button"
             onClick={() => setStreamersShowAll(true)}
-            className="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
+            className="px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
             style={{
               backgroundColor: streamersShowAll ? 'var(--amber-text)' : 'var(--bg-surface)',
               color: streamersShowAll ? '#0b0e14' : 'var(--text-primary)',
@@ -2241,7 +2241,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               onClick={toggleLiveNotifications}
               aria-pressed={notifyEnabled}
               title={lang !== 'en' ? 'إشعار التطبيق أول ما ستريمر يطلع لايف' : 'App alert when a streamer goes live'}
-              className="px-3.5 py-2 min-h-[40px] rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors border"
+              className="px-3.5 py-2 min-h-[40px] rounded-md text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors border"
               style={{
                 backgroundColor: notifyEnabled ? 'rgba(245, 158, 11, 0.16)' : 'var(--bg-surface)',
                 color: notifyEnabled ? 'var(--amber-text)' : 'var(--text-secondary)',
@@ -2256,7 +2256,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             type="button"
             onClick={() => setLiveOnly((v) => !v)}
             aria-pressed={liveOnly}
-            className="px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="px-4 py-2 min-h-[40px] rounded-md text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
             style={{
               backgroundColor: liveOnly ? '#dc2626' : 'var(--bg-surface)',
               color: liveOnly ? '#ffffff' : 'var(--text-primary)',
@@ -2355,7 +2355,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <button
                 key={s.id}
                 onClick={() => setScopeFilter(s.id as typeof scopeFilter)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors"
+                className="px-3.5 py-1.5 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors"
                 style={{
                   backgroundColor: scopeFilter === s.id ? 'var(--gold)' : 'var(--bg-muted)',
                   color: scopeFilter === s.id ? 'var(--on-brand)' : 'var(--text-secondary)',
@@ -2557,7 +2557,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       const color = state === 'live' ? 'var(--emerald-text)' : state === 'soon' ? 'var(--amber-text)' : 'var(--text-secondary)';
                       return (
                         <span
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-extrabold"
                           style={{ backgroundColor: 'var(--bg-muted)', color }}
                         >
                           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
@@ -2622,7 +2622,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           href={activeTournament.officialSourceUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3.5 py-2 rounded-full border text-xs font-bold inline-flex items-center gap-1.5"
+                          className="px-3.5 py-2 rounded-md border text-xs font-bold inline-flex items-center gap-1.5"
                           style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                         >
                           <span>{activeTournament.sourceLabel || 'Source'}</span>
@@ -2631,7 +2631,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       )}
                       <button
                         onClick={() => openTeamOrCreator(activeTournament.winner, crestUrlForTeam(activeTournament.winner) || activeTournament.winnerLogo)}
-                        className="px-4 py-2 rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+                        className="px-4 py-2 rounded-md bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
                       >
                         {lang !== 'en' ? 'صفحة الفريق ←' : 'Team Profile →'}
                       </button>
@@ -2647,7 +2647,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {lang !== 'en' ? 'سجل الأبطال عبر السنوات' : 'Champions Through the Years'}
                         </h3>
                       </div>
-                      <span className="rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}>
+                      <span className="rounded-md px-2.5 py-1 text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}>
                         {lang !== 'en' ? `${activeSeriesEditions.length} نسخة` : `${activeSeriesEditions.length} editions`}
                       </span>
                     </div>
@@ -2678,7 +2678,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {(ed.score || idx === 0) && (
                               <div className="flex shrink-0 flex-col items-end gap-1">
                                 {ed.score && <bdi dir="ltr" className="font-display text-xs font-bold text-emerald-400">{ed.score}</bdi>}
-                                {idx === 0 && <span className="rounded-full px-2 py-0.5 bg-emerald-500/15 text-emerald-400 text-[9px] font-semibold">{lang !== 'en' ? 'الأحدث' : 'Latest'}</span>}
+                                {idx === 0 && <span className="rounded-md px-2 py-0.5 bg-emerald-500/15 text-emerald-400 text-[9px] font-semibold">{lang !== 'en' ? 'الأحدث' : 'Latest'}</span>}
                               </div>
                             )}
                           </div>
@@ -2697,9 +2697,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </p>
                     {(activeTournament.finalDate || activeTournament.windowStart || activeTournament.location) && (
                       <div className="flex flex-wrap gap-2 pt-1 text-[11px]">
-                        {activeTournament.finalDate && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{lang !== 'en' ? 'النهائي' : 'Final'} · <bdi dir="ltr">{activeTournament.finalDate}</bdi></span>}
-                        {activeTournament.windowStart && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}><bdi dir="ltr">{activeTournament.windowStart}{activeTournament.windowEnd ? ` – ${activeTournament.windowEnd}` : ''}</bdi></span>}
-                        {activeTournament.location && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{activeTournament.location}</span>}
+                        {activeTournament.finalDate && <span className="rounded-md px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{lang !== 'en' ? 'النهائي' : 'Final'} · <bdi dir="ltr">{activeTournament.finalDate}</bdi></span>}
+                        {activeTournament.windowStart && <span className="rounded-md px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}><bdi dir="ltr">{activeTournament.windowStart}{activeTournament.windowEnd ? ` – ${activeTournament.windowEnd}` : ''}</bdi></span>}
+                        {activeTournament.location && <span className="rounded-md px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{activeTournament.location}</span>}
                       </div>
                     )}
                   </section>
@@ -2828,7 +2828,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           href={ch.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-85 transition-opacity"
+                          className="px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-85 transition-opacity"
                           style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                         >
                           {getPlatformIcon(ch.label)}
@@ -2850,7 +2850,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       <button
                         key={i}
                         onClick={() => openTeamOrCreator(team)}
-                        className="px-3 py-1 rounded-full text-xs font-bold cursor-pointer hover:opacity-80 transition-opacity"
+                        className="px-3 py-1 rounded-md text-xs font-bold cursor-pointer hover:opacity-80 transition-opacity"
                         style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                       >
                         {team}
@@ -3036,17 +3036,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       return (
                         <div
                           key={team.name}
-                          className="riot-panel rounded-xl p-4 flex flex-col gap-3 transition-transform duration-150 hover:-translate-y-0.5"
-                          style={{
-                            borderTopColor:
-                              idx === 0
-                                ? 'rgba(245, 196, 81, 0.7)'
-                                : idx === 1
-                                  ? 'rgba(148, 163, 184, 0.55)'
-                                  : idx === 2
-                                    ? 'rgba(180, 120, 72, 0.55)'
-                                    : undefined,
-                          }}
+                          className="riot-card p-4 flex flex-col gap-3 transition-transform duration-150 hover:-translate-y-0.5"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <span
@@ -3367,7 +3357,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-2">
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
+                        className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold"
                         style={{
                           backgroundColor:
                             selectedMatch.game === 'valorant'
@@ -3517,7 +3507,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         href={calUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[var(--amber-text)] transition-colors"
+                        className="w-full py-2.5 px-4 rounded-md border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[var(--amber-text)] transition-colors"
                         style={{ borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
                       >
                         <Calendar className="w-4 h-4" />
@@ -3534,7 +3524,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         href={selectedMatch.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[#0284c7] transition-colors"
+                        className="w-full py-2.5 px-4 rounded-md border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[#0284c7] transition-colors"
                         style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -3597,7 +3587,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {activeList.map((entry) => (
                       <span
                         key={entry.platform}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 shrink-0"
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold inline-flex items-center gap-1 shrink-0"
                         style={{ backgroundColor: entry.bg, color: entry.text, boxShadow: `0 0 8px ${entry.color}66` }}
                         title={`${entry.platform} LIVE`}
                       >
@@ -3745,7 +3735,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: sec.color }} />
                     <span>{lang !== 'en' ? sec.titleAr : sec.titleEn}</span>
                     <span
-                      className="px-2 py-0.5 rounded-full text-[11px] font-extrabold"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-extrabold"
                       style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
                     >
                       {sec.items.length}

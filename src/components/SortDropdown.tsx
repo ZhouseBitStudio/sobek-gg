@@ -69,7 +69,7 @@ export function SortDropdown<T extends string = string>({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={ariaLabel || label || 'Sort by'}
-        className="sm:hidden h-8 ps-2.5 pe-2 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
+        className="sm:hidden h-8 ps-2.5 pe-2 rounded-md border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? `${accent}66` : 'var(--border-subtle)',

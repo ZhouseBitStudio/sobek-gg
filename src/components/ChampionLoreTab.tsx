@@ -73,7 +73,7 @@ export const ChampionLoreTab: React.FC<ChampionLoreTabProps> = ({
             </div>
           </div>
           <span
-            className="px-3 py-1 rounded-full text-xs font-extrabold border"
+            className="px-3 py-1 rounded-md text-xs font-extrabold border"
             style={{
               borderColor: `${loreProfile.region.color}55`,
               color: loreProfile.region.color,

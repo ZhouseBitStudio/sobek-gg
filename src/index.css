@@ -249,54 +249,57 @@ h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Unified flat modern esports surfaces: consistent across Dark & Light mode */
 .riot-panel,
 .rounded-2xl.border:not([role="dialog"]),
 .rounded-xl.border:not([role="dialog"]),
 .rounded-lg.border:not([role="dialog"]) {
-  border-radius: 8px !important;
+  border-radius: var(--r-lg) !important;
 }
 
-.rounded-2xl.border:not([role="dialog"]) { border-radius: 8px !important; }
-.rounded-xl.border:not([role="dialog"]) { border-radius: 8px !important; }
-.rounded-lg.border:not([role="dialog"]) { border-radius: 6px !important; }
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: var(--r-md) !important;
+}
 
 .riot-panel {
   position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-image: none;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
-  box-shadow: none;
+  box-shadow: none !important;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
 }
 
 .riot-panel::before {
-  content: '';
-  position: absolute;
-  inset-inline: 18px;
-  top: 0;
-  height: 1px;
-  background: none;
-  pointer-events: none;
+  content: none;
 }
 
 .riot-card {
   background-color: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
-  box-shadow: none;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.riot-panel,
-.riot-card {
   box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
-/* Unified Pro Esports geometry: crisp 4px buttons, 6px cards & icon frames */
+.riot-card:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* Unified esports button geometry: crisp 6px everywhere */
 .horus-btn-chamfer,
 .horus-btn-angled,
 .horus-btn-soft {
-  border-radius: 4px;
+  border-radius: var(--r-md);
   transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+
+/* Team crest backing so white/monochrome logos stay crisp in both Dark and Light themes */
+.crest-plate {
+  background-color: #1c1e24;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .horus-btn-chamfer:hover,
 .horus-btn-angled:hover,
@@ -524,21 +527,13 @@ h3, h4 {
 .site-footer {
   position: relative;
   isolation: isolate;
-  /* Short pages were showing a hole between the last card and the footer: at
-     1440 the old clamp reached 112px on its own. Keep the separation, at a size
-     that reads as spacing instead of missing content. */
   margin-top: clamp(2rem, 4vw, 4rem);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 9%, transparent), transparent 58%),
-    var(--bg-base);
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  content: '';
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-gold) 55%, transparent), transparent);
+  content: none;
 }
 
 .site-footer a,
@@ -549,9 +544,9 @@ h3, h4 {
 .site-footer__columns > div {
   min-width: 0;
   padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  background: var(--bg-surface);
 }
 
 .site-footer a:focus-visible,
@@ -651,15 +646,16 @@ button:focus-visible,
   margin-top: 2px;
 }
 
+/* Unified card primitives match .riot-panel / .riot-card everywhere */
 .ui-card {
   background-color: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: var(--r-data);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
 }
 
 .ui-panel {
   background-color: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
   padding: var(--card-pad);
 }
@@ -817,35 +813,28 @@ main img {
   animation: horusImgFadeIn 220ms ease-out both;
 }
 
-.riot-panel {
-  border-radius: 2px !important;
-  background-image: linear-gradient(
-    155deg,
-    rgba(22, 30, 46, 0.92) 0%,
-    rgba(11, 14, 22, 0.96) 55%,
-    rgba(17, 24, 39, 0.94) 100%
-  );
-  border: 1px solid rgba(205, 174, 110, 0.22);
-  border-top: 2px solid rgba(205, 174, 110, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
-}
-
+/* Unified surface radii (no competing blue-navy gradient or gold top stripe) */
 [data-theme='light'] .riot-panel {
   background-image: none;
   border-color: var(--border-subtle);
-  border-top-color: var(--brand-gold);
 }
 
-.rounded-2xl.border:not([role="dialog"]) { border-radius: 8px !important; }
-.rounded-xl.border:not([role="dialog"]) { border-radius: 8px !important; }
-.rounded-lg.border:not([role="dialog"]) { border-radius: 6px !important; }
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]) {
+  border-radius: var(--r-lg) !important;
+}
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: var(--r-md) !important;
+}
 
-/* Opt-out for content cards that read better rounded (rune browser, galleries). */
+/* Keep .keep-round aligned with the unified 6-8px esports radius system */
 .keep-round .rounded-xl.border:not([role="dialog"]),
-.keep-round .rounded-lg.border:not([role="dialog"]) { border-radius: 6px !important; }
-.keep-round .rounded-2xl.border:not([role="dialog"]) { border-radius: 14px !important; }
+.keep-round .rounded-lg.border:not([role="dialog"]) {
+  border-radius: var(--r-md) !important;
+}
+.keep-round .rounded-2xl.border:not([role="dialog"]) {
+  border-radius: var(--r-lg) !important;
+}
 
 @keyframes horusPopupIn {
   from {
@@ -867,15 +856,10 @@ main img {
 .ui-card, .ui-panel, .riot-panel { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
 #root main .grid > * { min-width: 0; }
 #root main article, #root main section, #root main header { min-width: 0; max-width: 100%; }
-/* Living esports ambient background */
+/* Unified clean canvas background in Dark & Light modes */
 html[data-theme="dark"] body {
-  background-color: #090d16;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 18% -10%, rgba(14, 165, 233, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 86% 6%, rgba(217, 168, 78, 0.12), transparent 55%),
-    radial-gradient(ellipse 55% 45% at 50% 108%, rgba(239, 68, 68, 0.08), transparent 60%),
-    linear-gradient(180deg, #0b101b 0%, #090d16 45%, #0c1220 100%);
-  background-attachment: fixed;
+  background-color: var(--bg-base);
+  background-image: none;
 }
 html[data-theme="dark"] #root {
   min-height: 100vh;

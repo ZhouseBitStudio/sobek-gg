@@ -759,18 +759,18 @@ export const AppShell: React.FC<AppShellProps> = ({
               <div
                 role="tooltip"
                 dir={lang !== 'en' ? 'rtl' : 'ltr'}
-                className="pointer-events-none absolute top-full end-0 mt-2.5 w-64 rounded-xl border p-3 shadow-2xl opacity-0 translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-50 text-start"
+                className="pointer-events-none absolute top-full end-0 mt-2.5 w-64 rounded-lg border p-3 shadow-2xl opacity-0 translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-50 text-start"
                 style={{
-                  backgroundColor: '#0e1422',
-                  borderColor: 'rgba(217, 168, 78, 0.4)',
-                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.6)',
+                  backgroundColor: 'var(--bg-elevated)',
+                  borderColor: 'var(--border-subtle)',
+                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
                 }}
               >
-                <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: 'var(--brand-fill)' }}>
+                <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: 'var(--gold-text)' }}>
                   <Coffee className="w-3.5 h-3.5 shrink-0" />
                   <span>{lang !== 'en' ? 'ساعدنا نخلّي المنصة مجانية' : 'Help keep SOBEK GG free'}</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed" style={{ color: '#a1a1aa' }}>
+                <p className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
                     ? 'المنصة مرفوعة على سيرفرات مدفوعة — دعمكم البسيط بيفرق معانا جدًا عشان نكمّل ونطوّر أكتر.'
                     : 'We run on paid servers — your support helps us keep building and improving.'}
@@ -1132,7 +1132,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <span>{authUser ? authUser.username : (lang !== 'en' ? 'حسابي والمزامنة' : 'Account & Sync')}</span>
                   </span>
                   {authUser && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400">
                       {lang !== 'en' ? 'متصل' : 'Synced'}
                     </span>
                   )}
@@ -1882,7 +1882,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             <X className="w-6 h-6" />
           </div>
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/75 text-white">
+          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/75 text-white">
             {lang !== 'en' ? 'اسحب هنا لإخفاء الأيقونة' : 'Drop here to hide'}
           </span>
         </div>
@@ -1905,9 +1905,9 @@ export const AppShell: React.FC<AppShellProps> = ({
               width: `${tipW}px`,
               left: `${leftPx}px`,
               top: `${topPx}px`,
-              backgroundColor: '#141414',
-              borderColor: 'rgba(217,168,78,0.32)',
-              color: '#f5f5f5',
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
             }}
           >
             <div className="flex items-start justify-between gap-2">

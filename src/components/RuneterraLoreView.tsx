@@ -422,7 +422,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             <span>{ar ? '→ رجوع لعالم رونتيرا' : '← Back to Runeterra'}</span>
           </button>
           <span
-            className="px-3 py-1 rounded-full text-[11px] font-bold border"
+            className="px-3 py-1 rounded-md text-[11px] font-bold border"
             style={{ borderColor: `${storyRegion.color}55`, color: storyRegion.color, backgroundColor: `${storyRegion.color}14` }}
           >
             {ar ? shortRegionName(storyRegion.nameAr) : storyRegion.nameEn}
@@ -431,8 +431,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
         {/* Full-width cinematic splash banner */}
         <header
-          className="relative h-56 sm:h-72 lg:h-[360px] rounded-2xl overflow-hidden border"
-          style={{ borderColor: `${storyRegion.color}45`, backgroundColor: '#05080d' }}
+          className="relative h-56 sm:h-72 lg:h-[360px] rounded-lg overflow-hidden border"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
         >
           <LoreImage
             src={getChampSplash(storySlug)}
@@ -606,8 +606,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               </p>
             </div>
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black border shrink-0"
-              style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-muted)', color: 'var(--brand-gold)' }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black border shrink-0"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--brand-gold)' }}
             >
               <Sparkles className="w-3 h-3" />
               {ar ? '14 منطقة' : '14 regions'}
@@ -615,8 +615,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </div>
 
           <div
-            className="relative -mx-3 sm:mx-auto w-[calc(100%+1.5rem)] sm:w-full max-w-[820px] aspect-square rounded-none sm:rounded-2xl overflow-hidden border select-none"
-            style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#0b1720', cursor: mapZoom > 1 ? (isMapDragging ? 'grabbing' : 'grab') : 'default', touchAction: mapZoom > 1 ? 'none' : 'pan-y' }}
+            className="relative -mx-3 sm:mx-auto w-[calc(100%+1.5rem)] sm:w-full max-w-[820px] aspect-square rounded-none sm:rounded-lg overflow-hidden border select-none"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)', cursor: mapZoom > 1 ? (isMapDragging ? 'grabbing' : 'grab') : 'default', touchAction: mapZoom > 1 ? 'none' : 'pan-y' }}
             onDoubleClick={(event) => { if (!(event.target instanceof HTMLElement) || !event.target.closest('button')) zoomMap(mapZoom > 1 ? -2 : 1); }}
             onPointerDown={handleMapPointerDown}
             onPointerMove={handleMapPointerMove}
@@ -753,7 +753,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black border text-white"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-black border text-white"
                         style={{ borderColor: `${region.color}aa`, backgroundColor: 'rgba(5,8,13,0.62)' }}
                       >
                         <MapPin className="w-3 h-3" style={{ color: region.color }} />
@@ -761,7 +761,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                       </span>
                       {!detail.map && (
                         <span
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black border text-white"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-black border text-white"
                           style={{ borderColor: 'rgba(255,255,255,0.25)', backgroundColor: 'rgba(5,8,13,0.62)' }}
                         >
                           <Sparkles className="w-3 h-3" style={{ color: region.color }} />
@@ -959,7 +959,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               {ar ? 'افتح كل محطة واقرأ الحكاية بالتدريج. الترتيب سردي تقريبي لأن عالم رونتيرا لا يحدد تاريخاً دقيقاً لكل حدث.' : 'Open each chapter to follow the story. The order is approximate because Runeterra has no exact date for every event.'}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
             <Swords className="w-3 h-3" style={{ color: 'var(--brand-gold)' }} />
             {ar ? `${RUNETERRA_TIMELINE.length} محطات أساسية` : `${RUNETERRA_TIMELINE.length} key eras`}
           </span>
@@ -1040,7 +1040,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         >
           <figure className="w-full max-w-4xl space-y-3">
             <div className="relative">
-              <LoreImage src={lightbox.src} alt={ar ? 'مشهد من عالم رونتيرا' : 'A scene from Runeterra'} className="w-full max-h-[68vh] object-contain rounded-2xl border" style={{ borderColor: 'var(--border-strong)', backgroundColor: '#05080d' }} />
+              <LoreImage src={lightbox.src} alt={ar ? 'مشهد من عالم رونتيرا' : 'A scene from Runeterra'} className="w-full max-h-[68vh] object-contain rounded-lg border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }} />
               <button
                 type="button"
                 onClick={() => setLightbox(null)}

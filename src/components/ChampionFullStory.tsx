@@ -202,7 +202,7 @@ interface ChampionFullStoryProps {
 export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
   championKey,
   championName,
-  accentColor,
+  accentColor: _accentColor,
   lang,
   defaultExpanded = false,
   fallback,
@@ -770,11 +770,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
 
   return (
     <article
-      className={`riot-panel sobek-story-shell relative rounded-xl px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-52 lg:pb-32' : ''}`}
-      style={{
-        borderTopColor: accentColor || 'rgba(217,168,78,0.55)',
-        backgroundImage: `radial-gradient(ellipse 75% 40% at 50% 0%, ${accentColor || '#d9a84e'}1f, transparent 65%), linear-gradient(155deg, rgba(22, 30, 46, 0.92) 0%, rgba(11, 16, 28, 0.95) 55%, rgba(17, 24, 39, 0.94) 100%)`,
-      }}
+      className={`riot-panel sobek-story-shell relative px-5 py-6 sm:px-9 sm:py-8 ${audioBarShowing ? 'pb-52 lg:pb-32' : ''}`}
       aria-label={activeIsAr ? `قصة ${championName}` : `${championName} Story`}
     >
       <div className="w-full">
@@ -834,7 +830,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 type="button"
                 onClick={() => setShowVocab((v) => !v)}
                 aria-pressed={showVocab}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
                 style={{
                   borderColor: showVocab ? '#d9a84e' : 'var(--border-subtle)',
                   color: showVocab ? 'var(--brand-gold)' : 'var(--text-secondary)',
@@ -856,7 +852,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                 onClick={() => setAutoScroll((v) => !v)}
                 aria-pressed={autoScroll}
                 title={activeIsAr ? 'المتابعة التلقائية مع الصوت' : 'Auto-scroll with audio'}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
                 style={{
                   borderColor: autoScroll ? 'rgba(217,168,78,0.65)' : 'var(--border-subtle)',
                   backgroundColor: autoScroll ? 'rgba(217,168,78,0.14)' : 'transparent',
@@ -1119,7 +1115,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-xs font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border text-xs font-bold cursor-pointer transition-colors hover:bg-white/[0.06]"
               style={{ borderColor: 'rgba(217,168,78,0.45)', color: '#f3cf7a' }}
             >
               {expanded ? (
@@ -1153,11 +1149,11 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
             }`}
           >
             <div
-              className="pointer-events-auto w-full max-w-sm rounded-xl border p-3.5 shadow-2xl space-y-2.5"
+              className="pointer-events-auto w-full max-w-sm rounded-lg border p-3.5 shadow-2xl space-y-2.5"
               style={{
-                backgroundColor: '#0e1422',
-                borderColor: 'rgba(217,168,78,0.5)',
-                boxShadow: '0 20px 50px rgba(0,0,0,0.65)',
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-subtle)',
+                boxShadow: '0 20px 50px rgba(0,0,0,0.55)',
               }}
             >
               <div className="flex items-center justify-between gap-2">

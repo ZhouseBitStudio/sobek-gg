@@ -829,7 +829,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
               onClick={goBackPage}
-              className="px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-md text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5"
               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
             >
               <BackIcon className="w-4 h-4" />
@@ -837,7 +837,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </button>
             <button
               onClick={goAllItems}
-              className="px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer"
+              className="px-5 py-2 rounded-md text-xs font-extrabold cursor-pointer"
               style={{ backgroundColor: accent, color: game === 'lol-pc' ? '#ffffff' : '#030406' }}
             >
               {lang !== 'en' ? 'عرض كل الأدوات' : 'View All Items'}
@@ -2009,7 +2009,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     </div>
                     <span
                       dir="ltr"
-                      className="text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums"
+                      className="text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums"
                       style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
                     >
                       {items.length}
