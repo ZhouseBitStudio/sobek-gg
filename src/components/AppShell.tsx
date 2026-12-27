@@ -708,6 +708,24 @@ export const AppShell: React.FC<AppShellProps> = ({
           {/* Utility Cluster — Minimal Flat Controls */}
           <div className="flex items-center gap-1.5 justify-end shrink-0">
 
+            <a
+              href="/download"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectSection('download');
+              }}
+              aria-label={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
+              title={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
+              className="lg:hidden h-9 w-9 rounded-md flex items-center justify-center shrink-0 border transition-colors"
+              style={{
+                backgroundColor: activeSection === 'download' ? 'var(--bg-elevated)' : 'rgba(205,174,110,0.08)',
+                borderColor: activeSection === 'download' ? 'var(--brand-gold)' : 'rgba(205,174,110,0.32)',
+                color: 'var(--brand-gold)',
+              }}
+            >
+              <Download className="w-4 h-4 shrink-0" />
+            </a>
+
             <button
               type="button"
               onClick={openCoachFullPage}
@@ -731,7 +749,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <span>{lang !== 'en' ? 'سوبك AI' : 'AI Coach'}</span>
               <span
                 dir="ltr"
-                className="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none border"
+                className="hidden sm:inline-block px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none border"
                 style={{
                   color: 'var(--brand-gold)',
                   borderColor: 'rgba(205,174,110,0.45)',
@@ -969,6 +987,32 @@ export const AppShell: React.FC<AppShellProps> = ({
               </form>
 
               <nav className="flex flex-col gap-1">
+                <a
+                  href="/download"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    onSelectSection('download');
+                  }}
+                  className="w-full mb-2 px-3.5 py-2.5 min-h-[44px] rounded-md border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start"
+                  style={{
+                    backgroundColor: 'rgba(205,174,110,0.1)',
+                    borderColor: 'rgba(205,174,110,0.45)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <Download className="w-4 h-4 shrink-0 text-[var(--brand-gold)]" />
+                  <span className="min-w-0">
+                    <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
+                    <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                      {isAppInstalled
+                        ? (lang !== 'en' ? 'مفتوح كـ تطبيق — تحديث أو إعادة تحميل.' : 'Running as app — updates & links.')
+                        : (lang !== 'en'
+                          ? 'ويندوز • أندرويد • آيفون — بتحديث تلقائي.'
+                          : 'Windows • Android • iPhone — auto-updating.')}
+                    </span>
+                  </span>
+                </a>
                 <div className="px-2 pt-1 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en' ? 'الألعاب والصفحات' : 'Games & Pages'}
                 </div>
@@ -1138,34 +1182,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                   )}
                 </button>
 
-                {!isAppInstalled && (
-                  <div className="mt-2">
-                    <a
-                      href="/download"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setMobileMenuOpen(false);
-                        onSelectSection('download');
-                      }}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
-                      style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        borderColor: 'var(--border-strong)',
-                        color: 'var(--text-primary)',
-                      }}
-                    >
-                      <Download className="w-4 h-4 shrink-0 text-[var(--brand-gold)]" />
-                      <span className="min-w-0">
-                        <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
-                        <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
-                          {lang !== 'en'
-                            ? 'ويندوز • أندرويد • آيفون — بتحديث تلقائي.'
-                            : 'Windows • Android • iPhone — auto-updating.'}
-                        </span>
-                      </span>
-                    </a>
-                  </div>
-                )}
                 <button
                   type="button"
                   onClick={() => {

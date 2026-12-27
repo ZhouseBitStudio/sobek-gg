@@ -966,14 +966,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [championGuide, setChampionGuide] = useState<ChampionGuideEntry | null>(null);
   const [altBuild, setAltBuild] = useState<AltBuildEntry | null>(null);
   const [showAltBuild, setShowAltBuild] = useState(false);
-  const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(0);
+  const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setExpandedPrimaryRunes(false);
     setExpandedSecondaryRunes(false);
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
-    setExpandedComboIdx(0);
+    setExpandedComboIdx(null);
     setShowAltBuild(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 

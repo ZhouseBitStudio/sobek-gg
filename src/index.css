@@ -267,16 +267,11 @@ h3, h4 {
 .ui-panel {
   position: relative;
   background-color: var(--bg-surface);
-  background-image: linear-gradient(
-    155deg,
-    rgba(22, 30, 46, 0.92) 0%,
-    rgba(11, 14, 22, 0.96) 55%,
-    rgba(17, 24, 39, 0.94) 100%
-  );
+  background-image: none;
   border: 1px solid rgba(205, 174, 110, 0.1);
   border-top: 1px solid rgba(205, 174, 110, 0.26);
   border-radius: 2px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: none !important;
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
@@ -288,21 +283,17 @@ h3, h4 {
 .riot-card,
 .ui-card {
   background-color: var(--bg-surface);
-  background-image: linear-gradient(
-    155deg,
-    rgba(20, 28, 44, 0.9) 0%,
-    rgba(11, 15, 24, 0.95) 100%
-  );
+  background-image: none;
   border: 1px solid rgba(205, 174, 110, 0.1);
   border-top: 1px solid rgba(205, 174, 110, 0.22);
   border-radius: 2px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.28) !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .riot-card:hover {
-  border-color: rgba(205, 174, 110, 0.38);
-  border-top-color: rgba(217, 168, 78, 0.78);
+  border-color: rgba(205, 174, 110, 0.28);
+  border-top-color: rgba(217, 168, 78, 0.55);
 }
 
 /* Unified sharp esports button & icon geometry */
@@ -569,7 +560,7 @@ h3, h4 {
   border: 1px solid rgba(205, 174, 110, 0.1);
   border-top: 1px solid rgba(205, 174, 110, 0.24);
   border-radius: 2px;
-  background-image: linear-gradient(155deg, rgba(22, 30, 46, 0.9), rgba(11, 14, 22, 0.96));
+  background-color: var(--bg-surface);
 }
 
 .site-footer a:focus-visible,
@@ -672,7 +663,7 @@ button:focus-visible,
 /* Unified card primitives match .riot-panel / .riot-card everywhere */
 .ui-card {
   background-color: var(--bg-surface);
-  background-image: linear-gradient(155deg, rgba(20, 28, 44, 0.9) 0%, rgba(11, 15, 24, 0.95) 100%);
+  background-image: none;
   border: 1px solid rgba(205, 174, 110, 0.1);
   border-top: 1px solid rgba(205, 174, 110, 0.22);
   border-radius: 2px;
@@ -680,7 +671,7 @@ button:focus-visible,
 
 .ui-panel {
   background-color: var(--bg-surface);
-  background-image: linear-gradient(155deg, rgba(22, 30, 46, 0.92) 0%, rgba(11, 14, 22, 0.96) 55%, rgba(17, 24, 39, 0.94) 100%);
+  background-image: none;
   border: 1px solid rgba(205, 174, 110, 0.1);
   border-top: 1px solid rgba(205, 174, 110, 0.26);
   border-radius: 2px;
@@ -836,11 +827,12 @@ button:focus-visible,
   }
 }
 
+/* Avoid spawning 100+ simultaneous opacity compositor layers on portrait grids */
 main img {
-  animation: horusImgFadeIn 220ms ease-out both;
+  animation: none;
 }
 
-/* Unified sharp esports Hextech light mode (thick gold top stripe on cards/panels only, not buttons/inputs) */
+/* Unified sharp esports Hextech light mode (thin gold top hairline, zero heavy shadow) */
 [data-theme='light'] .riot-panel,
 [data-theme='light'] .ui-panel,
 [data-theme='light'] .riot-card,
@@ -850,7 +842,7 @@ main img {
   background-image: none;
   border-color: var(--border-subtle);
   border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: none !important;
 }
 
 /* Give all bordered cards/sections inside dark mode the same sharp gold top stripe where not already styled */
@@ -910,15 +902,12 @@ div.rounded-md {
 .ui-card, .ui-panel, .riot-panel { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
 #root main .grid > * { min-width: 0; }
 #root main article, #root main section, #root main header { min-width: 0; max-width: 100%; }
-/* Living esports ambient background */
+/* Fast zero-repaint esports background (no background-attachment: fixed on mobile!) */
 html[data-theme="dark"] body {
   background-color: #090d16;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 18% -10%, rgba(14, 165, 233, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 86% 6%, rgba(217, 168, 78, 0.12), transparent 55%),
-    radial-gradient(ellipse 55% 45% at 50% 108%, rgba(239, 68, 68, 0.08), transparent 60%),
-    linear-gradient(180deg, #0b101b 0%, #090d16 45%, #0c1220 100%);
-  background-attachment: fixed;
+  background-image: linear-gradient(180deg, #0d1424 0%, #090d16 420px);
+  background-repeat: no-repeat;
+  background-size: 100% 420px;
 }
 html[data-theme="dark"] #root {
   min-height: 100vh;
