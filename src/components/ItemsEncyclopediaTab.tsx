@@ -7,6 +7,7 @@ import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import { getItemProTip } from '../data/itemProTips';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
+import { loadEnItemDesc, type EnItemDesc } from '../utils/verifiedBuildsLoader';
 import { SimpleGuideCard } from './ColoredGuideText';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
@@ -508,6 +509,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [itemSort, setItemSort] = useState<'gold-desc' | 'gold-asc' | 'az' | 'za'>('gold-desc');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
+  const [enItemDesc, setEnItemDesc] = useState<EnItemDesc | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
   const [fullTree, setFullTree] = useState<boolean>(false);
   const scrollBeforeItemRef = React.useRef<number>(0);
@@ -518,6 +520,21 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       setSelectedItem(null);
     }
   }, [resetNonce, initialItemKey]);
+
+  React.useEffect(() => {
+    if (lang !== 'en' || !selectedItem) {
+      setEnItemDesc(null);
+      return;
+    }
+    let alive = true;
+    const keyOrSlug = game === 'lol-pc' ? lolItemUrlSegment(selectedItem.id) : selectedItem.id;
+    loadEnItemDesc(game, keyOrSlug, selectedItem.name).then((res) => {
+      if (alive) setEnItemDesc(res);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [lang, game, selectedItem?.id, selectedItem?.name]);
 
   React.useLayoutEffect(() => {
     const prev = prevInitialItemKeyRef.current;
@@ -994,7 +1011,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   </div>
                 </div>
 
-                {/* 2. Simple color-coded explanation underneath */}
+                {/* 2. Simple color-coded explanation underneath (Arabic) or verified English summary */}
                 {simpleGuide && (
                   <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
@@ -1005,6 +1022,36 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       game={game}
                       accentColor={accentText}
                     />
+                  </div>
+                )}
+                {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
+                  <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
+                      Quick Summary &amp; When to Build
+                    </div>
+                    <div
+                      className="rounded-xl border p-4 space-y-2.5 text-[13px] leading-relaxed"
+                      style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+                    >
+                      {enItemDesc.s && (
+                        <p style={{ color: 'var(--text-secondary)' }}>
+                          <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
+                          {enItemDesc.s}
+                        </p>
+                      )}
+                      {enItemDesc.p && (
+                        <p style={{ color: 'var(--text-primary)' }}>
+                          <strong style={{ color: accentText }}>Effect: </strong>
+                          {enItemDesc.p}
+                        </p>
+                      )}
+                      {enItemDesc.w && (
+                        <p style={{ color: 'var(--text-secondary)' }}>
+                          <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
+                          {enItemDesc.w}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>

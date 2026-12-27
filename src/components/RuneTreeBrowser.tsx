@@ -17,6 +17,7 @@ import {
   wrRuneMatchKey,
 } from '../data/wildRiftRunesData';
 import { getSimpleWrRuneGuide } from '../data/simpleWrRunesGuide';
+import { getSimplePcRuneGuide } from '../data/simplePcRunesGuide';
 import { SimpleGuideCard } from './ColoredGuideText';
 import type { Lang } from '../types';
 
@@ -418,13 +419,16 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                           {isOpen && (
                             <div className="pb-3.5 ps-14 pe-4 space-y-2.5">
                               {(() => {
-                                const simpleRune =
-                                  ar && game === 'wild-rift' ? getSimpleWrRuneGuide(r.nameEn) : null;
+                                const simpleRune = ar
+                                  ? game === 'wild-rift'
+                                    ? getSimpleWrRuneGuide(r.nameEn)
+                                    : getSimplePcRuneGuide(r.nameEn)
+                                  : null;
                                 if (simpleRune) {
                                   return (
                                     <SimpleGuideCard
                                       entry={simpleRune}
-                                      game="wild-rift"
+                                      game={game}
                                       accentColor={tree.color}
                                       compact
                                     />

@@ -13,6 +13,29 @@ export interface ChampionGuideEntry {
   skills: { k: string; d: string }[];
   tricks: string[];
   tips: string[];
+  with?: string[];
+  against?: string[];
+}
+
+export interface AltBuildEntry {
+  why?: string;
+  core?: string;
+  boots?: string;
+  runes?: string;
+  spells?: string;
+  situational?: string;
+  alt?: string;
+  whenPrimary?: string;
+  whenAlt?: string;
+  runeDiff?: string;
+}
+
+export interface EnItemDesc {
+  n: string;
+  g?: number;
+  s?: string;
+  p?: string;
+  w?: string;
 }
 
 export interface DetailedComboEntry {
@@ -47,7 +70,13 @@ const comboInflight: Partial<Record<string, Promise<Record<string, DetailedCombo
 const guideCache: Partial<Record<string, Record<string, ChampionGuideEntry>>> = {};
 const guideInflight: Partial<Record<string, Promise<Record<string, ChampionGuideEntry>>>> = {};
 
-const DATA_VER = '20261227k';
+const altBuildCache: Partial<Record<'lol-pc' | 'wild-rift', Record<string, AltBuildEntry>>> = {};
+const altBuildInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, AltBuildEntry>>>> = {};
+
+const enItemCache: Partial<Record<'lol-pc' | 'wild-rift', Record<string, EnItemDesc>>> = {};
+const enItemInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, EnItemDesc>>>> = {};
+
+const DATA_VER = '20261227m';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',
@@ -143,4 +172,64 @@ export async function loadChampionGuide(
   }
   const map = await guideInflight[cacheKey];
   return map?.[slug] || null;
+}
+
+export async function loadAltBuild(
+  game: 'lol-pc' | 'wild-rift',
+  championId: string
+): Promise<AltBuildEntry | null> {
+  if (!championId) return null;
+  let data = altBuildCache[game];
+  if (!data) {
+    if (!altBuildInflight[game]) {
+      const url = `/data/alt-builds/${game === 'wild-rift' ? 'wr' : 'pc'}.json?v=${DATA_VER}`;
+      altBuildInflight[game] = fetch(url)
+        .then((res) => (res.ok ? res.json() : {}))
+        .then((json) => {
+          altBuildCache[game] = json as Record<string, AltBuildEntry>;
+          return altBuildCache[game]!;
+        })
+        .catch(() => {
+          delete altBuildInflight[game];
+          return {};
+        });
+    }
+    data = await altBuildInflight[game];
+  }
+  if (!data) return null;
+  const raw = String(championId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return data[raw] || data[SLUG_ALIASES[raw] || raw] || null;
+}
+
+export async function loadEnItemDesc(
+  game: 'lol-pc' | 'wild-rift',
+  slugOrId: string,
+  nameEn?: string
+): Promise<EnItemDesc | null> {
+  if (!slugOrId && !nameEn) return null;
+  let data = enItemCache[game];
+  if (!data) {
+    if (!enItemInflight[game]) {
+      const url = `/data/items-en/${game === 'wild-rift' ? 'wr' : 'pc'}.json?v=${DATA_VER}`;
+      enItemInflight[game] = fetch(url)
+        .then((res) => (res.ok ? res.json() : {}))
+        .then((json) => {
+          enItemCache[game] = json as Record<string, EnItemDesc>;
+          return enItemCache[game]!;
+        })
+        .catch(() => {
+          delete enItemInflight[game];
+          return {};
+        });
+    }
+    data = await enItemInflight[game];
+  }
+  if (!data) return null;
+  const slugKey = String(slugOrId || '').toLowerCase();
+  if (data[slugKey]) return data[slugKey];
+  if (nameEn) {
+    const byName = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (data[byName]) return data[byName];
+  }
+  return null;
 }

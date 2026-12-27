@@ -49,7 +49,7 @@ import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks, getVerifiedChampCombos } from '../data/championTricksData';
-import { loadChampionGuide, loadDetailedCombos, loadVerifiedBuild, type ChampionGuideEntry, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
+import { loadAltBuild, loadChampionGuide, loadDetailedCombos, loadVerifiedBuild, type AltBuildEntry, type ChampionGuideEntry, type DetailedComboEntry, type VerifiedBuildOverride } from '../utils/verifiedBuildsLoader';
 import { lolItemUrlSegment } from '../data/lolItemSlugs';
 import { fetchBootstrapSlice } from '../utils/cachedFetch';
 const ChampionLoreTab = lazyWithRetry(() =>
@@ -865,6 +865,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [verifiedBuild, setVerifiedBuild] = useState<VerifiedBuildOverride | null>(null);
   const [detailedCombos, setDetailedCombos] = useState<DetailedComboEntry[] | null>(null);
   const [championGuide, setChampionGuide] = useState<ChampionGuideEntry | null>(null);
+  const [altBuild, setAltBuild] = useState<AltBuildEntry | null>(null);
+  const [showAltBuild, setShowAltBuild] = useState(false);
   const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -873,6 +875,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
     setExpandedComboIdx(null);
+    setShowAltBuild(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 
   useEffect(() => {
@@ -880,6 +883,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       setVerifiedBuild(null);
       setDetailedCombos(null);
       setChampionGuide(null);
+      setAltBuild(null);
       return;
     }
     let alive = true;
@@ -893,8 +897,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       loadChampionGuide(game, activeChamp.id).then((cg) => {
         if (alive) setChampionGuide(cg);
       });
+      loadAltBuild(game, activeChamp.id).then((ab) => {
+        if (alive) setAltBuild(ab);
+      });
     } else {
       setChampionGuide(null);
+      setAltBuild(null);
     }
     return () => {
       alive = false;
@@ -1540,11 +1548,19 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
     const matchups = getChampionMatchups(activeChamp.id, activeChamp.tags, game, liveStatsMap);
-    const allyTips = champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips;
-    // Our own simple Arabic bullets come first; Riot's tips (localized) are the
-    // fallback for champions we have not written yet or for the English UI.
+    const verifiedWithTips = lang !== 'en' && championGuide?.with?.length ? championGuide.with : [];
+    const verifiedAgainstTips = lang !== 'en' && championGuide?.against?.length ? championGuide.against : [];
+    const allyTips = verifiedWithTips.length
+      ? verifiedWithTips
+      : champDetail?.allytips?.length
+      ? champDetail.allytips
+      : getFallbackTips(activeChamp, lang).allytips;
+    // Verified Arabic "how to play against" guides come first; custom/Riot tips
+    // serve as fallback for English UI or any missing entry.
     const customVsTips = lang !== 'en' ? CHAMPION_VS_TIPS[activeChamp.id] : undefined;
-    const enemyTips = customVsTips?.length
+    const enemyTips = verifiedAgainstTips.length
+      ? verifiedAgainstTips
+      : customVsTips?.length
       ? customVsTips
       : champDetail?.enemytips?.length
       ? champDetail.enemytips
@@ -2094,7 +2110,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <div className="riot-panel p-5 sm:p-6 space-y-2.5 h-full">
                       <h3 className="text-sm font-extrabold text-emerald-400 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4" />
-                        <span>{lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}` : `Playing As ${activeChamp.name}`}</span>
+                        <span>{lang !== 'en' ? (verifiedWithTips.length ? `إزاي تلعب مع ${activeChamp.name}` : `نصايح اللعب بـ ${activeChamp.name}`) : `Playing As ${activeChamp.name}`}</span>
                       </h3>
                       {(() => {
                         const shown = allyTips
@@ -2846,6 +2862,75 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
                     )}
                   </div>
+
+                  {lang !== 'en' && altBuild && (
+                    <div className="mt-4 pt-3 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <button
+                        type="button"
+                        onClick={() => setShowAltBuild((v) => !v)}
+                        aria-expanded={showAltBuild}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-extrabold cursor-pointer transition-colors"
+                        style={{
+                          borderColor: showAltBuild ? accent : 'var(--border-subtle)',
+                          backgroundColor: showAltBuild ? `${accent}18` : 'var(--bg-muted)',
+                          color: accentText,
+                        }}
+                      >
+                        <span>{showAltBuild ? 'إخفاء البديل التاني ▲' : 'بديل تاني (اختلاف مصادر الباتش الحالي) ▼'}</span>
+                      </button>
+
+                      {showAltBuild && (
+                        <div
+                          className="rounded-xl border p-4 space-y-3 text-xs sm:text-[13px] leading-relaxed"
+                          style={{ backgroundColor: 'var(--bg-elevated)', borderColor: `${accent}55` }}
+                        >
+                          {altBuild.why && (
+                            <p style={{ color: 'var(--text-primary)' }}>
+                              <strong className="font-black" style={{ color: accentText }}>ليه فيه بديل؟ </strong>
+                              {altBuild.why}
+                            </p>
+                          )}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            {altBuild.core && (
+                              <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                                <div className="font-black" style={{ color: accentText }}>المسار الأساسي</div>
+                                <p style={{ color: 'var(--text-primary)' }}>{altBuild.core}</p>
+                                {altBuild.boots && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>الحذاء: {altBuild.boots}</p>}
+                                {altBuild.spells && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>السحر: {altBuild.spells}</p>}
+                              </div>
+                            )}
+                            {altBuild.alt && (
+                              <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                                <div className="font-black" style={{ color: 'var(--gold-text)' }}>البديل التاني</div>
+                                <p style={{ color: 'var(--text-primary)' }}>{altBuild.alt}</p>
+                                {altBuild.runeDiff && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>فرق الرونز: {altBuild.runeDiff}</p>}
+                              </div>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[12px]">
+                            {altBuild.whenPrimary && (
+                              <p style={{ color: 'var(--text-secondary)' }}>
+                                <strong style={{ color: 'var(--text-primary)' }}>تختار الأساسي إمتى: </strong>
+                                {altBuild.whenPrimary}
+                              </p>
+                            )}
+                            {altBuild.whenAlt && (
+                              <p style={{ color: 'var(--text-secondary)' }}>
+                                <strong style={{ color: 'var(--text-primary)' }}>تختار البديل إمتى: </strong>
+                                {altBuild.whenAlt}
+                              </p>
+                            )}
+                          </div>
+                          {altBuild.situational && (
+                            <p className="text-[11.5px] pt-1 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                              <strong style={{ color: 'var(--text-primary)' }}>حسب الجيم: </strong>
+                              {altBuild.situational}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </section>
 
                 {/* Runes: Wild Rift has its own rune set, so it gets a flat

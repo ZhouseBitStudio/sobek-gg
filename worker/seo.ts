@@ -20,6 +20,7 @@
  */
 import { SEO_CATALOG, type SeoEntry } from './seoCatalog';
 import { LOL_ITEM_ID_TO_SLUG } from './lolItemSlugs';
+import { EN_ITEM_DESC } from './enItemDesc';
 
 export const SITE_ORIGIN = 'https://sobekgg.com';
 export const SITE_NAME = 'SOBEK GG';
@@ -1534,19 +1535,19 @@ export function injectSeoMeta(
         };
         if (statEn[m[2]]) statsParts.push(`${m[1]} ${statEn[m[2]]}`);
       }
-      const gameLabel = entry.k === 'wr-item' ? 'Wild Rift (Patch 7.3i)' : 'LoL PC (Patch 26.24)';
-      const enItemName = entityNameFromPath(entry.p).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-      const passiveHint = rawB.includes('الهدم:') || rawB.includes('الفك:')
-        ? 'Features an aura passive that amplifies magic damage taken by nearby enemy champions.'
-        : rawB.includes('نشطة')
-        ? 'Includes an active effect — trigger it deliberately during skirmishes and teamfights.'
-        : statsParts.length > 0
-        ? 'Core itemization stats are listed above; compare situational swaps against enemy armor, magic resist, healing, or burst.'
-        : 'Foundational component item that upgrades into completed mid- and late-game gear.';
-      sections.push(`<h2>Item Overview (${gameLabel})</h2><p>${esc(enItemName)} is a ${esc(gameLabel)} item tracked on ${SITE_NAME} with verified patch stats, recipe path, and champion build synergy.</p>`);
-      if (gold) sections.push(`<h2>Gold Cost</h2><p>${esc(gold)} gold.</p>`);
-      if (statsParts.length > 0) sections.push(`<h2>Stats</h2><ul>${statsParts.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`);
-      sections.push(`<h2>When to Build &amp; Usage</h2><p>${esc(passiveHint)}</p>`);
+      const gameLabel = entry.k === 'wr-item' ? 'Wild Rift — Patch 7.3i' : 'LoL PC — Patch 26.24';
+      const itemSlug = entry.p.split('/').pop() || '';
+      const enDesc = EN_ITEM_DESC[`${entry.k === 'wr-item' ? 'wr' : 'pc'}:${itemSlug}`];
+      const enItemName = enDesc?.n || entityNameFromPath(entry.p).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      sections.push(`<h2>Item Overview (${esc(gameLabel)})</h2><p>${esc(enItemName)} is a ${esc(gameLabel)} item tracked on ${SITE_NAME} with verified patch stats, recipe path, and champion build synergy.</p>`);
+      if (enDesc?.g || gold) sections.push(`<h2>Gold Cost</h2><p>${esc(String(enDesc?.g ?? gold))} gold.</p>`);
+      if (enDesc?.s) {
+        sections.push(`<h2>Stats</h2><p>${esc(enDesc.s)}</p>`);
+      } else if (statsParts.length > 0) {
+        sections.push(`<h2>Stats</h2><ul>${statsParts.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`);
+      }
+      if (enDesc?.p) sections.push(`<h2>Passive / Active Effect</h2><p>${esc(enDesc.p)}</p>`);
+      if (enDesc?.w) sections.push(`<h2>When to Build</h2><p>${esc(enDesc.w)}</p>`);
     } else if (entry.k === 'valorant-agent') {
       const role = extract(/الدور:\s*([^.]+)\./);
       const maps = extract(/أفضل الخرائط:\s*([^.]+)\./);
