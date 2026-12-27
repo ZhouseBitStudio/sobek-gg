@@ -270,13 +270,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     setSelectedSkinIdx(0);
     setSelectedChromaIdx(0);
     setSkinSearch('');
-    window.history.pushState(null, '', `/valorant/weapons/${encodeURIComponent(weapon.displayName)}`);
+    window.history.pushState(null, '', `${lang === 'en' ? '/en' : ''}/valorant/weapons/${encodeURIComponent(weapon.displayName)}`);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const closeWeapon = () => {
     setActiveWeapon(null);
-    window.history.pushState(null, '', '/valorant/weapons');
+    window.history.pushState(null, '', `${lang === 'en' ? '/en' : ''}/valorant/weapons`);
   };
 
   React.useLayoutEffect(() => {

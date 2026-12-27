@@ -934,9 +934,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     // Avoid clobbering a deep champion URL while allChampions is still loading
     if (parts[0] === game && parts[2] && !activeChamp && allChampions.length === 0) return;
     if (parts[0] && parts[0] !== game) return;
-    const nextHash = activeChamp
+    const baseRoute = activeChamp
       ? `/${game}/${champReturnTab}/${activeChamp.id}`
       : `/${game}/${subTab}`;
+    const nextHash = lang === 'en' ? `/en${baseRoute}` : baseRoute;
     if (window.location.pathname !== nextHash) {
       // Normalize bare #/lol-pc or #/wild-rift without adding a duplicate history entry
       if (parts.length <= 1 && !activeChamp) {

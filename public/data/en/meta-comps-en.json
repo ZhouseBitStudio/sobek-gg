@@ -1,0 +1,320 @@
+{
+  "lolReasons": {
+    "Top:Fiora": "Wins 1v1 duels and pressures side lanes all game long.",
+    "Top:Zaahen": "Excels in extended brawls, sustaining while dealing heavy damage.",
+    "Top:Olaf": "Runs straight onto priority targets and cannot be stopped by crowd control.",
+    "Top:Camille": "Locks down a single target to finish them and roams quickly across the map.",
+    "Top:Kayle": "Weak early, but becomes extremely dangerous once the game reaches late.",
+    "Jungle:Chogath": "Scales endlessly with stacks and secures Dragon and Baron with a massive execute.",
+    "Jungle:Sion": "Highest win rate on the list, though note most sample games came before the Dec 15 adjustment.",
+    "Jungle:Lillia": "Fast and hard to catch, putting the enemy team to sleep in big fights.",
+    "Jungle:JarvanIV": "Starts fights on his own terms and traps enemies inside a single zone.",
+    "Jungle:RekSai": "Strong early pressure across lanes before the enemy team scales up.",
+    "Mid:Ekko": "Stays at the top despite patch nerfs and rewinds time to erase mistakes.",
+    "Mid:Vladimir": "Heals himself and blasts the entire enemy team in late-game fights.",
+    "Mid:Ahri": "Most-played mid laner — safe, mobile, and catches targets with one spell.",
+    "Mid:Katarina": "When she enters at the right moment, she resets through the entire enemy team.",
+    "Mid:Galio": "Tanky against mages and flies across the map to save teammates.",
+    "ADC:Zeri": "Ultra-mobile and hard to lock down, ramping damage over long fights.",
+    "ADC:Jinx": "One takedown kicks in her speed reset so she cleans up everyone else.",
+    "ADC:KogMaw": "Highest marksman win rate, melting heavy tanks from long range.",
+    "ADC:Twitch": "Opens from stealth and shreds the entire enemy team at once.",
+    "ADC:Jhin": "Most-played ADC of the patch, packing heavy hits and long range.",
+    "Support:Thresh": "Most-played support, catching targets while peeling teammates safely.",
+    "Support:Senna": "Highest win rate on the list, scaling range and damage throughout the game.",
+    "Support:Rell": "Dives straight into the enemy team and pulls them into one clump.",
+    "Support:Nami": "Heals and speeds up allies while stopping divers with a massive wave.",
+    "Support:Blitzcrank": "A single hook can flip the entire match."
+  },
+  "wrReasons": {
+    "Baron:Mordekaiser": "His Ult pulls one enemy into an isolated duel away from their team.",
+    "Baron:Ambessa": "High mobility makes her tough to catch, and her Ult pins targets unstoppably.",
+    "Baron:Shen": "Shields an ally anywhere on the map and teleports straight to their side.",
+    "Baron:Aatrox": "Heals while fighting, dominating extended lane brawls.",
+    "Baron:KSante": "Extremely durable while still capable of bursting down a squishy solo.",
+    "Jungle:Shyvana": "Clears quickly and transforms into a teamfight monster once scaled.",
+    "Jungle:LeeSin": "Fast early pressure and game-changing kicks that isolate key targets.",
+    "Jungle:Nidalee": "One landed spear lets her finish off the target in an instant.",
+    "Jungle:Amumu": "Dives into the enemy clump and locks everyone down with his Ult.",
+    "Jungle:Viego": "Every takedown lets him take over the fallen champion and keep chaining.",
+    "Mid:Hwei": "Long range with an answer for virtually every fight situation.",
+    "Mid:Orianna": "A clean Ult can win an entire teamfight by itself.",
+    "Mid:Lissandra": "Locks down mobile divers instantly, staying safe against aggressive engages.",
+    "Mid:Galio": "Tanky against mages and rotates globally to back up teammates.",
+    "Mid:Viktor": "Clears waves rapidly and outputs huge late-game damage.",
+    "Dragon:Ezreal": "Long range with reliable escape tools, staying strong after Patch 7.3i.",
+    "Dragon:Smolder": "Weak early, but stacking steadily turns him deadly late game.",
+    "Dragon:Corki": "Mixed damage makes him very hard to itemize against with one resistance.",
+    "Dragon:Xayah": "Protects herself with feathers and Ult, making her tough to dive.",
+    "Dragon:Sivir": "Deletes waves in seconds and speeds up her entire team.",
+    "Support:Braum": "Blocks incoming projectiles for his team and shuts down divers.",
+    "Support:Thresh": "Picks targets from afar and lanterns allies out of danger.",
+    "Support:Sona": "Continuously heals and buffs her team without ever stopping.",
+    "Support:Leona": "Engages onto a target and locks them down until her team finishes them.",
+    "Support:Milio": "Stronger shield scaling in 7.3i makes him an elite carry protector."
+  },
+  "lolComps": {
+    "lol-comp-1": {
+      "title": "Extended Teamfight & AoE",
+      "styleEn": "Teamfight / AoE",
+      "difficulty": "Medium",
+      "synergy": "All five champions thrive in long clustered fights. Rell groups enemies together, Lillia puts them to sleep with her Ultimate, and Vladimir, Zeri, and Zaahen pour nonstop AoE damage into the pile. The longer the fight drags on, the stronger this comp becomes thanks to sustained output rather than one burst cycle.",
+      "winCondition": "Force a 5v5 around Dragon or Baron and extend the fight in a tight choke point where enemies have to walk through you.",
+      "plan": {
+        "early": "Stay calm and farm up. Lillia wants clean jungle clears, and Vladimir is weak early — skip forced skirmishes.",
+        "mid": "Group up around Dragon. The moment Rell or Lillia finds an angle onto two or three enemies, commit together.",
+        "late": "You dominate full 5v5 teamfights. Stay grouped and avoid wandering alone into dark fog."
+      },
+      "weakness": "Weak into long-range poke that chunks you before fights start, and into pick comps that split you up. If enemies refuse to 5v5 and play side lanes, you will struggle."
+    },
+    "lol-comp-2": {
+      "title": "Single-Target Pick",
+      "styleEn": "Pick",
+      "difficulty": "Medium",
+      "synergy": "Every member brings a tool to lock down one isolated target. Camille traps them in her Ultimate cage, Jarvan IV seals them inside Cataclysm, Ahri catches them with Charm, Thresh lands the hook, and Jhin follows up from long range. Once one spell connects, the target drops before their team can react.",
+      "winCondition": "Catch one key enemy walking solo or clearing vision, delete them instantly, then claim a major objective 5v4.",
+      "plan": {
+        "early": "Jarvan IV looks for early lane ganks while Thresh and Jhin pressure bot lane for hook picks.",
+        "mid": "Move together through jungle fog and place deep wards. Anyone showing alone on the map becomes the target.",
+        "late": "Avoid fair 5v5 teamfights. Wait for a misstep, pick one target, and convert into Baron or a tower."
+      },
+      "weakness": "Struggles against disciplined teams that stay grouped and against tanky frontlines who survive initial catch attempts. If the opening pick misses, the comp loses its main weapon."
+    },
+    "lol-comp-3": {
+      "title": "Long-Range Poke & Siege",
+      "styleEn": "Poke / Siege",
+      "difficulty": "Hard",
+      "synergy": "All five threaten from afar. Hwei, Ziggs, Zyra, and Senna chip enemies down under their own towers while Gangplank zones with barrels and global Ultimate pressure. Enemies face two bad choices: stand back and lose HP until forced to base, or engage into prepared traps.",
+      "winCondition": "Chunk enemies low from range before any fight starts, then siege tower after tower while they cannot defend.",
+      "plan": {
+        "early": "Lane steadily and farm cleanly. Zyra applies early pressure with plants, but avoid risky melee brawls.",
+        "mid": "Group at one tower and shell from afar. Once defenders drop to half HP, the tower practically falls on its own.",
+        "late": "Siege base turrets strictly from max range. If enemies hard-engage, kite back while firing rather than standing still."
+      },
+      "weakness": "Vulnerable to fast forced engage like Malphite or Rell that closes the gap before poke lands. Without a heavy frontline, getting caught breaks the team quickly."
+    },
+    "lol-comp-4": {
+      "title": "Protect the Carry",
+      "styleEn": "Protect the Carry",
+      "difficulty": "Medium",
+      "synergy": "Kog'Maw deals massive long-range damage but is fragile and immobile. The other four exist to keep him alive: Lulu shields and grows him, Ivern adds shields and Daisy frontline, Galio drops onto him with Ult against divers, and Ornn tanks upfront while upgrading items late. As long as Kog'Maw breathes and attacks, the team wins.",
+      "winCondition": "Guide Kog'Maw safely to three core items, then win every teamfight while he fires freely from behind your wall.",
+      "plan": {
+        "early": "Keep Kog'Maw alive and farming evenly. Ivern prioritizes protective bot-lane visits over aggressive invades.",
+        "mid": "Rotate strictly around Kog'Maw. Never let him walk alone, even to catch a nearby wave.",
+        "late": "Ornn upgrades Kog'Maw's item first. Form a protective circle around him so he burns the closest safe target."
+      },
+      "weakness": "Backline divers who erase Kog'Maw before shields arrive, or heavy poke that forces him out early. Because damage concentrates on one carry, losing him ends the fight."
+    },
+    "lol-comp-5": {
+      "title": "Side-Lane Split Push",
+      "styleEn": "Split Push",
+      "difficulty": "Hard",
+      "synergy": "Fiora is one of the strongest 1v1 duelists on a side lane, constantly threatening towers solo. If one enemy answers her, she usually wins; if two go, Twisted Fate and Nocturne can punish across the map globally or join Fiora to flip the skirmish. Jinx and Janna clear mid waves cleanly and disengage safely.",
+      "winCondition": "Trap enemies in an impossible math problem: let Fiora take towers solo, or send numbers to stop her and lose objectives elsewhere.",
+      "plan": {
+        "early": "Fiora farms her lane while Nocturne rushes level 6 to unlock global Ultimate pressure.",
+        "mid": "Fiora pushes the lane opposite Dragon or Baron. The instant enemies respond to her, the team starts the objective or pushes a turret.",
+        "late": "Repeat on base turrets. Avoid full 5v5 fights unless Fiora flanks in from behind on time."
+      },
+      "weakness": "Fast hard engage onto the grouped four before Fiora threatens anything, or an enemy duelist who stops Fiora 1v1. Demands sharp coordination and timing."
+    },
+    "lol-comp-6": {
+      "title": "Early Snowball",
+      "styleEn": "Early Snowball",
+      "difficulty": "Easy",
+      "synergy": "All five dominate early minutes. Draven and Alistar threaten early bot kills, Xin Zhao brings oppressive early ganks, Annie spikes into one-shot threat at level 6, and Olaf charges relentlessly once Ult is up. Win early, take gold, towers, and Dragons, and roll a small lead straight to Nexus.",
+      "winCondition": "Close fast. Build a clear lead in the first 15 minutes and choke out enemies before their scaling kicks in.",
+      "plan": {
+        "early": "Push tempo in every lane and take confident early skirmishes. Xin Zhao camps lanes with reliable kill setups.",
+        "mid": "Convert kills straight into towers and Dragons instead of idling in the jungle. Group and suffocate their base.",
+        "late": "If the game drags out without a decisive lead, play for a fast pick instead of taking fair extended teamfights."
+      },
+      "weakness": "Disciplined scaling teams that survive early peacefully, plus strong disengage tools. Without early kills, this comp loses momentum steadily."
+    },
+    "lol-comp-7": {
+      "title": "Late-Game Scaling",
+      "styleEn": "Scaling",
+      "difficulty": "Medium",
+      "synergy": "Every champion grows deadlier the longer the match lasts. Kayle ascends into a rapid-fire ranged threat, Cho'Gath stacks massive HP with Feast, Vladimir and Jinx become teamfight monsters late, and Senna stacks infinite range and damage. Skip early fireworks — survive cleanly and dominate late.",
+      "winCondition": "Reach late game without falling heavily behind. Once core items hit three slots each, teamfights heavily favor you.",
+      "plan": {
+        "early": "Play defensive and stay alive. Conceding some CS is fine — feeding free kills is not. Cho'Gath stacks on big monsters.",
+        "mid": "Clear waves under tower and avoid losing big fights over early Dragons. Give minor objectives and farm elsewhere.",
+        "late": "Move strictly as five. Kayle protects your top carry with Ult, Jinx shreds from behind, and Cho'Gath anchors the front."
+      },
+      "weakness": "Fast snowball comps that end before you spike. Losing too many early towers and Dragons can close the door before you come online."
+    },
+    "lol-comp-8": {
+      "title": "Hard Engage",
+      "styleEn": "Hard Engage",
+      "difficulty": "Easy",
+      "synergy": "This comp never asks permission to fight. Malphite dives straight into the clump, Sion charges through like a freight train, and Rell collapses them together. While locked down, Miss Fortune rains her full Ultimate across them and Katarina resets cleanly through the survivors.",
+      "winCondition": "Spot one moment where enemies clump together, commit everything simultaneously, and wipe the fight in seconds.",
+      "plan": {
+        "early": "Play steadily toward level 6. Your engage toolkit is incomplete pre-6, so skip forced brawls.",
+        "mid": "Group tightly around Dragon and narrow jungle chokes. The instant three enemies cluster, commit without hesitation.",
+        "late": "Same trigger with sharper discipline — one missed engage risks the game. Wait for Baron or siege clumps."
+      },
+      "weakness": "Strong disengage that knocks you back mid-dive, or disciplined spacing that never clumps. Interrupting Katarina or Miss Fortune early heavily drops damage."
+    },
+    "lol-comp-9": {
+      "title": "Disengage & Counter-Engage",
+      "styleEn": "Disengage",
+      "difficulty": "Medium",
+      "synergy": "Built specifically to punish divers. Poppy shuts down dashes and knocks enemies clear out of fights, Vex punishes mobile jumpers with fear, Xayah turns untargetable with Ult before rooting pursuers, Nami slows/heals with a giant tidal wave, and Kindred's Ult prevents deaths inside her circle. Enemies commit everything and hit a brick wall.",
+      "winCondition": "Bait enemies into wasting their engage and Ultimates, then turn the fight while their cooldowns are empty.",
+      "plan": {
+        "early": "Keep steady tempo so Kindred stacks jungle marks safely. You are strongest countering enemy engages rather than starting them.",
+        "mid": "Hold tight formations around objectives with Poppy and Nami screening divers. Peel first, then counter-attack.",
+        "late": "Keep Xayah and Kindred protected together. Let the enemy make the first reckless move and close the door on them."
+      },
+      "weakness": "Long-range poke that never needs to dive in, plus side-lane split pushing that stretches your defense apart."
+    },
+    "lol-comp-10": {
+      "title": "Wombo Combo",
+      "styleEn": "Wombo Combo",
+      "difficulty": "Hard",
+      "synergy": "Every champion packs an area-of-effect crowd-control Ultimate. Neeko sneaks in disguised, Wukong knocks up the clump, Yone slices through pulling enemies together, Kennen storms in with mass stuns, and Yunara melts the frozen pile from range. Layer two or three Ultimates in sync and the fight ends before enemies can move.",
+      "winCondition": "One synchronized moment: enemies group up, Ultimates layer in order, and the whole team disappears.",
+      "plan": {
+        "early": "Play cleanly toward level 6 — Ultimates unlock the comp. Recent buffs give Kennen and Neeko smoother laning.",
+        "mid": "Group around Dragon choke points. Let Neeko or Wukong trigger first, then layer the rest immediately without delay.",
+        "late": "Never burn Ultimates onto a single solo target. Keep pushing waves until enemies must clump around an objective."
+      },
+      "weakness": "Spread-out positioning, sharp disengage, or interrupting the initiator before reaching the clump. If the opening Ultimate whiffs, the chain falls apart."
+    }
+  },
+  "wrComps": {
+    "wr-comp-1": {
+      "title": "Wombo Combo",
+      "styleEn": "Wombo Combo",
+      "difficulty": "Easy to Medium — relies more on one clean timer than high solo mechanics.",
+      "synergy": "Orianna puts her ball on Malphite or Amumu before engage. Malphite launches enemies with Ult, Amumu roots them with Ult, Orianna drags everyone onto one spot, and Miss Fortune channels her full Ult across the trapped pile. Leona locks down the opener or peels for Miss Fortune.",
+      "winCondition": "Win one decisive teamfight around Dragon or Baron, then convert straight into the objective and towers.",
+      "plan": {
+        "early": "Stay calm until level 5 — Ultimates unlock the comp.",
+        "mid": "Group before major objectives, establish vision first, and wait for enemies to cluster.",
+        "late": "Never dive solo; wait until three or more enemies group tightly together."
+      },
+      "weakness": "Weak if enemies stay spread out, cancel Miss Fortune's Ult, or peel divers off before chaining. High-mobility disengage champions threaten this plan."
+    },
+    "wr-comp-2": {
+      "title": "Teamfight / AoE Dive",
+      "styleEn": "Teamfight / AoE",
+      "difficulty": "Medium — diving at the wrong moment throws the entire fight.",
+      "synergy": "Rell, Lissandra, and Diana dive in to lock down multiple enemies at once. Samira follows up after crowd control lands and spins through everyone with Ult. Mordekaiser removes the biggest threat with his Ult or pressures side lanes. Diana's stronger shield in Patch 7.3i helps her survive initial burst.",
+      "winCondition": "Fast synchronized engage onto a clumped enemy team, erase the primary carry first, then secure Dragon or Baron.",
+      "plan": {
+        "early": "Diana farms safely toward level 5 rather than forcing bad skirmishes.",
+        "mid": "Move alongside Rell and Lissandra and trigger fights when Samira is in follow-up range.",
+        "late": "Never open with Samira — let CC land first, then send her in."
+      },
+      "weakness": "Strong peel, shutting Samira down before Ult finishes, or long-range poke teams that never clump together."
+    },
+    "wr-comp-3": {
+      "title": "Single-Target Pick",
+      "styleEn": "Pick",
+      "difficulty": "Hard — depends on landing skillshots and sharp target selection.",
+      "synergy": "Thresh hooks one isolated target, Ahri lands Charm, Nidalee follows with a long spear and pounce, Kai'Sa dashes in with Ult onto the marked enemy, and Ambessa chases down anyone trying to escape.",
+      "winCondition": "Delete one enemy in the jungle or around vision, then take a major objective 5v4.",
+      "plan": {
+        "early": "Nidalee pokes aggressively with spears while Ahri roams off mid wave crashes.",
+        "mid": "Establish deep vision inside the enemy jungle and wait for solo rotations.",
+        "late": "Avoid straight 5v5 fights whenever you can pick one enemy first."
+      },
+      "weakness": "Beefy frontlines that refuse to burst down, and disciplined teams that always walk together. If Thresh, Ahri, and Nidalee miss skillshots, the comp loses engage."
+    },
+    "wr-comp-4": {
+      "title": "Poke / Siege",
+      "styleEn": "Poke / Siege",
+      "difficulty": "Medium to Hard — demands patience and consistent long-range accuracy.",
+      "synergy": "Everyone threatens from distance before fights begin. Ziggs melts towers and shoves waves, Ezreal pokes with Skill 1 and Skill 2, Jayce and Nidalee chunk enemy HP bars, and Seraphine slows, heals, and locks divers down with Ult. In Patch 7.3i, Ezreal's Skill 2 matters more, Seraphine's Skill 1 hits harder with a longer slow, and Ziggs gains slightly better scaling durability.",
+      "winCondition": "Chip enemies low from range, then take turrets or Dragons without committing to melee brawls.",
+      "plan": {
+        "early": "Shove waves cleanly, poke from afar, and skip close-range trades.",
+        "mid": "Group in front of towers with minion waves to pressure both defenders and turrets.",
+        "late": "Before Baron, chunk the enemy team first so they cannot step up to contest."
+      },
+      "weakness": "Fast hard engage destroys them once enemies close distance. Without landing long-range poke, there is no strong backup fight plan."
+    },
+    "wr-comp-5": {
+      "title": "Protect the Carry",
+      "styleEn": "Protect the Carry",
+      "difficulty": "Easy to Medium for the team, though Jinx always needs safe positioning.",
+      "synergy": "Jinx shreds entire teams late game but dies quickly if jumped. Lulu shields, speeds, and polymorphs divers; Shen Ults onto her from anywhere with a shield; Skarner guards the front and grabs threats; and Hwei zones enemies off with area control.",
+      "winCondition": "Keep Jinx alive through teamfights until she resets, wipes the lobby, and takes towers.",
+      "plan": {
+        "early": "Jinx farms calmly and avoids unnecessary risks.",
+        "mid": "Move together around Jinx and never leave her stranded solo.",
+        "late": "Stay behind your frontline hitting the closest safe target rather than chasing deep."
+      },
+      "weakness": "Multi-angle dives killing Jinx first, or aggressive teams closing the game before her core items finish."
+    },
+    "wr-comp-6": {
+      "title": "Side-Lane Split Push",
+      "styleEn": "Split Push",
+      "difficulty": "Medium to Hard — relies on knowing exactly when to push and when to back off.",
+      "synergy": "Jax threatens side-lane towers rapidly and wins most 1v1 duels. The remaining four stall safely from afar: Ashe slows and picks with Ult, Viktor clears waves across a wide area, Braum protects Ashe and stops dives, and Rek'Sai catches solo movers. Enemies must send 1–2 players to Jax, freeing Dragon or towers elsewhere.",
+      "winCondition": "Pressure two lanes simultaneously and take towers without forcing a fair 5v5.",
+      "plan": {
+        "early": "Jax farms steadily for levels and items without dying.",
+        "mid": "Jax pushes the lane opposite Dragon while the four hold position safely around Dragon.",
+        "late": "When two enemies collapse on Jax, he backs off cleanly while the team secures Baron or a tower."
+      },
+      "weakness": "If Jax loses his 1v1 or enemies hard-engage onto the four-man squad before Jax gains value. Requires strong vision to keep Jax safe."
+    },
+    "wr-comp-7": {
+      "title": "Early Snowball",
+      "styleEn": "Early Snowball",
+      "difficulty": "Medium — rewards early confidence, though careless dives throw momentum.",
+      "synergy": "Every member shines early. Alistar engages and locks targets, Lucian outputs fast early burst, Annie drops multi-target stuns with Ult, Lee Sin exerts relentless early jungle pressure, and Aatrox dominates extended Baron-lane fights. Alistar's faster movement and stronger self-heal in Patch 7.3i help him stay alive deeper.",
+      "winCondition": "Score early kills, claim the first Dragon and towers, and close before enemy scaling comes online.",
+      "plan": {
+        "early": "Pressure every lane while Lee Sin focuses on whichever lane has the cleanest kill angle.",
+        "mid": "Turn every pick immediately into Dragons and towers without wasting tempo.",
+        "late": "If not decisively ahead, fish for solo picks with Annie and Alistar since scaling falls off late."
+      },
+      "weakness": "Patient teams that survive the early storm cleanly outscale you late. Early throws hurt badly because the whole plan relies on snowballing."
+    },
+    "wr-comp-8": {
+      "title": "Late-Game Scaling",
+      "styleEn": "Scaling",
+      "difficulty": "Medium — staying patient early is the toughest part.",
+      "synergy": "Kayle and Smolder start slowly and become terrifying late. Kayle gained longer ranged reach in Patch 7.3i while Smolder keeps stacking stronger spell damage. Milio protects both with healing, stronger AP-scaling shields in 7.3i, and an Ult cleanse. Shyvana anchors the front with AoE while Syndra blows up any diver stepping too close.",
+      "winCondition": "Survive the early game intact, then dominate late teamfights at full items and levels.",
+      "plan": {
+        "early": "Play safe, farm steadily, and skip coin-flip early skirmishes.",
+        "mid": "Concede minor early objectives when fights look losing, keeping Kayle and Smolder scaling.",
+        "late": "Stand behind Shyvana, let Milio shield the top carry, and fire from maximum range."
+      },
+      "weakness": "Aggressive early comps ending the game before spikes arrive. Kayle remains fragile pre-5 despite her extended range later."
+    },
+    "wr-comp-9": {
+      "title": "Hard Engage",
+      "styleEn": "Hard Engage",
+      "difficulty": "Easy to Medium in concept, demanding simultaneous team follow-up.",
+      "synergy": "Nunu snowballs straight into enemies, Rakan charms and locks multiple targets, Galio drops Ult onto an engaging ally for AoE knockup, Darius pulls survivors in to execute, and Corki chips from range before diving with Package when available.",
+      "winCondition": "Launch a sudden synchronized engage onto the enemy carry, then secure the major objective.",
+      "plan": {
+        "early": "Nunu ganks quickly early and locks down the first objective.",
+        "mid": "Set up out of enemy vision, then commit together all at once.",
+        "late": "Hold engage until the enemy carry steps within reach rather than blowing everything on tanks."
+      },
+      "weakness": "Disengage tools, long-range poke, or losing Corki before fights start. Sending one member in solo loses the fight."
+    },
+    "wr-comp-10": {
+      "title": "Disengage / Front to Back",
+      "styleEn": "Disengage / Front to Back",
+      "difficulty": "Easy to Medium — rewards patience and keeping your carry protected.",
+      "synergy": "Designed specifically to stop enemy engages cold. K'Sante and Rammus hold the front line, Janna pushes divers away with shields and speed, Xayah lays feathers to root pursuers and goes untargetable with Ult, and Orianna slows and pulls divers in once they overcommit. Kill the nearest threat first and advance step by step.",
+      "winCondition": "Shut down enemy engages, burn through their frontline, and march onto their backline carries.",
+      "plan": {
+        "early": "Play calm and farm efficiently.",
+        "mid": "Hold Dragon formations tightly around Janna and Xayah.",
+        "late": "Save Janna Ult and Xayah Ult strictly for enemy engage timing — never spend them recklessly early."
+      },
+      "weakness": "Long-range poke and siege comps that refuse to dive into you. Without an easy engage button, taking towers from afar is tougher."
+    }
+  }
+}

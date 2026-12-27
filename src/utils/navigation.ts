@@ -36,8 +36,28 @@ export function getCurrentRoutePath(): string {
   return `${window.location.pathname || '/'}${window.location.search || ''}`;
 }
 
+export function isEnActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  const p = (window.location.pathname || '').toLowerCase();
+  if (p === '/en' || p.startsWith('/en/')) return true;
+  try {
+    return document.documentElement.lang === 'en';
+  } catch {
+    return false;
+  }
+}
+
+export function withCurrentLangPrefix(path: string): string {
+  const clean = toCleanPath(path);
+  if (/^https?:\/\//i.test(clean) || clean.startsWith('/api/') || clean.startsWith('/en/') || clean === '/en' || clean.startsWith('/ar/') || clean === '/ar') {
+    return clean;
+  }
+  if (!isEnActive()) return clean;
+  return clean === '/' ? '/en' : `/en${clean}`;
+}
+
 export function navigateRoute(target: string, replace = false): void {
-  const nextPath = toCleanPath(target);
+  const nextPath = withCurrentLangPrefix(target);
   const current = `${window.location.pathname}${window.location.search}`;
   if (current === nextPath && !window.location.hash) return;
   if (replace) {
@@ -49,7 +69,7 @@ export function navigateRoute(target: string, replace = false): void {
 }
 
 export function replaceRoute(target: string): void {
-  const nextPath = toCleanPath(target);
+  const nextPath = withCurrentLangPrefix(target);
   const current = `${window.location.pathname}${window.location.search}`;
   if (current === nextPath && !window.location.hash) return;
   window.history.replaceState(null, '', nextPath);

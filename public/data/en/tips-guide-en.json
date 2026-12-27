@@ -1,0 +1,347 @@
+{
+  "tip-1": {
+    "title": "Master Attack Move While Kiting",
+    "summary": "Enable Attack Move with attack range visible and cursor targeting to prevent fatal right-click misclicks.",
+    "paragraphs": [
+      "Relying solely on right-click in hectic fights means a single tiny misclick walks your champion straight into the enemy instead of attacking.",
+      "Attack Move fixes this completely: your champion attacks the closest target to your click even if your cursor misses the hitbox by a few pixels.",
+      "For best accuracy, turn on two settings: Show Attack Range under Interface to manage max spacing, and Attack move on cursor under Game so shots target the enemy closest to your cursor rather than your champion.",
+      "Drill a steady rhythm in Practice Tool: auto-attack, step back or sideways, auto-attack — never standing still while kiting."
+    ],
+    "bullets": [
+      "Player Attack Move (default A + left-click): more precise when you want to see your range indicator before attacking.",
+      "Player Attack Move Click bound to one key: noticeably faster in chaotic fights and retreats."
+    ],
+    "keyRule": "Clean kiting is continuous movement between every auto-attack right at the edge of your range."
+  },
+  "tip-2": {
+    "title": "Stop Hitting Minions (Target Champions Only)",
+    "summary": "Bind a dedicated key to target champions only during tower dives and fights inside minion waves.",
+    "paragraphs": [
+      "Wasting an auto-attack or point-and-click spell on a minion during a clutch moment is one of the fastest ways to throw guaranteed kills.",
+      "Under Options → Keybinds → Other, bind Target Champions Only to an easy-to-reach key (and optionally switch it to toggle mode).",
+      "It shines during tower dives, skirmishes inside huge minion waves, or chasing low-HP enemies near jungle camps."
+    ],
+    "keyRule": "Practice it in Practice Tool first so pressing it becomes muscle memory before real fights."
+  },
+  "tip-3": {
+    "title": "Improve CS Accuracy with Last Hit Assist",
+    "summary": "Enable the last-hit indicator to learn the exact moment each minion enters execute range.",
+    "paragraphs": [
+      "If you still drop gold from mistiming early or late last hits, enable Show Last Hit Assist in Interface settings.",
+      "The indicator highlights when a minion's HP drops into your actual attack damage threshold, training your eye automatically over time.",
+      "Keep reading the whole wave: when two minions die at once, prioritize the higher-value one (cannon first, then melee over caster)."
+    ],
+    "keyRule": "Use it as a training wheel until last-hit timing becomes pure instinct."
+  },
+  "tip-4": {
+    "title": "Stop Accidental Walking When Casting Max-Range Spells",
+    "summary": "Clamp cast target location keeps your champion from stepping into danger when casting slightly out of range.",
+    "paragraphs": [
+      "Pressing an ability slightly beyond its range forces your champion to walk forward first — often enough to eat crowd control or die.",
+      "Go to Options → Game → Gameplay and enable Clamp cast target location within max range.",
+      "Every spell cast beyond max range will now fire immediately at maximum distance without pulling you out of position."
+    ],
+    "keyRule": "For poke and spacing champions, holding your position matters more than squeezing extra range."
+  },
+  "tip-5": {
+    "title": "Three Checks Before Every Gank",
+    "summary": "Read the wave state, never waste tempo sitting in a brush, and plan your entry angle and Flash tracking.",
+    "paragraphs": [
+      "Forced random ganks bleed gold and XP. Run through three quick checks before committing to any lane:"
+    ],
+    "bullets": [
+      "Wave state: target lanes where the enemy is overextended, and avoid ganking when a huge wave is crashing under your ally's tower.",
+      "Tempo efficiency: clear camps along the path toward the lane instead of camping a brush and falling behind.",
+      "Entry angle & sums: path behind the enemy via river or tri-bush and factor in whether their Flash is up."
+    ],
+    "keyRule": "Burning an enemy Flash is a big win — the guaranteed kill comes on your repeat visit."
+  },
+  "tip-6": {
+    "title": "Answer Enemy Invades with Cross-Map Plays",
+    "summary": "Instead of chasing the jungler into your own empty side, punish their absence on the opposite jungle.",
+    "paragraphs": [
+      "Chasing an invading jungler through your own cleared side wastes time, gold, and XP with nothing to show for it.",
+      "Play split-map instead: if they take your top or bottom quadrant, immediately mirror by clearing the same number of camps on their opposite side.",
+      "First confirm your nearest lane has wave priority to back you up, and ping danger for your cross-map teammate."
+    ],
+    "keyRule": "Camp-for-camp with steady tempo always beats a failed chase."
+  },
+  "tip-7": {
+    "title": "When to Trade Dragon for Bigger Gains",
+    "summary": "Never force a losing fight over an early dragon — trade it for enemy camps, Herald, or towers.",
+    "paragraphs": [
+      "Before calling dragon, check your map: does mid have Ult? Can bot rotate without dropping a wave? Do you actually hold vision?",
+      "Early individual dragons are worth far less than losing a full fight, giving up 2–3 deaths, and handing map tempo over.",
+      "When the odds are against you, take guaranteed value elsewhere: enemy camps, Herald, turret plates, or an outer tower."
+    ],
+    "keyRule": "A guaranteed cross-map trade is always smarter than flipping a non-soul dragon."
+  },
+  "tip-8": {
+    "title": "Fix-Wave Visits for Trapped Lanes",
+    "summary": "Help your laner break a painful freeze without forcing a risky dive or stealing their CS.",
+    "paragraphs": [
+      "Sometimes an ally is completely zoned off a wave frozen right outside the enemy tower.",
+      "Simply show to threaten pressure, force a spell or cooldown safely without diving, and help shove the wave into tower so it bounces back.",
+      "Once the bounce pushes the enemy forward, return 30 seconds later for a clean gank angle."
+    ],
+    "keyRule": "Never tax a struggling lane — your job is fixing their economy, not making it worse."
+  },
+  "tip-9": {
+    "title": "Plan Your First Clear on the Loading Screen",
+    "summary": "Pick your starting side based on your champion's spike and which lane brings reliable CC.",
+    "paragraphs": [
+      "Autopilot clearing bot-to-top every game makes your gank timers painfully predictable.",
+      "Spot your team's strongest setup CC before 0:01 and path toward it. Scaling farm junglers like Fiddlesticks, Lillia, and Karthus favor full clears, while early gankers like Lee Sin, Jarvan IV, and Elise look for fast 3-camp pressure."
+    ],
+    "keyRule": "Level 4 before 3:30 finishing at a volatile lane + Scuttle + reset is the textbook opening."
+  },
+  "tip-10": {
+    "title": "Track the Enemy Jungler for Counter-Ganks",
+    "summary": "An off-map jungler is data — predict where they are heading and wait out of vision.",
+    "paragraphs": [
+      "When the enemy jungler disappears and one of your lanes is pushed up without vision, that lane is usually next.",
+      "Drop a danger ping and hover inside the nearby brush unseen. Wait for them to commit their CC and engage, then collapse and flip the fight."
+    ],
+    "keyRule": "Keep asking yourself: if I were playing the enemy jungler right now, which lane would I hit?"
+  },
+  "tip-11": {
+    "title": "Pick Your Jungle Pet for the Game Plan",
+    "summary": "Red for burst/slows, green for durability and shield, blue for map speed and rotation tempo.",
+    "paragraphs": [
+      "Your Jungle Pet choice is a real mid-game win-condition lever:"
+    ],
+    "bullets": [
+      "Scorchclaw (Red): adds a slow and true-damage burn — ideal for aggressive dueling and picks.",
+      "Mosstomper (Green): grants a sturdy protective shield — great for frontline initiators or against heavy burst.",
+      "Gustwalker (Blue): major movement speed through river and brush — perfect for tempo and fast rotations."
+    ],
+    "keyRule": "Match the pet to what this specific lobby needs: extra damage, survivability, or map speed."
+  },
+  "tip-12": {
+    "title": "How to Pull Off Reliable Smite Steals",
+    "summary": "Clean steals come down to three basics: real HP vision, bursting a spell with Smite, and tight timing.",
+    "paragraphs": [
+      "Even without pit control, you can sharply raise your steal odds by executing these fundamentals:"
+    ],
+    "bullets": [
+      "Real vision: never go in blind — ward or hit Scryer's Bloom first so you can read the exact HP bar.",
+      "Break the 50/50: layer your highest-damage spell on the exact same frame as Smite to out-burst the enemy jungler.",
+      "Tunnel on the HP number: enter strictly at execute range and escape immediately after the steal."
+    ],
+    "keyRule": "Spell + Smite consistently beats naked Smite."
+  },
+  "tip-13": {
+    "title": "Play Around Strong Side Instead of Rescuing Lost Lanes",
+    "summary": "Babysitting a heavily behind lane drags you down with them — snowball the side that can carry.",
+    "paragraphs": [
+      "In ranked, the real throw is rarely one losing lane — it is the jungler forcing desperate saves and feeding double kills.",
+      "Treat a collapsed lane as weak side for now and funnel your tempo into your strongest ally, enemy camps, and opposite-side objectives."
+    ],
+    "keyRule": "Build one monster carry instead of trying to patch every leak at once."
+  },
+  "tip-14": {
+    "title": "Control Top Lane From Level 1",
+    "summary": "Know who owns each early level window (1–3) and only pressure when the matchup favors you.",
+    "paragraphs": [
+      "Top lane trades revolve around exact level spikes. For instance, stacked Irelia clearly beats Jax at level 1, forcing him off CS and XP or chunking him out.",
+      "Most players hesitate during their own spike window, then overcommit right as the enemy unlocks theirs."
+    ],
+    "keyRule": "Play aggressive on your strong levels and disciplined during your opponent's."
+  },
+  "tip-15": {
+    "title": "The Three-Caster Slow Push Setup",
+    "summary": "40 seconds before an objective, kill only the 3 caster minions on the opposite lane to force a split.",
+    "paragraphs": [
+      "Before dragon spawns, rotate top; before Baron spawns, set up bot roughly 40 seconds ahead of time.",
+      "Kill only the 3 ranged caster minions and leave the melees alive so your wave stacks slowly into a massive crash.",
+      "The enemy is trapped between two bad options: send someone to catch it (giving you 5v4) or ignore it and lose a full tower."
+    ],
+    "keyRule": "Cleanest macro move for creating a numbers advantage without throwing a punch."
+  },
+  "tip-16": {
+    "title": "Support Roaming Timers That Actually Work",
+    "summary": "Do not glue yourself to your ADC all game — roam on crashes or recalls through dark paths.",
+    "paragraphs": [
+      "High-impact supports flip mid lane and jungle skirmishes with timed roams, especially post-6."
+    ],
+    "bullets": [
+      "Crash the wave into enemy tower first so your ADC stays safe while you leave.",
+      "Use your ADC's base timer to move mid or drop deep jungle vision.",
+      "Path through unwarded jungle fog rather than strolling straight up river."
+    ],
+    "keyRule": "A roam spotted early on a ward loses almost all its value."
+  },
+  "tip-17": {
+    "title": "Bot Lane Parallel Positioning (The Triangle)",
+    "summary": "Keep level spacing with your support: close enough to trade together, wide enough to dodge AoE.",
+    "paragraphs": [
+      "Most lost bot lanes come from two extremes: standing too far apart so one gets isolated, or hugging tightly and letting Lux, Brand, or Miss Fortune hit both of you at once.",
+      "Move on the same horizontal line focusing the same target: step up when your partner trades, step back the instant they retreat."
+    ],
+    "keyRule": "Never throw the whole lane just to grab one caster minion."
+  },
+  "tip-18": {
+    "title": "Build Your Game Plan During Draft",
+    "summary": "Identify early vs. scaling lanes before loading in so you know exactly where tempo belongs.",
+    "paragraphs": [
+      "A scaling duo like Yuumi + Smolder into early poke like Caitlyn + Sona should not be expected to win minutes 1–8.",
+      "On an assassin like Kha'Zix, your plan starts immediately: catch isolated squishies, suffocate the enemy jungler, and wait out defensive tools like Master Yi's W before executing."
+    ],
+    "keyRule": "A calm pre-game plan prevents panic decisions under mid-game pressure."
+  },
+  "tip-19": {
+    "title": "Read the Scoreboard and Enemy Body Language",
+    "summary": "Track the lobby's biggest threat and spot unnatural aggression that telegraphs a bush ambush.",
+    "paragraphs": [
+      "Awareness beats raw mechanics: forcing a fed Mordekaiser to recall is still a huge tempo win even without killing him.",
+      "Sudden reckless positioning from a support like Lulu usually signals a waiting jungler. Likewise, removing the enemy CC threat unlocks safe Teleport flanks even against champions like Shyvana."
+    ],
+    "keyRule": "Every odd enemy movement carries information — ask why they are doing it."
+  },
+  "tip-20": {
+    "title": "Use Terrain and Spacing to Flip Uneven Duels",
+    "summary": "When down levels or items, never brawl head-on — bait them around walls and punish mistakes.",
+    "paragraphs": [
+      "In an uneven duel (such as a level 16 Thresh facing a level 18 opponent), trading raw stats straight up loses every time.",
+      "Kite around walls, absorb or dodge key abilities, and flip the duel with Death Sentence the moment they overstep."
+    ],
+    "keyRule": "Cleaner decisions regularly beat bigger stat sheets."
+  },
+  "tip-21": {
+    "title": "ADC Target Priority in Teamfights",
+    "summary": "Hit the closest safe target and save Flash for game-ending ultimates like Malphite, Vi, and Zed.",
+    "paragraphs": [
+      "Diving past the frontline to chase the enemy carry gets you deleted instantly with zero real DPS dealt.",
+      "Keep your frontline between yourself and danger, burn the nearest safe target, and do not walk up until major enemy engage ultimates are spent."
+    ],
+    "keyRule": "The ADC who stays alive longest wins the teamfight."
+  },
+  "tip-22": {
+    "title": "How Death's Dance Swings Close Fights",
+    "summary": "Delays 30% of incoming damage into a 3-second bleed that clears with a heal on takedowns.",
+    "paragraphs": [
+      "It grants 60 AD, 50 Armor, and 15 Ability Haste, while its real power comes from staggering burst over 3 seconds so you have time to fight back.",
+      "Any kill or assist instantly cleanses the remaining bleed and heals you scaling with bonus AD."
+    ],
+    "keyRule": "Best on melee fighters diving into the thick of fights who just need to survive until the first takedown."
+  },
+  "tip-23": {
+    "title": "When to Buy Sterak's Gage",
+    "summary": "Its Lifeline shield triggers below 30% HP scaling with bonus health — great against Darius executes.",
+    "paragraphs": [
+      "Sterak's grants 400 HP, 20% Tenacity, and bonus AD based on base AD, plus a shield equal to 60% of bonus health below 30% HP (90s cooldown).",
+      "Skip it if your build lacks bonus HP, but prize it against Darius where the shield blocks resets from his Ultimate."
+    ],
+    "keyRule": "Lifeline shuts down some of the deadliest execute windows in the game."
+  },
+  "tip-24": {
+    "title": "Randuin's Omen vs. Critical Strike Comps",
+    "summary": "Cuts incoming critical strike damage by a flat 30% with an active 70% AoE slow.",
+    "paragraphs": [
+      "With 350 HP and 75 Armor, its standout passive permanently reduces crit damage by 30%, while its active cripples nearby enemies for 2 seconds."
+    ],
+    "keyRule": "A must-buy whenever the enemy's main carry threat scales heavily off Critical Strike."
+  },
+  "tip-25": {
+    "title": "Pick the Right Anti-Heal Item for Your Role",
+    "summary": "Assign Grievous Wounds to the best carrier on your team instead of delaying it vs. heavy healing.",
+    "paragraphs": [
+      "There is no single anti-heal item for every class — each role has its dedicated option:"
+    ],
+    "bullets": [
+      "Mortal Reminder for ADCs and marksmen.",
+      "Morellonomicon for mages (sitting on an early Oblivion Orb is often enough).",
+      "Chempunk Chainsword for bruisers and fighters.",
+      "Thornmail for tanks absorbing auto-attacks."
+    ],
+    "keyRule": "Delaying anti-heal against heavy sustain throws otherwise won teamfights."
+  },
+  "tip-26": {
+    "title": "Melt Tanks with On-Hit Kog'Maw",
+    "summary": "Against stacked armor and health like Malphite, attack speed and %HP damage beat flat crit.",
+    "paragraphs": [
+      "A full on-hit core shreds heavy frontlines effortlessly: Blade of the Ruined King, Guinsoo's Rageblade, Wit's End, Kraken Slayer, and Terminus."
+    ],
+    "keyRule": "Against thick frontlines, rapid attack speed plus %HP effects wins fastest."
+  },
+  "tip-27": {
+    "title": "Quick Guide to Choosing AP Items",
+    "summary": "Know the clear job split between burst, execute, long-range poke, and anti-tank burn items.",
+    "paragraphs": [
+      "Before shopping, decide what damage job your mage actually needs this game:"
+    ],
+    "bullets": [
+      "Stormsurge: fast burst onto squishies after chunking 25% of their HP.",
+      "Shadowflame: finisher power with 20% bonus damage below 40% HP.",
+      "Horizon Focus: long-range spells (600+ range) plus 3s vision reveal.",
+      "Blackfire Torch: sustained burn plus scaling AP per afflicted target.",
+      "Liandry's Torment: max-HP burn built strictly to shred high-health tanks."
+    ],
+    "keyRule": "Melee AP picks like Fizz, Akali, and Sylas still need to balance damage with survivability."
+  },
+  "tip-28": {
+    "title": "Lethality vs. Armor Penetration",
+    "summary": "Percent Armor Pen shreds heavy armor tanks; flat Lethality melts squishy backlines.",
+    "paragraphs": [
+      "Percent Armor Penetration removes a percentage of armor: 50% vs. 300 armor strips 150 armor immediately.",
+      "Flat Lethality subtracts a set number instead, making it devastating against ADCs and mages sitting around 50–60 armor."
+    ],
+    "keyRule": "Buy percent pen against tanks and flat lethality against squishies."
+  },
+  "tip-29": {
+    "title": "Turning Max Health Into Damage on Sion",
+    "summary": "Stack the Heartsteel, Titanic Hydra, and Overlord's Bloodmail core before tailoring resistances.",
+    "paragraphs": [
+      "The build turns raw HP into both durability and threat: Heartsteel raises your cap, Titanic Hydra adds AoE damage, and Overlord's Bloodmail converts bonus health straight into AD.",
+      "Round out resistances based on enemy damage profiles: Sunfire Aegis, Unending Despair, Thornmail, or Jak'Sho."
+    ],
+    "keyRule": "The longer fights drag on, the deadlier both your shield and attacks become."
+  },
+  "tip-30": {
+    "title": "Diana: Ultimate Timing & Dash Resets",
+    "summary": "Prep passive with autos, use R + Flash into clumps, and never spend E without Moonlight.",
+    "paragraphs": [
+      "Diana's ceiling relies on syncing Q's Moonlight mark, E resets, and her passive attack speed.",
+      "For maximum teamfight impact, prep passive, pop R inside the enemy clump, and Flash during cast to pull and burst as many targets as possible."
+    ],
+    "keyRule": "Do not burn E onto an unmarked target unless you have a guaranteed exit or kill."
+  },
+  "tip-31": {
+    "title": "Varus: Maximize Blight Stack Detonations",
+    "summary": "Build 3 Blight stacks with autos before popping them with abilities, and pair active W with Q.",
+    "paragraphs": [
+      "Varus's %HP burst lives in W (Blighted Quiver): each auto stacks up to 3, and detonating with Q or E burns max HP and refunds cooldowns.",
+      "Trigger active W with charged Q against fleeing low-HP targets, and use E to slow enemies and cut healing by 40%."
+    ],
+    "keyRule": "Detonating at 3 stacks deals dramatically more damage than firing onto an empty target."
+  },
+  "tip-32": {
+    "title": "Briar: Controlling Blood Frenzy",
+    "summary": "W locks away movement control for 5 seconds toward the nearest target — pick your cast windows carefully.",
+    "paragraphs": [
+      "Briar's strength and biggest trap both come from W (Blood Frenzy) forcing you onto the closest enemy without direct steering.",
+      "Only press it when your priority target is genuinely closest with allies ready to follow, and aim R carefully since it commits on hit."
+    ],
+    "keyRule": "Calculated aggression makes you unstoppable; blind dives hand the game away."
+  },
+  "tip-33": {
+    "title": "Shaco: Clone Tricks and Backstab Angles",
+    "summary": "Run AD in most games (AP into heavy tank comps) and use your clone for dodges and objective steals.",
+    "paragraphs": [
+      "Shaco's passive rewards backstabs, so always exit Q stealth behind your target. AD skill priority focuses Q then E alongside Hail of Blades.",
+      "Casting R grants brief untargetability and lets you slip over thin pit walls to Smite-steal objectives while holding Q to escape.",
+      "Effective AD path: Umbral Glaive → Voltaic Cyclosword → The Collector → Infinity Edge → Lord Dominik's Regards."
+    ],
+    "keyRule": "Stand completely still right after pressing R and move only the clone to bait enemy skillshots."
+  },
+  "tip-34": {
+    "title": "Play Strictly Around Your Win Condition",
+    "summary": "Run every decision through one filter: does this move bring us closer to closing the game?",
+    "paragraphs": [
+      "You do not need to win every lane or contest every minor objective — protect and accelerate the lobby's real win condition.",
+      "Read matchups early, leave lost lanes alone, trade unfavorable objectives, and close fights patiently."
+    ],
+    "keyRule": "Most ranked losses come from emotional decisions, not weak mechanics."
+  }
+}

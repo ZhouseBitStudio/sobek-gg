@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Flame, ShieldAlert, Sparkles, Swords, Trophy, Users } from 'lucide-react';
 import {
   LOL_TEAM_COMPS,
@@ -63,6 +63,26 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
   const [selectedRole, setSelectedRole] = useState<string>(isWr ? 'Baron' : 'Top');
   const [activeCompIdx, setActiveCompIdx] = useState<number>(0);
   const [showAllComps, setShowAllComps] = useState<boolean>(false);
+  const [enData, setEnData] = useState<{
+    lolReasons: Record<string, string>;
+    wrReasons: Record<string, string>;
+    lolComps: Record<string, { title: string; difficulty: string; synergy: string; winCondition: string; plan: { early: string; mid: string; late: string }; weakness: string }>;
+    wrComps: Record<string, { title: string; difficulty: string; synergy: string; winCondition: string; plan: { early: string; mid: string; late: string }; weakness: string }>;
+  } | null>(null);
+
+  useEffect(() => {
+    if (ar || enData) return;
+    let alive = true;
+    fetch('/data/en/meta-comps-en.json?v=20261227o')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (alive && j) setEnData(j);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [ar, enData]);
 
   // Keep selectedRole valid when switching games.
   const effectiveRole = (roles as readonly string[]).includes(selectedRole) ? selectedRole : roles[0];
@@ -194,9 +214,11 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                     </div>
                   </div>
 
-                  {ar && (
+                  {(ar ? champ.reason : enData?.[(isWr ? 'wrReasons' : 'lolReasons')]?.[`${effectiveRole}:${champ.id}`]) && (
                     <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {champ.reason}
+                      {ar
+                        ? champ.reason
+                        : enData?.[(isWr ? 'wrReasons' : 'lolReasons')]?.[`${effectiveRole}:${champ.id}`]}
                     </p>
                   )}
                 </div>
@@ -306,7 +328,15 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
         )}
 
         <div className="space-y-4">
-          {visibleComps.map((comp) => (
+          {visibleComps.map((comp) => {
+            const enComp = !ar ? enData?.[isWr ? 'wrComps' : 'lolComps']?.[comp.id] : undefined;
+            const displayTitle = ar ? comp.titleAr : enComp?.title || comp.styleEn || comp.id;
+            const displayDifficulty = ar ? comp.difficulty : enComp?.difficulty;
+            const displaySynergy = ar ? comp.synergy : enComp?.synergy;
+            const displayWinCond = ar ? comp.winCondition : enComp?.winCondition;
+            const displayPlan = ar ? comp.plan : enComp?.plan;
+            const displayWeakness = ar ? comp.weakness : enComp?.weakness;
+            return (
             <article
               key={comp.id}
               className="rounded-2xl p-4 sm:p-5 border space-y-4"
@@ -315,15 +345,15 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div>
                   <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--text-primary)' }}>
-                    {ar ? comp.titleAr : comp.styleEn || comp.id}
-                    {ar && comp.styleEn && (
+                    {displayTitle}
+                    {comp.styleEn && displayTitle !== comp.styleEn && (
                       <span dir="ltr" className="ms-2 text-xs font-bold" style={{ color: accentText }}>
                         ({comp.styleEn})
                       </span>
                     )}
                   </h3>
                 </div>
-                {ar && comp.difficulty && (
+                {displayDifficulty && (
                   <span
                     className="px-2.5 py-1 rounded-full text-[11px] font-bold border"
                     style={{
@@ -332,7 +362,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                       color: 'var(--text-secondary)',
                     }}
                   >
-                    {ar ? `الصعوبة: ${comp.difficulty}` : comp.difficulty}
+                    {ar ? `الصعوبة: ${displayDifficulty}` : `Difficulty: ${displayDifficulty}`}
                   </span>
                 )}
               </div>
@@ -380,84 +410,79 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                 ))}
               </div>
 
-              {/* Synergy & Win Condition (Arabic-only prose hidden in English mode) */}
-              {ar ? (
-                <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {comp.synergy && (
-                      <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                        <div className="text-xs font-black flex items-center gap-1.5" style={{ color: accentText }}>
-                          <Swords className="w-3.5 h-3.5" />
-                          ليه بيشتغلوا مع بعض؟
-                        </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                          {comp.synergy}
-                        </p>
+              {/* Synergy & Win Condition */}
+              {(displaySynergy || displayWinCond) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {displaySynergy && (
+                    <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                      <div className="text-xs font-black flex items-center gap-1.5" style={{ color: accentText }}>
+                        <Swords className="w-3.5 h-3.5" />
+                        {ar ? 'ليه بيشتغلوا مع بعض؟' : 'Why It Works'}
                       </div>
-                    )}
-                    {comp.winCondition && (
-                      <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                        <div className="text-xs font-black flex items-center gap-1.5" style={{ color: '#059669' }}>
-                          <Trophy className="w-3.5 h-3.5" />
-                          تكسب إزاي؟
-                        </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                          {comp.winCondition}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Game Phase Plan */}
-                  {(comp.plan.early || comp.plan.mid || comp.plan.late) && (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                      {[
-                        { label: 'بدري (Early)', text: comp.plan.early },
-                        { label: 'نص الجيم (Mid)', text: comp.plan.mid },
-                        { label: 'آخر الجيم (Late)', text: comp.plan.late },
-                      ].map((phase) =>
-                        phase.text ? (
-                          <div
-                            key={phase.label}
-                            className="rounded-xl p-3 border space-y-1"
-                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                          >
-                            <div className="text-[11px] font-black" style={{ color: accentText }}>
-                              {phase.label}
-                            </div>
-                            <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                              {phase.text}
-                            </p>
-                          </div>
-                        ) : null
-                      )}
-                    </div>
-                  )}
-
-                  {/* Weakness */}
-                  {comp.weakness && (
-                    <div
-                      className="rounded-xl p-3 border flex items-start gap-2"
-                      style={{
-                        backgroundColor: 'rgba(244, 63, 94, 0.08)',
-                        borderColor: 'rgba(244, 63, 94, 0.3)',
-                      }}
-                    >
-                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
                       <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                        <strong className="font-black text-rose-500">بتتعب قدام إيه؟ </strong>
-                        {comp.weakness}
+                        {displaySynergy}
                       </p>
                     </div>
                   )}
-                </>
-              ) : (
-                <p className="text-xs leading-relaxed pt-1" style={{ color: 'var(--text-secondary)' }}>
-                  Detailed matchup commentary for this composition is currently available in Arabic. Click any champion above to view their full English build, runes, and combos.
-                </p>
+                  {displayWinCond && (
+                    <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                      <div className="text-xs font-black flex items-center gap-1.5" style={{ color: '#059669' }}>
+                        <Trophy className="w-3.5 h-3.5" />
+                        {ar ? 'تكسب إزاي؟' : 'Win Condition'}
+                      </div>
+                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                        {displayWinCond}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Game Phase Plan */}
+              {displayPlan && (displayPlan.early || displayPlan.mid || displayPlan.late) && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                  {[
+                    { label: ar ? 'بدري (Early)' : 'Early Game', text: displayPlan.early },
+                    { label: ar ? 'نص الجيم (Mid)' : 'Mid Game', text: displayPlan.mid },
+                    { label: ar ? 'آخر الجيم (Late)' : 'Late Game', text: displayPlan.late },
+                  ].map((phase) =>
+                    phase.text ? (
+                      <div
+                        key={phase.label}
+                        className="rounded-xl p-3 border space-y-1"
+                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                      >
+                        <div className="text-[11px] font-black" style={{ color: accentText }}>
+                          {phase.label}
+                        </div>
+                        <p className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                          {phase.text}
+                        </p>
+                      </div>
+                    ) : null
+                  )}
+                </div>
+              )}
+
+              {/* Weakness */}
+              {displayWeakness && (
+                <div
+                  className="rounded-xl p-3 border flex items-start gap-2"
+                  style={{
+                    backgroundColor: 'rgba(244, 63, 94, 0.08)',
+                    borderColor: 'rgba(244, 63, 94, 0.3)',
+                  }}
+                >
+                  <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                    <strong className="font-black text-rose-500">{ar ? 'بتتعب قدام إيه؟ ' : 'Weakness: '}</strong>
+                    {displayWeakness}
+                  </p>
+                </div>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

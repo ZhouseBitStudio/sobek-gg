@@ -965,6 +965,9 @@ export function App() {
         if (next === 'ar' && isEn) {
           const stripped = p.slice(3) || '/';
           window.history.replaceState({}, '', `${stripped}${window.location.search || ''}${window.location.hash || ''}`);
+        } else if (next === 'en' && !isEn) {
+          const prefixed = p === '/' ? '/en' : `/en${p}`;
+          window.history.replaceState({}, '', `${prefixed}${window.location.search || ''}${window.location.hash || ''}`);
         }
       } catch {
         // Ignore storage/history errors
@@ -1277,14 +1280,14 @@ export function App() {
       const parts = getHashParts();
       const first = parts[0] as string | undefined;
       if (first === 'tools') {
-        const next = `/items/${itemsGame}`;
+        const next = `${lang === 'en' ? '/en' : ''}/items/${itemsGame}`;
         window.history.replaceState(null, '', next);
         setActiveSection('items');
         setItemSlug(undefined);
         return;
       }
       if (first === 'esports' && parts[1] === 'leaks') {
-        window.history.replaceState(null, '', '/leaks');
+        window.history.replaceState(null, '', `${lang === 'en' ? '/en' : ''}/leaks`);
         setActiveSection('leaks');
         setItemSlug(undefined);
         return;
@@ -1292,7 +1295,8 @@ export function App() {
       if (first === 'matches') {
         const sub = parts[1];
         const valid = sub === 'live' || sub === 'upcoming' || sub === 'results' ? sub : undefined;
-        window.history.replaceState(null, '', valid ? `/esports/matches/${valid}` : '/esports/matches');
+        const pfx = lang === 'en' ? '/en' : '';
+        window.history.replaceState(null, '', valid ? `${pfx}/esports/matches/${valid}` : `${pfx}/esports/matches`);
         setMatchSubTab(valid);
         setActiveSection('matches');
         setItemSlug(undefined);

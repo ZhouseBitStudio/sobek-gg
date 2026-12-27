@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -65,6 +65,21 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(
     () => new Set(['tip-1', 'tip-5'])
   );
+  const [enTips, setEnTips] = useState<Record<string, { title: string; summary: string; paragraphs: string[]; bullets?: string[]; keyRule?: string }> | null>(null);
+
+  useEffect(() => {
+    if (ar || enTips) return;
+    let alive = true;
+    fetch('/data/en/tips-guide-en.json?v=20261227o')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (alive && j) setEnTips(j);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [ar, enTips]);
 
   const categoryCounts = useMemo(() => {
     const map: Record<string, number> = { all: LOL_TIPS_GUIDE.length };
@@ -79,12 +94,18 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
     return LOL_TIPS_GUIDE.filter((tip) => {
       if (category !== 'all' && tip.category !== category) return false;
       if (!q) return true;
+      const et = enTips?.[tip.id];
       const hay = [
         tip.titleAr,
         tip.summaryAr,
         ...tip.paragraphsAr,
         ...(tip.bulletsAr || []),
         tip.keyRuleAr || '',
+        et?.title || '',
+        et?.summary || '',
+        ...(et?.paragraphs || []),
+        ...(et?.bullets || []),
+        et?.keyRule || '',
         ...(tip.tags || []),
         ...(tip.champions || []),
       ]
@@ -92,7 +113,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [query, category]);
+  }, [query, category, enTips]);
 
   const grouped = useMemo(() => {
     return LOL_TIP_CATEGORIES.map((cat) => ({
@@ -123,6 +144,13 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
   };
 
   const renderCard = (tip: LolTipItem, catColor: string) => {
+    const et = !ar ? enTips?.[tip.id] : undefined;
+    const title = ar ? tip.titleAr : et?.title || '';
+    const summary = ar ? tip.summaryAr : et?.summary || '';
+    const paragraphs = ar ? tip.paragraphsAr : et?.paragraphs || [];
+    const bullets = ar ? tip.bulletsAr : et?.bullets;
+    const keyRule = ar ? tip.keyRuleAr : et?.keyRule;
+    if (!ar && !et) return null;
     const expanded = isSearching || expandedIds.has(tip.id);
     const hasMedia =
       (tip.champions && tip.champions.length > 0) ||
@@ -159,14 +187,14 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                 className="text-[15px] font-bold leading-snug sm:text-base"
                 style={{ color: 'var(--text-primary)' }}
               >
-                {tip.titleAr}
+                {title}
               </h3>
             </div>
             <p
               className="mt-1.5 text-[13px] leading-relaxed"
               style={{ color: 'var(--text-secondary)' }}
             >
-              {tip.summaryAr}
+              {summary}
             </p>
             {hasMedia && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -198,7 +226,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
         {expanded && (
           <div className="border-t border-white/10 px-4 pb-5 pt-4 sm:px-5">
             <div className="space-y-3">
-              {tip.paragraphsAr.map((p, idx) => (
+              {paragraphs.map((p, idx) => (
                 <p
                   key={idx}
                   className="text-[14px] leading-7"
@@ -209,9 +237,9 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
               ))}
             </div>
 
-            {tip.bulletsAr && tip.bulletsAr.length > 0 && (
+            {bullets && bullets.length > 0 && (
               <ul className="mt-4 space-y-2 rounded-lg border border-white/10 bg-black/25 p-3.5 sm:p-4">
-                {tip.bulletsAr.map((b, idx) => (
+                {bullets.map((b, idx) => (
                   <li
                     key={idx}
                     className="flex items-start gap-2.5 text-[13.5px] leading-relaxed"
@@ -227,7 +255,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
               </ul>
             )}
 
-            {tip.keyRuleAr && (
+            {keyRule && (
               <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#d9a84e]/35 bg-[#d9a84e]/10 px-3.5 py-3">
                 <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#d9a84e]" />
                 <div className="text-[13px] leading-relaxed">
@@ -235,7 +263,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
                     {ar ? 'القاعدة الذهبية: ' : 'Key rule: '}
                   </span>
                   <span style={{ color: 'var(--text-primary)' }}>
-                    {tip.keyRuleAr}
+                    {keyRule}
                   </span>
                 </div>
               </div>
@@ -243,7 +271,10 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
 
             {tip.tags.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {tip.tags.slice(0, 6).map((tag) => (
+                {tip.tags
+                  .filter((tag) => ar || !/[\u0600-\u06FF]/.test(tag))
+                  .slice(0, 6)
+                  .map((tag) => (
                   <button
                     key={tag}
                     type="button"
@@ -261,40 +292,6 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
       </article>
     );
   };
-
-  if (!ar) {
-    return (
-      <div className="page-wrap page-stack pb-16 pt-6 sm:pt-8">
-        <div className="riot-panel rounded-xl p-6 sm:p-8 max-w-2xl space-y-3">
-          <div className="flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-[#d9a84e]" />
-            <h1 className="text-xl sm:text-2xl font-black" style={{ color: 'var(--text-primary)' }}>
-              Tips &amp; Tricks Guide
-            </h1>
-          </div>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            This curated long-form tips library ({LOL_TIPS_GUIDE.length} tips) is currently written in Arabic only. Switch the site language to Arabic to read every tip, or explore the full English Tricks sections under LoL PC and Wild Rift.
-          </p>
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            <a
-              href="/en/lol-pc/tricks"
-              className="inline-flex items-center rounded-lg border px-4 py-2 text-xs font-bold"
-              style={{ borderColor: 'rgba(217,168,78,0.45)', color: '#d9a84e' }}
-            >
-              LoL PC Tricks (English)
-            </a>
-            <a
-              href="/en/wild-rift/tricks"
-              className="inline-flex items-center rounded-lg border px-4 py-2 text-xs font-bold"
-              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-            >
-              Wild Rift Tricks (English)
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="page-wrap page-stack pb-16">
