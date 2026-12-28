@@ -488,7 +488,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
-      pos: 'object-[65%_22%] sm:object-top',
+      pos: 'object-[58%_0%] lg:object-top',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
@@ -509,10 +509,11 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
       {/* Anchored to the top of the page, not the viewport: a fixed layer carried
           its fade edge down the screen with the scroll, so whatever content crossed
-          that edge looked lighter than the content below it. Static and hero-height
-          means the fade finishes once, above the page content. */}
+          that edge looked lighter than the content below it. On mobile/tablet, start
+          below the fixed header + 3-game tab strip (6.125rem) so character heads
+          (e.g. Gwen) aren't hidden under the chrome. */}
       {activeBackdrop && theme === 'dark' && (
-        <div className="absolute inset-x-0 top-0 h-[460px] sm:h-[520px] pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-[6.125rem] lg:top-0 h-[380px] sm:h-[440px] lg:h-[520px] pointer-events-none z-0 overflow-hidden">
           <img
             key={activeBackdrop.img}
             src={activeBackdrop.img}
