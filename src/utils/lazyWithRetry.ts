@@ -30,8 +30,10 @@ export function tryReloadOnStaleChunk(): boolean {
     const now = Date.now();
     if (!last || now - last > RELOAD_COOLDOWN_MS) {
       sessionStorage.setItem(RELOAD_KEY, String(now));
-      // Reload directly from the server (HTML has Cache-Control: no-store).
-      window.location.reload();
+      // Fetch-bypass reload so mobile/desktop browsers never serve stale HTML/chunks from cache.
+      const u = new URL(window.location.href);
+      u.searchParams.set('_r', String(now));
+      window.location.replace(u.toString());
       return true;
     }
   } catch {
@@ -41,8 +43,8 @@ export function tryReloadOnStaleChunk(): boolean {
 }
 
 /**
- * Wraps React.lazy with one quick retry on transient network blips and a single
- * automatic page refresh if a deployment replaced the chunk filename.
+ * Wraps React.lazy with quick retries on transient network blips and a single
+ * cache-busting refresh if a deployment replaced the chunk filename.
  */
 export function lazyWithRetry<T extends ComponentType<any>>(
   importer: () => Promise<{ default: T }>
@@ -51,14 +53,12 @@ export function lazyWithRetry<T extends ComponentType<any>>(
     try {
       return await importer();
     } catch (firstErr) {
-      // Wait briefly and retry once for transient network drops.
-      await new Promise((r) => setTimeout(r, 350));
+      await new Promise((r) => setTimeout(r, 300));
       try {
         return await importer();
       } catch (secondErr) {
         if (isChunkLoadError(secondErr) || isChunkLoadError(firstErr)) {
           if (tryReloadOnStaleChunk()) {
-            // Keep Suspense pending while the browser reloads fresh HTML.
             return await new Promise<{ default: T }>(() => {});
           }
         }

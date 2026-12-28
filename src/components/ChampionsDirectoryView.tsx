@@ -1923,7 +1923,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
                     ))}
                   </div>
-                  <div className="mt-2 pt-2 border-t border-white/10 text-[9px] text-center" style={{ color: '#cbd5e1' }}>{lang !== 'en' ? 'إحصاءات Wild Rift الأساسية · المستوى 1 · الصين' : 'Wild Rift base stats · Level 1 · China'}</div>
                 </div>
               )}
             </div>
