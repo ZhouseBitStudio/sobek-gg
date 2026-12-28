@@ -4265,10 +4265,12 @@ export default {
 
     let prevSnap: BootstrapSnap = {};
     let ytMap: Record<string, LiveMapEntry> = {};
+    let externalKickMap: Record<string, LiveMapEntry> | null = null;
     if (liveBucket?.get) {
-      const [existingBoot, existingYt] = await Promise.all([
+      const [existingBoot, existingYt, existingKick] = await Promise.all([
         liveBucket.get(bootstrapKey).catch(() => null),
         liveBucket.get('yt-live.json').catch(() => null),
+        liveBucket.get('kick-live.json').catch(() => null),
       ]);
       if (existingBoot) {
         try {
@@ -4286,6 +4288,20 @@ export default {
         }
       } else {
         ytMap = prevSnap.youtubeLive?.liveMap || {};
+      }
+      if (existingKick) {
+        try {
+          const kickSnap = JSON.parse(await new Response(existingKick.body).text()) as {
+            ts?: number;
+            liveMap?: Record<string, LiveMapEntry>;
+          };
+          // Use dedicated sobek-kick-sync worker snapshot when fresh (< 5 min old).
+          if (kickSnap?.ts && Date.now() - kickSnap.ts < 5 * 60 * 1000 && kickSnap.liveMap) {
+            externalKickMap = kickSnap.liveMap;
+          }
+        } catch {
+          externalKickMap = null;
+        }
       }
     }
 
@@ -4322,7 +4338,7 @@ export default {
             .catch(emptyLiveMap)
         )
       ),
-      activeKickBatch.length > 0
+      !externalKickMap && activeKickBatch.length > 0
         ? handleKickLive(new URL(`https://local/api/kick-live?slugs=${encodeURIComponent(activeKickBatch.join(','))}`))
             .then(async (r) => ({
               ok: r.ok && r.headers.get('Cache-Control') !== 'no-store',
@@ -4337,16 +4353,22 @@ export default {
 
     const twMap = mergeMaps(twResults);
     const kickMap: Record<string, LiveMapEntry> = {};
-    for (const [slug, entry] of Object.entries(prevSnap.kickLive?.liveMap || {})) {
-      if (validKickSet.has(slug)) kickMap[slug] = entry;
-    }
-    if (kickBatchRes.ok) {
-      const freshBatchMap = kickBatchRes.data.liveMap || {};
-      for (const slug of activeKickBatch) {
-        if (freshBatchMap[slug]) {
-          kickMap[slug] = freshBatchMap[slug];
-        } else {
-          delete kickMap[slug];
+    if (externalKickMap) {
+      for (const [slug, entry] of Object.entries(externalKickMap)) {
+        if (validKickSet.has(slug)) kickMap[slug] = entry;
+      }
+    } else {
+      for (const [slug, entry] of Object.entries(prevSnap.kickLive?.liveMap || {})) {
+        if (validKickSet.has(slug)) kickMap[slug] = entry;
+      }
+      if (kickBatchRes.ok) {
+        const freshBatchMap = kickBatchRes.data.liveMap || {};
+        for (const slug of activeKickBatch) {
+          if (freshBatchMap[slug]) {
+            kickMap[slug] = freshBatchMap[slug];
+          } else {
+            delete kickMap[slug];
+          }
         }
       }
     }
