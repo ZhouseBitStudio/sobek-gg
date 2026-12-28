@@ -470,7 +470,7 @@ const HUB_META: Record<string, { ar: [string, string]; en: [string, string] }> =
   '/wild-rift/patches': {
     ar: [
       'باتش وايلد ريفت 7.3i — كل تغييرات الأبطال والأدوات والميتا',
-      'ملاحظات باتش 7.3i في وايلد ريفت بالعربي: كل الـ Buff والـ Nerf للأبطال والأدوات وأثرها على الميتا الحالية.',
+      'ملاحظات باتش 7.3i في وايلد ريفت: كل الـ Buff والـ Nerf للأبطال والأدوات وأثرها على الميتا الحالية.',
     ],
     en: [
       'Wild Rift Patch Notes — Latest Buffs, Nerfs & Changes',
@@ -540,7 +540,7 @@ const HUB_META: Record<string, { ar: [string, string]; en: [string, string] }> =
   '/lol-pc/patches': {
     ar: [
       'باتش LoL PC 26.24 — كل تغييرات الأبطال والأدوات والميتا',
-      'ملاحظات باتش 26.24 في ليج أوف ليجيندز بالعربي: كل الـ Buff والـ Nerf للأبطال والأدوات وأثرها على الميتا الحالية.',
+      'ملاحظات باتش 26.24 في ليج أوف ليجيندز: كل الـ Buff والـ Nerf للأبطال والأدوات وأثرها على الميتا الحالية.',
     ],
     en: [
       'LoL PC Patch Notes — Latest Updates & Meta Changes',
@@ -659,7 +659,7 @@ const HUB_META: Record<string, { ar: [string, string]; en: [string, string] }> =
   },
   '/glossary': {
     ar: [
-      'قاموس مصطلحات الرياضات الإلكترونية والألعاب بالعربي',
+      'قاموس مصطلحات الرياضات الإلكترونية والألعاب',
       'افهم كل مصطلحات الألعاب الشائعة في LoL PC ووايلد ريفت وفالورانت مثل Gank وKite وEco وPeel بشرح مبسط وسريع.',
     ],
     en: [

@@ -326,8 +326,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: '#e2e8f0' }}>
               {t3(
                 lang,
-                'دليل اللاعب العربي لـ League of Legends وWild Rift وVALORANT — بيلدات، أبطال، وبطولات.',
-                'دليل اللاعب العربي لـ League of Legends وWild Rift وVALORANT — بيلدات، أبطال، وبطولات.',
+                'منصة League of Legends وWild Rift وVALORANT — بيلدات، أبطال، أدوات، وبطولات.',
+                'منصة League of Legends وWild Rift وVALORANT — بيلدات، أبطال، أدوات، وبطولات.',
                 'Builds, champions, agents, items, and esports coverage for LoL, Wild Rift & VALORANT.'
               )}
             </p>

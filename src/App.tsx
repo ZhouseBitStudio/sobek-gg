@@ -1241,7 +1241,7 @@ export function App() {
     // Per-route social and search metadata. One sentence per page, the real
     // page imagery, and the language the visitor is reading in.
     const META: Record<string, { dAr: string; dEn: string; img: string }> = {
-      home: { dAr: 'منصة عربية للرياضات الإلكترونية: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
+      home: { dAr: 'منصة الرياضات الإلكترونية والألعاب: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An esports & gaming hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
       items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/renekton-hero.webp' },
@@ -1249,9 +1249,9 @@ export function App() {
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
       teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/renekton-hero.webp' },
       matches: { dAr: 'مباريات اليوم المباشرة والقادمة والنتائج السابقة لكل لعبة.', dEn: 'Today live and upcoming matches plus past results for each game.', img: '/hero/wild-rift-card.webp' },
-      streamers: { dAr: 'صنّاع المحتوى العرب في الألعاب الثلاث، ومين شغال لايف دلوقتي.', dEn: 'Arabic creators across the three games, and who is live right now.', img: '/hero/zaahen-card.webp' },
+      streamers: { dAr: 'صنّاع المحتوى في الألعاب الثلاث، ومين شغال لايف دلوقتي.', dEn: 'Content creators across League of Legends, Wild Rift and VALORANT, and who is live right now.', img: '/hero/zaahen-card.webp' },
       lore: { dAr: 'عوالم رونتيرا: الخريطة الرسمية، وحكاية كل منطقة وأبطالها.', dEn: 'The world of Runeterra: the official map, each region story and its champions.', img: '/lore/regions/ionia-hero.webp' },
-      glossary: { dAr: 'شرح مصطلحات الرياضات الإلكترونية بالعربي، من الميتا للبلاي أوف.', dEn: 'Esports terms explained in Arabic, from meta to playoffs.', img: '/hero/wild-rift-card.webp' },
+      glossary: { dAr: 'شرح مصطلحات الرياضات الإلكترونية والألعاب، من الميتا للبلاي أوف.', dEn: 'Esports and gaming terms explained clearly, from meta to playoffs.', img: '/hero/wild-rift-card.webp' },
       tips: { dAr: 'دليل عملي لـ 34 نصيحة وتريكة في League of Legends: إعدادات، جانجل، ماكرو، تيم فايت، وأيتمز.', dEn: 'A practical guide of 34 League of Legends tips: settings, jungle, macro, teamfights, and items.', img: '/hero/wild-rift-card.webp' },
       leaks: { dAr: 'التسريبات والتحديثات القادمة لألعاب Riot، مع مصدر لكل خبر.', dEn: 'Upcoming Riot leaks and patch previews with a source for each.', img: '/champs/Ahri.webp' },
       about: { dAr: 'مين إحنا، وليه SOBEK GG اتعملت، وإيه اللي بنقدمه.', dEn: 'Who we are, why SOBEK GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
