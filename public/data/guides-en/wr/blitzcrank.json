@@ -1,1 +1,46 @@
-{"skills":[{"k":"Passive","d":"Dropping below 35% HP grants a shield scaling with your max mana."},{"k":"1","d":"Rocket Grab that pulls the first enemy hit to you for damage; blocked by minions and units, and the threat alone zones enemies off farm."},{"k":"2","d":"Decaying move speed plus attack speed, with an optional recast for extra speed followed by a brief self-slow afterward; use it to find hook angles, not for long sprints."},{"k":"3","d":"Empowers your next attack to crit and knock the target airborne; buffer it during Skill 1 pull so it lands the instant they arrive."},{"k":"Ult","d":"Passive: attacks mark enemies to take lightning damage after 1s while Ult is ready. Active: AoE damage, brief silence, and shield destruction—prevents escapes after a hook and disables the passive while on cooldown."}],"tricks":["Activate Skill 3 while your hook is mid-flight so the target gets knocked up the moment they arrive before they can flash or dash.","Against targets with dashes or Flash: hook -> Ult immediately for silence and shield break -> Skill 3; against immobile targets, knock up first then silence.","Hook threat is stronger than throwing it blindly; hold it until enemies step past minions or into brush, as missing concedes lane.","Pre-arming Skill 3 as you step up lets you interrupt an incoming enemy dash onto you or your carry.","Before tower diving, make sure Passive is up and you have mana for spells—though the shield itself scales off max mana, not remaining mana."],"tips":["From level 1, contest brush control and threaten hooks without mindlessly shoving into fog; one hook under your turret is nearly a guaranteed kill.","If you miss hook, back up and protect your carry with Skill 3 and Ult instead of walking forward without your main threat.","Ice Overlord aligns with Wild Rift guides alongside Bulwark of the Mountain -> Zeke's Convergence for team peel; Locket is situational rather than mandatory in every guide."],"with":["Give him clean hook angles clear of minions, and burst immediately when he pulls someone before they escape.","Stay behind him around brush—his Skill 1 threat alone zones enemies off the wave and objectives.","Cover him after a hook; he stands frontline and pops a shield when his HP drops low."],"against":["Always stay behind minions and sidestep whenever he moves up for a hook angle.","Punish him hard when Skill 1 misses—that's a long window with no real pick threat.","Don't linger at low HP in hook range, and build magic resist shields or keep CC cleanse ready."]}
+{
+    "skills":  [
+                   {
+                       "k":  "Passive",
+                       "d":  "Dropping below 35% HP grants a shield scaling with your max mana."
+                   },
+                   {
+                       "k":  "1",
+                       "d":  "Rocket Grab that pulls the first enemy hit to you for damage; blocked by minions and units, and the threat alone zones enemies off farm."
+                   },
+                   {
+                       "k":  "2",
+                       "d":  "Decaying move speed plus attack speed, with an optional recast for extra speed followed by a brief self-slow afterward; use it to find hook angles, not for long sprints."
+                   },
+                   {
+                       "k":  "3",
+                       "d":  "Empowers your next attack to crit and knock the target airborne; buffer it during Skill 1 pull so it lands the instant they arrive."
+                   },
+                   {
+                       "k":  "Ult",
+                       "d":  "Passive: attacks mark enemies to take lightning damage after 1s while Ult is ready. Active: AoE damage, brief silence, and shield destruction—prevents escapes after a hook and disables the passive while on cooldown."
+                   }
+               ],
+    "tricks":  [
+                   "Activate Skill 3 while your hook is mid-flight so the target gets knocked up the moment they arrive before they can flash or dash.",
+                   "Against targets with dashes or Flash: hook -\u003e Ult immediately for silence and shield break -\u003e Skill 3; against immobile targets, knock up first then silence.",
+                   "Hook threat is stronger than throwing it blindly; hold it until enemies step past minions or into brush, as missing concedes lane.",
+                   "Pre-arming Skill 3 as you step up lets you interrupt an incoming enemy dash onto you or your carry.",
+                   "Before tower diving, make sure Passive is up and you have mana for spells—though the shield itself scales off max mana, not remaining mana."
+               ],
+    "tips":  [
+                 "From level 1, contest brush control and threaten hooks without mindlessly shoving into fog; one hook under your turret is nearly a guaranteed kill.",
+                 "If you miss hook, back up and protect your carry with Skill 3 and Ult instead of walking forward without your main threat.",
+                 "Max Skill 1 first so the hook comes back sooner, and take Ult at levels 5, 9 and 13."
+             ],
+    "with":  [
+                 "Give him clean hook angles clear of minions, and burst immediately when he pulls someone before they escape.",
+                 "Stay behind him around brush—his Skill 1 threat alone zones enemies off the wave and objectives.",
+                 "Cover him after a hook; he stands frontline and pops a shield when his HP drops low."
+             ],
+    "against":  [
+                    "Always stay behind minions and sidestep whenever he moves up for a hook angle.",
+                    "Punish him hard when Skill 1 misses—that\u0027s a long window with no real pick threat.",
+                    "Don\u0027t linger at low HP in hook range, and build magic resist shields or keep CC cleanse ready."
+                ]
+}
