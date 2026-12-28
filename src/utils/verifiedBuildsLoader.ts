@@ -76,7 +76,7 @@ const altBuildInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<st
 const enItemCache: Partial<Record<'lol-pc' | 'wild-rift', Record<string, EnItemDesc>>> = {};
 const enItemInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, EnItemDesc>>>> = {};
 
-const DATA_VER = '20261228at';
+const DATA_VER = '20261228au';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',
