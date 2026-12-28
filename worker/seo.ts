@@ -46,6 +46,12 @@ const REDIRECTS: Record<string, string> = {
   '/en/champions': '/en/lol-pc/all',
   '/ar': '/',
   '/ar/': '/',
+  '/ar/items': '/items/wild-rift',
+  '/ar/lore': '/lore',
+  '/lore/champion/karma': '/lore/champion/Karma',
+  '/en/lore/champion/karma': '/en/lore/champion/Karma',
+  '/en/esports/tournaments/wild-rift/wildrift-icons-nova-2022': '/en/esports/tournaments/wild-rift',
+  '/esports/tournaments/wild-rift/wildrift-icons-nova-2022': '/esports/tournaments/wild-rift',
   '/creators': '/streamers/all',
   '/streamers': '/streamers/all',
   '/tools': '/items/wild-rift',
@@ -102,6 +108,60 @@ export function redirectTarget(pathname: string): string | null {
   if (clean.startsWith('/lol/champions/')) return `/lol-pc/all/${clean.slice('/lol/champions'.length)}`;
   if (clean.startsWith('/tournaments/')) return `/esports/tournaments/${clean.slice('/tournaments'.length)}`;
   if (clean.startsWith('/lore/region/')) return `/lore/${clean.slice('/lore/region'.length)}`;
+  // Redirect literal SearchAction template placeholder URLs to /search.
+  if (/^(\/en)?\/search\/(?:\{search_term_string\}|%7Bsearch_term_string%7D)\/?$/i.test(clean)) {
+    return clean.startsWith('/en/') ? '/en/search' : '/search';
+  }
+  // Redirect legacy ?n= team slugs without a matching profile ID to canonical profile or game hub.
+  const LEGACY_TEAM_REDIRECTS: Record<string, string> = {
+    'gen.g-esports': '/esports/teams/lol-pc/profile/geng',
+    'g2-esports': '/esports/teams/lol-pc/profile/g2',
+    'natus-vincere': '/esports/teams/all',
+    'pcific-esports': '/esports/teams/valorant',
+    'mibr': '/esports/teams/valorant',
+    'bbl-esports': '/esports/teams/valorant',
+    'movistar-koi': '/esports/teams/all',
+    'leviatán-esports': '/esports/teams/valorant',
+    'leviatan-esports': '/esports/teams/valorant',
+  };
+  const legacyTeam = /^(\/en)?\/esports\/teams\/[^/]+\/profile\/([^/?#]+)\/?$/i.exec(clean);
+  if (legacyTeam) {
+    let decodedSlug = legacyTeam[2].toLowerCase();
+    try { decodedSlug = decodeURIComponent(legacyTeam[2]).toLowerCase(); } catch { /* keep raw */ }
+    if (LEGACY_TEAM_REDIRECTS[decodedSlug]) {
+      return `${legacyTeam[1] || ''}${LEGACY_TEAM_REDIRECTS[decodedSlug]}`;
+    }
+  }
+  // Temporary 301 for two-word/camelCase lore champion slugs that do not yet have a dedicated
+  // lore JSON story file — send visitors and crawlers to the live champion page instead of 404.
+  const MISSING_LORE_TO_CHAMP: Record<string, string> = {
+    leblanc: 'Leblanc',
+    kaisa: 'Kaisa',
+    masteryi: 'MasterYi',
+    kogmaw: 'KogMaw',
+    jarvaniv: 'JarvanIV',
+    khazix: 'Khazix',
+    aurelionsol: 'AurelionSol',
+    leesin: 'LeeSin',
+    belveth: 'Belveth',
+    xinzhao: 'XinZhao',
+    chogath: 'Chogath',
+    missfortune: 'MissFortune',
+    renata: 'Renata',
+    twistedfate: 'TwistedFate',
+    velkoz: 'Velkoz',
+    tahmkench: 'TahmKench',
+    monkeyking: 'MonkeyKing',
+    ksante: 'KSante',
+  };
+  const missingLore = /^(\/en)?\/lore\/champion\/([^/?#]+)\/?$/i.exec(clean);
+  if (missingLore) {
+    const rawLoreSlug = missingLore[2].toLowerCase();
+    const mappedChamp = MISSING_LORE_TO_CHAMP[rawLoreSlug];
+    if (mappedChamp && !byPath.has(`/lore/champion/${mappedChamp}`)) {
+      return `${missingLore[1] || ''}/lol-pc/all/${mappedChamp}`;
+    }
+  }
   // Strip legacy /creator- prefix on team and streamer profile URLs (301).
   const legacyCreator = /^(\/en)?(\/(?:streamers\/[^/]+|esports\/teams\/[^/]+\/profile))\/creator-([^/]+)\/?$/i.exec(clean);
   if (legacyCreator) {
