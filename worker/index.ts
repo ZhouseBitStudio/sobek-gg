@@ -4305,7 +4305,13 @@ export default {
       }
     };
 
-    const [twResults, kickResults, matchesRes, tournamentsRes, statsRes] = await Promise.all([
+    const KICK_BATCH_SIZE = 20;
+    const kickChunks = chunk(uniqueKick, KICK_BATCH_SIZE);
+    const activeKickBatch =
+      kickChunks.length > 0 ? kickChunks[tick % kickChunks.length] : [];
+    const validKickSet = new Set(uniqueKick);
+
+    const [twResults, kickBatchRes, matchesRes, tournamentsRes, statsRes] = await Promise.all([
       Promise.all(
         chunk(uniqueTw, 20).map((batch) =>
           handleTwitchLiveOpen(
@@ -4316,20 +4322,34 @@ export default {
             .catch(emptyLiveMap)
         )
       ),
-      Promise.all(
-        chunk(uniqueKick, 30).map((batch) =>
-          handleKickLive(new URL(`https://local/api/kick-live?slugs=${encodeURIComponent(batch.join(','))}`))
-            .then((r) => r.json() as Promise<LiveMapResult>)
-            .catch(emptyLiveMap)
-        )
-      ),
+      activeKickBatch.length > 0
+        ? handleKickLive(new URL(`https://local/api/kick-live?slugs=${encodeURIComponent(activeKickBatch.join(','))}`))
+            .then(async (r) => ({
+              ok: r.ok && r.headers.get('Cache-Control') !== 'no-store',
+              data: (await r.json()) as LiveMapResult,
+            }))
+            .catch(() => ({ ok: false, data: emptyLiveMap() }))
+        : Promise.resolve({ ok: true, data: emptyLiveMap() }),
       readJson(handleEsportsMatches(env, { liveOnly: !runFullMatches })) as Promise<BootstrapSnap['matches']>,
       runTournaments ? (readJson(handleEsportsTournaments(env)) as Promise<BootstrapSnap['tournaments']>) : Promise.resolve(null),
       runStats ? (readJson(handleChampionStats()) as Promise<BootstrapSnap['championStats']>) : Promise.resolve(null),
     ]);
 
     const twMap = mergeMaps(twResults);
-    const kickMap = mergeMaps(kickResults);
+    const kickMap: Record<string, LiveMapEntry> = {};
+    for (const [slug, entry] of Object.entries(prevSnap.kickLive?.liveMap || {})) {
+      if (validKickSet.has(slug)) kickMap[slug] = entry;
+    }
+    if (kickBatchRes.ok) {
+      const freshBatchMap = kickBatchRes.data.liveMap || {};
+      for (const slug of activeKickBatch) {
+        if (freshBatchMap[slug]) {
+          kickMap[slug] = freshBatchMap[slug];
+        } else {
+          delete kickMap[slug];
+        }
+      }
+    }
 
     if (matchesRes) {
       if (runFullMatches) {
