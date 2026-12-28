@@ -1,1 +1,58 @@
-[{"t":"Core Combo — Aurora (Q1 → E → Q2 → AA)","k":["Q1","E","Q2","AA"],"s":["Cast Q1 cleanly on your target.","Cast E to apply its effect, control, or repositioning.","Cast Q2 cleanly on your target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (Q1 → E → Q2 → AA) so your setup step (Q1) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (Q1) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Aurora (R → Q1 → E → Q2 → R)","k":["R","Q1","E","Q2","R"],"s":["Cast R (Ultimate) when your target is lined up and follow-up damage is ready.","Cast Q1 cleanly on your target.","Cast E to apply its effect, control, or repositioning.","Cast Q2 cleanly on your target.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready."],"w":"Follows the verified order (R → Q1 → E → Q2 → R) so your setup step (R) prepares the target before finishing with R. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (R) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Aurora (W → Q1 → E → Q2)","k":["W","Q1","E","Q2"],"s":["Cast W next in the sequence.","Cast Q1 cleanly on your target.","Cast E to apply its effect, control, or repositioning.","Cast Q2 cleanly on your target."],"w":"Follows the verified order (W → Q1 → E → Q2) so your setup step (W) prepares the target before finishing with Q2. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (W) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Core Combo — Aurora (Q1 → E → Q2)",
+  "k": [
+   "Q1",
+   "E",
+   "Q2"
+  ],
+  "s": [
+   "Hit Q1 to curse the target; do not continue if it misses.",
+   "Cast E right away: it damages and slows them while hopping you backward, the second hit.",
+   "Recast Q (Q2) to pull the curse back after their health dropped; this third hit procs your Passive and a spirit heals you if it was a champion."
+  ],
+  "w": "Her basic lane trade: three quick hits that end with you hopping away from their reply.",
+  "m": "Works from level 2 with no Flash. Strafe sideways after Q1 so the curse's return line crosses the target as they retreat.",
+  "f": "If Q1 misses, stop and do not burn E; wait for Q to return."
+ },
+ {
+  "t": "Full Combo — Aurora (W → R → Q1 → E → AA → Q2)",
+  "k": [
+   "W",
+   "R",
+   "Q1",
+   "E",
+   "AA",
+   "Q2"
+  ],
+  "s": [
+   "Use W to approach from the side, invisible after the hop, not through the frontline.",
+   "Cast R on the target or a grouped team: the wave slows and creates a zone; do not leave it or it closes.",
+   "Hit Q1 to curse the target inside the zone.",
+   "Cast E for another slow and a backward hop while staying inside the zone.",
+   "Basic attack the same target.",
+   "Recast Q (Q2) to pull the curse through their missing health to finish; a takedown resets W since you damaged them within 3 seconds, so escape with it."
+  ],
+  "w": "Full engage on an isolated target or a grouped team in a choke; the zone slows them and touching its edge warps you to the opposite side to dodge.",
+  "m": "Needs R ready with your team near or the target isolated, no Flash. Do not open R frontally into a grouped team ready to answer.",
+  "f": "If R catches nobody, do not stay in; leave with W if it is still up or through the zone edge."
+ },
+ {
+  "t": "Extra Combo — Aurora (Q1 → E → W → Q2)",
+  "k": [
+   "Q1",
+   "E",
+   "W",
+   "Q2"
+  ],
+  "s": [
+   "Hit Q1 to curse the target.",
+   "Cast E for damage, a slow and the backward hop.",
+   "Use W sideways: the hop and invisibility change your angle and dodge their reply before you pull the curse.",
+   "Recast Q (Q2) to pull the curse from your new angle through their missing health."
+  ],
+  "w": "The basic trade with W in the middle when the target will answer with a dangerous spell or dodge the curse's return line.",
+  "m": "W has a long cooldown, so do not burn it every trade; save it for the dangerous reply or the finish, no Flash.",
+  "f": "If Q1 misses, do not spend E or W; wait for Q to return."
+ }
+]
