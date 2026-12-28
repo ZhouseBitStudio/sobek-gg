@@ -70,13 +70,13 @@ const comboInflight: Partial<Record<string, Promise<Record<string, DetailedCombo
 const guideCache: Partial<Record<string, Record<string, ChampionGuideEntry>>> = {};
 const guideInflight: Partial<Record<string, Promise<Record<string, ChampionGuideEntry>>>> = {};
 
-const altBuildCache: Partial<Record<'lol-pc' | 'wild-rift', Record<string, AltBuildEntry>>> = {};
-const altBuildInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, AltBuildEntry>>>> = {};
+const altBuildCache: Partial<Record<string, Record<string, AltBuildEntry>>> = {};
+const altBuildInflight: Partial<Record<string, Promise<Record<string, AltBuildEntry>>>> = {};
 
 const enItemCache: Partial<Record<'lol-pc' | 'wild-rift', Record<string, EnItemDesc>>> = {};
 const enItemInflight: Partial<Record<'lol-pc' | 'wild-rift', Promise<Record<string, EnItemDesc>>>> = {};
 
-const DATA_VER = '20261228cd';
+const DATA_VER = '20261228ce';
 
 export async function loadVerifiedBuild(
   game: 'lol-pc' | 'wild-rift',
@@ -179,25 +179,27 @@ export async function loadChampionGuide(
 
 export async function loadAltBuild(
   game: 'lol-pc' | 'wild-rift',
-  championId: string
+  championId: string,
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<AltBuildEntry | null> {
   if (!championId) return null;
-  let data = altBuildCache[game];
+  const cacheKey = `${game}-${lang === 'en' ? 'en' : 'ar'}`;
+  let data = altBuildCache[cacheKey];
   if (!data) {
-    if (!altBuildInflight[game]) {
-      const url = `/data/alt-builds/${game === 'wild-rift' ? 'wr' : 'pc'}.json?v=${DATA_VER}`;
-      altBuildInflight[game] = fetch(url)
+    if (!altBuildInflight[cacheKey]) {
+      const url = `/data/alt-builds/${game === 'wild-rift' ? 'wr' : 'pc'}${lang === 'en' ? '-en' : ''}.json?v=${DATA_VER}`;
+      altBuildInflight[cacheKey] = fetch(url)
         .then((res) => (res.ok ? res.json() : {}))
         .then((json) => {
-          altBuildCache[game] = json as Record<string, AltBuildEntry>;
-          return altBuildCache[game]!;
+          altBuildCache[cacheKey] = json as Record<string, AltBuildEntry>;
+          return altBuildCache[cacheKey]!;
         })
         .catch(() => {
-          delete altBuildInflight[game];
+          delete altBuildInflight[cacheKey];
           return {};
         });
     }
-    data = await altBuildInflight[game];
+    data = await altBuildInflight[cacheKey];
   }
   if (!data) return null;
   const raw = String(championId || '').toLowerCase().replace(/[^a-z0-9]/g, '');

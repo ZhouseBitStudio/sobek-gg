@@ -1000,13 +1000,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     loadChampionGuide(game, activeChamp.id, lang).then((cg) => {
       if (alive) setChampionGuide(cg);
     });
-    if (lang !== 'en') {
-      loadAltBuild(game, activeChamp.id).then((ab) => {
-        if (alive) setAltBuild(ab);
-      });
-    } else {
-      setAltBuild(null);
-    }
+    loadAltBuild(game, activeChamp.id, lang).then((ab) => {
+      if (alive) setAltBuild(ab);
+    });
     return () => {
       alive = false;
     };
@@ -3026,7 +3022,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     )}
                   </div>
 
-                  {lang !== 'en' && altBuild && (
+                  {altBuild && (
                     <div className="mt-4 pt-3 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
                       <button
                         type="button"
@@ -3039,7 +3035,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           color: accentText,
                         }}
                       >
-                        <span>{showAltBuild ? 'إخفاء البديل التاني ▲' : 'بديل تاني (اختلاف مصادر الباتش الحالي) ▼'}</span>
+                        <span>{lang === 'en' ? (showAltBuild ? 'Hide build & runes explanation ▲' : 'Build & runes explanation + alternative ▼') : (showAltBuild ? 'إخفاء شرح البيلد والرونز ▲' : 'شرح البيلد والرونز + البديل ▼')}</span>
                       </button>
 
                       {showAltBuild && (
@@ -3049,44 +3045,45 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         >
                           {altBuild.why && (
                             <p style={{ color: 'var(--text-primary)' }}>
-                              <strong className="font-black" style={{ color: accentText }}>ليه فيه بديل؟ </strong>
+                              <strong className="font-black" style={{ color: accentText }}>{lang === 'en' ? 'Why an alternative? ' : 'ليه فيه بديل؟ '}</strong>
                               {altBuild.why}
                             </p>
                           )}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                             {altBuild.core && (
                               <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                                <div className="font-black" style={{ color: accentText }}>المسار الأساسي</div>
+                                <div className="font-black" style={{ color: accentText }}>{lang === 'en' ? 'Core build in order' : 'المسار الأساسي بالترتيب'}</div>
                                 <p style={{ color: 'var(--text-primary)' }}>{altBuild.core}</p>
-                                {altBuild.boots && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>الحذاء: {altBuild.boots}</p>}
-                                {altBuild.spells && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>السحر: {altBuild.spells}</p>}
+                                {altBuild.boots && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Boots: ' : 'الحذاء: '}{altBuild.boots}</p>}
+                                {altBuild.spells && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Spells: ' : 'السحر: '}{altBuild.spells}</p>}
+                                {altBuild.runes && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Runes: ' : 'الرونز: '}{altBuild.runes}</p>}
                               </div>
                             )}
                             {altBuild.alt && (
                               <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                                <div className="font-black" style={{ color: 'var(--gold-text)' }}>البديل التاني</div>
+                                <div className="font-black" style={{ color: 'var(--gold-text)' }}>{lang === 'en' ? 'Alternative build' : 'البديل التاني'}</div>
                                 <p style={{ color: 'var(--text-primary)' }}>{altBuild.alt}</p>
-                                {altBuild.runeDiff && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>فرق الرونز: {altBuild.runeDiff}</p>}
+                                {altBuild.runeDiff && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Rune difference: ' : 'فرق الرونز: '}{altBuild.runeDiff}</p>}
                               </div>
                             )}
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[12px]">
                             {altBuild.whenPrimary && (
                               <p style={{ color: 'var(--text-secondary)' }}>
-                                <strong style={{ color: 'var(--text-primary)' }}>تختار الأساسي إمتى: </strong>
+                                <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Pick the core when: ' : 'تختار الأساسي إمتى: '}</strong>
                                 {altBuild.whenPrimary}
                               </p>
                             )}
                             {altBuild.whenAlt && (
                               <p style={{ color: 'var(--text-secondary)' }}>
-                                <strong style={{ color: 'var(--text-primary)' }}>تختار البديل إمتى: </strong>
+                                <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Pick the alternative when: ' : 'تختار البديل إمتى: '}</strong>
                                 {altBuild.whenAlt}
                               </p>
                             )}
                           </div>
                           {altBuild.situational && (
                             <p className="text-[11.5px] pt-1 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                              <strong style={{ color: 'var(--text-primary)' }}>حسب الجيم: </strong>
+                              <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Per game: ' : 'حسب الجيم: '}</strong>
                               {altBuild.situational}
                             </p>
                           )}
