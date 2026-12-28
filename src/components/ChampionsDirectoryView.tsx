@@ -2821,14 +2821,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     )}
                   </div>
 
-                  {/* Single-Row Core Items (smaller icons on mobile so they stay side-by-side) */}
+                  {/* Single-Row Core Items (exact column count so there's never an awkward empty gap) */}
                   <div
-                    className={`grid gap-1 sm:gap-2.5 mt-4 ${
+                    className={`grid gap-2 sm:gap-3 mt-4 ${
                       currentBuild.items.length >= 6
-                        ? 'grid-cols-6'
+                        ? 'grid-cols-3 sm:grid-cols-6'
                         : currentBuild.items.length === 5
                         ? 'grid-cols-5'
-                        : 'grid-cols-4'
+                        : currentBuild.items.length === 4
+                        ? 'grid-cols-4'
+                        : currentBuild.items.length === 3
+                        ? 'grid-cols-3'
+                        : 'grid-cols-2'
                     }`}
                   >
                     {currentBuild.items.map((it, idx) => {
@@ -2890,8 +2894,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     })}
                   </div>
 
-                  {/* Compact Loadout Row: Boots, Boot Upgrade, Spells, Skill Icons */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t items-start" style={{ borderColor: 'var(--border-subtle)' }}>
+                  {/* Compact Loadout Row: Boots, Boot Upgrade (WR), Spells, Skill Order */}
+                  <div
+                    className={`grid grid-cols-2 gap-3 mt-4 pt-4 border-t items-start ${
+                      game === 'wild-rift' && currentBootEnchant ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
+                    }`}
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
 
                     <div className="space-y-1.5">
                       <div className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--text-secondary)' }}>
@@ -3006,8 +3015,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </div>
 
                     {'skillPriority' in currentBuild && currentBuild.skillPriority && (
-                      <div className="flex items-center self-center">
-                        {renderSkillPriorityIcons(currentBuild.skillPriority, abilitiesList)}
+                      <div className="space-y-1.5">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--text-secondary)' }}>
+                          {lang !== 'en' ? 'أولوية التطوير' : 'Skill Order'}
+                        </div>
+                        <div className="flex items-center">
+                          {renderSkillPriorityIcons(currentBuild.skillPriority, abilitiesList)}
+                        </div>
                       </div>
                     )}
                   </div>
