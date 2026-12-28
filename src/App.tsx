@@ -2139,46 +2139,163 @@ export function App() {
 
       <footer
         className="site-footer border-t"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
+        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
       >
-        <div
-          className="page-wrap py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] sm:px-20"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          <div className="flex items-center gap-2 font-semibold">
-            <img src={BRAND_MARK} alt="SOBEK GG" width={18} height={18} draggable={false} className="w-[18px] h-[18px] shrink-0 object-contain select-none" />
-            <span dir="ltr" className="font-display font-black text-xs tracking-wider" style={{ color: 'var(--text-primary)' }}>
-              SOBEK <span className="text-[var(--amber-text)]">GG</span>
-            </span>
-            <span className="opacity-50">© 2026</span>
+        <div className="page-wrap pt-6 pb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-xs">
+            {/* Brand column */}
+            <div className="col-span-2 sm:col-span-1 space-y-2.5">
+              <a
+                href={lang === 'en' ? '/en' : '/'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectSection('home');
+                }}
+                className="inline-flex items-center gap-2"
+              >
+                <img
+                  src={BRAND_MARK}
+                  alt="SOBEK GG"
+                  width={22}
+                  height={22}
+                  draggable={false}
+                  className="w-[22px] h-[22px] shrink-0 object-contain select-none"
+                />
+                <span
+                  dir="ltr"
+                  className="font-display font-black text-sm tracking-wider"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  SOBEK <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+                </span>
+              </a>
+              <p className="text-[11px] leading-relaxed max-w-[230px]" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en'
+                  ? 'بيلدات الأبطال، الأدوات، البطولات والمباريات المباشرة لـ LoL PC وWild Rift وVALORANT.'
+                  : 'Builds, items, live matches & esports coverage for LoL PC, Wild Rift & VALORANT.'}
+              </p>
+            </div>
+
+            {/* Games */}
+            <div className="space-y-2">
+              <div
+                className="text-[11px] font-black uppercase tracking-wider"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {lang !== 'en' ? 'الألعاب' : 'Games'}
+              </div>
+              <ul className="space-y-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                <li>
+                  <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    Wild Rift
+                  </a>
+                </li>
+                <li>
+                  <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    LoL PC
+                  </a>
+                </li>
+                <li>
+                  <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    VALORANT
+                  </a>
+                </li>
+                <li>
+                  <a href="/lore" onClick={(e) => { e.preventDefault(); handleSelectSection('lore'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'قصص رونتيرا' : 'Runeterra Lore'}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Esports & Tools */}
+            <div className="space-y-2">
+              <div
+                className="text-[11px] font-black uppercase tracking-wider"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {lang !== 'en' ? 'الرياضات الإلكترونية' : 'Esports & Tools'}
+              </div>
+              <ul className="space-y-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                <li>
+                  <a href="/esports/matches/all" onClick={(e) => { e.preventDefault(); handleSelectSection('matches'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'المباريات المباشرة' : 'Live Matches'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'البطولات' : 'Tournaments'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/esports/teams/all" onClick={(e) => { e.preventDefault(); handleSelectSection('teams'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'الفرق' : 'Teams'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'صنّاع المحتوى' : 'Creators'}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Platform */}
+            <div className="col-span-2 sm:col-span-1 space-y-2">
+              <div
+                className="text-[11px] font-black uppercase tracking-wider"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {lang !== 'en' ? 'المنصة' : 'Platform'}
+              </div>
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                <li>
+                  <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'عن الموقع' : 'About'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/terms" onClick={(e) => { e.preventDefault(); handleSelectSection('terms'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'شروط الاستخدام' : 'Terms'}
+                  </a>
+                </li>
+                <li>
+                  <a href="/download" onClick={(e) => { e.preventDefault(); handleSelectSection('download'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                    {lang !== 'en' ? 'تحميل التطبيق' : 'Download App'}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
+                    WhatsApp
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 -my-3">
-            <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
-              {lang !== 'en' ? 'عن الموقع' : 'About'}
-            </a>
-            <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
-              {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
-            </a>
-            <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
-              {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
-            </a>
-            <a href="/terms" onClick={(e) => { e.preventDefault(); handleSelectSection('terms'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
-              {lang !== 'en' ? 'شروط الاستخدام' : 'Terms'}
-            </a>
-            <a href="/download" onClick={(e) => { e.preventDefault(); handleSelectSection('download'); }} className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[var(--amber-text)] transition-colors">
-              {lang !== 'en' ? 'تحميل التطبيق' : 'Download'}
-            </a>
-            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 hover:text-[#22c55e] transition-colors">
-              WhatsApp
-            </a>
-          </nav>
-        </div>
-        <div
-          className="page-wrap pb-[68px] lg:pb-2.5 pt-0.5 text-center text-[10px] leading-relaxed opacity-70 sm:px-20 max-w-4xl mx-auto"
-          style={{ color: 'var(--text-secondary)' }}
-          dir="ltr"
-        >
-          SOBEK GG isn&apos;t endorsed by Riot Games. All game assets and trademarks belong to Riot Games, Inc.
+
+          <div
+            className="mt-5 pt-3.5 pb-[68px] lg:pb-0 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[10.5px]"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+          >
+            <div className="font-semibold">
+              <span dir="ltr">© 2026 SOBEK GG</span>
+              <span className="mx-1.5 opacity-40">·</span>
+              <span>{lang !== 'en' ? 'جميع الحقوق محفوظة' : 'All rights reserved'}</span>
+            </div>
+            <p className="text-center sm:text-end opacity-75 leading-relaxed" dir="ltr">
+              SOBEK GG isn&apos;t endorsed by Riot Games. All game assets and trademarks belong to Riot Games, Inc.
+            </p>
+          </div>
         </div>
       </footer>
     </AppShell>
