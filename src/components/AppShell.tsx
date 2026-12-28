@@ -484,21 +484,25 @@ export const AppShell: React.FC<AppShellProps> = ({
     return theme === 'light' ? { bg: '#8a6d32', text: '#ffffff' } : { bg: '#cdae6e', text: 'var(--on-brand)' };
   };
 
-  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
+  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string; pos?: string }> = {
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
+      pos: 'object-[65%_22%] sm:object-top',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
+      pos: 'object-top',
     },
     valorant: {
       img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicon.png',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
+      pos: 'object-center',
     },
   };
   const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
+  const activeBackdropPos = !customBackdrop && backdropGame ? GAME_BACKDROPS[backdropGame].pos || 'object-top' : 'object-top';
 
   return (
     <div className="flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
@@ -508,13 +512,13 @@ export const AppShell: React.FC<AppShellProps> = ({
           that edge looked lighter than the content below it. Static and hero-height
           means the fade finishes once, above the page content. */}
       {activeBackdrop && theme === 'dark' && (
-        <div className="absolute inset-x-0 top-0 h-[480px] sm:h-[520px] pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[460px] sm:h-[520px] pointer-events-none z-0 overflow-hidden">
           <img
             key={activeBackdrop.img}
             src={activeBackdrop.img}
             alt=""
             decoding="async"
-            className={`w-full h-full object-cover object-top animate-backdrop-enter brightness-50 saturate-75 ${
+            className={`w-full h-full object-cover ${activeBackdropPos} animate-backdrop-enter brightness-50 saturate-75 ${
               theme === 'dark' ? 'opacity-[0.06]' : 'opacity-[0.03]'
             }`}
           />
@@ -524,8 +528,8 @@ export const AppShell: React.FC<AppShellProps> = ({
             style={{
               background:
                 theme === 'dark'
-                  ? 'linear-gradient(180deg, rgba(11,14,20,0.82) 0%, rgba(11,14,20,0.62) 40%, var(--bg-base) 82%)'
-                  : 'linear-gradient(180deg, rgba(244,245,247,0.94) 0%, rgba(244,245,247,0.88) 45%, var(--bg-base) 88%)',
+                  ? 'linear-gradient(180deg, rgba(11,14,20,0.78) 0%, rgba(11,14,20,0.58) 42%, var(--bg-base) 96%)'
+                  : 'linear-gradient(180deg, rgba(244,245,247,0.94) 0%, rgba(244,245,247,0.88) 45%, var(--bg-base) 96%)',
             }}
           />
         </div>
