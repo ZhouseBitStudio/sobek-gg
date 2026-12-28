@@ -4455,20 +4455,37 @@ export default {
     }
 
     // App-only background Web Push (app_sub:* prefix strictly isolates installed apps
-    // from legacy browser-tab sub:* rows). State & queue live in R2 (LIVE_DATA) instead
-    // of Workers KV so the 1-min cron never hits KV's 1,000 puts/day free-tier cap.
-    // Queue is capped at 25 sends/tick to stay within the 50-subrequest/min cap.
-    if (env.LIVE_DATA && env.DB && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK) {
+    // from legacy browser-tab sub:* rows). State & queue live in private D1 (env.DB)
+    // — NOT in Workers KV (1,000 puts/day free cap) and NOT in the public LIVE_DATA
+    // R2 bucket (served by live.sobekgg.com), so subscriber endpoints/keys are never
+    // exposed publicly. Queue is capped at 25 sends/tick to respect the 50-subrequest cap.
+    if (env.DB && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK) {
       try {
+        const db = env.DB;
+        await db.prepare(
+          'CREATE TABLE IF NOT EXISTS app_push_state (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL)'
+        ).run();
+        const getState = async (k: string): Promise<string | null> => {
+          const row = await db.prepare('SELECT value FROM app_push_state WHERE key = ?').bind(k).first<{ value: string }>();
+          return row?.value ?? null;
+        };
+        const setState = async (k: string, v: string): Promise<void> => {
+          await db.prepare(
+            'INSERT INTO app_push_state (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at'
+          ).bind(k, v, Date.now()).run();
+        };
+        const delState = async (k: string): Promise<void> => {
+          await db.prepare('DELETE FROM app_push_state WHERE key = ?').bind(k).run();
+        };
+
         const nowMs = Date.now();
         const offlineGraceMs = 15 * 60 * 1000;
         const refreshIntervalMs = 5 * 60 * 1000;
-        const liveStateKey = 'push-state/prev-live.json';
-        const matchStateKey = 'push-state/prev-matches.json';
-        const queueStateKey = 'push-state/queue.json';
+        const liveStateKey = 'prev_live';
+        const matchStateKey = 'prev_matches';
+        const queueStateKey = 'queue';
 
-        const prevLiveObj = await env.LIVE_DATA.get(liveStateKey);
-        const prevLiveRaw = prevLiveObj ? await prevLiveObj.text() : null;
+        const prevLiveRaw = await getState(liveStateKey);
         const isFirstSeed = !prevLiveRaw;
         let prevLive: Record<string, number> = {};
         if (prevLiveRaw) {
@@ -4540,14 +4557,11 @@ export default {
           prevLiveKeys.length !== nextLiveKeys.length ||
           nextLiveKeys.some((k) => prevLive[k] === undefined || nowMs - Number(prevLive[k]) >= refreshIntervalMs);
         if (liveStateChanged) {
-          await env.LIVE_DATA.put(liveStateKey, JSON.stringify(nextLiveState), {
-            httpMetadata: { contentType: 'application/json' },
-          });
+          await setState(liveStateKey, JSON.stringify(nextLiveState));
         }
 
         // Live match start notifications (strictly app_sub:* installed apps only).
-        const prevMatchesObj = await env.LIVE_DATA.get(matchStateKey);
-        const prevMatchesRaw = prevMatchesObj ? await prevMatchesObj.text() : null;
+        const prevMatchesRaw = await getState(matchStateKey);
         const isFirstMatchSeed = !prevMatchesRaw;
         let prevMatches: Record<string, number> = {};
         if (prevMatchesRaw) {
@@ -4610,9 +4624,7 @@ export default {
           prevMatchKeys.length !== nextMatchKeys.length ||
           nextMatchKeys.some((k) => prevMatches[k] === undefined || nowMs - Number(prevMatches[k]) >= refreshIntervalMs);
         if (matchStateChanged) {
-          await env.LIVE_DATA.put(matchStateKey, JSON.stringify(nextMatchesState), {
-            httpMetadata: { contentType: 'application/json' },
-          });
+          await setState(matchStateKey, JSON.stringify(nextMatchesState));
         }
 
         type QueuedPushJob = {
@@ -4624,8 +4636,7 @@ export default {
         };
 
         let queue: QueuedPushJob[] = [];
-        const queueObj = await env.LIVE_DATA.get(queueStateKey);
-        const queueRaw = queueObj ? await queueObj.text() : null;
+        const queueRaw = await getState(queueStateKey);
         if (queueRaw) {
           try {
             queue = JSON.parse(queueRaw) as QueuedPushJob[];
@@ -4737,11 +4748,9 @@ export default {
         }
 
         if (remaining.length > 0) {
-          await env.LIVE_DATA.put(queueStateKey, JSON.stringify(remaining), {
-            httpMetadata: { contentType: 'application/json' },
-          });
+          await setState(queueStateKey, JSON.stringify(remaining));
         } else if (queueRaw) {
-          await env.LIVE_DATA.delete(queueStateKey);
+          await delState(queueStateKey);
         }
       } catch (err) {
         console.warn('App-only push dispatch failed:', err);
