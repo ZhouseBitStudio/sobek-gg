@@ -4305,7 +4305,7 @@ export default {
       }
     };
 
-    const KICK_BATCH_SIZE = 20;
+    const KICK_BATCH_SIZE = 30;
     const kickChunks = chunk(uniqueKick, KICK_BATCH_SIZE);
     const activeKickBatch =
       kickChunks.length > 0 ? kickChunks[tick % kickChunks.length] : [];
@@ -4313,7 +4313,7 @@ export default {
 
     const [twResults, kickBatchRes, matchesRes, tournamentsRes, statsRes] = await Promise.all([
       Promise.all(
-        chunk(uniqueTw, 20).map((batch) =>
+        chunk(uniqueTw, 40).map((batch) =>
           handleTwitchLiveOpen(
             new URL(`https://local/api/twitch-live-open?nofallback=1&slugs=${encodeURIComponent(batch.join(','))}`),
             env
