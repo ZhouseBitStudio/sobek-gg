@@ -2142,7 +2142,7 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="page-wrap py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] sm:px-20"
+          className="page-wrap py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] sm:px-20"
           style={{ color: 'var(--text-secondary)' }}
         >
           <div className="flex items-center gap-2 font-semibold">
@@ -2174,7 +2174,7 @@ export function App() {
           </nav>
         </div>
         <div
-          className="page-wrap pb-20 lg:pb-3.5 text-center text-[10px] leading-relaxed opacity-70 sm:px-20 max-w-4xl mx-auto"
+          className="page-wrap pb-[68px] lg:pb-2.5 pt-0.5 text-center text-[10px] leading-relaxed opacity-70 sm:px-20 max-w-4xl mx-auto"
           style={{ color: 'var(--text-secondary)' }}
           dir="ltr"
         >

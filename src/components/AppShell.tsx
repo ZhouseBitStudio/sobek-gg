@@ -1255,7 +1255,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* No z-index here: it created a stacking context that trapped in-page
           modals (z-50) below the fixed header and bottom nav (z-40). */}
-      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-12">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-6 lg:pb-8">{children}</main>
 
       <nav className={`app-bottom-nav fixed inset-x-0 bottom-0 z-40 ${showCoachModal && coachFullPage ? 'hidden' : 'grid'} grid-cols-5 lg:hidden`} aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
