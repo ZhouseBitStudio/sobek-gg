@@ -361,9 +361,10 @@ for (const t of TOURNAMENTS_DATA || []) {
 for (const c of INITIAL_CREATORS || []) {
   const game = c.games?.[0] || 'lol-pc';
   const name = dedupeName(c.nameAr || c.name);
+  const slug = String(c.id || '').replace(/^creator-/, '');
   if (c.kind === 'team') {
     add(
-      `/esports/teams/${game}/profile/${c.id}`,
+      `/esports/teams/${game}/profile/${slug}`,
       `${name} (${c.name}) — فريق ومنظمة | SOBEK GG`,
       clip(c.specialtyAr || `صفحة فريق ${c.name}: التشكيلة والألقاب والبطولات على SOBEK GG.`, 220),
       'team',
@@ -372,7 +373,7 @@ for (const c of INITIAL_CREATORS || []) {
     );
   } else {
     add(
-      `/streamers/${game}/${c.id}`,
+      `/streamers/${game}/${slug}`,
       `${name} (${c.name}) — صانع محتوى | SOBEK GG`,
       clip(c.specialtyAr || `صفحة صانع المحتوى ${c.name}: منصاته وبثه المباشر على SOBEK GG.`, 220),
       'creator',

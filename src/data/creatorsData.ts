@@ -27,6 +27,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@abdof0g',
     country: 'مصر 🇪🇬',
     avatarUrl: '/avatars/wild-rift-abdof0g.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift', 'lol-pc'],
     roleBadgeAr: 'شريك Riot في الشرق الأوسط وأفريقيا — وايلد ريفت ولول',
     roleBadgeEn: 'Riot MEA Partner — Wild Rift & LoL',
@@ -102,6 +103,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'YouTube', url: 'https://www.youtube.com/@DaddyAdly', label: 'YouTube (@DaddyAdly)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/daddyadly', label: 'Twitch (daddyadly)' },
       { platform: 'Kick', url: 'https://kick.com/daddyadly', label: 'Kick (daddyadly)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/channel/UCV1D3utM9fXzunZRhlkvAGw', label: 'YouTube (DaddyAdly)' },
     ],
   },
   {
@@ -131,6 +133,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@LeagueofShaheen',
     country: 'مصر 🇪🇬',
     avatarUrl: '/avatars/lol-pc-leagueofshaheen.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'صفحة إيسبورتس — أخبار وتقارير',
     roleBadgeEn: 'Esports News & Reporting Page',
@@ -156,6 +159,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Facebook', url: 'https://www.facebook.com/people/SHEKOttv/61561407848804/', label: 'Facebook (SHEKOttv)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/sheko_ttv', label: 'Twitch (sheko_ttv)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@sheko_ttv', label: 'YouTube (@sheko_ttv)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/channel/UCmVPszX3HRZtI3bKuj77Y8A', label: 'YouTube (SHEKOttv)' },
     ],
   },
   {
@@ -175,6 +179,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/BanaPlayzz', label: 'Twitch (BanaPlayzz)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@banaplayz', label: 'TikTok (@banaplayz)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/share/1MVgAHre6S/', label: 'Facebook (BanaPlayzz)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/BanaPlayz', label: 'Facebook (BanaPlayz)' },
     ],
   },
   {
@@ -243,6 +248,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@ArabLoLHighlights',
     country: 'العالم العربي 🌍',
     avatarUrl: '/avatars/lol-pc-arablolhighlights.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'أبرز لقطات صناع المحتوى العرب',
     roleBadgeEn: 'Arab LoL Streamers Highlights',
@@ -258,8 +264,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     name: 'iFearless72',
     nameAr: 'آي فيرليس (iFearless72)',
     handle: '@ifearless72',
-    country: 'العالم العربي 🌍',
+    country: 'الكويت 🇰🇼',
     avatarUrl: '/avatars/lol-pc-ifearless72.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'ستريمر لول عربي',
     roleBadgeEn: 'Arab LoL Twitch Streamer',
@@ -296,6 +303,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@snowargaming',
     country: 'مصر / العالم العربي 🇪🇬',
     avatarUrl: '/avatars/lol-pc-snow-ar.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'ستريمر وصانع محتوى لول',
     roleBadgeEn: 'LoL Streamer & Creator',
@@ -422,6 +430,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@ouddo',
     country: 'العالم العربي 🌍',
     avatarUrl: '/avatars/wild-rift-oudo.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift'],
     roleBadgeAr: 'متخصص وايلد ريفت',
     roleBadgeEn: 'Wild Rift Specialist',
@@ -471,6 +480,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@alphie-1000e', label: 'YouTube (@alphie-1000e)' },
+      { platform: 'Kick', url: 'https://kick.com/1000e-gaming', label: 'Kick (1000e-gaming)' },
     ],
   },
   {
@@ -757,6 +767,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/gofns', label: 'Twitch (gofns)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@gofns', label: 'YouTube (@gofns)' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/pujmehta/', label: 'Instagram (@pujmehta)' },
     ],
   },
   {
@@ -792,6 +803,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/gustavosacy', label: 'Twitch (gustavosacy)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/sacy', label: 'Twitch (sacy)' },
+      { platform: 'Kick', url: 'https://kick.com/sacy', label: 'Kick (sacy)' },
     ],
   },
   {
@@ -893,6 +906,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/caedrel', label: 'Twitch (caedrel)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@Caedrel', label: 'YouTube (@Caedrel)' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/caedrel/', label: 'Instagram (@caedrel)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@caedrel', label: 'TikTok (@caedrel)' },
     ],
   },
   {
@@ -940,6 +955,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@BrokenSupport',
     country: 'عالمي 🌍',
     avatarUrl: '/avatars/wild-rift-brokensupport.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift'],
     roleBadgeAr: 'متخصص دور الدعم — وايلد ريفت',
     roleBadgeEn: 'Sovereign Support Specialist',
@@ -958,6 +974,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@TalanWR',
     country: 'الولايات المتحدة 🇺🇸',
     avatarUrl: '/avatars/wild-rift-talanwr.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift'],
     roleBadgeAr: 'شروحات وايلد ريفت — Sovereign',
     roleBadgeEn: 'Sovereign Wild Rift Guides',
@@ -1063,6 +1080,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/agurin', label: 'Twitch (agurin)' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/agurinlol', label: 'Instagram (@agurinlol)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@agurinlol', label: 'TikTok (@agurinlol)' },
     ],
   },
   {
@@ -1100,6 +1119,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/spear_shot', label: 'Twitch (spear_shot)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@SpearShot', label: 'YouTube (@SpearShot)' },
+      { platform: 'X', url: 'https://x.com/spearshottv', label: 'X (@spearshottv)' },
     ],
   },
   {
@@ -1128,6 +1148,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@scrubnoob',
     country: 'الولايات المتحدة 🇺🇸',
     avatarUrl: '/avatars/lol-pc-scrubnoob.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'تشالنجر — متخصص Rengar',
     roleBadgeEn: 'Challenger Rengar OTP',
@@ -1139,6 +1160,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'YouTube', url: 'https://www.youtube.com/@scrubnoob', label: 'YouTube (@scrubnoob)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@scrubnooblol', label: 'TikTok (@scrubnooblol)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/ScrubNoob-102595274488564', label: 'Facebook' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/scrubnoob_insta/', label: 'Instagram (@scrubnoob_insta)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/scrubnooblol', label: 'Facebook (scrubnooblol)' },
     ],
   },
   {
@@ -1148,6 +1171,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@phantasm247',
     country: 'بريطانيا 🇬🇧',
     avatarUrl: '/avatars/lol-pc-phantasm247.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'تشالنجر — متخصص Akshan ميد',
     roleBadgeEn: 'Challenger Akshan Mid OTP',
@@ -1157,6 +1181,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/phantasm247', label: 'Twitch (phantasm247)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@PhantasmEUW', label: 'YouTube (@PhantasmEUW)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/phantasm__', label: 'Twitch (phantasm__)' },
+      { platform: 'X', url: 'https://x.com/Phantasm_EUW', label: 'X (@Phantasm_EUW)' },
     ],
   },
   {
@@ -1176,6 +1202,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/detdert', label: 'Twitch (detdert)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@detdert9798', label: 'YouTube (@detdert9798)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@tdetdert', label: 'TikTok (@tdetdert)' },
+      { platform: 'X', url: 'https://x.com/detdert', label: 'X (@detdert)' },
     ],
   },
   {
@@ -1223,6 +1250,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@drututt',
     country: 'بولندا 🇵🇱',
     avatarUrl: '/avatars/lol-pc-drututt.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'تشالنجر أوروبا متعدد الأدوار',
     roleBadgeEn: 'Multi-Role EUW Challenger',
@@ -1232,6 +1260,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/drututt', label: 'Twitch (drututt)' },
       { platform: 'Kick', url: 'https://kick.com/drututt', label: 'Kick (drututt)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@drututtlol', label: 'TikTok (@drututtlol)' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/maksymilianprzychodzien/', label: 'Instagram (@maksymilianprzychodzien)' },
     ],
   },
   {
@@ -1250,6 +1280,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/alois_nl', label: 'Twitch (alois_nl)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@AloisNL', label: 'YouTube (@AloisNL)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@AloisNLVODs', label: 'YouTube VODs (@AloisNLVODs)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@AloisNL', label: 'TikTok (@AloisNL)' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/aloisnlclips', label: 'Instagram (@aloisnlclips)' },
     ],
   },
   {
@@ -1271,6 +1304,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Kick', url: 'https://kick.com/azzapp', label: 'Kick (azzapp)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@azz.app', label: 'TikTok (@azz.app)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/AzzappLoL', label: 'Facebook' },
+      { platform: 'Instagram', url: 'https://www.instagram.com/azer.dugalic/', label: 'Instagram (@azer.dugalic)' },
     ],
   },
   {
@@ -1749,6 +1783,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/yassuo', label: 'Twitch (yassuo)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@Yassuo', label: 'YouTube (@Yassuo)' },
       { platform: 'X', url: 'https://x.com/Yassuo', label: 'X (@Yassuo)' },
+      { platform: 'Kick', url: 'https://kick.com/yassuo', label: 'Kick (yassuo)' },
     ],
   },
   {
@@ -1788,6 +1823,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/viper', label: 'Twitch (viper)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@ViperRiven', label: 'YouTube (@ViperRiven)' },
       { platform: 'X', url: 'https://x.com/hiitsviper', label: 'X (@hiitsviper)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/viperriven247', label: 'Twitch VODs (viperriven247)' },
     ],
   },
   {
@@ -1870,6 +1906,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/kamet0', label: 'Twitch (kamet0)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@koteikameto', label: 'YouTube (@koteikameto)' },
       { platform: 'X', url: 'https://x.com/Kammeto', label: 'X (@Kammeto)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@kametoytb', label: 'YouTube VODs (@kametoytb)' },
     ],
   },
   {
@@ -2018,6 +2055,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@el-darshawy-tv',
     country: 'العالم العربي 🌍',
     avatarUrl: '/avatars/wild-rift-el-darshawy-tv.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift'],
     roleBadgeAr: 'ستريمر Wild Rift نشط على Kick',
     roleBadgeEn: 'Active Wild Rift Kick Streamer',
@@ -2201,6 +2239,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@abutamiim',
     country: 'العالم العربي 🌍',
     avatarUrl: '/avatars/valorant-abutamiim.jpg',
+    avatarKind: 'logo',
     games: ['valorant'],
     roleBadgeAr: 'شريك Riot MENA — VALORANT',
     roleBadgeEn: 'Riot MENA Partner — VALORANT',
@@ -2260,6 +2299,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@pandaaazzlol',
     country: 'لبنان 🇱🇧',
     avatarUrl: '/avatars/lol-pc-panda2.jpg',
+    avatarKind: 'logo',
     games: ['lol-pc'],
     roleBadgeAr: 'موهبة Mid صاعدة — Karmine Corp Blue',
     roleBadgeEn: 'Rising Mid — Karmine Corp Blue',
@@ -2278,6 +2318,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     handle: '@doublefl3x',
     country: 'المغرب 🇲🇦',
     avatarUrl: '/avatars/wild-rift-doublefl3x.jpg',
+    avatarKind: 'logo',
     games: ['wild-rift'],
     roleBadgeAr: 'صانع محتوى Akali — Wild Rift',
     roleBadgeEn: 'Akali Content Creator — Wild Rift',

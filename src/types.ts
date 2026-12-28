@@ -159,6 +159,8 @@ export interface CreatorProfile {
   verified?: boolean;
   needsLinkReview?: boolean;
   avatarUrl?: string;
+  /** 'face' = verified real face photo; 'logo' = official logo/illustration (no verified face). */
+  avatarKind?: 'face' | 'logo';
   platforms: {
     platform: StreamPlatform;
     url: string;

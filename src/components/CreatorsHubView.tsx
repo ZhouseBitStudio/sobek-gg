@@ -3728,6 +3728,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         return (
           <div className="space-y-8">
+            {mode === 'streamers' && streamersShowAll && creatorSections.length > 0 && (
+              <p className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en'
+                  ? `${new Set(creatorSections.flatMap((s) => s.items.map((c) => c.id))).size} ستريمر — اللي بيلعب لعبتين بيظهر في صفحة كل لعبة.`
+                  : `${new Set(creatorSections.flatMap((s) => s.items.map((c) => c.id))).size} unique creators — multi-game creators appear under each game page.`}
+              </p>
+            )}
             {creatorSections.map((sec) => (
               <section key={sec.key} className="space-y-4">
                 <div className="flex items-center justify-between border-b pb-2.5" style={{ borderColor: 'var(--border-subtle)' }}>

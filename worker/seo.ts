@@ -283,7 +283,8 @@ export async function buildSitemapXml(): Promise<string> {
     if (p.includes('/lol-pc/patches') || p.startsWith('/items/lol-pc/')) return '2026-12-09';
     if (k === 'lol-champ' || k === 'wr-champ') return '2026-12-27';
     if (k === 'lore-champ' || k === 'lore-region') return '2026-12-20';
-    if (k === 'tournament' || k === 'team' || k === 'creator') return '2026-12-27';
+    if (k === 'creator') return '2026-12-28';
+    if (k === 'tournament' || k === 'team') return '2026-12-27';
     if (k === 'valorant-agent' || k === 'valorant-weapon') return '2026-12-15';
     return '2026-12-27';
   };
