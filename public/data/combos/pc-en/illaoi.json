@@ -1,1 +1,73 @@
-[{"t":"Core Combo — Illaoi (E → W → Q → W)","k":["E","W","Q","W"],"s":["Cast E to apply its effect, control, or repositioning.","Cast W next in the sequence.","Cast Q cleanly on your target.","Cast W next in the sequence."],"w":"Follows the verified order (E → W → Q → W) so your setup step (E) prepares the target before finishing with W. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Illaoi (E → R → W → Q → W)","k":["E","R","W","Q","W"],"s":["Cast E to apply its effect, control, or repositioning.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready.","Cast W next in the sequence.","Cast Q cleanly on your target.","Cast W next in the sequence."],"w":"Follows the verified order (E → R → W → Q → W) so your setup step (E) prepares the target before finishing with W. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Basic Trade — Illaoi (E → AA → W → Q → AA)",
+  "q": "E → AA → W → Q → AA",
+  "k": [
+   "E",
+   "AA",
+   "W",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Pull the enemy Spirit with E through a line clear of minions, standing near a wall Tentacle.",
+   "Basic attack the Spirit.",
+   "Cast W right after the attack: it resets your attack timer, leaps to the Spirit, and every nearby Tentacle slams it with you.",
+   "Slam Q through both the Spirit and its owner if they line up.",
+   "Basic attack the Spirit again before it expires or its owner walks away."
+  ],
+  "w": "Your basic trade without ultimate: Spirit damage echoes to its owner, and Tentacle slams heal you when they hit a champion. It needs E to land and a Tentacle nearby; without one, damage and healing drop sharply.",
+  "m": "Before ultimate, or while R is down, next to a wall Tentacle with the enemy close to the Spirit.",
+  "f": "If E hits a minion or the enemy leaves the Spirit, stop and do not chase away from your Tentacles; wait for E and return to your wall."
+ },
+ {
+  "t": "Full Combo — Illaoi (E → R → W → Q → AA → W)",
+  "q": "E → R → W → Q → AA → W",
+  "k": [
+   "E",
+   "R",
+   "W",
+   "Q",
+   "AA",
+   "W"
+  ],
+  "s": [
+   "Pull the enemy Spirit with E while close to them and near your Tentacles.",
+   "Cast R immediately in the middle of the enemies; the Spirit counts as an extra champion, so it spawns an extra Tentacle.",
+   "Leap with W onto the Spirit or nearest champion so every Tentacle slams the target with you.",
+   "Slam Q through the Spirit and grouped enemies in one line.",
+   "Basic attack and keep hitting the nearest target inside your R zone.",
+   "Cast W again as soon as it returns, its cooldown is halved during R, and repeat AA then W until R ends or they escape."
+  ],
+  "w": "R spawns a Tentacle for each champion hit and Tentacles are untargetable for its duration, so every W makes them all slam and heal you. You must actually be in the middle of them; R on one champion far from your Tentacles wastes it.",
+  "m": "When enemies engage onto you or group around you, especially with a Spirit already pulled by E and a wall Tentacle ready.",
+  "f": "If enemies walk out of the R zone, do not chase them away from your Tentacles; let them come back or return to your spot, your power is inside the Tentacle zone."
+ },
+ {
+  "t": "Long-Range Engage with Flash — Illaoi (E → R → Flash → W → AA → Q → AA → W)",
+  "q": "E → R → F → W → AA → Q → AA → W",
+  "k": [
+   "E",
+   "R",
+   "F",
+   "W",
+   "AA",
+   "Q",
+   "AA",
+   "W"
+  ],
+  "s": [
+   "Pull the enemy Spirit with E while slightly away from the group.",
+   "Start R while still outside slam range.",
+   "Flash during the R animation into the middle of the group; Flash is essential here because R slam range is short and without it you will not reach their center.",
+   "Leap with W onto the Spirit or nearest champion so every Tentacle slams with you.",
+   "Basic attack the nearest target.",
+   "Slam Q through the Spirit and grouped enemies in one line.",
+   "Basic attack again while holding your ground in their middle.",
+   "Cast W as soon as it returns and repeat AA then W while R lasts."
+  ],
+  "w": "Flash during the R animation moves you into the group before the slam, so the Tentacles spawned count the enemies the slam hits at your new position. It needs your team close to follow and E landed first.",
+  "m": "When enemies are grouped slightly away from you, Flash is ready, and your team is ready to follow in.",
+  "f": "If Flash is down or your team is far, do not engage; R alone from range will be wasted and leave you in their middle with no follow-up."
+ }
+]
