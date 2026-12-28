@@ -52,6 +52,7 @@ interface R2ObjectBodyLike {
   httpEtag: string;
   body: ReadableStream | null;
   range?: { offset?: number; length?: number };
+  text: () => Promise<string>;
   writeHttpMetadata: (headers: Headers) => void;
 }
 
@@ -62,6 +63,7 @@ interface R2BucketLike {
     value: string | ArrayBuffer | ArrayBufferView | ReadableStream | Blob,
     options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }
   ) => Promise<unknown>;
+  delete: (key: string) => Promise<void>;
 }
 
 interface Env {
@@ -2173,19 +2175,25 @@ async function checkDailyCoachQuota(
 
   let maxUsed = 0;
   const counts: Array<{ key: string; count: number }> = [];
-  for (const key of keys) {
-    const raw = await env.PUSH_SUBS.get(key);
-    const count = raw ? Math.max(0, Number.parseInt(raw, 10) || 0) : 0;
-    counts.push({ key, count });
-    if (count > maxUsed) maxUsed = count;
+  try {
+    for (const key of keys) {
+      const raw = await env.PUSH_SUBS.get(key);
+      const count = raw ? Math.max(0, Number.parseInt(raw, 10) || 0) : 0;
+      counts.push({ key, count });
+      if (count > maxUsed) maxUsed = count;
+    }
+    if (maxUsed >= limit) {
+      return { allowed: false, limit, used: maxUsed };
+    }
+    for (const item of counts) {
+      await env.PUSH_SUBS.put(item.key, String(item.count + 1), { expirationTtl: 90000 });
+    }
+    return { allowed: true, limit, used: maxUsed + 1 };
+  } catch (err) {
+    // Gracefully fail open if KV free-tier quota is temporarily 429-limited.
+    console.warn('Coach quota KV check failed:', err);
+    return { allowed: true, limit, used: maxUsed };
   }
-  if (maxUsed >= limit) {
-    return { allowed: false, limit, used: maxUsed };
-  }
-  for (const item of counts) {
-    await env.PUSH_SUBS.put(item.key, String(item.count + 1), { expirationTtl: 90000 });
-  }
-  return { allowed: true, limit, used: maxUsed + 1 };
 }
 
 function checkCoachRateLimit(ip: string): boolean {
@@ -4405,13 +4413,20 @@ export default {
     }
 
     // App-only background Web Push (app_sub:* prefix strictly isolates installed apps
-    // from legacy browser-tab sub:* rows). Uses a KV queue capped at 25 sends/tick so
-    // it scales smoothly past Cloudflare Workers Free Tier's 50-subrequest/min cap.
-    if (env.PUSH_SUBS && env.DB && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK) {
+    // from legacy browser-tab sub:* rows). State & queue live in R2 (LIVE_DATA) instead
+    // of Workers KV so the 1-min cron never hits KV's 1,000 puts/day free-tier cap.
+    // Queue is capped at 25 sends/tick to stay within the 50-subrequest/min cap.
+    if (env.LIVE_DATA && env.DB && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK) {
       try {
         const nowMs = Date.now();
         const offlineGraceMs = 15 * 60 * 1000;
-        const prevLiveRaw = await env.PUSH_SUBS.get('app_push_prev_live');
+        const refreshIntervalMs = 5 * 60 * 1000;
+        const liveStateKey = 'push-state/prev-live.json';
+        const matchStateKey = 'push-state/prev-matches.json';
+        const queueStateKey = 'push-state/queue.json';
+
+        const prevLiveObj = await env.LIVE_DATA.get(liveStateKey);
+        const prevLiveRaw = prevLiveObj ? await prevLiveObj.text() : null;
         const isFirstSeed = !prevLiveRaw;
         let prevLive: Record<string, number> = {};
         if (prevLiveRaw) {
@@ -4475,10 +4490,22 @@ export default {
           }
         }
 
-        await env.PUSH_SUBS.put('app_push_prev_live', JSON.stringify(nextLiveState));
+        const prevLiveKeys = Object.keys(prevLive);
+        const nextLiveKeys = Object.keys(nextLiveState);
+        const liveStateChanged =
+          isFirstSeed ||
+          wentLive.length > 0 ||
+          prevLiveKeys.length !== nextLiveKeys.length ||
+          nextLiveKeys.some((k) => prevLive[k] === undefined || nowMs - Number(prevLive[k]) >= refreshIntervalMs);
+        if (liveStateChanged) {
+          await env.LIVE_DATA.put(liveStateKey, JSON.stringify(nextLiveState), {
+            httpMetadata: { contentType: 'application/json' },
+          });
+        }
 
         // Live match start notifications (strictly app_sub:* installed apps only).
-        const prevMatchesRaw = await env.PUSH_SUBS.get('app_push_prev_matches');
+        const prevMatchesObj = await env.LIVE_DATA.get(matchStateKey);
+        const prevMatchesRaw = prevMatchesObj ? await prevMatchesObj.text() : null;
         const isFirstMatchSeed = !prevMatchesRaw;
         let prevMatches: Record<string, number> = {};
         if (prevMatchesRaw) {
@@ -4533,7 +4560,18 @@ export default {
             });
           }
         }
-        await env.PUSH_SUBS.put('app_push_prev_matches', JSON.stringify(nextMatchesState));
+        const prevMatchKeys = Object.keys(prevMatches);
+        const nextMatchKeys = Object.keys(nextMatchesState);
+        const matchStateChanged =
+          isFirstMatchSeed ||
+          newLiveMatches.length > 0 ||
+          prevMatchKeys.length !== nextMatchKeys.length ||
+          nextMatchKeys.some((k) => prevMatches[k] === undefined || nowMs - Number(prevMatches[k]) >= refreshIntervalMs);
+        if (matchStateChanged) {
+          await env.LIVE_DATA.put(matchStateKey, JSON.stringify(nextMatchesState), {
+            httpMetadata: { contentType: 'application/json' },
+          });
+        }
 
         type QueuedPushJob = {
           subKey: string;
@@ -4544,7 +4582,8 @@ export default {
         };
 
         let queue: QueuedPushJob[] = [];
-        const queueRaw = await env.PUSH_SUBS.get('app_push_queue');
+        const queueObj = await env.LIVE_DATA.get(queueStateKey);
+        const queueRaw = queueObj ? await queueObj.text() : null;
         if (queueRaw) {
           try {
             queue = JSON.parse(queueRaw) as QueuedPushJob[];
@@ -4656,9 +4695,11 @@ export default {
         }
 
         if (remaining.length > 0) {
-          await env.PUSH_SUBS.put('app_push_queue', JSON.stringify(remaining), { expirationTtl: 3600 });
+          await env.LIVE_DATA.put(queueStateKey, JSON.stringify(remaining), {
+            httpMetadata: { contentType: 'application/json' },
+          });
         } else if (queueRaw) {
-          await env.PUSH_SUBS.delete('app_push_queue');
+          await env.LIVE_DATA.delete(queueStateKey);
         }
       } catch (err) {
         console.warn('App-only push dispatch failed:', err);
