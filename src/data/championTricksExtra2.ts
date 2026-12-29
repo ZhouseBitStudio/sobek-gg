@@ -1005,22 +1005,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Quinn: {
     lol: {
-      titleAr: 'تريكة E لإلغاء الداشات وتفجير علامتين Passive',
-      titleEn: 'Quinn E Dash Interrupt & Double Harrier Proc',
+      titleAr: 'تريكة E لقطع الداشات وسلسلة ثلاث علامات Harrier',
+      titleEn: 'Quinn E Dash Interrupt & Triple Harrier Chain',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'احفظ E (Vault) لإيقاف اندفاع الخصم عليك (زي Renekton E أو Camille E أو Jax Q) والارتداد لمسافة آمنة.',
-        'لأقصى ضرر: استنى علامة Passive على الخصم → اضرب AA → E (علامة جديدة) → AA → Q (علامة تالتة) → AA!',
-        'بعد Level 6، ادفع التوب وطر بـ R (Behind Enemy Lines) لاصطياد الميد أو البوت.'
+        'احفظ E لقطع داش الخصم عليك بالدفع القصير والارتداد لمسافة آمنة، وهي مش بتوقف Unstoppable.',
+        'سلسلة العلامات: AA على Harrier ثم E ثم AA ثم Q على الهدف الأساسي ثم AA، ثلاث ضربات معززة.',
+        'فعّل W وانت في داش E عشان تكشف مكان نزولك، وبعد مستوى 6 ادفع وطر بـR لهدف معزول وارجع قبل ما تخسر موجات.'
       ],
       tipsEn: [
-        'Save E Vault specifically to interrupt enemy gap-closers mid-dash.',
-        'Chain Harrier procs: Passive AA → E → AA → Q → AA for huge burst.',
-        'Shove Top post-6 and roam rapidly with R Move Speed.'
+        'Save E to interrupt an enemy dashing onto you with the knockback and leap out; it does not stop Unstoppable.',
+        'Mark chain: AA on Harrier, then E, AA, Q on the primary target, AA — three empowered attacks.',
+        'Cast W during the E dash to scout your landing, and after level 6 shove and fly R at an isolated target, returning before losing waves.'
       ],
-      summaryAr: 'حفظ E لردع الدخول وتتابع علامات الـ Passive يخنق أي توب لينر.',
-      summaryEn: 'Reactive E interrupts and chained Harrier marks bully Top lane hard.'
+      summaryAr: 'حفظ E لردع الدخول وسلسلة علامات Harrier والروم بـR يخنقوا أي خط جانبي.',
+      summaryEn: 'Reactive E interrupts, Harrier chains and R roams strangle any side lane.'
     }
   },
   Rakan: {
