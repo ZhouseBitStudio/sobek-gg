@@ -1735,22 +1735,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Smolder: {
     lol: {
-      titleAr: 'التركيز على 225 Stacks بـ Q والتفادي بـ E فوق الجدران',
-      titleEn: 'Smolder 225-Stack Q Execute & E Wall Escape',
+      titleAr: 'تكديس Q لحد 225 وهروب E فوق الحيطة',
+      titleEn: 'Stacking Q to 225 and E Wall Escape',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضرب W أو ضع المينيونز بدم قليل ثم اضرب Q عليهم عشان تجمع أكتر عدد Stacks في ضربة واحدة.',
-        'الهدف الرئيسي هو الوصول لـ **225 Dragon Practice Stacks** — بعدها الـ Q بتضرب True Damage burn وExecute فوري تحت 6.5%!',
-        'استخدم E (Flap, Flap, Flap) للطيران فوق الجدران الرفيعة للهروب من القتلة.'
+        'اختم المينيونز بـ Q طول اللين؛ القتل بيكدّس وبيرجع 15 مانا، وبعد 25 تكديسة اضرب Q على مينيون جنب الخصم عشان الانفجار يوصله.',
+        'ارمِ W من أقصى مدى قبل القتال للبوك والتباطؤ والتكديسات، واحفظ E للهروب فوق حيطة قصيرة ومتكاستش وانت طاير.',
+        'اضرب R بحيث النار تعدي عليك وانت قليل الصحة عشان العلاج، وبعد 225 تكديسة ركّز Q على المنخفضين للإعدام تحت 6.5%.'
       ],
       tipsEn: [
-        'Prep multiple low-HP minions with W so Q splash executes them all for fast Stacks.',
-        'Prioritize reaching 225 Stacks ASAP to unlock True Damage burn and Execute on Q.',
-        'Use E flight over walls to escape melee divers safely.'
+        'Last-hit minions with Q all lane; kills stack and refund 15 mana, and after 25 stacks Q a minion beside the enemy so the splash reaches them.',
+        'Throw W at max range before fights for poke, slow and stacks, and save E to escape over a short wall without casting mid-flight.',
+        'Aim R so the flames pass over you when low for the heal, and after 225 stacks focus Q on low targets for the execute below 6.5%.'
       ],
-      summaryAr: 'تجميع 225 Stack بالـ Q والهروب بـ E يحول Smolder لأخطر Late-Game Dragon.',
-      summaryEn: 'Clean multi-minion Q stacking into 225 True Damage burn wins late game.'
+      summaryAr: 'تكديس صبور بالـ Q، بوك بالـ W، وهروب بالـ E لحد إعدام الليت جيم.',
+      summaryEn: 'Patient Q stacking, W poke, and E escape into the late-game execute.'
+    },
+    wr: {
+      titleAr: 'تكديس المهارة 1 لحد 175 وهروب المهارة 3 فوق الحيطة',
+      titleEn: 'Stacking Skill 1 to 175 and Skill 3 Wall Escape',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اختم المينيونز بالمهارة 1 فتاخد تكديسة ومانا، وعتبات Wild Rift هي 25 و100 و175 فراقب العداد قبل الأهداف.',
+        'المهارة 2 بتعدي المينيونز فاصيب بيها البطل اللي وراهم من بعيد، واحفظ المهارة 3 للهروب فوق حيطة قصيرة مش للدخول.',
+        'اقف جوه نار الـUlt لو صحتك قليلة عشان العلاج، وبعد 175 تكديسة ركّز المهارة 1 على المنخفضين للإعدام تحت 6.5%.'
+      ],
+      tipsEn: [
+        'Last-hit minions with Skill 1 for a stack and mana refund; Wild Rift tiers are 25, 100 and 175, so check your counter before objectives.',
+        'Skill 2 passes through minions, so hit the champion behind the wave from range, and save Skill 3 to escape over a short wall, never to engage.',
+        'Stand inside Ult fire when low for the heal, and after 175 stacks focus Skill 1 on low targets for the execute below 6.5%.'
+      ],
+      summaryAr: 'تكديس صبور بالمهارة 1، بوك بالمهارة 2، وهروب بالمهارة 3 لحد إعدام الليت جيم.',
+      summaryEn: 'Patient Skill 1 stacking, Skill 2 poke, and Skill 3 escape into the late-game execute.'
     }
   },
   Sona: {

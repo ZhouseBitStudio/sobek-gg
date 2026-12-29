@@ -4913,8 +4913,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Smolder": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift عتبات المهارة 1 عند 25 و100 و175 تكديسة وانتظارها 5.5/5/4.5/4 ثواني وماناها 30 وضررها 45/80/115/150، بينما Q في PC عتباتها 25 و125 و225 وانتظارها 5.5/5/4.5/4/3.5 ثواني وماناها 25 وضررها 60/70/80/90/100. المهارة 2 انتظارها 13/12/11/10 وضررها 65/85/105/125 وانفجارها 10/35/60/85، بينما W في PC انتظارها 14/13/12/11/10 وضررها 60/70/80/90/100 وانفجارها 25/50/75/100/125، والتباطؤ 35% لمدة 1.5 ثانية في اللعبتين. المهارة 3 انتظارها 22/19/16/13 وضرر قذيفتها 15/20/25/30 وقذيفة إضافية كل 65 تكديسة، بينما E في PC انتظارها 24/22/20/18/16 وضررها 10/15/20/25/30 وقذيفة إضافية كل 100 تكديسة، والطيران 1.25 ثانية بسرعة إضافية 75% في اللعبتين. الـUlt انتظاره 80/70/60 وضرره 200/300/400 ومركزه 300/450/600 وعلاجه 100/135/170 وبيتفتح مستوى 5، بينما R في PC انتظاره 120/110/100 وضرره 150/250/350 وعلاجه 100/175/250 وبيتفتح مستوى 6، وتباطؤ المركز 40% لمدة ثانيتين في اللعبتين.",
+    "wrDiffEn": "In Wild Rift Skill 1 tiers sit at 25, 100 and 175 stacks with 5.5/5/4.5/4 seconds cooldown, 30 mana and 45/80/115/150 damage, while PC Q tiers sit at 25, 125 and 225 with 5.5/5/4.5/4/3.5 seconds cooldown, 25 mana and 60/70/80/90/100 damage. Skill 2 cooldown is 13/12/11/10 with 65/85/105/125 damage and 10/35/60/85 explosion, while PC W cooldown is 14/13/12/11/10 with 60/70/80/90/100 damage and 25/50/75/100/125 explosion, and the 35% slow for 1.5 seconds matches. Skill 3 cooldown is 22/19/16/13 with 15/20/25/30 bolt damage and an extra bolt every 65 stacks, while PC E cooldown is 24/22/20/18/16 with 10/15/20/25/30 damage and an extra bolt every 100 stacks, and 1.25 seconds flight with 75% bonus speed matches. Ult cooldown is 80/70/60 with 200/300/400 damage, 300/450/600 center and 100/135/170 healing unlocking at level 5, while PC R cooldown is 120/110/100 with 150/250/350 damage and 100/175/250 healing unlocking at level 6, and the 40% center slow for 2 seconds matches.",
     "skills": [
       {
         "slot": "Passive",
