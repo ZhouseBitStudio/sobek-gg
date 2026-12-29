@@ -1,1 +1,54 @@
-[{"t":"Core Combo — Vel'Koz (1 → 2 → Ult)","k":["1","2","4"],"s":["Cast Skill 1 cleanly on the target.","Cast Skill 2 as the next step in the sequence.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (1 → 2 → 4) so your setup step (1) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (1) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Vel'Koz (3 → 2 → 1 → Ult)","k":["3","2","1","4"],"s":["Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 2 as the next step in the sequence.","Cast Skill 1 cleanly on the target.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (3 → 2 → 1 → 4) so your setup step (3) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (3) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Vel'Koz (1 → 2 → 3 → Ult)","k":["1","2","3","4"],"s":["Cast Skill 1 cleanly on the target.","Cast Skill 2 as the next step in the sequence.","Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (1 → 2 → 3 → 4) so your setup step (1) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (1) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Poke Combo — Vel'Koz (1 → 2)",
+  "k": [
+   "1",
+   "2"
+  ],
+  "s": [
+   "Fire Skill 1 at an angle beside the wave and split it mid-flight so one branch hits the hiding champion and slows them by 70%.",
+   "Drop Skill 2 under the slowed target at once so they eat both rift hits while they cannot walk out."
+  ],
+  "w": "Skill 1 is one stack and Skill 2 hits twice, so that is 3 stacks and a true damage burst from two abilities without stepping up.",
+  "m": "Works before Ult with no Flash. Skill 1 has a 7 second cooldown and a 70% slow, and Skill 2 holds two charges so save one if a fight is near.",
+  "f": "If Skill 1 misses or the target dashes away, do not spend the second Skill 2 or Skill 3, fall back behind the wave and wait for Skill 1."
+ },
+ {
+  "t": "Full Combo — Vel'Koz (3 → 2 → 1 → Ult)",
+  "k": [
+   "3",
+   "2",
+   "1",
+   "4"
+  ],
+  "s": [
+   "Knock the target up with Skill 3 when they step close or stand in a predictable spot, it is your only crowd control and the combo starter.",
+   "Drop Skill 2 under them while they are airborne so they eat both rift hits as they land.",
+   "Hit Skill 1 on the slowed, held target to complete the stacks and mark them Researched.",
+   "Open Ult from your long range and sweep the beam ahead of their escape path, damage on Researched targets is true."
+  ],
+  "w": "The knock-up guarantees both Skill 2 hits and Skill 1, and Researched turns the whole Ult beam into pure true damage.",
+  "m": "Requires Ult at level 5, no Flash. Skill 3 has a 13 / 12 / 11 / 10 second cooldown with a 0.75 second knock-up, and Ult channels for 2.5 seconds.",
+  "f": "If Skill 3 misses, do not open Ult on a free target who can dash out of the beam, settle for Skill 1 and Skill 2 and fall back behind your team."
+ },
+ {
+  "t": "Flash Combo — Vel'Koz (F → 3 → 2 → 1 → Ult)",
+  "k": [
+   "F",
+   "3",
+   "2",
+   "1",
+   "4"
+  ],
+  "s": [
+   "Walk at a target who thinks they are out of Skill 3 range and Flash into range, or use it defensively to escape a dive.",
+   "Knock them up with Skill 3 at once, and if they are close to you they are also pushed away in the cast direction.",
+   "Drop Skill 2 under them while airborne so they eat both rift hits.",
+   "Hit Skill 1 to complete the stacks and the research.",
+   "Open Ult and steer the beam with them, damage on Researched targets is true."
+  ],
+  "w": "A surprise pick on a target outside your only crowd control range, with your highest damage in one sequence.",
+  "m": "Requires Ult at level 5 and Flash, only do it when the kill is guaranteed because Flash is your only escape afterwards and you stand still in Ult.",
+  "f": "If Skill 3 misses after Flash, do not open Ult while exposed, cast Skill 1 and Skill 2 and fall back behind your team at once."
+ }
+]

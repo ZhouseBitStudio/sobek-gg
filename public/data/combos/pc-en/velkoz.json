@@ -1,1 +1,54 @@
-[{"t":"Core Combo — Vel'Koz (W → W → Q)","k":["W","W","Q"],"s":["Cast W next in the sequence.","Cast W next in the sequence.","Cast Q cleanly on your target."],"w":"Follows the verified order (W → W → Q) so your setup step (W) prepares the target before finishing with Q. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (W) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Vel'Koz (Q → W → E → R)","k":["Q","W","E","R"],"s":["Cast Q cleanly on your target.","Cast W next in the sequence.","Cast E to apply its effect, control, or repositioning.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready."],"w":"Follows the verified order (Q → W → E → R) so your setup step (Q) prepares the target before finishing with R. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (Q) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Vel'Koz (E → W → Q → R)","k":["E","W","Q","R"],"s":["Cast E to apply its effect, control, or repositioning.","Cast W next in the sequence.","Cast Q cleanly on your target.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready."],"w":"Follows the verified order (E → W → Q → R) so your setup step (E) prepares the target before finishing with R. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Poke Combo — Vel'Koz (Q → W)",
+  "k": [
+   "Q",
+   "W"
+  ],
+  "s": [
+   "Fire Q at an angle beside the wave and split it mid-flight so one branch hits the hiding champion and slows them by 70%.",
+   "Drop W under the slowed target at once so they eat both rift hits while they cannot walk out."
+  ],
+  "w": "Q is one stack and W hits twice, so that is 3 stacks and a true damage burst from two abilities without stepping up.",
+  "m": "Works before R with no Flash. Q has a 7 second cooldown and a 70% slow, and W holds two charges so save one if a fight is near.",
+  "f": "If Q misses or the target dashes away, do not spend the second W or E, fall back behind the wave and wait for Q."
+ },
+ {
+  "t": "Full Combo — Vel'Koz (E → W → Q → R)",
+  "k": [
+   "E",
+   "W",
+   "Q",
+   "R"
+  ],
+  "s": [
+   "Knock the target up with E when they step close or stand in a predictable spot, it is your only crowd control and the combo starter.",
+   "Drop W under them while they are airborne so they eat both rift hits as they land.",
+   "Hit Q on the slowed, held target to complete the stacks and mark them Researched.",
+   "Open R from your long range and sweep the beam ahead of their escape path, damage on Researched targets is true."
+  ],
+  "w": "The knock-up guarantees both W hits and Q, and Researched turns the whole R beam into pure true damage.",
+  "m": "Requires R at level 6, no Flash. E has a 12 / 11.5 / 11 / 10.5 / 10 second cooldown with a 0.75 second knock-up, and R channels for 2.5 seconds.",
+  "f": "If E misses, do not open R on a free target who can dash out of the beam, settle for Q and W and fall back behind your team."
+ },
+ {
+  "t": "Flash Combo — Vel'Koz (F → E → W → Q → R)",
+  "k": [
+   "F",
+   "E",
+   "W",
+   "Q",
+   "R"
+  ],
+  "s": [
+   "Walk at a target who thinks they are out of E range and Flash into range, or use it defensively to escape a dive.",
+   "Knock them up with E at once, and if they are close to you they are also pushed away in the cast direction.",
+   "Drop W under them while airborne so they eat both rift hits.",
+   "Hit Q to complete the stacks and the research.",
+   "Open R and steer the beam with them, damage on Researched targets is true."
+  ],
+  "w": "A surprise pick on a target outside your only crowd control range, with your highest damage in one sequence.",
+  "m": "Requires R at level 6 and Flash, only do it when the kill is guaranteed because Flash is your only escape afterwards and you stand still in R.",
+  "f": "If E misses after Flash, do not open R while exposed, cast Q and W and fall back behind your team at once."
+ }
+]

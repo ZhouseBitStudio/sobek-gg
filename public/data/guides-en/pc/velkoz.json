@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Abilities apply stacks (refreshed by basic attacks without adding stacks); at 3 stacks, the target takes burst true damage and becomes Researched for 7s, causing R to deal true damage."},{"k":"Q","d":"Fires a bolt that splits at a 90-degree angle on recast or impact, slowing targets hit — great for poking around minion waves."},{"k":"W","d":"Opens a two-charge void rift dealing initial damage and a delayed second explosion, each applying a Passive stack — your main waveclear tool."},{"k":"E","d":"Blasts a small area to knock enemies up, pushing targets very close to you away — your self-peel and combo starter."},{"k":"R","d":"Channels a beam for up to 2.5s following your cursor, slowing and applying stacks periodically while dealing true damage to Researched champions; interrupted by any hard CC."}],"tricks":["Fire Q at an angle and split it mid-air so one half curves behind the wave onto a hiding enemy.","Land E to knock them up, immediately drop W and Q to complete 3 stacks, then melt the Researched target with true-damage R.","Manage W's two charges for waveclear: drop one on the wave and hold the second for a combo or escape slow.","Close-range E pushes divers away from you, so save it defensively against assassins before fishing offensively.","Never channel R in sight of ready CC — standing still for 2.5s makes you an easy interrupt."],"tips":["Always play at max range: you have long reach, low HP, and zero dashes.","Track enemy CC before pressing R, and channel from behind your frontline or after interrupts are spent.","Abuse Q split angles around minions instead of firing predictable straight lines."],"with":["Lock down targets so his R beam stays on them and melts them with true damage.","Let him poke from range and cover his flanks while he's rooted channeling R.","Follow up on his E knockup — anyone suspended is an easy target for team burst."],"against":["Move laterally out of his R beam instead of standing in it for the full channel.","Dive and CC him — he has no dash and his spells have short delays up close.","Spread out against his AoE combos and build Magic Resist or spell shields against his poke."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Organic Deconstruction: 3 stacks within 7 seconds burst for 35 – 205 true damage by level (+65% AP), and a champion who reaches 3 stacks becomes Researched for 7 seconds. Your abilities apply a stack to every enemy hit, basic attacks refresh the stack timer without adding stacks, and your R beam deals true damage instead of magic damage to Researched targets. The whole game is landing three touches on the same champion before R instead of scattering poke across different people and wasting the burst. The mistake is opening R on an unresearched target for ordinary magic damage while standing still for nothing."
+  },
+  {
+   "k": "Q",
+   "d": "Plasma Fission: Cooldown 7 seconds | Cost 40 / 45 / 50 / 55 / 60 mana | Range 1100. A bolt dealing 80 / 120 / 160 / 200 / 240 (+90% AP) magic damage to the first enemy hit and slowing them by 70% decaying over 1 / 1.4 / 1.8 / 2.2 / 2.6 seconds, splitting into two perpendicular bolts on recast, on hit or at max range, and killing a unit restores 20 / 22.5 / 25 / 27.5 / 30 mana up to 60 / 67.5 / 75 / 82.5 / 90. Max it first, fire it at an angle beside the wave and split it mid-flight so one branch curves behind the minions onto the hiding champion, and the slow sets up W and E. The mistake is firing predictable straight lines into the minions every time."
+  },
+  {
+   "k": "W",
+   "d": "Void Rift: Static cooldown 1.5 seconds with 2 stored charges | Cost 50 / 55 / 60 / 65 / 70 mana | Range 1105. A rift opens in a line dealing 30 / 50 / 70 / 90 / 110 (+20% AP) magic damage, then erupts after 0.75 seconds for 45 / 75 / 105 / 135 / 165 (+25% AP) magic damage, for 75 / 125 / 175 / 225 / 275 (+45% AP) total magic damage with each hit applying a passive stack. Max it second, it is your waveclear and the second and third hits of the combo, and drop it under a target slowed by Q or knocked up by E so they eat both hits. The mistake is spending both charges on minions and having no follow-up when the fight starts."
+  },
+  {
+   "k": "E",
+   "d": "Tectonic Disruption: Cooldown 12 / 11.5 / 11 / 10.5 / 10 seconds | Cost 50 / 55 / 60 / 65 / 70 mana | Range 800. An area blast after a short delay dealing 70 / 100 / 130 / 160 / 190 (+30% AP) magic damage and knocking enemies up for 0.75 seconds, with enemies close to you knocked slightly away in the cast direction. Max it last, it is your only crowd control: start the combo with it so W and Q land, or hold it for whoever dives you to knock them up, push them away and walk out. The mistake is burning it on long-range poke and standing exposed with no protection against dashes."
+  },
+  {
+   "k": "R",
+   "d": "Life Form Disintegration Ray: Cooldown 100 / 90 / 80 seconds | Cost 100 mana | Range 1555. A steerable beam for 2.5 seconds dealing 450 / 700 / 950 (+125% AP) total magic damage in ticks of 45 / 70 / 95 (+12.5% AP) every 0.25 seconds with a 20% slow and a passive stack every 0.7 seconds, becoming true damage against Researched targets. Open it after stacking 3 times and from behind your team, sweep the beam ahead of the target escape path rather than where they stand, and recast to cancel if your spot turns dangerous. The mistake is channeling in front of ready crowd control and getting interrupted in the first second."
+  }
+ ],
+ "tricks": [
+  "Core loop: three ability touches on the same champion burst true damage and mark them Researched, so stack one target before R instead of scattering poke.",
+  "Fire Q at an angle beside the wave and split it mid-flight, one branch curves behind the minions onto the hiding champion with a 70% slow.",
+  "Q into W immediately: the slow makes them eat both W hits, which is 3 stacks and a passive burst from two abilities.",
+  "E knocks them up, then W and Q complete the stacks, then R on the Researched target for pure true damage.",
+  "W holds two charges: one to shove the wave and one saved for the combo, never step up with zero charges.",
+  "Close-range E pushes divers away from you, so hold it defensively against assassins instead of burning it on poke while exposed."
+ ],
+ "tips": [
+  "Skill order Q then W then E, R at 6, 11 and 16, start support with World Atlas and Health Potion with Flash and Heal.",
+  "Always stand far behind your team: your range is long, your health is low and you have no dash, so never step up unless E is ready.",
+  "Before any big fight poke with Q and W and stack whoever stands in front of you, and only open R after the crowd control that interrupts it is spent."
+ ],
+ "with": [
+  "Hold enemies still or knock them up in a line so his R beam passes through all of them.",
+  "Let him land 3 stacks on the priority target before asking for R, the true damage comes from Researched, not the beam alone.",
+  "Protect him while he channels stationary and stand between him and whoever dives, any crowd control cuts the whole beam."
+ ],
+ "against": [
+  "Move laterally out of the R beam at once and never stand in it for 2.5 seconds, and if you are Researched the damage is true so magic resist will not save you.",
+  "Dive him and interrupt R with crowd control the moment he opens it, he is stationary with no dash and E is his only protection.",
+  "Do not hide still behind minions, Q splits at an angle and curves around them, and spread out against his area damage."
+ ]
+}

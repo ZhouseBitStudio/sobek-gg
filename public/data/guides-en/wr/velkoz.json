@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Organic Deconstruction: abilities apply stacks; the third stack triggers a true-damage burst."},{"k":"1","d":"Plasma Fission: fires a slowing bolt that splits into two perpendicular bolts on recast mid-flight, on hit, or at max range."},{"k":"2","d":"Void Rift: opens a two-hit rift with 2 stored charges."},{"k":"3","d":"Tectonic Disruption: blasts an area to knock up and stun enemies; targets close to Vel'Koz are knocked slightly away in the cast direction."},{"k":"Ult","d":"Life Form Disintegration Ray: passively marks 3-stack champions as Researched. Active channels a steerable beam that damages, slows, and stacks Passive, dealing true damage instead of magic damage to Researched targets."}],"tricks":["Recast Skill 1 mid-flight to split it around a minion and hit the champion behind at an angle.","Stack 3 Passive hits on a target first so Ult deals true damage to them.","Skill 3 is your anti-dive peel—save it if someone jumps on you, as close targets get pushed slightly away.","Sweep your beam ahead of the enemy's escape path rather than where they currently stand."],"tips":[],"with":["Lock targets down so his Ult beam stays on them and melts them with true damage.","Let him poke from afar with abilities, and guard him while he channels stationary in one direction.","Follow up on his Skill 3 knockup—anyone popped up is an easy target for the whole team."],"against":["Sidestep out of his Ult beam instead of eating the full channel.","Dive and lock him down; he has no dash and his spells are awkward at point-blank range.","Spread out against his poke and build Magic Resist against his constant pressure."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Organic Deconstruction: 3 stacks within 7 seconds burst for 20 + 8 per level (+45% AP) true damage, and a champion who reaches 3 stacks becomes Researched. Your abilities apply a stack to every enemy hit, basic attacks refresh the stack timer without adding stacks, and your Ult beam deals true damage instead of magic damage to Researched targets. The whole game is landing three touches on the same champion before Ult instead of scattering poke across different people. The mistake is opening Ult on an unresearched target and standing still for ordinary magic damage."
+  },
+  {
+   "k": "1",
+   "d": "Plasma Fission: Cooldown 7 seconds | Cost 40 / 45 / 50 / 55 mana. A bolt dealing 80 / 135 / 190 / 245 (+75% AP) magic damage to the first enemy hit and slowing them by 70% decaying over 1 / 1.5 / 2 / 2.5 seconds, splitting into two perpendicular bolts on recast, on hit or at max range, and killing a unit restores 20 / 23 / 26 / 29 mana. Max it first, fire it at an angle beside the wave and split it mid-flight so one branch curves behind the minions, and the slow sets up Skill 2 and Skill 3. The mistake is firing predictable straight lines into the minions every time."
+  },
+  {
+   "k": "2",
+   "d": "Void Rift: Static cooldown 1 second with 2 stored charges | Cost 50 / 55 / 60 / 65 mana. A rift opens in a line dealing 30 / 60 / 90 / 120 (+20% AP) magic damage, then erupts after a short delay for 45 / 85 / 125 / 165 (+25% AP) magic damage, with each hit applying a passive stack. Max it second, it is your waveclear and the second and third hits of the combo, and drop it under a target slowed by Skill 1 or knocked up by Skill 3 so they eat both hits. The mistake is spending both charges on minions and having no follow-up when the fight starts."
+  },
+  {
+   "k": "3",
+   "d": "Tectonic Disruption: Cooldown 13 / 12 / 11 / 10 seconds | Cost 50 / 55 / 60 / 65 mana. An area blast dealing 70 / 110 / 150 / 190 (+30% AP) magic damage and knocking enemies up for 0.75 seconds, with enemies close to you knocked away in the cast direction, harder the closer they are. Max it last, it is your only crowd control: start the combo with it so Skill 2 and Skill 1 land, or hold it for whoever dives you to knock them up, push them away and walk out. The mistake is burning it on long-range poke and standing exposed with no protection."
+  },
+  {
+   "k": "Ult",
+   "d": "Life Form Disintegration Ray: Cooldown 80 / 70 / 60 seconds | Cost 100 mana. A steerable beam for 2.5 seconds dealing 450 / 625 / 800 (+125% AP) total magic damage with a 20% slow and a passive stack every 0.7 seconds, becoming true damage against Researched targets. Open it after stacking 3 times and from behind your team, and sweep the beam ahead of the target escape path rather than where they stand. The mistake is channeling in front of ready crowd control and losing the whole Ult in the first second."
+  }
+ ],
+ "tricks": [
+  "Core loop: three ability touches on the same champion burst true damage and mark them Researched, so stack one target before Ult.",
+  "Fire Skill 1 at an angle beside the wave and split it mid-flight, one branch curves behind the minions onto the hiding champion with a 70% slow.",
+  "Skill 1 into Skill 2 immediately: the slow makes them eat both Skill 2 hits, which is 3 stacks and a passive burst from two abilities.",
+  "Skill 3 knocks them up, then Skill 2 and Skill 1 complete the stacks, then Ult on the Researched target for pure true damage.",
+  "Skill 2 holds two charges: one to shove the wave and one saved for the combo, never step up with zero charges.",
+  "Close-range Skill 3 pushes divers away from you, so hold it defensively against assassins instead of burning it on poke while exposed."
+ ],
+ "tips": [
+  "Skill order Skill 1 then Skill 2 then Skill 3, Ult at 5, 9 and 13, start Amplifying Tome with Flash and Barrier.",
+  "Always stand far behind your team: your range is long, your health is low and you have no dash, so never step up unless Skill 3 is ready.",
+  "Before any big fight poke with Skill 1 and Skill 2 and stack whoever stands in front of you, and only open Ult after the crowd control that interrupts it is spent."
+ ],
+ "with": [
+  "Hold enemies still or knock them up in a line so his Ult beam passes through all of them.",
+  "Let him land 3 stacks on the priority target before asking for Ult, the true damage comes from Researched, not the beam alone.",
+  "Protect him while he channels stationary and stand between him and whoever dives, any crowd control cuts the whole beam."
+ ],
+ "against": [
+  "Move laterally out of the Ult beam at once and never stand in it for 2.5 seconds, and if you are Researched the damage is true so magic resist will not save you.",
+  "Dive him and interrupt Ult with crowd control the moment he opens it, he is stationary with no dash and Skill 3 is his only protection.",
+  "Do not hide still behind minions, Skill 1 splits at an angle and curves around them, and spread out against his area damage."
+ ]
+}

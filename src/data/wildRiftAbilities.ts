@@ -5741,8 +5741,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Velkoz": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الباسيف بيفجر ضرر حقيقي 20 + 8 مع كل مستوى (+45% AP) عند 3 ستاكات، والمهارة 1 ضررها 80 / 135 / 190 / 245 (+75% AP) وبطئها 70%، والمهارة 2 ضربتين 30 / 60 / 90 / 120 وبعدها 45 / 85 / 125 / 165 بشحنتين، والمهارة 3 انتظارها 13 / 12 / 11 / 10 وتطييرها 0.75 ثانية، وUlt انتظارها 80 / 70 / 60 وضررها 450 / 625 / 800 (+125% AP) وبيبقى حقيقي على Researched.",
+    "wrDiffEn": "In Wild Rift the passive bursts for 20 + 8 per level (+45% AP) true damage at 3 stacks, Skill 1 deals 80 / 135 / 190 / 245 (+75% AP) with a 70% slow, Skill 2 hits twice for 30 / 60 / 90 / 120 then 45 / 85 / 125 / 165 with two charges, Skill 3 has a 13 / 12 / 11 / 10 second cooldown with a 0.75 second knock-up, and Ult has an 80 / 70 / 60 second cooldown dealing 450 / 625 / 800 (+125% AP), becoming true damage on Researched targets.",
     "skills": [
       {
         "slot": "Passive",

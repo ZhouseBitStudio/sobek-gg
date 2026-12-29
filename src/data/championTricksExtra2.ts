@@ -2165,22 +2165,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Velkoz: {
     lol: {
-      titleAr: 'زوايا انقسام Q وتفجير الـ True Damage Passive',
-      titleEn: 'Vel’Koz Geometry Q Splits & W-E-Q True Damage',
+      titleAr: 'زوايا انقسام Q وتفجير الباسيف قبل R',
+      titleEn: "Vel'Koz Geometry Q Splits & Researched True Damage R",
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'ارمِ Q بزاوية 45 درجة قدام موجة المينيونز وفجرها Q2 في الهوا عشان تلف من ورا المينيونز وتصيب الخصم!',
-        'كومبو الانفجار: E (Knock-up) → W1 → Q → R؛ بمجرد ما تتفعل 3 علامات (Deconstruction)، الـ R بتضرب True Damage صافي!',
-        'يمكنك رمي W بدون توقف أثناء المشي.'
+        'ارمِ Q بزاوية جنب الموجة وفجرها في الهوا عشان فرع يلف ورا المينيونز ويصيب الخصم المستخبي ويبطئه 70%.',
+        'Q وبعدها W على طول بيكملوا 3 ستاكات وتفجير الباسيف، وبعدها R على هدف Researched بضرر حقيقي صافي.',
+        'E القريبة بتزق اللي داخل عليك بعيد، فاحفظها دفاعيًا قدام القتلة ومتحرقهاش على بوك وانت مكشوف.'
       ],
       tipsEn: [
-        'Angle Q diagonally and reactivate Q2 early to curve around minion waves.',
-        'Combo E → W → Q into R so your target is Researched for pure True Damage Ult.',
-        'W has zero cast-time lock — drop it while kiting backwards.'
+        'Angle Q beside the wave and split it mid-flight so one branch curves behind the minions onto the hiding champion with a 70% slow.',
+        'Q into W completes 3 stacks and the passive burst, then R on the Researched target deals pure true damage.',
+        'Close-range E pushes divers away, so hold it defensively against assassins instead of burning it on poke while exposed.'
       ],
-      summaryAr: 'انقسام Q بزاوية 45 درجة وتفعيل Research قبل R يذيب التانكات بالـ True Damage.',
-      summaryEn: 'Diagonal Q splits and Researched True Damage R casts shred tanks.'
+      summaryAr: 'انقسام Q بزاوية وتفعيل البحث قبل R يذيب حتى التانكات بالضرر الحقيقي.',
+      summaryEn: 'Angled Q splits and Researched true damage R casts shred even tanks.'
+    },
+    wr: {
+      titleAr: 'زوايا انقسام المهارة 1 وتفجير الباسيف قبل Ult',
+      titleEn: "Vel'Koz Geometry Skill 1 Splits & Researched True Damage Ult",
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ارمِ المهارة 1 بزاوية جنب الموجة وفجرها في الهوا عشان فرع يلف ورا المينيونز ويصيب الخصم المستخبي ويبطئه 70%.',
+        'المهارة 1 وبعدها المهارة 2 على طول بيكملوا 3 ستاكات وتفجير الباسيف، وبعدها Ult على هدف Researched بضرر حقيقي صافي.',
+        'المهارة 3 القريبة بتزق اللي داخل عليك بعيد، فاحفظها دفاعيًا قدام القتلة ومتحرقهاش على بوك وانت مكشوف.'
+      ],
+      tipsEn: [
+        'Angle Skill 1 beside the wave and split it mid-flight so one branch curves behind the minions onto the hiding champion with a 70% slow.',
+        'Skill 1 into Skill 2 completes 3 stacks and the passive burst, then Ult on the Researched target deals pure true damage.',
+        'Close-range Skill 3 pushes divers away, so hold it defensively against assassins instead of burning it on poke while exposed.'
+      ],
+      summaryAr: 'انقسام المهارة 1 بزاوية وتفعيل البحث قبل Ult يذيب حتى التانكات بالضرر الحقيقي.',
+      summaryEn: 'Angled Skill 1 splits and Researched true damage Ult casts shred even tanks.'
     }
   },
   Vex: {
