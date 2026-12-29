@@ -972,6 +972,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [altBuild, setAltBuild] = useState<AltBuildEntry | null>(null);
   const [showAltBuild, setShowAltBuild] = useState(false);
   const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
+  const [openSkillDetails, setOpenSkillDetails] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setExpandedPrimaryRunes(false);
@@ -979,6 +980,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
     setExpandedComboIdx(null);
+    setOpenSkillDetails({});
     setShowAltBuild(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 
@@ -1668,6 +1670,133 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     );
 
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
+
+    // Poppy (Mostafa's final per-skill method, Poppy only, both games kept
+    // fully separate): real stats with game-coloured numbers first, then a
+    // short plain explanation; the detailed explanation he liked stays as-is
+    // from championGuide.skills and moves up under each skill in a fold.
+    // Tricks stay small and Poppy-specific; runes/build text is shortened.
+    const isPoppy = activeChamp.id.toLowerCase() === 'poppy';
+    const C_PHYS = '#fb923c';
+    const C_MAGIC = '#c084fc';
+    const C_HP = '#4ade80';
+    const C_ARMOR = '#facc15';
+    const C_MR = '#f472b6';
+    const C_MS = '#2dd4bf';
+    const C_MANA = '#60a5fa';
+    const C_CD = '#e2e8f0';
+    type PoppySeg = [string, string?];
+    const poppySkills: { stats: PoppySeg[][]; short: string }[] =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[['+350', C_MS], [' bonus range • bonus magic damage ', ], ['20–180', C_MAGIC], [' by level • shield ', ], ['11–20%', C_HP], [' of max health for ', ], ['3s', C_HP], [' • cooldown ', ], ['16/12/8s', C_CD]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; an enemy can step on it and destroy it.' },
+              { stats: [[['Physical damage per hit ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' and ', ], ['7–9%', C_PHYS], [' of target max health • slow ', ], ['20–32%', C_MS], [' • mana ', ], ['35–55', C_MANA], [' • cooldown ', ], ['8–4s', C_CD]]], short: 'A slam in front of you that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
+              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+16%', C_ARMOR], [', ', ], ['+32%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health • active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher • mana ', ], ['50', C_MANA], [' • cooldown ', ], ['20–12s', C_CD]]], short: 'An aura around you that stops enemy dashes, knocks them up, grounds and slows them. It does not stop blinks.' },
+              { stats: [[['Physical damage ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.6–2s', C_CD], [' stun • mana ', ], ['70', C_MANA], [' • cooldown ', ], ['14–10s', C_CD]]], short: 'Dash to the target and carry them forward. Its value is all in the wall angle.' },
+              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' and a 1s knockup • charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their fountain • charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow • mana ', ], ['100', C_MANA], [' • cooldown ', ], ['140/120/100s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
+            ]
+          : [
+              { stats: [[['مدى زيادة ', ], ['350', C_MS], [' • ضرر سحري إضافي ', ], ['20–180', C_MAGIC], [' حسب المستوى • درع ', ], ['11–20%', C_HP], [' من صحتك القصوى لمدة ', ], ['3', C_HP], [' ثواني • انتظار ', ], ['16/12/8', C_CD]]], short: 'ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو يقدر يدوس عليه ويكسره.' },
+              { stats: [[['ضرر جسدي كل ضربة ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' و', ], ['7–9%', C_PHYS], [' من صحة الهدف القصوى • بطء ', ], ['20–32%', C_MS], [' • مانا ', ], ['35–55', C_MANA], [' • انتظار ', ], ['8–4', C_CD], [' ثواني']]], short: 'ضربة قدامك وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين.' },
+              { stats: [[['سلبية ', ], ['Armor', C_ARMOR], [' و', ], ['Magic Resist', C_MR], [' الكليين ', ], ['+16%', C_ARMOR], ['، و', ], ['+32%', C_ARMOR], [' تحت ', ], ['40%', C_HP], [' صحة • تفعيل سرعة ', ], ['40%', C_MS], [' ثانيتين وضرر سحري ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' للي داشه يقف • مانا ', ], ['50', C_MANA], [' • انتظار ', ], ['20–12', C_CD]]], short: 'هالة حواليك توقف داشات الأعداء وترفعهم وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك.' },
+              { stats: [[['ضرر جسدي ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], ['، ونفسه تاني لو خبط في جدار مع تثبيت ', ], ['1.6–2', C_CD], [' ثانية • مانا ', ], ['70', C_MANA], [' • انتظار ', ], ['14–10', C_CD]]], short: 'بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار.' },
+              { stats: [[['ضغطة: ضرر جسدي ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' ورفع ثانية • مشحونة: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' وطيران ناحية القاعدة • شحن لحد ', ], ['4', C_CD], [' ثواني وانت أبطأ ', ], ['15%', C_MS], [' • مانا ', ], ['100', C_MANA], [' • انتظار ', ], ['140/120/100', C_CD]]], short: 'الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال.' },
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[['Every ', ], ['12s', C_CD], [', less at higher levels • ', ], ['+350', C_MS], [' bonus range • bonus magic damage from ', ], ['20', C_MAGIC], [' scaling with level • shield ', ], ['13%', C_HP], [' of max health for ', ], ['3s', C_HP]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; enemies cannot destroy it.' },
+              { stats: [[['Physical damage per hit ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' and ', ], ['9%', C_PHYS], [' of target max health • slow ', ], ['25–40%', C_MS], [' • mana ', ], ['30–45', C_MANA], [' • cooldown ', ], ['7–4s', C_CD]]], short: 'A slam that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
+              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], [', ', ], ['+24%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health • active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher • mana ', ], ['40', C_MANA], [' • cooldown ', ], ['19/16/14/11s', C_CD]]], short: 'An aura around you that stops enemy dashes, grounds and slows them. It does not stop blinks.' },
+              { stats: [[['Physical damage ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.7–2s', C_CD], [' stun • mana ', ], ['60', C_MANA], [' • cooldown ', ], ['13–10s', C_CD]]], short: 'Dash to the target and push them forward. Its value is all in the wall angle.' },
+              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' and a 1s knockup • charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their base • charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow • mana ', ], ['100', C_MANA], [' • cooldown ', ], ['90/80/70s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
+            ]
+          : [
+              { stats: [[['كل ', ], ['12', C_CD], [' ثانية وأقل مع المستوى • مدى زيادة ', ], ['350', C_MS], [' • ضرر سحري إضافي بيبدأ ', ], ['20', C_MAGIC], [' وبيكبر مع المستوى • درع ', ], ['13%', C_HP], [' من صحتك القصوى لمدة ', ], ['3', C_HP], [' ثواني']]], short: 'ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو ما يقدرش يكسره.' },
+              { stats: [[['ضرر جسدي كل ضربة ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' و', ], ['9%', C_PHYS], [' من صحة الهدف القصوى • بطء ', ], ['25–40%', C_MS], [' • مانا ', ], ['30–45', C_MANA], [' • انتظار ', ], ['7–4', C_CD], [' ثواني']]], short: 'ضربة وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين.' },
+              { stats: [[['سلبية ', ], ['Armor', C_ARMOR], [' و', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], ['، و', ], ['+24%', C_ARMOR], [' تحت ', ], ['40%', C_HP], [' صحة • تفعيل سرعة ', ], ['40%', C_MS], [' ثانيتين وضرر سحري ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' للي داشه يقف • مانا ', ], ['40', C_MANA], [' • انتظار ', ], ['19/16/14/11', C_CD]]], short: 'هالة حواليك توقف داشات الأعداء وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك.' },
+              { stats: [[['ضرر جسدي ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], ['، ونفسه تاني لو خبط في جدار مع تثبيت ', ], ['1.7–2', C_CD], [' ثانية • مانا ', ], ['60', C_MANA], [' • انتظار ', ], ['13–10', C_CD]]], short: 'بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار.' },
+              { stats: [[['ضغطة: ضرر جسدي ', ], ['100/150/200', C_PHYS], [' ورفع ثانية • مشحونة: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' وطيران ناحية القاعدة • شحن لحد ', ], ['4', C_CD], [' ثواني وانت أبطأ ', ], ['15%', C_MS], [' • مانا ', ], ['100', C_MANA], [' • انتظار ', ], ['90/80/70', C_CD]]], short: 'الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال.' },
+            ];
+    const poppyTricks: string[] =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              'You can cancel R yourself while charging: press Recall, or let the 4s charge run out without recasting. A cancelled R only goes on a 30s cooldown, so threaten it at an objective without spending the full cooldown.',
+              'W stops only one dash per enemy per cast. If they have a second dash, it goes through after the first is stopped.',
+              'Finish a minion with the buckler throw before a trade: the buckler returns to you and the shield is guaranteed.',
+              'The charged R wave stops at the first champion it hits, so whoever stands in front protects the ones behind.',
+            ]
+          : [
+              'تقدر تلغي R بنفسك وانت بتشحنها: دوس Recall، أو سيب شحن الـ4 ثواني يخلص من غير ما تضغطها تاني. الإلغاء بيخلي انتظارها 30 ثانية بس، فخوّف بيها عند الهدف من غير ما تصرف انتظارها الكامل.',
+              'W بتوقف داشة واحدة بس من كل عدو في التفعيلة الواحدة. لو عنده داشة تانية، هتعدي بعد ما الأولى تقف.',
+              'اخلص على مينيون برمية الترس قبل التريد: الترس بيرجعلك والدرع مضمون.',
+              'موجة R المشحونة بتقف عند أول بطل تخبطه، فاللي واقف قدام بيحمي اللي وراه.',
+            ]
+        : lang === 'en'
+          ? [
+              'Throw the buckler from range to proc Grasp and Heartsteel safely, then collect it at your pace: enemies cannot destroy it here.',
+              'If the target dies before the buckler lands, it returns to you and the shield is guaranteed. Do not rush into danger to grab it.',
+              'The charged Ult wave stops at the first champion it hits, so aim it at the enemy jungler before Smite with nobody in the way.',
+            ]
+          : [
+              'ارمِ الترس من بعيد عشان تفعّل Grasp وHeartsteel بأمان، والتقطه على مهلك: العدو هنا ما يقدرش يكسره.',
+              'لو الهدف مات قبل ما الترس يوصله، بيرجعلك والدرع مضمون. ما تستعجلش تلتقطه وسط الخطر.',
+              'موجة الـUlt المشحونة بتقف عند أول بطل تخبطه، فوجّهها للجانجلر الخصم قبل Smite ومحدش واقف في طريقها.',
+            ];
+    const poppyAlt: AltBuildEntry =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? {
+              why: 'Main build is support, to protect the carry and break engages. Alternative is a tougher top build when trades and fights run long.',
+              core: "Dead Man's Plate: speed to reach E angles and stick. Locket of the Iron Solari: team shield against burst. Thornmail: armor and healing cut on attackers. Knight's Vow: part of your carry damage redirects to you. Celestial Opposition: support upgrade, less damage taken and a slow around you.",
+              boots: "Boots of Swiftness for roaming and wall angles. Plated Steelcaps into AD, Mercury's Treads if control and magic stop you.",
+              runes: 'Aftershock: defenses and a burst after the E stun. Font of Life: allies heal hitting who you slowed. Bone Plating: less damage at fight start. Unflinching: less control while low. Hextech Flashtraption: engage from brush while Flash is down. Cosmic Insight: Flash and Locket return sooner.',
+              spells: 'Flash + Ignite. Heal instead if your carry needs survival more.',
+              alt: "Sundered Sky, Winter's Approach, Thornmail, Spirit Visage, Jak'Sho, The Protean. Healing, shielding and resistances so you last in the middle of the fight.",
+              runeDiff: 'Grasp of the Undying instead of Aftershock in top; Shield Bash hits harder with the buckler shield.',
+              whenPrimary: 'Support, against dashes you can punish.',
+              whenAlt: 'Top, or long fights with you in the middle.',
+              situational: "Force of Nature into sustained magic. Frozen Heart into a fast-attacking marksman. Randuin's Omen into heavy critical damage.",
+            }
+          : {
+              why: 'الأساسي سبورت لحماية الرامي وكسر الدخلات. البديل توب أصلب لما التريد والقتال يطولوا.',
+              core: "Dead Man's Plate: سرعة عشان توصل لزاوية E وتلزق. Locket of the Iron Solari: درع جماعي ضد الانفجار. Thornmail: Armor وتقليل علاج اللي بيضربك. Knight's Vow: جزء من ضرر راميك يتحول عليك. Celestial Opposition: ترقية السبورت، ضرر أقل عليك وبطء حواليك.",
+              boots: "Boots of Swiftness للرومينج وزاوية الجدار. Plated Steelcaps ضد AD، وMercury's Treads لو تحكم وسحر بيوقفوك.",
+              runes: 'Aftershock: دفاعات وانفجار بعد تثبيت E. Font of Life: حلفاءك يتعالجوا على اللي عطلته. Bone Plating: ضرر أقل أول القتال. Unflinching: تحكم أقل وانت صحتك واطية. Hextech Flashtraption: دخول من عشب وFlash واقفة. Cosmic Insight: Flash وLocket يرجعوا أسرع.',
+              spells: 'Flash + Ignite. Heal بدلها لو راميك محتاج نجاة أكتر.',
+              alt: "Sundered Sky ثم Winter's Approach ثم Thornmail ثم Spirit Visage ثم Jak'Sho, The Protean. علاج ودرع ودفاعات عشان تكمل في قلب القتال.",
+              runeDiff: 'Grasp of the Undying بدل Aftershock في التوب، وShield Bash بيقوى مع درع الترس.',
+              whenPrimary: 'سبورت، وخصومك فيهم داشات تعاقبها.',
+              whenAlt: 'توب، أو قتالات طويلة وانت في قلبهم.',
+              situational: "Force of Nature ضد سحر مستمر. Frozen Heart ضد رامي سريع الضرب. Randuin's Omen ضد ضرر نقدي تقيل.",
+            }
+        : lang === 'en'
+          ? {
+              why: 'Main build is Baron lane tank stacking health. Alternative is jungle, faster to roam and gank.',
+              core: "Heartsteel: permanent health, and the buckler throw procs it from range. Sunfire Aegis: burn while in their faces. Thornmail: armor and healing cut. Unending Despair: periodic health drain and healing in fights. Amaranth's Twinguard: bigger resistances in long fights.",
+              boots: "Plated Steelcaps into Armored Advance. Mercury's Treads into Chainlaced Crushers if control and magic are heavy.",
+              runes: 'Grasp of the Undying: healing and permanent health, procced from range by the buckler. Demolish: turret damage after your stun. Second Wind: healing against poke. Overgrowth: permanent health over time. Scorch: bonus damage on your first ability hit.',
+              spells: 'Flash + Teleport. Ignite instead for an early kill against healing.',
+              alt: "Unending Despair, Thornmail, Dead Man's Plate, Force of Nature, Amaranth's Twinguard. Speed and health drain to reach ganks and stay in fights.",
+              runeDiff: 'Courage of the Colossus instead of Demolish for a shield on stuns and knockups, mainly jungle.',
+              whenPrimary: 'Baron lane, repeated short trades.',
+              whenAlt: 'Jungle, when roaming matters more than health stacking.',
+              situational: "Force of Nature into sustained magic. Randuin's Omen into heavy critical damage. Frozen Heart into a fast-attacking marksman.",
+            }
+          : {
+              why: 'الأساسي بارون لين تانك بيكبر صحته. البديل جانجل أسرع في التنقل والجانك.',
+              core: "Heartsteel: صحة دائمة، ورمية الترس بتفعله من بعيد. Sunfire Aegis: حرق وانت في وشهم. Thornmail: Armor وتقليل علاج. Unending Despair: سحب صحة وعلاج كل شوية في القتال. Amaranth's Twinguard: دفاعات أكبر في القتال الطويل.",
+              boots: "Plated Steelcaps بترقية Armored Advance. Mercury's Treads بترقية Chainlaced Crushers لو تحكم وسحر تقال.",
+              runes: 'Grasp of the Undying: علاج وصحة دائمة، والترس بيفعله من بعيد. Demolish: ضرر برج بعد التثبيت. Second Wind: علاج ضد البوك. Overgrowth: صحة دائمة مع الوقت. Scorch: ضرر إضافي أول مهارة تصيب بطل.',
+              spells: 'Flash + Teleport. Ignite بدلها لقتل بدري ضد علاج كتير.',
+              alt: "Unending Despair ثم Thornmail ثم Dead Man's Plate ثم Force of Nature ثم Amaranth's Twinguard. سرعة وسحب صحة عشان توصل للجانك وتكمل في القتال.",
+              runeDiff: 'Courage of the Colossus بدل Demolish لو عايز درع مع التثبيت والرفع، خصوصًا في الجانجل.',
+              whenPrimary: 'بارون لين، وتريد قصير متكرر.',
+              whenAlt: 'جانجل، لما التنقل أهم من تكبير الصحة.',
+              situational: "Force of Nature ضد سحر مستمر. Randuin's Omen ضد ضرر نقدي تقيل. Frozen Heart ضد رامي سريع الضرب.",
+            };
+    const displayAltBuild = isPoppy && altBuild ? poppyAlt : altBuild;
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
@@ -2002,6 +2131,63 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                           <Loader2 className="w-4 h-4 animate-spin" />
                           <span>{lang !== 'en' ? 'جاري تحميل المهارات...' : 'Loading abilities...'}</span>
+                        </div>
+                      ) : isPoppy ? (
+                        <div className="space-y-3">
+                          {abilitiesList.map((ab, idx) => {
+                            const open = Boolean(openSkillDetails[ab.key]);
+                            const sk = poppySkills[idx];
+                            const detail = championGuide?.skills?.[idx]?.d || ab.desc;
+                            const keyLabel =
+                              ab.key === 'P'
+                                ? 'Passive'
+                                : game === 'wild-rift' && ab.key === '4'
+                                  ? lang !== 'en'
+                                    ? 'ألت (4)'
+                                    : 'Ult'
+                                  : ab.key;
+                            return (
+                              <article key={ab.key} className="rounded-2xl p-4 sm:p-5" style={{ backgroundColor: 'var(--bg-muted)' }}>
+                                <div className="flex items-start gap-3 sm:gap-4">
+                                  <div className="flex flex-col items-center gap-1 shrink-0 w-14 sm:w-16">
+                                    <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name}
+                                      onError={(event) => { const image = event.currentTarget; if (image.src !== ab.fallbackIcon && ab.fallbackIcon) image.src = ab.fallbackIcon; else image.style.visibility = 'hidden'; }}
+                                      className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover" />
+                                    <span className="text-[10px] font-display font-bold leading-none text-center" style={{ color: accentText }}>{keyLabel}</span>
+                                  </div>
+                                  <div className="min-w-0 flex-1 space-y-2">
+                                    <h3 className="text-base sm:text-lg font-extrabold min-w-0">
+                                      <span style={{ color: accentText }}>{activeChamp.name}</span>{' — '}{ab.name}
+                                    </h3>
+                                    {(sk?.stats || []).map((line, li) => (
+                                      <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                        {line.map(([txt, color], si) => (
+                                          <span key={si} dir={color ? 'ltr' : undefined}
+                                            style={color ? { color, fontWeight: 800, unicodeBidi: 'isolate' } : undefined}>{txt}</span>
+                                        ))}
+                                      </p>
+                                    ))}
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{sk?.short}</p>
+                                    <button type="button" aria-expanded={open} aria-controls={`poppy-skill-detail-${game}-${ab.key}`}
+                                      onClick={() => setOpenSkillDetails((prev) => ({ ...prev, [ab.key]: !prev[ab.key] }))}
+                                      className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-extrabold cursor-pointer"
+                                      style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}66`, color: accentText }}>
+                                      <span>{lang !== 'en' ? (open ? 'إخفاء الشرح المفصل' : 'شرح مفصل') : (open ? 'Hide detailed explanation' : 'Detailed explanation')}</span>
+                                      <ChevronDown className={open ? 'w-4 h-4 shrink-0 rotate-180 transition-transform' : 'w-4 h-4 shrink-0 transition-transform'} />
+                                    </button>
+                                    <div id={`poppy-skill-detail-${game}-${ab.key}`} hidden={!open} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                                      <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{detail}</p>
+                                      {ab.videoUrl && (
+                                        <div className="mt-3 max-w-xl">
+                                          <AbilityVideo url={ab.videoUrl} abilityKey={`${activeChamp.id}-${ab.key}`} lang={lang} color={accentText} />
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                              </article>
+                            );
+                          })}
                         </div>
                       ) : (
                         <>
@@ -3022,7 +3208,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     )}
                   </div>
 
-                  {altBuild && (
+                  {displayAltBuild && (
                     <div className="mt-4 pt-3 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
                       <button
                         type="button"
@@ -3043,48 +3229,48 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           className="rounded-xl border p-4 space-y-3 text-xs sm:text-[13px] leading-relaxed"
                           style={{ backgroundColor: 'var(--bg-elevated)', borderColor: `${accent}55` }}
                         >
-                          {altBuild.why && (
+                          {displayAltBuild.why && (
                             <p style={{ color: 'var(--text-primary)' }}>
                               <strong className="font-black" style={{ color: accentText }}>{lang === 'en' ? 'Why an alternative? ' : 'ليه فيه بديل؟ '}</strong>
-                              {altBuild.why}
+                              {displayAltBuild.why}
                             </p>
                           )}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            {altBuild.core && (
+                            {displayAltBuild.core && (
                               <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                                 <div className="font-black" style={{ color: accentText }}>{lang === 'en' ? 'Core build in order' : 'المسار الأساسي بالترتيب'}</div>
-                                <p style={{ color: 'var(--text-primary)' }}>{altBuild.core}</p>
-                                {altBuild.boots && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Boots: ' : 'الحذاء: '}{altBuild.boots}</p>}
-                                {altBuild.spells && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Spells: ' : 'السحر: '}{altBuild.spells}</p>}
-                                {altBuild.runes && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Runes: ' : 'الرونز: '}{altBuild.runes}</p>}
+                                <p style={{ color: 'var(--text-primary)' }}>{displayAltBuild.core}</p>
+                                {displayAltBuild.boots && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Boots: ' : 'الحذاء: '}{displayAltBuild.boots}</p>}
+                                {displayAltBuild.spells && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Spells: ' : 'السحر: '}{displayAltBuild.spells}</p>}
+                                {displayAltBuild.runes && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Runes: ' : 'الرونز: '}{displayAltBuild.runes}</p>}
                               </div>
                             )}
-                            {altBuild.alt && (
+                            {displayAltBuild.alt && (
                               <div className="rounded-lg border p-3 space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                                 <div className="font-black" style={{ color: 'var(--gold-text)' }}>{lang === 'en' ? 'Alternative build' : 'البديل التاني'}</div>
-                                <p style={{ color: 'var(--text-primary)' }}>{altBuild.alt}</p>
-                                {altBuild.runeDiff && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Rune difference: ' : 'فرق الرونز: '}{altBuild.runeDiff}</p>}
+                                <p style={{ color: 'var(--text-primary)' }}>{displayAltBuild.alt}</p>
+                                {displayAltBuild.runeDiff && <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'en' ? 'Rune difference: ' : 'فرق الرونز: '}{displayAltBuild.runeDiff}</p>}
                               </div>
                             )}
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[12px]">
-                            {altBuild.whenPrimary && (
+                            {displayAltBuild.whenPrimary && (
                               <p style={{ color: 'var(--text-secondary)' }}>
                                 <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Pick the core when: ' : 'تختار الأساسي إمتى: '}</strong>
-                                {altBuild.whenPrimary}
+                                {displayAltBuild.whenPrimary}
                               </p>
                             )}
-                            {altBuild.whenAlt && (
+                            {displayAltBuild.whenAlt && (
                               <p style={{ color: 'var(--text-secondary)' }}>
                                 <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Pick the alternative when: ' : 'تختار البديل إمتى: '}</strong>
-                                {altBuild.whenAlt}
+                                {displayAltBuild.whenAlt}
                               </p>
                             )}
                           </div>
-                          {altBuild.situational && (
+                          {displayAltBuild.situational && (
                             <p className="text-[11.5px] pt-1 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                               <strong style={{ color: 'var(--text-primary)' }}>{lang === 'en' ? 'Per game: ' : 'حسب الجيم: '}</strong>
-                              {altBuild.situational}
+                              {displayAltBuild.situational}
                             </p>
                           )}
                         </div>
@@ -3676,7 +3862,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
                           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                         >
-                          {championGuide.skills.length > 0 && (
+                          {!isPoppy && championGuide.skills.length > 0 && (
                             <div className="space-y-2.5">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
                                 {lang !== 'en'
@@ -3715,7 +3901,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 {lang !== 'en' ? `أهم تركات ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
                               </h3>
                               <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
-                                {championGuide.tricks.map((tipLine, tIdx) => (
+                                {(isPoppy ? poppyTricks : championGuide.tricks).map((tipLine, tIdx) => (
                                   <li key={tIdx} className="flex gap-2 items-start">
                                     <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
                                     <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
@@ -3727,7 +3913,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             </div>
                           )}
 
-                          {championGuide.tips.length > 0 && (
+                          {!isPoppy && championGuide.tips.length > 0 && (
                             <div
                               className="rounded-lg px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed border space-y-1.5"
                               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
