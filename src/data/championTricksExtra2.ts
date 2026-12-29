@@ -1161,6 +1161,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Fury ready before engaging, second dash to leave, and an early Ult for a second empowerment.'
     }
   },
+  Rengar: {
+    lol: {
+      titleAr: 'Q قبل القفز وE في الهوا واختيار المعززة وحفظ W',
+      titleEn: 'Rengar Q Before the Leap, Mid-Air E, Empowered Choice and Holding W',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'فعّل Q قبل القفز وارمِ E وانت في الهوا؛ Q الوحيدة اللي مش بتنهي R، وE في الهوا بتوصل معاك وبتكمل Ferocity قبل الهبوط.',
+        'اختر المعززة حسب الموقف: Q للقتل، E لتثبيت هارب، W لإزالة التحكم والنجاة، ومتحرقش التعزيز على ضرر زيادة وانت عارف إن تحكمهم جاهز.',
+        'احفظ W لبعد الضرر أو التحكم؛ علاجها من الصحة الرمادية وتنضيفها بيضيعوا لو ضربتها بدري، وFlash من العشب بيلغي قفزتك فمتضربهاش وانت مستني تقفز.'
+      ],
+      tipsEn: [
+        'Activate Q before leaping and throw E mid-air; Q is the only ability that does not end R, and mid-air E lands with you and builds Ferocity before touchdown.',
+        'Pick the empowered ability by situation: Q to kill, E to root a runner, W to cleanse crowd control and survive, and do not burn empowerment on extra damage when their crowd control is ready.',
+        'Hold W until after damage or crowd control; its grey-health heal and cleanse are wasted early, and Flashing out of brush cancels your leap, so never Flash while waiting to leap.'
+      ],
+      summaryAr: 'Q قبل القفز، E في الهوا، معززة حسب الموقف، وW بعد الضرر مش قبله.',
+      summaryEn: 'Q before the leap, E mid-air, empowerment by situation, and W after the damage, not before it.'
+    },
+    wr: {
+      titleAr: 'المهارة 1 قبل القفز والمهارة 3 في الهوا وحفظ المهارة 2',
+      titleEn: 'Rengar Skill 1 Before the Leap, Mid-Air Skill 3 and Holding Skill 2',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'فعّل المهارة 1 قبل القفز وارمِ المهارة 3 وانت في الهوا؛ أول ضربة بتوصل معززة وحرجة والإبطاء أو التثبيت بيوصل معاك.',
+        'اختر المعززة حسب الموقف: المهارة 1 للقتل، المهارة 3 لتثبيت هارب، المهارة 2 لإزالة التحكم والنجاة.',
+        'جهّز 4 Ferocity على كامب لو عايز تثبيت فوري، واحفظ المهارة 2 لبعد الضرر عشان علاج 60% من ضرر آخر ثانيتين ميضيعش.'
+      ],
+      tipsEn: [
+        'Activate Skill 1 before leaping and throw Skill 3 mid-air; the first hit lands empowered and crits and the slow or root arrives with you.',
+        'Pick the empowered ability by situation: Skill 1 to kill, Skill 3 to root a runner, Skill 2 to cleanse crowd control and survive.',
+        'Pre-stack 4 Ferocity on a camp for an instant root, and hold Skill 2 until after damage so the 60% recent-damage heal is not wasted.'
+      ],
+      summaryAr: 'مهارة 1 قبل القفز، مهارة 3 في الهوا، معززة حسب الموقف، ومهارة 2 بعد الضرر.',
+      summaryEn: 'Skill 1 before the leap, Skill 3 mid-air, empowerment by situation, and Skill 2 after the damage.'
+    }
+  },
   Rumble: {
     lol: {
       titleAr: 'اللعب في المنطقة الصفراء (50+ Heat) وخطوط R المثالية',

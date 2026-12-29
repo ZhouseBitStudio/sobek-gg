@@ -4269,8 +4269,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Rengar": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت المهارة 1 انتظارها 5/5/4/4 ثواني وضررها الإضافي 40/80/120/160 وأول ضربة بتضرب حرجة دايمًا، والمهارة 2 انتظارها 16/14/12/10 وضررها 60/100/140/180 وعلاجها 60% من ضرر آخر ثانيتين، والمهارة 3 انتظارها 10 ثواني وإبطاؤها 30% وتثبيت المعززة 1.75 ثانية، والـ Ult انتظارها 85/75/65 ومدتها 12/14/16 ثانية وخفض Armor بتاعها 16/24/32 وبتتفتح مستوى 5، والـ Ferocity بتضيع بعد 8 ثواني بره القتال. دي أرقام وايلد ريفت بس ومش أرقام PC.",
+    "wrDiffEn": "In Wild Rift Skill 1 cools down in 5/5/4/4 seconds for 40/80/120/160 bonus damage with a first hit that always crits, Skill 2 cools down in 16/14/12/10 seconds for 60/100/140/180 damage and healing 60% of the last 2 seconds of damage, Skill 3 cools down in 10 seconds with a 30% slow and a 1.75-second empowered root, Ult cools down in 85/75/65 seconds for 12/14/16 seconds with 16/24/32 Armor shred from level 5, and Ferocity is lost after 8 seconds out of combat. These are Wild Rift numbers only, not PC numbers.",
     "skills": [
       {
         "slot": "Passive",
