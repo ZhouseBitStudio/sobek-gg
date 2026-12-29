@@ -2187,24 +2187,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           const cdRow = filled.find(isCd);
                           const costRow = filled.find(isCost);
                           const bodyRows = filled.filter((r) => r !== cdRow && r !== costRow);
+                          // Cooldown + cost already sit on top of the card (old design header,
+                          // like the in-game tooltip), so they are not repeated here. The
+                          // passive has no header cost/cooldown value, so its cooldown row
+                          // stays as the first stat line.
+                          const statRows = selectedAbilityIdx === 0 && cdRow ? [cdRow, ...bodyRows] : bodyRows;
                           const renderRow = (row: PoppySeg[]) =>
-                            row.map(([txt, cls], i) => (
-                              <span key={i} className={cls}>{i > 0 ? ' ' : ''}{txt}</span>
-                            ));
+                            row.map(([txt, cls], i) =>
+                              cls ? (
+                                <bdi key={i} dir="ltr" className={cls}>{i > 0 ? ' ' : ''}{txt}</bdi>
+                              ) : (
+                                <span key={i}>{i > 0 ? ' ' : ''}{txt}</span>
+                              )
+                            );
                           return (
-                            <div className="space-y-2">
-                              {(cdRow || costRow) && (
-                                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                                  {cdRow && <span>{renderRow(cdRow)}</span>}
-                                  {costRow && <span>{renderRow(costRow)}</span>}
-                                </div>
-                              )}
-                              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                                {bodyRows.map((row, ri) => (
-                                  <span key={ri}>{ri > 0 ? ' • ' : ''}{renderRow(row)}</span>
-                                ))}
-                              </p>
-                            </div>
+                            <ul className="space-y-1.5">
+                              {statRows.map((row, ri) => (
+                                <li key={ri} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                  {renderRow(row)}
+                                </li>
+                              ))}
+                            </ul>
                           );
                         })()}
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{champSkills[selectedAbilityIdx].short}</p>
