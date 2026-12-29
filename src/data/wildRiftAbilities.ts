@@ -5787,8 +5787,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Vex": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift خوف Doom ثابت 0.75 ثانية وبيجهز كل 22 ثانية وبيقل مع المستوى، والمهارة 1 ضررها 60 / 120 / 180 / 240 (+65% AP) وانتظارها 7 ثواني، والمهارة 2 درعها 50 / 85 / 120 / 155 (+70% AP) وانتظارها 18 ثانية، والمهارة 3 بطئها 30 / 35 / 40 / 45% وانتظارها 13 ثانية، وUlt انتظارها 80 ثانية وضررها 75 / 125 / 175 وبعدها 150 / 250 / 350 وبتتصفر لو الموسوم مات خلال 6 ثواني.",
+    "wrDiffEn": "In Wild Rift the Doom fear is a fixed 0.75 seconds readying every 22 seconds and less at higher levels, Skill 1 deals 60 / 120 / 180 / 240 (+65% AP) on a 7 second cooldown, Skill 2 shields for 50 / 85 / 120 / 155 (+70% AP) on an 18 second cooldown, Skill 3 slows by 30 / 35 / 40 / 45% on a 13 second cooldown, and Ult has an 80 second cooldown dealing 75 / 125 / 175 then 150 / 250 / 350, resetting if the marked target dies within 6 seconds.",
     "skills": [
       {
         "slot": "Passive",

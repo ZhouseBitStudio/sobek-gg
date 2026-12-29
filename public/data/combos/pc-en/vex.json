@@ -1,1 +1,56 @@
-[{"t":"Core Combo — Vex (E → AA → Q)","k":["E","AA","Q"],"s":["Cast E to apply its effect, control, or repositioning.","Weave a basic attack (AA) on the target and wait for it to connect before continuing.","Cast Q cleanly on your target."],"w":"Follows the verified order (E → AA → Q) so your setup step (E) prepares the target before finishing with Q. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Vex (R → R2 → W → E → Q)","k":["R","R2","W","E","Q"],"s":["Cast R (Ultimate) when your target is lined up and follow-up damage is ready.","Cast R2 (Ultimate) when your target is lined up and follow-up damage is ready.","Cast W next in the sequence.","Cast E to apply its effect, control, or repositioning.","Cast Q cleanly on your target."],"w":"Follows the verified order (R → R2 → W → E → Q) so your setup step (R) prepares the target before finishing with Q. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (R) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Vex (W → E → Q → AA)","k":["W","E","Q","AA"],"s":["Cast W next in the sequence.","Cast E to apply its effect, control, or repositioning.","Cast Q cleanly on your target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (W → E → Q → AA) so your setup step (W) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (W) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Poke Combo — Vex (E → AA → Q)",
+  "k": [
+   "E",
+   "AA",
+   "Q"
+  ],
+  "s": [
+   "Throw E on the target or their retreat path; the area grows with distance, slows and applies Gloom for 6 seconds, and with Doom ready place its center behind them so they fear toward you.",
+   "Land one basic attack on the Gloomed target to detonate it for bonus magic damage and a 25% Doom refund, or detonate with Q right away if the attack is out of range.",
+   "Fire Q at them while slowed or feared; the wave accelerates and narrows, so aim while they are held to guarantee the full damage."
+  ],
+  "w": "E applies the mark and slow, the attack detonates it and Q completes the damage: full poke without stepping into W range.",
+  "m": "Before R and no Flash needed. E has a 12 second cooldown and up to 50% slow, and Gloom lasts 6 seconds so do not delay the detonation.",
+  "f": "If E misses, do not spend Q and Doom on a free target; step behind the wave, wait for E and hold the fear for whoever engages on you."
+ },
+ {
+  "t": "Full Combo — Vex (R → R2 → W → E → Q)",
+  "k": [
+   "R",
+   "R2",
+   "W",
+   "E",
+   "Q"
+  ],
+  "s": [
+   "Fire R at a low or isolated target through a clear line; the first champion hit is marked and revealed for 4 seconds.",
+   "Recast and dash in only with Doom ready, a guaranteed kill or team follow-up; the dash itself deals heavy magic damage.",
+   "Press W instantly on arrival for a shield and area fear that interrupts nearby dashes and detonates Gloom on them.",
+   "Throw E on whoever flees for the slow and a fresh Gloom mark, centering it behind them if the fear is still ready.",
+   "Fire Q at the most important feared or slowed target to detonate the mark and finish them; if the marked target dies within 8 seconds R opens again on the next one."
+  ],
+  "w": "A full engage with a guaranteed area fear and a shield protecting you inside them, and the marked kill resets R to chain onward.",
+  "m": "Needs R at level 6 and no Flash. Never go in without Doom or follow-up, and R's 140 / 120 / 100 second cooldown is too valuable to waste on a protected target.",
+  "f": "If R misses or the target is covered by their team, do not recast; settle for E and Q poke and wait for a cleaner chance."
+ },
+ {
+  "t": "Anti-Dive Combo — Vex (W → E → Q → AA)",
+  "k": [
+   "W",
+   "E",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Hold Doom ready, and when an enemy dashes onto you press W instantly: the fear interrupts their dash, the shield absorbs their reply and the area damage detonates the Gloom their dash earned.",
+   "Throw E on them while feared for the slow and a fresh Gloom mark, centering it behind them if you want the next fear to push them toward you.",
+   "Fire Q at them to detonate the mark for bonus damage and a Doom refund while they are still slowed.",
+   "One last basic attack if still in range, then step back to safety while the charge returns."
+  ],
+  "w": "Stop the diver and punish them while feared and slowed, and every detonation brings your next fear sooner so their next dash is harder.",
+  "m": "Before R and no Flash needed. W's 16 / 15 / 14 / 13 / 12 second cooldown is your only protection, so never burn it on the wave with a mobile enemy near.",
+  "f": "If Doom is not ready, do not trade up close; use W for the shield and retreat behind your team or tower until the charge returns."
+ }
+]

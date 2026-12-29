@@ -2203,22 +2203,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Vex: {
     lol: {
-      titleAr: 'إيقاف كل الداشات بـ Passive Fear وكمبو R-W-E-Q',
-      titleEn: 'Vex Anti-Dash Fear & R2-W Instant AoE Fear',
-      level: 'أساسي',
-      levelEn: 'Basic',
+      titleAr: 'خوف Doom يقطع الداشات ودخول R2-W الجماعي',
+      titleEn: 'Vex Doom Fear Anti-Dash & R2-W Area Fear',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
       tipsAr: [
-        'لما الـ Fear (Doom) يبقى جاهز، اقرب بالـ R2 وسط الفريق واضغط **W** فوراً (أسرع وأوسع Fear مضمون ومستحيل يتفادوه!).',
-        'اضرب دايماً علامات Gloom اللي بتظهر على الخصم كل ما يعمل Dash لتصفر الـ Fear أسرع.',
-        'ما تصرفش الـ Fear على مينيونز لو جنجلر الخصم عنده Dash ومختفي.'
+        'احتفظ بـ Doom الجاهز ضد أصحاب الداش ومتضيعوش على الموجة، وحط مركز E ورا العدو فيخاف ناحيتك مش بعيد عنك.',
+        'أي داش أو بلينك قريب بيحط Gloom على صاحبه، فجره فورًا بضربة عادية أو Q أو W عشان الضرر و25% رجوع من انتظار Doom.',
+        'ادخل بـ R بس وDoom جاهز وبعد الوصول W فورًا للخوف الجماعي والدرع، وقتلة الموسوم خلال 8 ثواني بتفتح R تانية.'
       ],
       tipsEn: [
-        'With Doom Fear ready, recast R2 into enemies and press W immediately for an unavoidable AoE Fear.',
-        'Detonate Gloom marks whenever dash champs jump to recharge Fear fast.',
-        'Hold Fear safely when enemy divers are nearby.'
+        'Hold ready Doom against dash champions instead of wasting it on the wave, and center E behind the enemy so they fear toward you.',
+        'Any nearby dash or blink marks its owner with Gloom; detonate it instantly with a basic attack, Q or W for the damage and 25% Doom refund.',
+        'Take R in only with Doom ready and press W instantly on arrival for the area fear and shield; killing the marked target within 8 seconds opens another R.'
       ],
-      summaryAr: 'تريكة R2-W مع الـ Fear الجاهز تحسم التيم فايت في ثانية واحدة.',
-      summaryEn: 'R2-into-W Fear engages and anti-dash Gloom procs shut down mobile teams.'
+      summaryAr: 'خوف جاهز يقطع الداش ودخول R2-W يحسم القتال الجماعي ويجدد R بالقتلة.',
+      summaryEn: 'Ready Doom fear stops dashes and R2-W engages win teamfights and reset R on kills.'
+    },
+    wr: {
+      titleAr: 'خوف الشحنة يقطع الداشات ودخول Ult والمهارة 2',
+      titleEn: 'Vex Charge Fear Anti-Dash & Ult Skill 2 Engage',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'احفظ شحنة الخوف ضد أصحاب الداش ومتضيعهاش على الموجة، وحط مركز المهارة 3 ورا العدو فيخاف ناحيتك مش بعيد عنك.',
+        'أي داش أو بلينك قريب بيحط Gloom على صاحبه، فجره فورًا بضربة عادية أو المهارة 1 أو 2 عشان الضرر و25% رجوع من انتظار الشحنة.',
+        'ادخل بـ Ult بس والشحنة جاهزة وبعد الوصول المهارة 2 فورًا للخوف والدرع، وموت الموسوم خلال 6 ثواني بيصفر Ult.'
+      ],
+      tipsEn: [
+        'Hold the fear charge against dash champions instead of wasting it on the wave, and center Skill 3 behind the enemy so they fear toward you.',
+        'Any nearby dash or blink marks its owner with Gloom; detonate it instantly with a basic attack, Skill 1 or Skill 2 for the damage and 25% charge refund.',
+        'Take Ult in only with the charge ready and press Skill 2 instantly on arrival for fear and shield; the marked target dying within 6 seconds resets Ult.'
+      ],
+      summaryAr: 'شحنة جاهزة تقطع الداش ودخول Ult والمهارة 2 يحسم القتال ويصفر Ult بالقتلة.',
+      summaryEn: 'Ready charge fear stops dashes and Ult into Skill 2 wins fights and resets Ult on kills.'
     }
   },
   Xayah: {

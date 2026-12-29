@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Periodically readies Doom, making your next basic ability Fear enemies and interrupt dashes. Nearby enemy dashes/blinks or hitting E leaves Gloom for 6s; consuming it with AA, Q, or W deals bonus damage and reduces Doom's cooldown."},{"k":"Q","d":"Fires a piercing wave that accelerates after a short distance while narrowing — your main poke and Gloom-consuming tool."},{"k":"W","d":"Grants an instant shield and damages around you while consuming Gloom — your fastest way to land an AoE Fear when surrounded."},{"k":"E","d":"Creates a slowing damage zone that grows with travel distance and applies Gloom to enemies hit."},{"k":"R","d":"Fires a long-range missile marking and revealing the first champion hit; recast to dash to them for damage, resetting if the target dies shortly after taking R damage."}],"tricks":["Hold ready Doom against dash champions instead of wasting it on the minion wave when they can engage on you.","When an enemy dashes and gets marked with Gloom, immediately proc it with AA, Q, or W to refund Doom's cooldown fast.","Only take R2 into the enemy team when Doom is ready, then instantly press W for a nearly guaranteed AoE Fear.","Lead with E for the slow and Gloom before Q, remembering Q narrows as it speeds up so it's easier to hit up close."],"tips":["Standard skill priority is Q > W > E.","Never fly in with R2 alone without Doom or teammate follow-up — you're squishy once committed.","Play around Doom's cooldown; having Fear ready is what keeps mobile enemies off you."],"with":["Follow her in when her Fear is ready against divers — she interrupts dashes and locks them down.","CC targets so her Q and E land reliably, and let her execute marked targets with R resets.","Protect her while Doom is down; she's fragile and needs spacing."],"against":["Don't dash onto her while her Fear bar is full — you'll get feared and take bonus Gloom damage.","Sidestep Q and R laterally, and punish her aggressively if she misses R.","Dive her right after she spends Fear — she has no dash and dies fast."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Doom 'n Gloom: Doom cooldown 25 / 22 / 19 / 16 seconds by level, fear 0.75 / 1 / 1.25 / 1.5 seconds with a 60 – 99% slow based on distance, and Gloom marks last 6 seconds and detonate for 40 – 150 bonus magic damage by level (+25% AP) while refunding 25% of Doom's cooldown. Periodically Doom readies so your next basic ability fears enemies hit and interrupts their dashes, nearby enemies who dash or blink or get hit by E are marked with Gloom, and detonating it with a basic attack, Q or W deals the bonus damage and brings the next Doom sooner, while E applies the mark but cannot detonate it, non-champions take 40 / 45 / 50 / 55 / 60% damage with a 10% refund, and E kills refund 10% of the cooldown or 25% for a champion. Hold ready Doom against dash champions and detonate every Gloom fast so the fear returns sooner. The mistake is spending Doom on the wave while a mobile enemy waits to engage on you."
+  },
+  {
+   "k": "Q",
+   "d": "Mistral Bolt: Cooldown 8 / 7 / 6 / 5 / 4 seconds | Cost 45 / 50 / 55 / 60 / 65 mana | Range 1200. A wave of mist dealing 70 / 115 / 160 / 205 / 250 (+70% AP) magic damage to enemies it passes through, accelerating after a short distance while narrowing, detonating Gloom on enemies hit, and fearing them from range when Doom is ready. Max it first; it is your poke, waveclear and safe mark detonation, so aim it at a target slowed by E or already feared. The mistake is firing it at max range at a strafing target, since it speeds up but narrows and slides past them."
+  },
+  {
+   "k": "W",
+   "d": "Personal Space: Cooldown 16 / 15 / 14 / 13 / 12 seconds | Cost 75 mana | Radius 475. A scream around you dealing 80 / 120 / 160 / 200 / 240 (+30% AP) magic damage and shielding you for 50 / 75 / 100 / 125 / 150 (+75% AP) for 2.5 seconds, detonating Gloom on nearby enemies, and instantly fearing all of them and interrupting dashes when Doom is ready. Max it second; it is your fastest area fear and main protection against divers or right after dashing in with R. The mistake is burning it on minions to clear, leaving no shield or fear when an assassin jumps on you."
+  },
+  {
+   "k": "E",
+   "d": "Looming Darkness: Cooldown 12 seconds | Cost 70 / 80 / 90 / 100 / 110 mana | Range 800. Shadow flies to an area that grows the farther it travels, dealing 50 / 70 / 90 / 110 / 130 (+40 / 45 / 50 / 55 / 60% AP) magic damage, slowing by 30 / 35 / 40 / 45 / 50% for 2 seconds and applying Gloom without detonating it, and with Doom ready the fear makes enemies flee from the center of the area instead of from you. Max it last, and place the center behind an enemy so the fear runs them toward you, or on their escape path for the slow and mark before Q. The mistake is centering it in front of them so the fear pushes them away and saves them from your combo."
+  },
+  {
+   "k": "R",
+   "d": "Shadow Surge: Cooldown 140 / 120 / 100 seconds | Cost 100 mana | Range 2000 / 2500 / 3000. Shadow deals 75 / 125 / 175 (+20% AP) magic damage and stops on the first champion, marking and revealing them for 4 seconds, recasting dashes you to them for 150 / 250 / 350 (+50% AP) magic damage, and if the marked target dies within 8 seconds you can cast R again and chain to the next one. Go in only with Doom ready, a guaranteed kill or team follow-up, then press W instantly on arrival for the area fear. The mistake is auto-recasting onto a target inside their team with no Doom and no follow-up, so you die on the spot."
+  }
+ ],
+ "tricks": [
+  "Hold ready Doom against dash champions instead of wasting it on the wave; the ready fear is what keeps them from approaching at all.",
+  "Any enemy who dashes or blinks near you gets Gloom, so detonate it instantly with a basic attack, Q or W for the bonus damage and 25% Doom refund.",
+  "E applies Gloom and slows but cannot detonate the mark, so always follow it with a basic attack or Q to take the full bonus damage.",
+  "Place E's center behind the enemy with Doom ready; the fear flees from the center, so they run toward you instead of away.",
+  "Take R in only with Doom ready and press W instantly on arrival for an area fear and shield in the same moment.",
+  "Killing the R-marked target within 8 seconds opens another R, so hunt the weakest first and chain instead of starting on the strongest."
+ ],
+ "tips": [
+  "Skill order Q then W then E, R at 6, 11 and 16, starting Doran's Ring and Health Potion with Flash and Ignite.",
+  "Play around Doom's cooldown: charged, you hunt dashers; without the charge you are a fragile mage with no escape, so stay behind your team.",
+  "Before a big fight poke with E and Q and stack Gloom on whoever stands in front, and only take R onto an isolated or low target your team can follow."
+ ],
+ "with": [
+  "Fight alongside her when her fear is ready against divers; she interrupts their dashes, fears them and detonates Gloom on them.",
+  "Lock down or slow targets so Q and E land, and let her finish the marked target with R and reset onto the next.",
+  "Protect her while Doom is down and after she dashes in with R; she is fragile and needs someone between her and whoever dives her."
+ ],
+ "against": [
+  "Never dash onto her while her fear is ready; you get feared, your dash is interrupted and you eat bonus Gloom damage on top of the combo.",
+  "Sidestep Q and R laterally, and punish her immediately if R misses while she has no engage and no escape.",
+  "Dive her after she spends the fear and W; she has no dash and drops fast, and never group up in front of a charged E."
+ ]
+}

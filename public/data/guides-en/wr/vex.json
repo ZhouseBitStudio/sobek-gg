@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Doom 'n Gloom: periodically empowers your next basic ability to fear and interrupt dashes. Enemies dashing or blinking nearby get marked with Gloom; basic attacks or Skill 1/2 detonate the mark for bonus damage and refund fear cooldown."},{"k":"1","d":"Mistral Bolt: fires a projectile that accelerates and narrows halfway through, damaging and consuming Gloom."},{"k":"2","d":"Personal Space: grants a shield and AoE damage that consumes Gloom—your fastest fear response against divers when Doom is ready."},{"k":"3","d":"Looming Darkness: damages, slows, and marks an area with Gloom; feared enemies run away from its center."},{"k":"Ult","d":"Shadow Surge: fires a bolt marking a champion; recast dashes to them for damage, resetting cooldown if the marked target dies within 6 seconds of taking Ult damage."}],"tricks":["Hold your Fear charge against dash champions instead of wasting it on the wave.","Drop Skill 3's center behind the enemy so Fear pushes them toward you instead of away.","Skill 3 slows and applies Gloom, setting up Skill 1 to hit and detonate the mark.","Don't recast Ult into a group unless the kill is guaranteed or your team follows—it only resets if the target dies within 6 seconds."],"tips":[],"with":["When her Fear is ready, fight alongside her against dashers—she interrupts dashes and fears them.","Lock targets down so Skill 1 and Skill 3 land, and let her execute marked targets with Ult for resets.","Cover her while Fear is on cooldown; she's fragile and needs spacing."],"against":["Never dash onto her while her Fear bar is full—you'll get feared and eat double burst.","Sidestep Skill 1 and Ult, and punish her lack of dive if Ult misses.","Dive her right after she burns Fear; she has no dash and drops quickly."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Doom 'n Gloom: Doom readies every 22 seconds, less at higher levels, with a fixed 0.75 second fear, and Gloom marks last 6 seconds and detonate for 16 + 10 bonus magic damage per level (+25% AP) while refunding 25% of Doom's cooldown. With Doom ready your next basic ability fears enemies hit and interrupts their dashes, nearby enemies who dash or blink or get hit by Skill 3 are marked with Gloom, and detonating it with a basic attack, Skill 1 or Skill 2 deals the bonus damage and brings the next fear sooner, while Skill 3 applies the mark but cannot detonate it, and non-champions take less damage with a 10% refund. Hold the charge against dash champions and detonate every mark fast. The mistake is spending the fear on the wave while a mobile assassin waits to jump on you."
+  },
+  {
+   "k": "1",
+   "d": "Mistral Bolt: Cooldown 7 seconds | Cost 50 mana. A wave of mist dealing 60 / 120 / 180 / 240 (+65% AP) magic damage that accelerates and narrows mid-flight, detonating Gloom on enemies hit and fearing them from range when Doom is ready. Max it first; it is your poke, waveclear and ranged mark detonation, so aim it at a target slowed by Skill 3 or already feared. The mistake is firing it at max range at a strafing target so the narrow fast wave slides past them."
+  },
+  {
+   "k": "2",
+   "d": "Personal Space: Cooldown 18 seconds | Cost 75 mana. A shield and shockwave around you dealing 65 / 120 / 175 / 230 (+30% AP) magic damage and shielding you for 50 / 85 / 120 / 155 (+70% AP) for 2.5 seconds, detonating Gloom on nearby enemies and instantly fearing them and interrupting dashes when Doom is ready. Max it second; it is your fastest fear and main protection against divers or after dashing in with Ult. The mistake is burning it on minions, leaving no shield or fear when an assassin reaches you."
+  },
+  {
+   "k": "3",
+   "d": "Looming Darkness: Cooldown 13 seconds | Cost 80 mana. An area that grows the farther you cast it, dealing 50 / 80 / 110 / 140 (+40 / 45 / 50 / 55% AP) magic damage, slowing by 30 / 35 / 40 / 45% for 2 seconds and applying Gloom without detonating it, and with Doom ready the fear makes enemies flee from the center instead of from you. Max it last, and place the center behind an enemy so the fear runs them toward you, or on their escape path before Skill 1. The mistake is centering it in front of them so the fear pushes them away and saves them."
+  },
+  {
+   "k": "Ult",
+   "d": "Shadow Surge: Cooldown 80 seconds | Cost 100 mana. A missile dealing 75 / 125 / 175 (+20% AP) magic damage that marks the first champion for 4 seconds, recasting dashes you to them for 150 / 250 / 350 (+50% AP) magic damage, and if the marked target dies within 6 seconds of its damage the cooldown resets so you can cast it again. Go in only with the charge ready, a guaranteed kill or team follow-up, then Skill 2 instantly on arrival for fear and shield. The mistake is recasting into a group with no charge and no follow-up, so you die on the spot."
+  }
+ ],
+ "tricks": [
+  "Hold the fear charge against dash champions instead of wasting it on the wave; it is what keeps them from approaching at all.",
+  "Any enemy who dashes or blinks near you gets Gloom, so detonate it instantly with a basic attack, Skill 1 or Skill 2 for the damage and 25% charge refund.",
+  "Skill 3 applies Gloom and slows but cannot detonate it, so always follow with a basic attack or Skill 1 for the full bonus damage.",
+  "Place Skill 3's center behind the enemy with the charge ready; the fear flees from the center, so they run toward you.",
+  "Take Ult in only with the charge ready and press Skill 2 instantly on arrival for fear and shield in the same moment.",
+  "The marked target dying within 6 seconds resets Ult, so hunt the weakest first and chain instead of starting on the strongest."
+ ],
+ "tips": [
+  "Skill order Skill 1 then 2 then 3, Ult at 5, 9 and 13, starting Amplifying Tome with Flash and Ignite.",
+  "Play around the charge: charged, you hunt dashers; without it you are fragile with no escape, so stay behind your team.",
+  "Before a big fight poke with Skill 3 and 1, and only take Ult onto an isolated or low target your team can follow."
+ ],
+ "with": [
+  "Fight alongside her when her fear is ready against divers; she interrupts their dashes, fears them and detonates Gloom.",
+  "Lock down or slow targets so Skill 1 and 3 land, and let her finish the marked target with Ult and reset it.",
+  "Protect her while the charge is down and after she dashes in with Ult; she is fragile and needs cover."
+ ],
+ "against": [
+  "Never dash onto her while her charge is ready; you get feared, your dash is interrupted and you eat Gloom damage on top.",
+  "Sidestep Skill 1 and Ult laterally, and punish her if Ult misses while she has no engage and no escape.",
+  "Dive her after she spends the fear and Skill 2; she has no dash and drops fast, and never group in front of a charged Skill 3."
+ ]
+}
