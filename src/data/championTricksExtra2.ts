@@ -1619,6 +1619,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Adhesive on the landing spot, a dashing fling, and an Ult that buffs you and your carry.'
     }
   },
+  Sion: {
+    lol: {
+      titleAr: 'شحن من الضباب ومينيون بيطير ودرع قبل الدخول',
+      titleEn: 'Fog Charge, Flying Minion and Shield Before You Go In',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'اشحن Q من بوش أو ضباب مش متشاف؛ المؤشر مش بيبان للأعداء غير لما الضربة تنزل، وثانية شحن كفاية للرفع والصعق.',
+        'اضرب E على مينيون في خط الخصم؛ بيطير فيه بالبطء وتقليل الـArmor وبيوصل أبعد من مدى E نفسها، وبعدين اشحن Q وهو بطيء.',
+        'فعّل W قبل الدخول أو أثناء R؛ إعادة تفعيله بعد 3 ثواني فالانفجار بييجي وانت وسطهم، ولو الدرع قرب يموت فجّره قبل ما يضيع.'
+      ],
+      tipsEn: [
+        'Charge Q from an unseen brush or fog; enemies do not see the indicator until the slam drops, and 1 second of charge is enough for the knock-up and stun.',
+        'Fire E through a minion in the enemy line; it flies into them with the slow and armor shred and reaches further than E itself, then charge Q while they are slowed.',
+        'Activate W before going in or during R; its recast opens after 3 seconds so the detonation lands among them, and if the shield is about to break, detonate before it is wasted.'
+      ],
+      summaryAr: 'شحن مخفي، مينيون بيوصّل البطء، وانفجار درع جاهز لحظة الدخول.',
+      summaryEn: 'A hidden charge, a minion delivering the slow, and a shield detonation ready the moment you go in.'
+    },
+    wr: {
+      titleAr: 'شحن 0.75 ثانية ومينيون بيطير وانفجار بعد ثانيتين',
+      titleEn: '0.75-Second Charge, Flying Minion and a Two-Second Detonation',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اشحن المهارة 1 من عشب أو ضباب؛ 0.75 ثانية شحن كفاية للرفع والصعق، والشحن الكامل في العراء بيضيع لو بعدوا.',
+        'اضرب المهارة 3 على مينيون في خط الخصم؛ بيطير فيه بالبطء وتقليل الـArmor، وبعدين اشحن المهارة 1 وهو بطيء.',
+        'فعّل المهارة 2 قبل التريد؛ إعادة تفعيلها بعد ثانيتين بس في Wild Rift، فالانفجار بييجي وانت لسه جنبهم.'
+      ],
+      tipsEn: [
+        'Charge Skill 1 from brush or fog; 0.75 seconds is enough for the knock-up and stun, and a full charge in the open is wasted if they walk away.',
+        'Fire Skill 3 through a minion in the enemy line; it flies into them with the slow and armor shred, then charge Skill 1 while they are slowed.',
+        'Activate Skill 2 before the trade; its recast opens after only 2 seconds in Wild Rift, so the detonation lands while you are still next to them.'
+      ],
+      summaryAr: 'شحن قصير كفاية، مينيون بيوصّل البطء، وانفجار أسرع من PC.',
+      summaryEn: 'A short charge is enough, a minion delivers the slow, and the detonation comes faster than on PC.'
+    }
+  },
   Sivir: {
     lol: {
       titleAr: 'استغلال E للهيل وتصفير الـ W على الأهداف',

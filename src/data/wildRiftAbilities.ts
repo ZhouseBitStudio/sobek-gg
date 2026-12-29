@@ -4775,47 +4775,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Sion": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift زيادة الصحة من القتلات في الباسيف نفسه: 5 لكل قتلة و20 للوحدات الكبيرة وإطاحات الأبطال، بينما في PC هي باسيف المهارة W وبعد تعلمها وبتدي 4 و15. رجوعه بعد الموت هنا بيخوف اللي حواليه ثانية وببطئهم 90% وضرره الإضافي سحري، بينما في PC مفيش خوف وضرره الإضافي مادي وضرره على الأبراج 40% بدل 50% هنا. المهارة 1 بتشحن لحد 1.75 ثانية وبتحتاج 0.75 ثانية للرفع وانتظارها 9/8/7/6، بينما Q في PC بتشحن ثانيتين وبتحتاج ثانية وانتظارها 10/9/8/7/6. المهارة 2 إعادة تفعيلها بعد ثانيتين وانتظارها 14/13/12/11، بينما W في PC بعد 3 ثواني وانتظارها 15/14/13/12/11. المهارة 3 بتقلل الـArmor ‏20% بينما E في PC بتقلله 25%. الـUlt بيفتح مستوى 5 وانتظاره 90/70/50، بينما R في PC مستوى 6 وانتظاره 140/100/60.",
+    "wrDiffEn": "In Wild Rift the health from kills lives in the passive itself: 5 per kill and 20 for large units and champion takedowns, while on PC it is the W passive after learning it and grants 4 and 15. His return after death here fears nearby enemies for 1 second and slows them by 90% with bonus magic damage, while on PC there is no fear, the bonus damage is physical and his turret damage is 40% instead of 50% here. Skill 1 charges for up to 1.75 seconds, needs 0.75 seconds for the knock-up and cools down in 9/8/7/6, while PC Q charges for 2 seconds, needs 1 second and cools down in 10/9/8/7/6. Skill 2 recasts after 2 seconds with a 14/13/12/11 cooldown, while PC W recasts after 3 seconds with 15/14/13/12/11. Skill 3 shreds 20% armor while PC E shreds 25%. Ult unlocks at level 5 with a 90/70/50 cooldown, while PC R unlocks at level 6 with 140/100/60.",
     "skills": [
       {
         "slot": "Passive",
-        "nameEn": "GLORY IN DEATH",
+        "nameEn": "Glory in Death",
         "nameAr": "المجد في الموت",
-        "descAr": "بعد مقتله، يستعيد سيون حياته مؤقتًا مع تلاشي صحته بسرعة. وتصبح هجماته سريعة جدًا وتعالجه وتلحق ضررًا إضافيًا بناءً على الصحة القصوى لهدفه.",
-        "descEn": "After being killed, Sion will temporarily reanimate with rapidly decaying Health. His attacks become very rapid, heal him, and deal bonus damage based on his target's maximum Health.",
+        "descAr": "قتل الوحدات بيزود صحتك القصوى دائمًا، وبعد ما تموت بترجع وبتخوف وتبطئ اللي حواليك وبتضرب بسرعة وامتصاص صحة وضرر حسب صحة الهدف القصوى.",
+        "descEn": "Killing units permanently increases your maximum health, and after dying you return fearing and slowing nearby enemies, attacking fast with life steal and damage based on the target's maximum health.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b620dc72097afe1c659fc451c7fc0f5c7cc2b67d-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
-        "nameEn": "DECIMATING SMASH",
+        "nameEn": "Decimating Smash",
         "nameAr": "التحطيم الفتاك",
-        "descAr": "يشحن سيون ضربة قوية في منطقة أمامه فتلحق الضرر بالأعداء عند إطلاقها. وإذا شحن الضربة لفترة كافية، فسيتم أيضًا الإطاحة بهم في الهواء وصعقهم.",
-        "descEn": "Sion charges a powerful swing in an area in front of himself that will deal damage to enemies when released. If he charges for enough time, enemies hit by the swing will also be knocked up and stunned.",
+        "descAr": "بتشحن ضربة قوية قدامك؛ 0.75 ثانية شحن أو أكتر بترفع وتصعق اللي تصيبه، والشحن الأقل بيبطئ بس.",
+        "descEn": "Charges a heavy strike in front of you; 0.75 seconds of charge or more knocks up and stuns enemies hit, and a shorter charge only slows.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/865eeddbd371dcece2ef7b03b815724b32dfbe04-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
-        "nameEn": "SOUL FURNACE",
+        "nameEn": "Soul Furnace",
         "nameAr": "فرن الروح",
-        "descAr": "يدرّعُ سيون نفسه، ويمكنه إعادة التفعيل بعد 3 ثوان لإلحاق ضرر السحر بالأعداء القريبين. وعندما يقتل سيون الأعداء، فإنه يكتسب بصورة كامنة الصحة القصوى.",
-        "descEn": "Sion shields himself and can reactivate after 3 seconds to deal Magic Damage to enemies nearby. When Sion kills enemies, he passively gains maximum Health.",
+        "descAr": "درع بيكبر مع صحتك القصوى، وبعد ثانيتين تقدر تفجره لضرر سحري حوالينك طول ما الدرع عايش.",
+        "descEn": "A shield that grows with your maximum health; after 2 seconds you can detonate it for magic damage around you while the shield holds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/736f67e5527ee32bea4abc3c22813fa3b363fb11-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
-        "nameEn": "ROAR OF THE SLAYER",
+        "nameEn": "Roar of the Slayer",
         "nameAr": "زئير القاتل",
-        "descAr": "يطلق سيون موجة ارتجاجية قصيرة المدى تلحق ضررًا وتبطئ وتقلص دروع أول عدو مصاب. وإذا اصطدمت الموجة الارتجاجية بأحد الأتباع أو الوحوش، فسوف يتم الإطاحة به إلى الخلف، مما يؤدي إلى إلحاق ضرر وإبطاء وتقليص دروع جميع الأعداء الذين تمر الموجة من خلالهم.",
-        "descEn": "Sion fires a short range shockwave that damages and slows and reduces the Armor of the first enemy hit. If the shockwave hits a minion or monster, it will be knocked back, damaging, slowing, and reducing the Armor of all enemies that it passes through.",
+        "descAr": "موجة بتبطئ أول عدو وتقلل Armor بتاعه، ولو صابت مينيون بيطير وبيطبق نفس التأثير على اللي يعدي عليهم.",
+        "descEn": "A shockwave that slows the first enemy and shreds their armor; if it hits a minion, that minion flies forward and applies the same effects to enemies it passes through.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/5738dc0c9408dcf458ce65805f958978cc71899e-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
-        "nameEn": "UNSTOPPABLE ONSLAUGHT",
+        "nameEn": "Unstoppable Onslaught",
         "nameAr": "الانقضاض الذي لا يصد",
-        "descAr": "يشحن سيون ضربة في اتجاه معين، ويزيد السرعة بمرور الوقت. ويمكنه توجيه شحن ضربته بشكل طفيف باستخدام موقع مؤشر الماوس. وعندما يصطدم بالعدو، فإنه يلحق ضررًا به ويطيح به في الهواء بناءً على المسافة التي قطعها.",
-        "descEn": "Sion charges in a direction, ramping up speed over time. He can steer his charge slightly with the mouse cursor location. When he collides with an enemy he deals damage and knocks them up based on the distance he has charged.",
+        "descAr": "بتندفع وانت محصّن ضد التحكم وبتوجّه وانت بتجري، والاصطدام بيضرر ويرفع ويصعق حسب مسافة الاندفاع.",
+        "descEn": "Charges while immune to crowd control and steering as you run; the impact damages, knocks up and stuns based on the charge distance.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/c838fcde2c785be0c4a81e879e0001bf40a0550c-96x96.jpg?accountingTag=WR"
       }
     ]
