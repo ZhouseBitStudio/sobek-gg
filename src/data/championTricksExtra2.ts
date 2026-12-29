@@ -1353,22 +1353,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Sejuani: {
     lol: {
-      titleAr: 'تريكة Q-Flash والوصول لـ 4 ستاكات E بمساعدة Melee',
-      titleEn: 'Sejuani AA-W-Q-E Stack Chain & Q-Flash',
-      level: 'أساسي',
-      levelEn: 'Basic',
+      titleAr: 'E قبل R وكسر Icebreaker مرتين',
+      titleEn: 'E Before R, Shatter Icebreaker Twice',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
       tipsAr: [
-        'اضرب AA → W (بتدي شحنتين!) → AA → E (Stun) → AA لكسر الـ Icebreaker بنسبة 10% من صحة الخصم!',
-        'استغل إن أي حليف Melee معاك (زي Yasuo أو Jax) بيشحنلك E بالضربات العادية.',
-        'تقدر تضغط Q ثم Flash لنقل الـ Knock-up لهدف بعيد.'
+        'AA ثم W بضربتيها ثم AA بيكمل 4 Frost، وبعدها E وAA فورًا لكسر Icebreaker لأن E بتجدد مؤقت ضربتك.',
+        'E قبل R على نفس الهدف: صعقة وكسر وبعدين R صعقة تانية وكسر تاني، لأن R بتستهلك الشحنات وبتقفل Frost 8 ثواني فمفيش E بعدها عليه.',
+        'العب جنب حليف Melee يضرب هدفك عشان E تيجي أسرع، وQ مع Flash أثناء الاندفاعة بينقل الرفع لهدف أبعد.'
       ],
       tipsEn: [
-        'Fast stack chain: AA → W (2 stacks) → AA → E stun → shatter Icebreaker.',
-        'Play around Melee teammates — their autos rapidly stack your E Frost.',
-        'Q-Flash extends Arctic Assault cleanly for surprise picks.'
+        'AA, both W swings, then AA makes 4 Frost; follow with E and an instant AA to shatter Icebreaker, because E resets your attack timer.',
+        'E before R on the same target: stun and shatter, then R for a second stun and shatter, because R consumes the stacks and locks Frost out for 8 seconds.',
+        'Play beside a melee ally hitting your target so E arrives faster, and Q with Flash mid-dash moves the knockup onto a farther target.'
       ],
-      summaryAr: 'اللعب مع حلفاء Melee وتتابع شحنات W-E يفوز بكل الـ 2v2.',
-      summaryEn: 'Pairing with melee allies and chaining E-into-R stuns locks targets down.'
+      summaryAr: 'كمّل 4 Frost، اكسر بعد E، وبعدين R واكسر تاني.',
+      summaryEn: 'Finish 4 Frost, shatter after E, then R and shatter again.'
     }
   },
   Senna: {
