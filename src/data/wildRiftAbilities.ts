@@ -4591,8 +4591,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Sett": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الـ Ult بيفتح مستوى 5 وبيتطوّر في 9 و13 وانتظاره 70/65/60 ثانية وضرره 200/300/400 وبيزيد مع 35/45/55% من صحة الهدف الإضافية، والمهارة 1 سرعتها 35% وانتظارها 9.5/8/6.5/5 ثواني، والمهارة 2 ضررها 80/105/130/155، والمهارة 3 إبطاؤها 50% وانتظارها 13/11.5/10/8.5 ثواني، وده مختلف عن PC في الأرقام والانتظار.",
+    "wrDiffEn": "In Wild Rift the Ult unlocks at level 5, upgrades at 9 and 13, cools down in 70/65/60s and deals 200/300/400 plus 35/45/55% of the target bonus health; Skill 1 grants 35% move speed on a 9.5/8/6.5/5s cooldown, Skill 2 deals 80/105/130/155, and Skill 3 slows by 50% on a 13/11.5/10/8.5s cooldown. Numbers and cooldowns differ from PC.",
     "skills": [
       {
         "slot": "Passive",

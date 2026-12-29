@@ -1447,6 +1447,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Echo set on the right ability and the Ult through the team turn teamfights.'
     }
   },
+  Sett: {
+    lol: {
+      titleAr: 'صعق E من الجهتين وW بعد ما تاكل الضرر',
+      titleEn: 'Two-Sided E Stun and W After Taking Damage',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'قف بين الخصم ومينيون على الجنب التاني قبل E، فالسحب يصعق ثانية بدل إبطاء 70% قصير، وبعدها لكمتي Q مضمونين.',
+        'متضربش W وGrit فاضي؛ استنى تاكل ضرر الأول واصرفها ومركزها على الهدف، ولو هيخرج من المركز اعمل Flash أثناء إلقائها.',
+        'اخبط التانك عالي الصحة الإضافية بـ R في خطه الخلفي، وانتبه لجدار وراه بيقصّر الطيران، أو ابعد اللي يدخل على فريقك.'
+      ],
+      tipsEn: [
+        'Stand between the enemy and a minion on the other side before E, so the pull stuns for 1 second instead of a short 70% slow, and both Q punches are guaranteed.',
+        'Do not fire W at empty Grit; take damage first and spend it centered on the target, and if they leave the center Flash during the cast.',
+        'Slam the high bonus-health tank with R into their backline, watching for a wall shortening the leap, or peel whoever dives your team.'
+      ],
+      summaryAr: 'مكان وقوفك قبل E وتوقيت W بعد الضرر هما قتال سيت كله.',
+      summaryEn: 'Your position before E and W timing after taking damage are Sett fights.'
+    },
+    wr: {
+      titleAr: 'صعق المهارة 3 من الجهتين والمهارة 2 بعد الضرر',
+      titleEn: 'Two-Sided Skill 3 Stun and Skill 2 After Damage',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'قف بين الخصم ومينيون على الجنب التاني قبل المهارة 3، فالسحب يصعق ثانية بدل إبطاء 50% قصير، وبعدها لكمتي المهارة 1 مضمونين.',
+        'متضربش المهارة 2 وGrit فاضي؛ استنى تاكل ضرر الأول واصرفها ومركزها على الهدف، ولو هيخرج اعمل Flash أثناء إلقائها.',
+        'اخبط التانك بالـ Ult في خطه الخلفي من مستوى 5، وانتبه للجدار بيوقف الطيران بدري.'
+      ],
+      tipsEn: [
+        'Stand between the enemy and a minion on the other side before Skill 3, so the pull stuns for 1 second instead of a short 50% slow, and both Skill 1 punches are guaranteed.',
+        'Do not fire Skill 2 at empty Grit; take damage first and spend it centered on the target, and if they leave Flash during the cast.',
+        'Slam the tank with the Ult into their backline from level 5, watching for terrain ending the leap early.'
+      ],
+      summaryAr: 'مكان وقوفك قبل المهارة 3 وتوقيت المهارة 2 هما قتال سيت كله.',
+      summaryEn: 'Your position before Skill 3 and Skill 2 timing are Sett fights.'
+    }
+  },
   Shyvana: {
     lol: {
       titleAr: 'تجميع Fury بالضربات السريعة وقصف Dragon E',
