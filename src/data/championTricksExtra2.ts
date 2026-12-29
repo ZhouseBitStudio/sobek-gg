@@ -2143,6 +2143,26 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: '3-stack Blight pops with W-Q and the double-detonation R chain are Varus real moments.'
     }
   },
+  Vayne: {
+    lol: {
+      titleAr: 'تلات ضربات على هدف واحد وE في الحائط واختفاء R مع Q',
+      titleEn: 'Vayne 3-Hit Silver Bolts, Wall Condemn & Final Hour Invisible Tumbles',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ثبت على هدف واحد لحد ما تالتة W تنفجر بالضرر الحقيقي، وAA ثم Q ثم AA أسرع طريق لستاكين لأن Q بتعيد ضبط ضربتك.',
+        'ضربتان ثم E ناحية حائط بتفجر W وتصعق الهدف في نفس الضغطة، وE وبعدها Flash فورًا بتغير زاوية الزقة لصعقة مفاجئة.',
+        'أثناء R اتدحرج بالعرض أو لورا وانت مختفي مش دايمًا لقدام، كده بتضيع تصويبهم وبتغير زاويتك قبل الضربة الجاية.'
+      ],
+      tipsEn: [
+        'Stick to one target until the third W hit pops its true damage, and AA then Q then AA is the fastest way to two stacks because Q resets your attack.',
+        'Two attacks then E toward a wall pops W and stuns in the same press, and E then Flash at once changes the knockback angle for a surprise pin.',
+        'During R tumble sideways or backward while invisible instead of always forward, breaking their aim and changing your angle before the next shot.'
+      ],
+      summaryAr: 'تفجير تالتة W على هدف واحد وصعقة E في الحائط واختفاء R مع Q بالعرض هي لحظات فاين الحقيقية.',
+      summaryEn: 'Third-hit Silver Bolts pops on one target, wall Condemn stuns and sideways invisible Final Hour tumbles are Vayne real moments.'
+    }
+  },
   Velkoz: {
     lol: {
       titleAr: 'زوايا انقسام Q وتفجير الـ True Damage Passive',
