@@ -4637,8 +4637,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Shen": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift المهارة 2 بتبعت النصل لحليف أو لنفسك ومنطقة صد الضربات بتتحرك معاه، بينما في PC منطقة W ثابتة حوالين السيف وبتتفعّل بعد ثانيتين أو بدخول حليف. الـ Ult بيفتح مستوى 5 وانتظاره 120/110/100 ودرعه 160/260/360، بينما R في PC مستوى 6 وانتظاره 200/180/160 ودرعه 120/220/320. تكاليف الطاقة أقل في WR والمهارة 1 نسبتها أعلى، والبيلد تانك صحة بـ Heartsteel وSunfire Aegis بدل Titanic Hydra وDusk and Dawn في PC.",
+    "wrDiffEn": "In Wild Rift Skill 2 sends the blade to an ally or yourself and the attack-blocking zone moves with it, while on PC the W zone stays around the blade and activates after 2 seconds or when an ally enters. Ult unlocks at level 5 with a 120/110/100 cooldown and a 160/260/360 shield, while PC R unlocks at level 6 with a 200/180/160 cooldown and a 120/220/320 shield. Energy costs are lower in WR and Skill 1 ratios are higher, and the build is a health tank with Heartsteel and Sunfire Aegis instead of PC Titanic Hydra and Dusk and Dawn.",
     "skills": [
       {
         "slot": "Passive",

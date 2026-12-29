@@ -1505,6 +1505,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Box behind them from invisibility, hit from behind, shiv to finish.'
     }
   },
+  Shen: {
+    lol: {
+      titleAr: 'السيف ورا الخصم واستفزاز بـ Flash أثناء الداش',
+      titleEn: 'Blade Behind Them and Taunt-Flash During the Dash',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'سيب السيف الروحي ورا الخصم في اللين، فسحب Q يعدي من جواه وتاخد أعلى ضربات وبطء الهروب وسرعة الهجوم 50%.',
+        'اعمل Flash أثناء داش E قبل ما يخلص، الاستفزاز بيطبق في مكان وصولك الجديد فبيبقى شبه مستحيل يتفادى.',
+        'Q وW يتلعبوا أثناء الداش، والعب R بدري على اللي بيتهاجم لأن الدرع الفوري بينقذه مش وصولك بعد الشانل.'
+      ],
+      tipsEn: [
+        'Park the Spirit Blade behind the enemy in lane, so pulling Q drags it through them for the highest attacks, the flee slow and 50% attack speed.',
+        'Flash during the E dash before it ends; the taunt applies at your new arrival point and becomes nearly impossible to sidestep.',
+        'Q and W can be cast during the dash, and cast R early on the ally being attacked because the instant shield saves them, not your arrival after the channel.'
+      ],
+      summaryAr: 'سيف وراه، استفزاز مفاجئ، ودرع R في وقته يقلب أي قتال.',
+      summaryEn: 'Blade behind them, a surprise taunt, and a timely R shield turn any fight.'
+    },
+    wr: {
+      titleAr: 'النصل ورا الخصم والمهارة 2 للكاري مش لنفسك',
+      titleEn: 'Blade Behind Them, Skill 2 to the Carry Not Yourself',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'حط نصلك ورا الخصم قبل التبادل، فسحب المهارة 1 يعدي من جواه وتاخد أعلى ضربات وبطء الهروب وسرعة الهجوم 50%.',
+        'المهارة 2 انت اللي بتبعت النصل بيها، فابعتها للكاري اللي بيتهاجم عشان منطقة صد الضربات تبقى حواليه مش حواليك وانت بعيد.',
+        'اعمل Flash أثناء اندفاعة المهارة 3 لمد الاستفزاز، والعب الـ Ult بدري لأن الدرع الفوري بينقذ الحليف قبل وصولك.'
+      ],
+      tipsEn: [
+        'Park your blade behind the enemy before trading, so pulling Skill 1 drags it through them for the highest attacks, the flee slow and 50% attack speed.',
+        'Skill 2 lets you send the blade, so send it to the carry being attacked so the attack-blocking zone sits around them, not around you from far away.',
+        'Flash during the Skill 3 dash to extend the taunt, and cast Ult early because the instant shield saves your ally before you arrive.'
+      ],
+      summaryAr: 'نصل وراه، حماية للكاري، ودرع Ult في وقته يقلب أي قتال.',
+      summaryEn: 'Blade behind them, protection for the carry, and a timely Ult shield turn any fight.'
+    }
+  },
   Shyvana: {
     lol: {
       titleAr: 'تجميع Fury بالضربات السريعة وقصف Dragon E',
