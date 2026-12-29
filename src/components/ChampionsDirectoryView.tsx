@@ -972,7 +972,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [altBuild, setAltBuild] = useState<AltBuildEntry | null>(null);
   const [showAltBuild, setShowAltBuild] = useState(false);
   const [expandedComboIdx, setExpandedComboIdx] = useState<number | null>(null);
-  const [openSkillDetails, setOpenSkillDetails] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setExpandedPrimaryRunes(false);
@@ -980,7 +979,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     setExpandedWildRiftPrimary(false);
     setExpandedWildRiftSecondary(false);
     setExpandedComboIdx(null);
-    setOpenSkillDetails({});
     setShowAltBuild(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 
@@ -1671,88 +1669,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
 
-    // Additions on the old design only (Poppy and Pyke): coloured skill
-    // stats, a short plain explanation and a folded detailed explanation
-    // under the selected skill. Page shape and videos stay as they were.
-    const isPoppy = activeChamp.id.toLowerCase() === 'poppy';
-    const isPyke = activeChamp.id.toLowerCase() === 'pyke';
-    const C_PHYS = '#fb923c';
-    const C_MAGIC = '#c084fc';
-    const C_HP = '#4ade80';
-    const C_ARMOR = '#facc15';
-    const C_MR = '#f472b6';
-    const C_MS = '#2dd4bf';
-    const C_MANA = '#60a5fa';
-    const C_CD = '#e2e8f0';
-    type PoppySeg = [string, string?];
-    const poppySkills: { stats: PoppySeg[][]; short: string }[] =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? [
-              { stats: [[['+350', C_MS], [' bonus range ΓÇó bonus magic damage ', ], ['20ΓÇô180', C_MAGIC], [' by level ΓÇó shield ', ], ['11ΓÇô20%', C_HP], [' of max health for ', ], ['3s', C_HP], [' ΓÇó cooldown ', ], ['16/12/8s', C_CD]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; an enemy can step on it and destroy it.' },
-              { stats: [[['Physical damage per hit ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' and ', ], ['7ΓÇô9%', C_PHYS], [' of target max health ΓÇó slow ', ], ['20ΓÇô32%', C_MS], [' ΓÇó mana ', ], ['35ΓÇô55', C_MANA], [' ΓÇó cooldown ', ], ['8ΓÇô4s', C_CD]]], short: 'A slam in front of you that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
-              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+16%', C_ARMOR], [', ', ], ['+32%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health ΓÇó active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher ΓÇó mana ', ], ['50', C_MANA], [' ΓÇó cooldown ', ], ['20ΓÇô12s', C_CD]]], short: 'An aura around you that stops enemy dashes, knocks them up, grounds and slows them. It does not stop blinks.' },
-              { stats: [[['Physical damage ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.6ΓÇô2s', C_CD], [' stun ΓÇó mana ', ], ['70', C_MANA], [' ΓÇó cooldown ', ], ['14ΓÇô10s', C_CD]]], short: 'Dash to the target and carry them forward. Its value is all in the wall angle.' },
-              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' and a 1s knockup ΓÇó charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their fountain ΓÇó charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow ΓÇó mana ', ], ['100', C_MANA], [' ΓÇó cooldown ', ], ['140/120/100s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
-            ]
-          : [
-              { stats: [[['┘à╪»┘ë ╪▓┘è╪º╪»╪⌐ ', ], ['350', C_MS], [' ΓÇó ╪╢╪▒╪▒ ╪│╪¡╪▒┘è ╪Ñ╪╢╪º┘ü┘è ', ], ['20ΓÇô180', C_MAGIC], [' ╪¡╪│╪¿ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ╪»╪▒╪╣ ', ], ['11ΓÇô20%', C_HP], [' ┘à┘å ╪╡╪¡╪¬┘â ╪º┘ä┘é╪╡┘ê┘ë ┘ä┘à╪»╪⌐ ', ], ['3', C_HP], [' ╪½┘ê╪º┘å┘è ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['16/12/8', C_CD]]], short: '╪╢╪▒╪¿╪¬┘â ╪º┘ä╪¼╪º┘è╪⌐ ╪¿╪¬╪▒┘à┘è ╪º┘ä╪¬╪▒╪│ ┘à┘å ╪¿╪╣┘è╪». ╪º┘ä╪¬┘é╪╖┘ç ╪¬╪º╪«╪» ╪º┘ä╪»╪▒╪╣╪î ┘ê╪º┘ä╪╣╪»┘ê ┘è┘é╪»╪▒ ┘è╪»┘ê╪│ ╪╣┘ä┘è┘ç ┘ê┘è┘â╪│╪▒┘ç.' },
-              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ┘â┘ä ╪╢╪▒╪¿╪⌐ ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' ┘ê', ], ['7ΓÇô9%', C_PHYS], [' ┘à┘å ╪╡╪¡╪⌐ ╪º┘ä┘ç╪»┘ü ╪º┘ä┘é╪╡┘ê┘ë ΓÇó ╪¿╪╖╪í ', ], ['20ΓÇô32%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['35ΓÇô55', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['8ΓÇô4', C_CD], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪⌐ ┘é╪»╪º┘à┘â ┘ê╪¿╪¬╪│┘è╪¿ ┘à┘å╪╖┘é╪⌐ ╪¿╪¬┘å┘ü╪¼╪▒ ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ╪¿┘å┘ü╪│ ╪º┘ä╪╢╪▒╪▒. ╪½╪¿┘æ╪¬ ╪º┘ä┘ç╪»┘ü ╪º┘ä╪ú┘ê┘ä ╪╣╪┤╪º┘å ┘è╪º╪«╪» ╪º┘ä╪╢╪▒╪¿╪¬┘è┘å.' },
-              { stats: [[['╪│┘ä╪¿┘è╪⌐ ', ], ['Armor', C_ARMOR], [' ┘ê', ], ['Magic Resist', C_MR], [' ╪º┘ä┘â┘ä┘è┘è┘å ', ], ['+16%', C_ARMOR], ['╪î ┘ê', ], ['+32%', C_ARMOR], [' ╪¬╪¡╪¬ ', ], ['40%', C_HP], [' ╪╡╪¡╪⌐ ΓÇó ╪¬┘ü╪╣┘è┘ä ╪│╪▒╪╣╪⌐ ', ], ['40%', C_MS], [' ╪½╪º┘å┘è╪¬┘è┘å ┘ê╪╢╪▒╪▒ ╪│╪¡╪▒┘è ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' ┘ä┘ä┘è ╪»╪º╪┤┘ç ┘è┘é┘ü ΓÇó ┘à╪º┘å╪º ', ], ['50', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['20ΓÇô12', C_CD]]], short: '┘ç╪º┘ä╪⌐ ╪¡┘ê╪º┘ä┘è┘â ╪¬┘ê┘é┘ü ╪»╪º╪┤╪º╪¬ ╪º┘ä╪ú╪╣╪»╪º╪í ┘ê╪¬╪▒┘ü╪╣┘ç┘à ┘ê╪¬╪½╪¿╪¬┘ç┘à ╪¿╪º┘ä╪ú╪▒╪╢ ┘ê╪¬╪¿╪╖╪ª┘ç┘à. ┘à╪º ╪¿╪¬┘ê┘é┘ü╪┤ ╪º┘ä╪¿┘ä┘è┘å┘â.' },
-              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], ['╪î ┘ê┘å┘ü╪│┘ç ╪¬╪º┘å┘è ┘ä┘ê ╪«╪¿╪╖ ┘ü┘è ╪¼╪»╪º╪▒ ┘à╪╣ ╪¬╪½╪¿┘è╪¬ ', ], ['1.6ΓÇô2', C_CD], [' ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º ', ], ['70', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['14ΓÇô10', C_CD]]], short: '╪¿╪¬┘å╪»┘ü╪╣ ╪╣┘ä┘ë ╪º┘ä┘ç╪»┘ü ┘ê╪¬╪»┘ü╪╣┘ç ┘é╪»╪º┘à┘â. ┘é┘è┘à╪¬┘ç╪º ┘â┘ä┘ç╪º ┘ü┘è ╪▓╪º┘ê┘è╪⌐ ╪º┘ä╪¼╪»╪º╪▒.' },
-              { stats: [[['╪╢╪║╪╖╪⌐: ╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' ┘ê╪▒┘ü╪╣ ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪┤╪¡┘ê┘å╪⌐: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê╪╖┘è╪▒╪º┘å ┘å╪º╪¡┘è╪⌐ ╪º┘ä┘é╪º╪╣╪»╪⌐ ΓÇó ╪┤╪¡┘å ┘ä╪¡╪» ', ], ['4', C_CD], [' ╪½┘ê╪º┘å┘è ┘ê╪º┘å╪¬ ╪ú╪¿╪╖╪ú ', ], ['15%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['100', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['140/120/100', C_CD]]], short: '╪º┘ä╪╢╪║╪╖╪⌐ ╪¬╪▒┘ü╪╣ ╪º┘ä┘ä┘è ╪¡┘ê╪º┘ä┘è┘â ┘ü┘è ┘à┘â╪º┘å┘ç┘à. ╪º┘ä╪┤╪¡┘å╪⌐ ╪¬╪╖┘è╪▒ ╪ú┘ê┘ä ╪¿╪╖┘ä ╪¬╪«╪¿╪╖┘ç ┘ê╪º┘ä┘ä┘è ╪¼┘å╪¿┘ç ╪¿╪╣┘è╪» ╪╣┘å ╪º┘ä┘é╪¬╪º┘ä.' },
-            ]
-        : lang === 'en'
-          ? [
-              { stats: [[['Every ', ], ['12s', C_CD], [', less at higher levels ΓÇó ', ], ['+350', C_MS], [' bonus range ΓÇó bonus magic damage from ', ], ['20', C_MAGIC], [' scaling with level ΓÇó shield ', ], ['13%', C_HP], [' of max health for ', ], ['3s', C_HP]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; enemies cannot destroy it.' },
-              { stats: [[['Physical damage per hit ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' and ', ], ['9%', C_PHYS], [' of target max health ΓÇó slow ', ], ['25ΓÇô40%', C_MS], [' ΓÇó mana ', ], ['30ΓÇô45', C_MANA], [' ΓÇó cooldown ', ], ['7ΓÇô4s', C_CD]]], short: 'A slam that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
-              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], [', ', ], ['+24%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health ΓÇó active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher ΓÇó mana ', ], ['40', C_MANA], [' ΓÇó cooldown ', ], ['19/16/14/11s', C_CD]]], short: 'An aura around you that stops enemy dashes, grounds and slows them. It does not stop blinks.' },
-              { stats: [[['Physical damage ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.7ΓÇô2s', C_CD], [' stun ΓÇó mana ', ], ['60', C_MANA], [' ΓÇó cooldown ', ], ['13ΓÇô10s', C_CD]]], short: 'Dash to the target and push them forward. Its value is all in the wall angle.' },
-              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' and a 1s knockup ΓÇó charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their base ΓÇó charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow ΓÇó mana ', ], ['100', C_MANA], [' ΓÇó cooldown ', ], ['90/80/70s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
-            ]
-          : [
-              { stats: [[['┘â┘ä ', ], ['12', C_CD], [' ╪½╪º┘å┘è╪⌐ ┘ê╪ú┘é┘ä ┘à╪╣ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ┘à╪»┘ë ╪▓┘è╪º╪»╪⌐ ', ], ['350', C_MS], [' ΓÇó ╪╢╪▒╪▒ ╪│╪¡╪▒┘è ╪Ñ╪╢╪º┘ü┘è ╪¿┘è╪¿╪»╪ú ', ], ['20', C_MAGIC], [' ┘ê╪¿┘è┘â╪¿╪▒ ┘à╪╣ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ╪»╪▒╪╣ ', ], ['13%', C_HP], [' ┘à┘å ╪╡╪¡╪¬┘â ╪º┘ä┘é╪╡┘ê┘ë ┘ä┘à╪»╪⌐ ', ], ['3', C_HP], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪¬┘â ╪º┘ä╪¼╪º┘è╪⌐ ╪¿╪¬╪▒┘à┘è ╪º┘ä╪¬╪▒╪│ ┘à┘å ╪¿╪╣┘è╪». ╪º┘ä╪¬┘é╪╖┘ç ╪¬╪º╪«╪» ╪º┘ä╪»╪▒╪╣╪î ┘ê╪º┘ä╪╣╪»┘ê ┘à╪º ┘è┘é╪»╪▒╪┤ ┘è┘â╪│╪▒┘ç.' },
-              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ┘â┘ä ╪╢╪▒╪¿╪⌐ ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê', ], ['9%', C_PHYS], [' ┘à┘å ╪╡╪¡╪⌐ ╪º┘ä┘ç╪»┘ü ╪º┘ä┘é╪╡┘ê┘ë ΓÇó ╪¿╪╖╪í ', ], ['25ΓÇô40%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['30ΓÇô45', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['7ΓÇô4', C_CD], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪⌐ ┘ê╪¿╪¬╪│┘è╪¿ ┘à┘å╪╖┘é╪⌐ ╪¿╪¬┘å┘ü╪¼╪▒ ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ╪¿┘å┘ü╪│ ╪º┘ä╪╢╪▒╪▒. ╪½╪¿┘æ╪¬ ╪º┘ä┘ç╪»┘ü ╪º┘ä╪ú┘ê┘ä ╪╣╪┤╪º┘å ┘è╪º╪«╪» ╪º┘ä╪╢╪▒╪¿╪¬┘è┘å.' },
-              { stats: [[['╪│┘ä╪¿┘è╪⌐ ', ], ['Armor', C_ARMOR], [' ┘ê', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], ['╪î ┘ê', ], ['+24%', C_ARMOR], [' ╪¬╪¡╪¬ ', ], ['40%', C_HP], [' ╪╡╪¡╪⌐ ΓÇó ╪¬┘ü╪╣┘è┘ä ╪│╪▒╪╣╪⌐ ', ], ['40%', C_MS], [' ╪½╪º┘å┘è╪¬┘è┘å ┘ê╪╢╪▒╪▒ ╪│╪¡╪▒┘è ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' ┘ä┘ä┘è ╪»╪º╪┤┘ç ┘è┘é┘ü ΓÇó ┘à╪º┘å╪º ', ], ['40', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['19/16/14/11', C_CD]]], short: '┘ç╪º┘ä╪⌐ ╪¡┘ê╪º┘ä┘è┘â ╪¬┘ê┘é┘ü ╪»╪º╪┤╪º╪¬ ╪º┘ä╪ú╪╣╪»╪º╪í ┘ê╪¬╪½╪¿╪¬┘ç┘à ╪¿╪º┘ä╪ú╪▒╪╢ ┘ê╪¬╪¿╪╖╪ª┘ç┘à. ┘à╪º ╪¿╪¬┘ê┘é┘ü╪┤ ╪º┘ä╪¿┘ä┘è┘å┘â.' },
-              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], ['╪î ┘ê┘å┘ü╪│┘ç ╪¬╪º┘å┘è ┘ä┘ê ╪«╪¿╪╖ ┘ü┘è ╪¼╪»╪º╪▒ ┘à╪╣ ╪¬╪½╪¿┘è╪¬ ', ], ['1.7ΓÇô2', C_CD], [' ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º ', ], ['60', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['13ΓÇô10', C_CD]]], short: '╪¿╪¬┘å╪»┘ü╪╣ ╪╣┘ä┘ë ╪º┘ä┘ç╪»┘ü ┘ê╪¬╪»┘ü╪╣┘ç ┘é╪»╪º┘à┘â. ┘é┘è┘à╪¬┘ç╪º ┘â┘ä┘ç╪º ┘ü┘è ╪▓╪º┘ê┘è╪⌐ ╪º┘ä╪¼╪»╪º╪▒.' },
-              { stats: [[['╪╢╪║╪╖╪⌐: ╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['100/150/200', C_PHYS], [' ┘ê╪▒┘ü╪╣ ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪┤╪¡┘ê┘å╪⌐: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê╪╖┘è╪▒╪º┘å ┘å╪º╪¡┘è╪⌐ ╪º┘ä┘é╪º╪╣╪»╪⌐ ΓÇó ╪┤╪¡┘å ┘ä╪¡╪» ', ], ['4', C_CD], [' ╪½┘ê╪º┘å┘è ┘ê╪º┘å╪¬ ╪ú╪¿╪╖╪ú ', ], ['15%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['100', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['90/80/70', C_CD]]], short: '╪º┘ä╪╢╪║╪╖╪⌐ ╪¬╪▒┘ü╪╣ ╪º┘ä┘ä┘è ╪¡┘ê╪º┘ä┘è┘â ┘ü┘è ┘à┘â╪º┘å┘ç┘à. ╪º┘ä╪┤╪¡┘å╪⌐ ╪¬╪╖┘è╪▒ ╪ú┘ê┘ä ╪¿╪╖┘ä ╪¬╪«╪¿╪╖┘ç ┘ê╪º┘ä┘ä┘è ╪¼┘å╪¿┘ç ╪¿╪╣┘è╪» ╪╣┘å ╪º┘ä┘é╪¬╪º┘ä.' },
-            ];
-    const C_LETH = '#f87171';
-    const pykeSkills: { stats: PoppySeg[][]; short: string }[] =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? [
-              { stats: [[["Grey health "], ["9%", C_HP], [" of champion damage taken, "], ["40%", C_HP], [" with 2+ visible enemies nearby, cap "], ["80 + 800% bonus AD", C_PHYS], [" ΓÇó bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
-              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" ΓÇó pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" ΓÇó mana "], ["70ΓÇô90", C_MANA], [" ΓÇó cooldown "], ["10ΓÇô8s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; hitting a champion refunds the mana." },
-              { stats: [[["Camouflage "], ["5s", C_CD], [" ΓÇó move speed "], ["45%", C_MS], [" +2% per Lethality", C_LETH], [" decaying ΓÇó detection radius "], ["600", C_CD], [" ΓÇó mana "], ["65", C_MANA], [" ΓÇó cooldown "], ["14ΓÇô10s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
-              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó stun "], ["1.25s", C_CD], [" +0.1s per 10 Lethality", C_LETH], [" ΓÇó dash "], ["550", C_CD], [" ΓÇó mana "], ["40", C_MANA], [" ΓÇó cooldown "], ["15ΓÇô11s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
-              { stats: [[["Execute below "], ["250ΓÇô550 health", C_HP], [" by level "], ["+80% bonus AD", C_PHYS], [" +1.5 per Lethality", C_LETH], [" ΓÇó above it, half as physical damage ΓÇó recast "], ["20s", C_CD], [" ΓÇó mana "], ["100", C_MANA], [" ΓÇó cooldown "], ["100/85/70s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and grants an assisting ally Your Cut." }
-            ]
-          : [
-              { stats: [[["╪╡╪¡╪⌐ ╪▒┘à╪º╪»┘è╪⌐ "], ["9%", C_HP], [" ┘à┘å ╪╢╪▒╪▒ ╪º┘ä╪ú╪¿╪╖╪º┘ä╪î ┘ê"], ["40%", C_HP], [" ┘à╪╣ ╪╣╪»┘ê┘è┘å ╪╕╪º┘ç╪▒┘è┘å ┘é╪▒┘è╪¿┘è┘å╪î ╪¿╪¡╪» "], ["80 + 800% bonus AD", C_PHYS], [" ΓÇó ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪Ñ╪╢╪º┘ü┘è╪⌐ ╪¿╪¬╪¿┘é┘ë AD: ┘â┘ä "], ["14", C_PHYS], [" ╪╡╪¡╪⌐ = "], ["1 AD", C_PHYS]]], short: "╪¿┘è╪╣╪º┘ä╪¼ ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪▒┘à╪º╪»┘è╪⌐ ┘ê╪º┘å╪¬ ┘à╪┤ ┘à╪¬╪┤╪º┘ü. ╪º┘ä╪ó┘è╪¬┘à╪▓ ┘à╪º ╪¿╪¬┘â╪¿╪▒╪┤ ╪╡╪¡╪¬┘â╪î ╪¿╪¬╪»┘è┘â AD ╪¿╪»┘ä┘ç╪º." },
-              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" ΓÇó ╪│╪¡╪¿ ┘ê╪¿╪╖╪í "], ["90%", C_MS], [" ┘ä┘à╪»╪⌐ "], ["1", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["70ΓÇô90", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10ΓÇô8", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪╢╪║╪╖╪⌐ ╪│╪▒┘è╪╣╪⌐ ╪╖╪╣┘å╪⌐ ┘é╪▒┘è╪¿╪⌐. ╪º╪┤╪¡┘å┘ç╪º ╪¬╪▒┘à┘è ╪º┘ä╪«╪╖╪º┘ü ┘ê╪¬╪│╪¡╪¿ ╪ú┘ê┘ä ╪╣╪»┘ê ┘è╪¬╪╡╪º╪¿╪î ┘ê╪Ñ╪╡╪º╪¿╪⌐ ╪¿╪╖┘ä ╪¿╪¬╪▒╪¼╪╣ ╪º┘ä┘à╪º┘å╪º." },
-              { stats: [[["╪¬┘à┘ê┘è┘ç "], ["5", C_CD], [" ╪½┘ê╪º┘å┘è ΓÇó ╪│╪▒╪╣╪⌐ ╪¡╪▒┘â╪⌐ "], ["45%", C_MS], [" +2% ┘ä┘â┘ä Lethality", C_LETH], [" ┘ê╪¿╪¬┘é┘ä ┘à╪╣ ╪º┘ä┘ê┘é╪¬ ΓÇó ┘å╪╖╪º┘é ╪º┘ä┘â╪┤┘ü "], ["600", C_CD], [" ΓÇó ┘à╪º┘å╪º "], ["65", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["14ΓÇô10", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪º┘é╪¬╪▒╪º╪¿ ┘ê╪▒┘ê┘à ╪│╪▒┘è╪╣ ┘ê╪º┘å╪¬ ┘à┘à┘ê┘æ┘ç. ╪º┘ä╪ú╪╣╪»╪º╪í ╪º┘ä┘é╪▒┘è╪¿┘è┘å ╪¿┘è╪¬┘å╪¿┘ç┘ê╪º╪î ┘ê╪º┘ä┘ç╪¼┘ê┘à ╪ú┘ê ┘à┘ç╪º╪▒╪⌐ ╪¿┘è┘å┘ç┘è┘ç╪º." },
-              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó ╪¬╪½╪¿┘è╪¬ "], ["1.25", C_CD], [" ╪½╪º┘å┘è╪⌐ "], ["+0.1 ┘ä┘â┘ä 10 Lethality", C_LETH], [" ΓÇó ╪»╪º╪┤ "], ["550", C_CD], [" ΓÇó ┘à╪º┘å╪º "], ["40", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["15ΓÇô11", C_CD], [" ╪½╪º┘å┘è╪⌐"]]], short: "╪º╪»╪┤ ┘à┘å ╪«┘ä╪º┘ä ╪º┘ä┘ç╪»┘ü╪¢ ╪º┘ä╪┤╪¿╪¡ ╪¿┘è╪▒╪¼╪╣┘ä┘â ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ┘ê┘è╪½╪¿┘æ╪¬ ┘â┘ä ╪º┘ä┘ä┘è ┘ü┘è ╪«╪╖┘ç." },
-              { stats: [[["╪¬┘å┘ü┘è╪░ ╪¬╪¡╪¬ "], ["250ΓÇô550", C_HP], [" ╪╡╪¡╪⌐ ╪¡╪│╪¿ ╪º┘ä┘à╪│╪¬┘ê┘ë "], ["+80% bonus AD", C_PHYS], [" +1.5 ┘ä┘â┘ä Lethality", C_LETH], [" ΓÇó ┘ü┘ê┘é ╪º┘ä╪¡╪» ╪º┘ä┘å╪╡ ╪╢╪▒╪▒ ╪¼╪│╪»┘è ΓÇó ╪Ñ╪╣╪º╪»╪⌐ ╪«┘ä╪º┘ä "], ["20", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["100", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["100/85/70", C_CD]]], short: "╪¿┘è┘å┘é┘ä┘â ┘ä┘à╪▒┘â╪▓ ╪º┘ä┘ÇX ┘ê┘è┘å┘ü╪░. ╪º┘ä┘é╪¬┘ä╪⌐ ╪¼┘ê╪º┘ç╪º ╪¿╪¬┘ü╪¬╪¡ ╪º┘ä╪Ñ╪╣╪º╪»╪⌐ ┘ê╪¿╪¬╪»┘è ╪¡┘ä┘è┘ü ┘à╪│╪º╪╣╪» Your Cut." }
-            ]
-        : lang === 'en'
-          ? [
-              { stats: [[["Grey health "], ["10%", C_HP], [" of champion damage taken, "], ["50%", C_HP], [" with 2+ visible enemies nearby ΓÇó bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
-              { stats: [[["Physical damage "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" ΓÇó pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" ΓÇó half damage to minions and monsters ΓÇó mana "], ["35ΓÇô50", C_MANA], [" ΓÇó cooldown "], ["10ΓÇô7s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; letting the charge expire refunds half the cooldown and mana." },
-              { stats: [[["Camouflage "], ["5s", C_CD], [" ΓÇó move speed "], ["40%", C_MS], [" +2% per Armor Pen", C_LETH], [" decaying ΓÇó mana "], ["50", C_MANA], [" ΓÇó cooldown "], ["10.5ΓÇô9s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
-              { stats: [[["Physical damage "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó stun "], ["1.5s", C_CD], [" +0.1s per 10 Armor Pen", C_LETH], [" ΓÇó half damage to minions and monsters ΓÇó mana "], ["40", C_MANA], [" ΓÇó cooldown "], ["11ΓÇô9.5s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
-              { stats: [[["Execute below "], ["250/400/550 health", C_HP], [" "], ["+80% bonus AD", C_PHYS], [" +2.5 per Armor Pen", C_LETH], [" ΓÇó above it, half as physical damage ΓÇó recast "], ["15s", C_CD], [" ΓÇó mana "], ["100", C_MANA], [" ΓÇó cooldown "], ["80/70/60s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and shares gold with an assisting ally." }
-            ]
-          : [
-              { stats: [[["╪╡╪¡╪⌐ ╪▒┘à╪º╪»┘è╪⌐ "], ["10%", C_HP], [" ┘à┘å ╪╢╪▒╪▒ ╪º┘ä╪ú╪¿╪╖╪º┘ä╪î ┘ê"], ["50%", C_HP], [" ┘à╪╣ ╪╣╪»┘ê┘è┘å ╪╕╪º┘ç╪▒┘è┘å ┘é╪▒┘è╪¿┘è┘å ΓÇó ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪Ñ╪╢╪º┘ü┘è╪⌐ ╪¿╪¬╪¿┘é┘ë AD: ┘â┘ä "], ["14", C_PHYS], [" ╪╡╪¡╪⌐ = "], ["1 AD", C_PHYS]]], short: "╪¿┘è╪╣╪º┘ä╪¼ ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪▒┘à╪º╪»┘è╪⌐ ┘ê╪º┘å╪¬ ┘à╪┤ ┘à╪¬╪┤╪º┘ü. ╪º┘ä╪ó┘è╪¬┘à╪▓ ┘à╪º ╪¿╪¬┘â╪¿╪▒╪┤ ╪╡╪¡╪¬┘â╪î ╪¿╪¬╪»┘è┘â AD ╪¿╪»┘ä┘ç╪º." },
-              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" ΓÇó ╪│╪¡╪¿ ┘ê╪¿╪╖╪í "], ["90%", C_MS], [" ┘ä┘à╪»╪⌐ "], ["1", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ╪º┘ä┘å╪╡ ╪╣┘ä┘ë ╪º┘ä┘à┘è┘å┘è┘ê┘å╪▓ ┘ê╪º┘ä┘ê╪¡┘ê╪┤ ΓÇó ┘à╪º┘å╪º "], ["35ΓÇô50", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10ΓÇô7", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪╢╪║╪╖╪⌐ ╪│╪▒┘è╪╣╪⌐ ╪╖╪╣┘å╪⌐ ┘é╪▒┘è╪¿╪⌐. ╪º╪┤╪¡┘å┘ç╪º ╪¬╪▒┘à┘è ╪º┘ä╪«╪╖╪º┘ü ┘ê╪¬╪│╪¡╪¿ ╪ú┘ê┘ä ╪╣╪»┘ê ┘è╪¬╪╡╪º╪¿╪î ┘ê╪¬╪▒┘â ╪º┘ä╪┤╪¡┘å ┘è╪«┘ä╪╡ ╪¿┘è╪▒╪¼╪╣ ┘å╪╡ ╪º┘ä╪º┘å╪¬╪╕╪º╪▒ ┘ê╪º┘ä┘à╪º┘å╪º." },
-              { stats: [[["╪¬┘à┘ê┘è┘ç "], ["5", C_CD], [" ╪½┘ê╪º┘å┘è ΓÇó ╪│╪▒╪╣╪⌐ ╪¡╪▒┘â╪⌐ "], ["40%", C_MS], [" +2% ┘ä┘â┘ä Armor Pen", C_LETH], [" ┘ê╪¿╪¬┘é┘ä ┘à╪╣ ╪º┘ä┘ê┘é╪¬ ΓÇó ┘à╪º┘å╪º "], ["50", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10.5ΓÇô9", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪º┘é╪¬╪▒╪º╪¿ ┘ê╪▒┘ê┘à ╪│╪▒┘è╪╣ ┘ê╪º┘å╪¬ ┘à┘à┘ê┘æ┘ç. ╪º┘ä╪ú╪╣╪»╪º╪í ╪º┘ä┘é╪▒┘è╪¿┘è┘å ╪¿┘è╪¬┘å╪¿┘ç┘ê╪º╪î ┘ê╪º┘ä┘ç╪¼┘ê┘à ╪ú┘ê ┘à┘ç╪º╪▒╪⌐ ╪¿┘è┘å┘ç┘è┘ç╪º." },
-              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó ╪╡╪╣┘é "], ["1.5", C_CD], [" ╪½╪º┘å┘è╪⌐ "], ["+0.1 ┘ä┘â┘ä 10 Armor Pen", C_LETH], [" ΓÇó ╪º┘ä┘å╪╡ ╪╣┘ä┘ë ╪º┘ä┘à┘è┘å┘è┘ê┘å╪▓ ┘ê╪º┘ä┘ê╪¡┘ê╪┤ ΓÇó ┘à╪º┘å╪º "], ["40", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["11ΓÇô9.5", C_CD], [" ╪½╪º┘å┘è╪⌐"]]], short: "╪º╪»╪┤ ┘à┘å ╪«┘ä╪º┘ä ╪º┘ä┘ç╪»┘ü╪¢ ╪º┘ä╪┤╪¿╪¡ ╪¿┘è╪▒╪¼╪╣┘ä┘â ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ┘ê┘è╪╡╪╣┘é ┘â┘ä ╪º┘ä┘ä┘è ┘ü┘è ╪«╪╖┘ç." },
-              { stats: [[["╪¬┘å┘ü┘è╪░ ╪¬╪¡╪¬ "], ["250/400/550", C_HP], [" ╪╡╪¡╪⌐ "], ["+80% bonus AD", C_PHYS], [" +2.5 ┘ä┘â┘ä Armor Pen", C_LETH], [" ΓÇó ┘ü┘ê┘é ╪º┘ä╪¡╪» ╪º┘ä┘å╪╡ ╪╢╪▒╪▒ ╪¼╪│╪»┘è ΓÇó ╪Ñ╪╣╪º╪»╪⌐ ╪«┘ä╪º┘ä "], ["15", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["100", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["80/70/60", C_CD]]], short: "╪¿┘è┘å┘é┘ä┘â ┘ä┘à╪▒┘â╪▓ ╪º┘ä┘ÇX ┘ê┘è┘å┘ü╪░. ╪º┘ä┘é╪¬┘ä╪⌐ ╪¼┘ê╪º┘ç╪º ╪¿╪¬┘ü╪¬╪¡ ╪º┘ä╪Ñ╪╣╪º╪»╪⌐ ┘ê╪¿╪¬┘é╪│┘à ╪º┘ä╪░┘ç╪¿ ┘à╪╣ ╪¡┘ä┘è┘ü ┘à╪│╪º╪╣╪»." }
-            ];
-    const selectedSkillExtra = isPoppy ? poppySkills[selectedAbilityIdx] : isPyke ? pykeSkills[selectedAbilityIdx] : undefined;
-    const selectedSkillDetail = championGuide?.skills?.[selectedAbilityIdx]?.d;
-    const skillDetailOpen = Boolean(activeAbility && openSkillDetails[activeAbility.key]);
     const displayAltBuild = altBuild;
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
@@ -2170,33 +2086,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       .replace(/[ \t]{2,}/g, ' ')
                                   : activeAbility.desc}
                               </p>
-                              {selectedSkillExtra && (
-                                <div className="space-y-2 pt-1">
-                                  {selectedSkillExtra.stats.map((line, li) => (
-                                    <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                                      {line.map(([txt, color], si) => (
-                                        <span key={si} dir={color ? 'ltr' : undefined}
-                                          style={color ? { color, fontWeight: 800, unicodeBidi: 'isolate' } : undefined}>{txt}</span>
-                                      ))}
-                                    </p>
-                                  ))}
-                                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{selectedSkillExtra.short}</p>
-                                  {selectedSkillDetail && (
-                                    <>
-                                      <button type="button" aria-expanded={skillDetailOpen} aria-controls={`skill-detail-${game}-${activeAbility.key}`}
-                                        onClick={() => setOpenSkillDetails((prev) => ({ ...prev, [activeAbility.key]: !prev[activeAbility.key] }))}
-                                        className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-extrabold cursor-pointer"
-                                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}66`, color: accentText }}>
-                                        <span>{lang !== 'en' ? (skillDetailOpen ? 'إخفاء الشرح المفصل' : 'شرح مفصل') : (skillDetailOpen ? 'Hide detailed explanation' : 'Detailed explanation')}</span>
-                                        <ChevronDown className={skillDetailOpen ? 'w-4 h-4 shrink-0 rotate-180 transition-transform' : 'w-4 h-4 shrink-0 transition-transform'} />
-                                      </button>
-                                      <div id={`skill-detail-${game}-${activeAbility.key}`} hidden={!skillDetailOpen} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                                        <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{selectedSkillDetail}</p>
-                                      </div>
-                                    </>
-                                  )}
-                                </div>
-                              )}
                               {(() => {
                                 const desc = activeAbility.desc || '';
                                 const sentences = splitAbilitySentences(desc);
