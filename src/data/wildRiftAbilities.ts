@@ -6063,8 +6063,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Warwick": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift علاج Passive تحت 50% صحة بس ومفيش زيادة تحت الربع زي PC، والمهارة 1 انتظارها 6 ثواني وعلاجها 42.5 / 55 / 67.5 / 80%، والمهارة 2 مكافآتها بتبقى 150% تحت 35% صحة ومينفعش تفعيلها أثناء قتال الأبطال، والمهارة 3 إعادة تفعيلها بعد ثانية بتخوف وتقليل الضرر بيكمل لنهايته، وUlt قفزة لمكان وضربتك المقواة الجاية على بطل خلال 2.5 ثانية هي اللي بتقمع ثانية واحدة وبتضرب 4 مرات.",
+    "wrDiffEn": "In Wild Rift Passive healing works only below 50% health with no extra healing below a quarter like PC, Skill 1 has a 6 second cooldown healing 42.5 / 55 / 67.5 / 80%, Skill 2 bonuses rise to 150% below 35% health and it cannot activate during champion combat, Skill 3 recast after 1 second fears while damage reduction runs to its end, and Ult leaps to a location with your next empowered attack on a champion within 2.5 seconds suppressing for 1 second over 4 strikes.",
     "skills": [
       {
         "slot": "Passive",
@@ -6086,8 +6086,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "2",
         "nameEn": "BLOODHUNT",
         "nameAr": "صيد الدم",
-        "descAr": "يستشعر وارويك الأعداء الذين تقل صحتهم عن 50%، ويكسب سرعة حركة نحوهم وسرعة هجوم ضدهم. وعندما تقل نسبة صحتهم عن 20%، فإنه يدخل في طور الهيجان وتتضاعف المكافآت ثلاث مرات.",
-        "descEn": "Warwick senses enemies below 50% health, gaining Move Speed toward and Attack Speed against them. When they fall below 20% health, he frenzies and these bonuses triple.",
+        "descAr": "يستشعر وارويك الأعداء الذين تقل صحتهم عن 50%، ويكسب سرعة حركة نحوهم وسرعة هجوم ضدهم. وعندما تقل نسبة صحتهم عن 35% تصبح المكافآت 150%.",
+        "descEn": "Warwick senses enemies below 50% health, gaining Move Speed toward and Attack Speed against them. When they fall below 35% health, these bonuses rise to 150%.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/5fcbde3a0ae9cc88362cba2e51260801858296e4-96x96.jpg?accountingTag=WR"
       },
       {
@@ -6102,8 +6102,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "4",
         "nameEn": "INFINITE DURESS",
         "nameAr": "إجبار بلا نهاية",
-        "descAr": "يقفز وارويك في اتجاه (يتناسب مع سرعة حركته الإضافية)، ويقمع أول بطل يصطدم به لمدة 1.5 ثانية.",
-        "descEn": "Warwick leaps in a direction (scaling with his bonus Move Speed), suppressing the first champion he collides with for 1.5 seconds.",
+        "descAr": "يقفز وارويك لمكان يتناسب مداه مع سرعة حركته، وضربته العادية المقواة التالية على بطل خلال 2.5 ثانية تقمعه لمدة ثانية واحدة وتضربه 4 مرات.",
+        "descEn": "Warwick leaps to a location with range scaling on his Move Speed; his next empowered basic attack on a champion within 2.5 seconds suppresses them for 1 second over 4 strikes.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/7b5e3608177a4a811ef6bcbe9d409e03cb0621c3-96x96.jpg?accountingTag=WR"
       }
     ]

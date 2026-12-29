@@ -933,22 +933,40 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Warwick: {
     lol: {
-      titleAr: 'متابعة الـ Dash بضغطة Q المطوّلة و E-Fear',
-      titleEn: 'Warwick Hold-Q Dash Follow & E Damage Reduction',
+      titleAr: 'التفاف Q المطولة وخوف E قبل R',
+      titleEn: 'Held-Q Swing & E Fear Before R',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضغط Q باستمرار (Hold Q) بدل الضغط السريع عشان تلف ورا الخصم وتتابع أي Flash أو Dash يعمله.',
-        'فعّل E1 لتقليل الضرر 35-55% أثناء القتال، وفجر E2 للـ Fear قبل ما تموت أو لإنهاء الهروب.',
-        'استخدم R من مسافة بعيدة بفضل سرعة W، ولاحظ إنها Unstoppable ضد الـ CC أثناء الطيران.'
+        'اضغط Q مطولًا ضد اللي عنده داش أو Flash عشان تلتف وراه وتتبعه، وسريعًا للعضة والعلاج بس.',
+        'فعّل E قبل R وانت داخل وسطهم؛ الخوف بيشتغل حوالين هدف القمع وتقليل الضرر مبيخلصش بدري.',
+        'استنى خوف E يمسك الهدف قبل R من قريب، كده القمع مضمون ومدة التثبيت الكلية أطول.'
       ],
       tipsEn: [
-        'Hold Q instead of tapping to latch behind targets and follow their Flash/dashes.',
-        'Use E1 to mitigate burst and reactivate E2 for the AoE fear.',
-        'Aim R carefully — Warwick is Unstoppable during the leap.'
+        'Hold Q against a dash or Flash to swing behind and follow them; tap it for quick damage and healing.',
+        'Activate E before R when diving in; the fear fires around the suppressed target and the reduction does not end early.',
+        'Wait for the E fear to land before close-range R, making suppression guaranteed and total lockdown longer.'
       ],
-      summaryAr: 'التمسك بالخصم بالـ Hold Q وتقليل الضرر بـ E يجعل Warwick ملك الـ 1v1 المبكر.',
-      summaryEn: 'Latching onto dashes with Hold-Q and timing E mitigation wins early duels.'
+      summaryAr: 'التفاف ورا الهارب وخوف يثبته قبل القمع هو قلب وارويك.',
+      summaryEn: 'Swinging behind runners and fearing them before suppression is Warwick at his core.'
+    },
+    wr: {
+      titleAr: 'التفاف المهارة 1 وخوف المهارة 3 والضربة المقواة',
+      titleEn: 'Skill 1 Swing, Skill 3 Fear & Empowered Attack',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اضغط المهارة 1 مطولًا ضد اللي عنده داش أو Flash عشان تلتف وراه وتتبعه، وسريعًا للعضة والعلاج بس.',
+        'فعّل المهارة 2 قبل قتال الأبطال، مينفعش تفعيلها أثناء قتالهم، وسرعتها بتطول قفزة Ult.',
+        'بعد قفزة Ult لازم ضربتك المقواة تصيب بطل خلال 2.5 ثانية عشان القمع يحصل، والخوف بعد ثانية من المهارة 3 مبيوقفش تقليل الضرر.'
+      ],
+      tipsEn: [
+        'Hold Skill 1 against a dash or Flash to swing behind and follow them; tap it for quick damage and healing.',
+        'Activate Skill 2 before champion combat, it cannot activate during it, and its speed lengthens the Ult leap.',
+        'After the Ult leap the empowered attack must hit a champion within 2.5 seconds for suppression, and the Skill 3 fear after 1 second does not stop the reduction.'
+      ],
+      summaryAr: 'التفاف ورا الهارب وخوف من غير خسارة تقليل الضرر وضربة مقواة في وقتها.',
+      summaryEn: 'Swing behind runners, fear without losing reduction, and land the empowered attack on time.'
     }
   },
   Vi: {
