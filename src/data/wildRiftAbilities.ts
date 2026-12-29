@@ -4177,8 +4177,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Rell": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت سرقة المقاومة 2.5% للستاك لحد 12.5%، والمهارة 1 انتظارها 11/10/9/8 وضررها 70/130/190/250، والمهارة 2 انتظارها 9 ثواني ودرعها 30/60/90/120، والمهارة 3 سرعتها 10% و25% ناحية الأعداء أو بعضكم، والـ Ult انتظارها 75/70/65 وضررها 120/200/280 وبتتفتح مستوى 5. دي أرقام وايلد ريفت بس ومش أرقام PC.",
+    "wrDiffEn": "In Wild Rift the resistance steal is 2.5% per stack up to 12.5%, Skill 1 cools down in 11/10/9/8 seconds for 70/130/190/250 damage, Skill 2 cools down in 9 seconds with a 30/60/90/120 shield, Skill 3 grants 10% Move Speed and 25% toward enemies or each other, and Ult cools down in 75/70/65 seconds for 120/200/280 damage from level 5. These are Wild Rift numbers only, not PC numbers.",
     "skills": [
       {
         "slot": "Passive",
@@ -4209,7 +4209,7 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "nameEn": "FULL TILT",
         "nameAr": "السرعة القصوى",
         "descAr": "تمنح ريل نفسها وحليفها سرعة حركة، تتضاعف باتجاه الأعداء وباتجاه بعضهما البعض. ينفجر هجوم ريل الأساسي أو قدرة الضربة المحطِّمة التالي، مما يلحق ضرر سحر.",
-        "descEn": "Rells grants herself and ally Move Speed, doubled toward enemies and each other. Her next Basic Attack or Shattering Strike explodes, dealing Magic Damage.",
+        "descEn": "Rell grants herself and an ally Move Speed, doubled toward enemies and each other. Her next Basic Attack or Shattering Strike explodes, dealing Magic Damage.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/cdeab99b74c5bca3cfe61b220fe2228212714cb9-512x512.png?accountingTag=WR"
       },
       {

@@ -1065,22 +1065,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Rell: {
     lol: {
-      titleAr: 'كمبو Crash Down W-R و سرعة Mount Up E',
-      titleEn: 'Rell W-R Magnet Pull & E Speed Engage',
+      titleAr: 'R أثناء قفزة W وكسر الدروع بـ Q',
+      titleEn: 'Mid-Leap W-R Pull and Shield-Breaking Q',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'اضرب R (Magnet Storm) وأنت طاير في نص قفزة W (Crash Down) عشان تسحب الخصوم كلهم لنقطة الهبوط وتثبتهم.',
-        'اضرب Q (Shattering Strike) قبل كل شي لو خصمك عنده درع كبير زي Sett أو Morgana أو Barrier لأنها بتكسر الدروع فوراً!',
-        'استخدم E (Full Tilt) مع حليفك للجري بأقصى سرعة قبل ما تنط بـ W.'
+        'اضرب R وانت طاير في قفزة W عشان السحب يجمع الخصوم على نقطة الهبوط والرفع، وبعدها Q لصعق المتجمعين.',
+        'Flash قبل W مش أثناءها، لأن Flash بتتقفل وانت في القفزة. وQ بتكسر دروع الحماية قبل الصعق، لكن درع التعاويذ بيصدها.',
+        'فعّل E مع حليفك قبل الدخول للسرعة، ووانت مترجل اقف بين الهدف وفريقك قبل ضربة القلب عشان ترميه ناحيتهم.'
       ],
       tipsEn: [
-        'Cast R mid-W Crash Down leap to pull scattered enemies straight into your stun.',
-        'Remember Q completely shatters enemy shields before dealing damage.',
-        'Pair E Move Speed with Flash-W for unavoidable engages.'
+        'Cast R during the W leap so the pull gathers enemies onto the landing knock-up, then Q to stun the group.',
+        'Flash before W, not during it, because Flash is disabled in the leap. Q breaks damage shields before the stun, but spell shields block it.',
+        'Cast E with an ally before engaging for speed, and while dismounted stand between the target and your team before the flip attack.'
       ],
-      summaryAr: 'كسر الدروع بـ Q وسحب الفريق بـ W-R يحسم التيم فايت في ثانية.',
-      summaryEn: 'Mid-leap W-R pulls and shield-breaking Qs control teamfights.'
+      summaryAr: 'تجميع بـ W وR في القفزة، وكسر دروع وصعق بـ Q، وقلب الهدف ناحية فريقك وانت مترجل.',
+      summaryEn: 'Gather with mid-leap W-R, break shields and stun with Q, and flip targets toward your team while dismounted.'
+    },
+    wr: {
+      titleAr: 'الـ Ult أثناء قفزة المهارة 2 وكسر الدروع بالمهارة 1',
+      titleEn: 'Mid-Leap Skill 2 Ult Pull and Shield-Breaking Skill 1',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'اضرب الـ Ult وانت طاير في قفزة المهارة 2 عشان السحب يجمع الخصوم على نقطة الهبوط والرفع، وبعدها المهارة 1 لصعق المتجمعين.',
+        'Flash قبل المهارة 2 مش أثناءها عشان توصل لمدى النزول، والمهارة 1 بتكسر دروع الحماية قبل الصعق.',
+        'فعّل المهارة 3 مع حليفك قبل الدخول للسرعة، ووانت نازل اقف بين الهدف وفريقك قبل ضربة القلب عشان ترميه ناحيتهم.'
+      ],
+      tipsEn: [
+        'Cast Ult during the Skill 2 leap so the pull gathers enemies onto the landing knock-up, then Skill 1 to stun the group.',
+        'Flash before Skill 2, not during it, so you are in Crash Down range; Skill 1 breaks damage shields before the stun.',
+        'Cast Skill 3 with an ally before engaging for speed, and while dismounted stand between the target and your team before the flip attack.'
+      ],
+      summaryAr: 'تجميع بالمهارة 2 والـ Ult في القفزة، وكسر دروع وصعق بالمهارة 1، وقلب الهدف ناحية فريقك وانت نازل.',
+      summaryEn: 'Gather with mid-leap Skill 2 and Ult, break shields and stun with Skill 1, and flip targets toward your team while dismounted.'
     }
   },
   Renata: {
