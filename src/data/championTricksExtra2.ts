@@ -2372,23 +2372,41 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Xayah: {
-    lol: {
-      titleAr: 'سحب الريش بـ E-Flash وتجهيز Q-AA-E للـ Root السريع',
-      titleEn: 'Xayah Q-AA-E Instant Root & E-Flash Redirect',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'للـ Root السريع في ثانية: اضرب Q → ضربة عادية واحدة (بسرعة W) → E فوراً (3 ريشات بتثبت الهدف!).',
-        'اضغط E (Bladecaller) وبنفس اللحظة اعمل **Flash** لنقل مسار الريش لزاوية تانية تصيب خصم هرب!',
-        'احفظ R (Featherstorm) لتفادي أخطر Ult أو Dive عليك (Untargetable).'
+    "lol": {
+      "titleAr": "روت Q-AA-E السريع وتغيير زاوية الريش بـ E-Flash",
+      "titleEn": "Xayah Q-AA-E Fast Root & E-Flash Redirect",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "للروت السريع: Q بتسيب ريشتين، AA بعدها بتسيب التالتة، وبعدها E فورًا لو خط الريش عبر الهدف.",
+        "اضغط E وبعدها Flash فورًا لتغيير زاوية رجوع الريش وإصابة اللي تفادى الخط الأصلي.",
+        "احفظ R لأخطر مهارة أو دايف، ووجّه ريشها ورا المطاردين وبعدها اسحبها بـ E بعد الهبوط."
       ],
-      tipsEn: [
-        'Fast root: Q → single AA → instant E to pull 3 feathers cleanly.',
-        'Cast E then Flash immediately to redirect returning feathers onto dodging carries.',
-        'Save R strictly to dodge lethal burst and set up massive E pulls.'
+      "tipsEn": [
+        "Fast root: Q leaves two Feathers, the next AA leaves the third, then E at once if the Feather line crosses the target.",
+        "Press E then Flash instantly to change the Feather return angle onto someone who dodged the first line.",
+        "Save R for the deadliest spell or dive, aim its Feathers behind chasers, then pull them with E after landing."
       ],
-      summaryAr: 'تغيير زاوية الريش بالـ E-Flash وحفظ R لتفادي الـ Burst أساس الخبرة بـ Xayah.',
-      summaryEn: 'E-Flash feather redirects and defensive R dodges win fights.'
+      "summaryAr": "روت ثلاث ريش سريع وتغيير زاوية الرجوع بالـ Flash وحفظ R للدايف أساس الخبرة بـ Xayah.",
+      "summaryEn": "Fast three-Feather roots, Flash return redirects and a saved R for dive win fights."
+    },
+    "wr": {
+      "titleAr": "روت المهارة 1 وAA و3 وتفادي Ult",
+      "titleEn": "Xayah Skill 1-AA-3 Root & Ult Dodge",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "للروت السريع: المهارة 1 بتسيب ريشتين، AA بعدها بتسيب التالتة، وبعدها المهارة 3 فورًا لو خط الريش عبر الهدف.",
+        "حرّك مكانك قبل المهارة 3، الريش بترجع ليك انت فزاويتك هي اللي بتصنع الروت.",
+        "احفظ Ult لأخطر مهارة أو دايف، ووجّه ريشها ورا المطاردين وبعدها اسحبها بالمهارة 3 بعد الهبوط."
+      ],
+      "tipsEn": [
+        "Fast root: Skill 1 leaves two Feathers, the next AA leaves the third, then Skill 3 at once if the Feather line crosses the target.",
+        "Move before Skill 3: Feathers return to you, so your angle makes the root.",
+        "Save Ult for the deadliest spell or dive, aim its Feathers behind chasers, then pull them with Skill 3 after landing."
+      ],
+      "summaryAr": "روت ثلاث ريش سريع وزاوية رجوع صح وحفظ Ult للدايف أساس الخبرة بـ Xayah في وايلد ريفت.",
+      "summaryEn": "Fast three-Feather roots, true return angles and a saved Ult for dive win Wild Rift fights."
     }
   },
   Xerath: {

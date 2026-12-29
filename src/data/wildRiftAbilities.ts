@@ -6109,8 +6109,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Xayah": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت Ult بتتفتح مستوى 5 وانتظارها 80 / 70 / 60 ثانية وضررها 150 / 250 / 350، والمهارات الأساسية 4 رتب بأرقام مختلفة: المهارة 1 انتظارها 10 / 9 / 8 / 7 وتكلفتها 50 مانا، والمهارة 2 سرعة هجومها 40 / 45 / 50 / 55% وسرعة حركتها 30%، والمهارة 3 ضررها 70 / 80 / 90 / 100 وبيزيد مع الكريت وانتظارها 11 / 10 / 9 / 8. في PC المهارات Q وW وE وR بخمس رتب، وR انتظارها 140 / 120 / 100 وضررها 200 / 300 / 400.",
+    "wrDiffEn": "In Wild Rift Ult unlocks at level 5 with an 80 / 70 / 60 second cooldown and 150 / 250 / 350 damage, and basic abilities have 4 ranks with different numbers: Skill 1 cooldown 10 / 9 / 8 / 7 at 50 mana, Skill 2 attack speed 40 / 45 / 50 / 55% with 30% move speed, and Skill 3 damage 70 / 80 / 90 / 100 scaling with crit on an 11 / 10 / 9 / 8 cooldown. On PC abilities are Q, W, E and R with five ranks, and R cooldown is 140 / 120 / 100 with 200 / 300 / 400 damage.",
     "skills": [
       {
         "slot": "Passive",
