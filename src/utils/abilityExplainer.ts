@@ -23,7 +23,7 @@ interface TermMatcher extends AbilityTerm {
 const TERMS: TermMatcher[] = [
   {
     id: 'cc',
-    re: /تحكم|ذهول|تثبيت|إسكات|إعاقة حركة|خضوع|إخافة|فتنة|استفزاز|crowd control|\bcc\b|stun|root|silence|knock|charm|taunt|fear|suspend|displace/i,
+    re: /تحكم|ذهول|تثبيت|إسكات|إعاقة حركة|خضوع|إخافة|فتنة|تسحر|يفتن|استفزاز|يصعق|يذهل|يخوف|يستفز|يجذر|يثبت|يطيح|يرمي بهم في الهواء|يرفع.*الهواء|crowd control|\bcc\b|stun|root|silence|knock|charm|taunt|fear|suspend|displace|airborne|toss(?:es|ing)?[^.]{0,30}air|decelerating|disabling|شل الحركة|ينقص سرعتي/i,
     ar: 'تأثيرات التحكم (CC)',
     en: 'Crowd Control (CC)',
     explainAr: 'أي حاجة تمنع الهدف يتحرك أو يرمي مهاراته: ذهول، تثبيت، إسكات، رفع في الهوا… حسب نوع التحكم المكتوب في المهارة نفسها.',
@@ -203,13 +203,13 @@ const TAG_META: Record<AbilityTagId, AbilityTag> = {
 
 const TAG_MATCHERS: Array<[AbilityTagId, RegExp]> = [
   // "يتلقى الضرر" (taking damage) is not damage this ability deals.
-  ['damage', /يلحق[^.]*ضرر|تلحق[^.]*ضرر|ضرر إضافي|ضرر سحري|ضرر فيزيائي|ضرر مادي|ضرر حقيقي|deals?[^.]*damage|bonus damage/i],
+  ['damage', /يُ?لحق[^.]*ضرر|تُ?لحق[^.]*ضرر|إلحاق[^.]*ضرر|ضرر إضافي|ضرر سحري|ضرر فيزيائي|ضرر مادي|ضرر حقيقي|deal(?:s|ing)?[^.]*damage|bonus damage|increased damage|damaging|physical damage|magic damage|تهاجم|يهاجم/i],
   ['cc', TERMS.find((t) => t.id === 'cc')!.re],
   ['mobility', TERMS.find((t) => t.id === 'dash')!.re],
   // Shield is not armor (دروع), and magic resist alone is not an active defense.
-  ['defense', /درع(?!و)|shield|حصانة|محصن|immune|invulnerab|untargetable|غير قابل للاستهداف|dodge|تفادي|spell shield/i],
-  ['heal', /يعالج|تعالج|علاج|شفاء|يستعيد[^.]*صحة|heal(?!th)|سرقة الحياة|lifesteal|omnivamp/i],
-  ['vision', /رؤية|يكشف|تكشف|كاشف|كواشف|reveals?|\bward\b|vision/i],
+  ['defense', /درع(?!و)|shield|حصانة|محصن|immune|invulnerab|untargetable|غير قابل للاستهداف|dodge|تفادي|spell shield|تقليل الضرر|يقلل الضرر|damage reduction|reduces?[^.]{0,30}damage taken|barrier|protecting them|protects? (?:her|him|itself)|absorbs?[^.]{0,30}damage|parries|حاجز حماية|يحميه من ضرر|تتفادى|يقلص الضرر/i],
+  ['heal', /يعالج|تعالج|علاج|شفاء|يستعيد[^.]*صحة|heal(?!th)|restoring health|سرقة الحياة|lifesteal|omnivamp/i],
+  ['vision', /رؤية|يكشف|تكشف|كاشف|كواشف|استكشاف|reveals?|scouting|\bward\b|vision/i],
 ];
 
 export function abilityTags(desc: string): AbilityTag[] {
@@ -294,7 +294,7 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
     has(/(?:يندفع|يقفز|ينتقل|يشد نفسه|يسحب نفسه|يطير)[^.]{0,60}(?:حليف|حلفاء)/, desc) ||
     has(/(?:dash|leap|blink|jump|flies)[^.]{0,60}(?:ally|allied)/i, desc);
   const locationDash =
-    has(/(?:يندفع|يقفز|ينتقل|وثبة|اندفاع|يثب|يتشقلب|يتدحرج|يطير|يحلق|تتقدم)[^.]{0,60}(?:موقع|اتجاه|مكان|مسافة|للأمام|للامام|إلى الأمام|خلف|وراء|جدار|حيطة)/, desc) ||
+    has(/(?:يندفع|يقفز|ينتقل|وثبة|اندفاع|يثب|يتشقلب|يتدحرج|يطير|يحلق|تتقدم|تسحب نفسها|يسحب نفسه)[^.]{0,60}(?:موقع|اتجاه|مكان|مسافة|للأمام|للامام|إلى الأمام|خلف|وراء|جدار|حيطة)/, desc) ||
     has(/(?:dash|leap|blink|jump|tumble|roll|step|flies|flight|propel)[^.]{0,60}(?:location|direction|forward|backward|area|cursor|distance|terrain|wall)/i, desc) ||
     has(/dashes a short distance|dashes forward|steps forward|tumbles|rolls evasively|takes flight|flips backward|يتشقلب[^.]{0,30}الخلف|يتدحرج|تتقدم[^.]{0,30}الأمام/i, desc);
   const bothTargetDash =
@@ -309,12 +309,13 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
   const recastEnemyDash =
     enemyDash && has(/recast|re-cast|إعادة إلقاء|إعادة الإلقاء|second time|مرة ثانية/i, desc);
   const pullEnemy =
-    (has(/(?:يسحب|يشد|يجذب)[^.]{0,50}(?:عدو|أعداء|الهدف|خصم)/, desc) && !enemyDash) ||
-    has(/(?:pulls?|drags?|hooks?|grab)[^.]{0,60}(?:enemy|target|opponent)[^.]{0,50}(?:to|toward|into|back to)/i, desc);
+    (has(/(?:يسحب|تسحب|يشد|يجذب)[^.]{0,50}(?:عدو|أعداء|الهدف|خصم)/, desc) && !enemyDash) ||
+    has(/(?:pulls?|drags?|hooks?|grab)[^.]{0,60}(?:enemy|target|opponent|them)[^.]{0,50}(?:to|toward|into|back to)/i, desc) ||
+    has(/يسحبهم إليه|تسحبهم إليها|يسحب[^.]{0,40}إليه/, desc);
   const selfKnockback = has(/recoil knocks|الارتداد يطيح|يطيح الارتداد/i, desc);
   const ramKnockback = has(/rams a target|يصدم[^.]{0,30}هدف|dashes to the target and pushes|تندفع[^.]{0,40}الهدف وتدفعه|flings the target|يرميه ورا/i, desc);
   const moveSpeedOnly =
-    !tags.has('mobility') && has(/سرعة حركة|move(?:ment)? speed/i, desc);
+    !tags.has('mobility') && has(/سرعة حركة|سرعة الحركة|move(?:ment)? speed/i, desc);
 
   if (bothTargetDash) {
     hints.push({
@@ -504,6 +505,66 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
         en: 'Reveals an area or enemies: check a bush or objective before entering; it is not permanent placed vision.',
       });
     }
+  }
+
+  // --- Stealth / portal / flight / attack-speed windows. ---
+  if (has(/غير مرئي|تمويه|اختفاء|invisible|invisibility|camouflage|stealth/i, desc)) {
+    hints.push({
+      ar: 'تخفّي: ادخل من زاوية مش متشافة وخلي ضربتك الأولى من التخفي، وافتكر إن الضرب أو القرب الشديد ممكن يفضحك حسب نوعه.',
+      en: 'Stealth: approach from an unseen angle and make your first hit count; attacking or close proximity can reveal you depending on its type.',
+    });
+  } else if (has(/بوابة|portal|tunnel/i, desc)) {
+    hints.push({
+      ar: 'بوابة عبر تضاريس: بتنفع للرووم أو الهروب أو دخول مفاجئ، وافتكر إن العدو يقدر يعدي منها وراك لو مكتوب كده.',
+      en: 'A terrain portal: roam, escape, or arrive by surprise — and remember enemies may follow through it if the text says so.',
+    });
+  } else if (has(/يطير فوق التضاريس|flies over terrain|flight ignoring terrain|يحلق متجاهلًا التضاريس/i, desc)) {
+    hints.push({
+      ar: 'طيران فوق التضاريس: اعبر بيه حيطة أو نهر للدخول أو الخروج، ومتقفش في مكان مكشوف وانت طاير.',
+      en: 'Flight over terrain: cross a wall or river to enter or leave, and do not hover exposed.',
+    });
+  }
+  if (has(/سرعة هجوم|سرعة الهجوم|attack speed/i, desc) && !has(/سرعة هجوم.*(?:حليف)|\bally\b.*attack speed/i, desc)) {
+    hints.push({
+      ar: 'نافذة سرعة هجوم: شغّلها وانت قادر تضرب طول مدتها، ومتحرقهاش وانت بعيد عن أي هدف.',
+      en: 'Attack-speed window: turn it on while you can keep hitting for its whole duration, not while far from any target.',
+    });
+  }
+  if (has(/هجومه التالي|هجومها التالي|هجوماه التاليان|الضربة التالية|next (?:basic )?attack/i, desc)) {
+    hints.push({
+      ar: 'بتقوّي ضربتك الجاية: اضرب بعدها على طول على الهدف المقصود ومتضيعهاش على مينيون قبل خناقة.',
+      en: 'It empowers your next attack: hit the intended target right after and do not waste it on a minion before a fight.',
+    });
+  }
+  if (has(/slows?|slowing|يبطئ|تباطؤ|بطء/i, desc) && !hints.some((h) => h.en.includes('slow') || h.ar.includes('بطء'))) {
+    hints.push({
+      ar: 'فيها بطء: استخدمها تمسك الهدف للمطاردة أو تفتح مسافة وانت بترجع، حسب اتجاه الخناقة.',
+      en: 'It slows: use it to hold a target for a chase or to open distance while retreating, depending on the fight.',
+    });
+  }
+  if (has(/walk through terrain|يمر عبر التضاريس|swing in a circle|يتأرجح/i, desc)) {
+    hints.push({
+      ar: 'حركة عبر التضاريس أو تأرجح: اعبر بيها حيطة أو غيّر زاويتك، وخد بالك من مكان نزولك.',
+      en: 'Terrain movement or a swing: cross a wall or change your angle, and mind where you land.',
+    });
+  }
+  if (
+    hints.length === 0 &&
+    slotKey !== 'P' &&
+    (tags.has('damage') ||
+      has(/damage|ضرر|fires?|shoots?|throws?|launches?|hurls?|flings?|slashes?|blast|rockets?|missiles?|spear|dagger|يطلق|يرمي|يقذف/i, desc))
+  ) {
+    hints.push({
+      ar: 'مهارة ضرر: استخدمها على الهدف أو الموجة حسب الموقف، وخد بالك من انتظارها قبل خناقة قريبة.',
+      en: 'Damage ability: use it on the target or the wave as the moment needs, and mind its cooldown before a nearby fight.',
+    });
+  }
+
+  if (hints.length === 0 && slotKey !== 'P' && !isUlt) {
+    hints.push({
+      ar: 'استخدمها لما تأثيرها المكتوب فوق هيفرق في التبادل أو الدخول أو الرجوع، ومتحرقهاش قبل خناقة قريبة وانتظارها لسه شغال.',
+      en: 'Use it when the effect written above will matter in the trade, engage, or retreat, and do not burn it right before a nearby fight.',
+    });
   }
 
   // --- Ultimate: transforms/stances/empowers are not "save it" buttons. ---

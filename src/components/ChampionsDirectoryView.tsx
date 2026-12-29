@@ -3500,10 +3500,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 const detailLines = skillStats
                                   ? guideParts.details.filter((line) => !/\d|%/.test(line))
                                   : guideParts.details;
-                                const explanation = [
-                                  ...(skillStats?.short ? [skillStats.short] : []),
-                                  ...guideParts.explanation,
-                                ];
+                                const explanation = guideParts.explanation.length
+                                  ? guideParts.explanation
+                                  : skillStats?.short
+                                    ? [skillStats.short]
+                                    : [];
                                 const renderColored = (text: string) =>
                                   colorizeSkillText(text).map((seg, i) =>
                                     seg.cls ? (
