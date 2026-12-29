@@ -2920,7 +2920,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           const renderRow = (row: PoppySeg[]) =>
                             row.map(([txt, cls], i) => (
                               <span key={i}>
-                                {i > 0 ? ' ' : ''}
+                                {i > 0 && !/^[,.!?;:%\u060C\u061B\u061F)]/.test(txt) ? ' ' : ''}
                                 {cls ? (
                                   <bdi dir="ltr" className={cls} style={{ unicodeBidi: 'isolate' }}>{txt}</bdi>
                                 ) : (
