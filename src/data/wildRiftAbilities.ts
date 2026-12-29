@@ -5833,8 +5833,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Vi": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الباسيف هو Denting Blows نفسه: ضرر فيزيائي إضافي 4.8 – 9% من الصحة القصوى وكسر دروع 20% وسرعة هجوم 27 – 55%، والمهارة 2 Blast Shield زر بتفعله بنفسك بستاكات لحد 5 لدرع 60 / 85 / 110 / 135 وسرعة حركة 47% عند الحد الأقصى، والمهارة 1 ضررها 60 / 95 / 130 / 165 وبيوصل 120 / 190 / 260 / 330 وانتظارها 9 / 8 / 7 / 6، والمهارة 3 ضررها الإضافي 20 / 45 / 70 / 95 وشحنة كل 11 / 10 / 9 / 8، وUlt انتظارها 80 / 70 / 60 وضررها 150 / 300 / 450 وتعلية 1.25 ثانية.",
+    "wrDiffEn": "In Wild Rift the passive is Denting Blows itself: 4.8 – 9% of maximum health bonus physical damage, 20% armor reduction and 27 – 55% attack speed, Skill 2 Blast Shield is a button you activate yourself with up to 5 stacks for a 60 / 85 / 110 / 135 shield and 47% movement speed at maximum stacks, Skill 1 deals 60 / 95 / 130 / 165 rising to 120 / 190 / 260 / 330 on a 9 / 8 / 7 / 6 cooldown, Skill 3 deals 20 / 45 / 70 / 95 bonus damage with a charge every 11 / 10 / 9 / 8, and Ult has an 80 / 70 / 60 cooldown dealing 150 / 300 / 450 with a 1.25 second knock-up.",
     "skills": [
       {
         "slot": "Passive",

@@ -2239,6 +2239,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Ready charge fear stops dashes and Ult into Skill 2 wins fights and resets Ult on kills.'
     }
   },
+  Vi: {
+    lol: {
+      titleAr: 'Q-Flash أثناء الداش وتفجير W بإعادة ضبط E',
+      titleEn: 'Q-Flash Mid-Dash & E Reset W Proc',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'اشحن Q من بره الرؤية ويا Flash وانت بتشحن وبعدها اطلق، يا اطلق Q وFlash أثناء الداش عشان تنزل على هدف ورا حد.',
+        'Q ثم AA ثم E إعادة ضبط بيفجروا W في أول ثانية بكسر دروع 20% وسرعة هجوم، ودرع Passive بيطلع مع إصابة Q أو E ومش مع R.',
+        'قبل R بص على مكان الهبوط، الهدف ممكن يسحبك بـ Flash تحت برج، وخلي Q جاهزة بعد القفل للإطاحة أو الخروج.'
+      ],
+      tipsEn: [
+        'Charge Q out of vision: either Flash mid-charge then release, or release Q and Flash mid-dash to land on a target behind someone.',
+        'Q then AA then E reset procs W in the first second for 20% armor shred and attack speed, and the passive shield triggers on Q or E hits, not R.',
+        'Check your landing spot before R; the target can Flash you under a turret, so keep Q ready after the lockdown for the knockback or the exit.'
+      ],
+      summaryAr: 'Q-Flash بيوصلك للكاري المحمي وتفجير W السريع بيكسر دروعه قبل R.',
+      summaryEn: 'Q-Flash reaches the protected carry and the fast W proc shreds their armor before R.'
+    },
+    wr: {
+      titleAr: 'Flash أثناء اندفاع المهارة 1 ودرع المهارة 2 الكامل',
+      titleEn: 'Skill 1 Mid-Dash Flash & Full-Stack Skill 2 Shield',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'أطلق المهارة 1 وFlash أثناء الاندفاع لتغيير مكان الإطاحة واتجاهها، مش Flash أثناء الشحن.',
+        'ضربة ثم المهارة 3 ثم ضربة ثم المهارة 3 أسرع طريق لتفجير الباسيف وكسر دروع 20% على نفس الهدف.',
+        'احفظ المهارة 2 لحد ما الضرر يبدأ، وعند 5 ستاكات الدرع أكبر وسرعة حركة 47% بتخليك تلزق أو تخرج.'
+      ],
+      tipsEn: [
+        'Release Skill 1 then Flash mid-dash to change the knockback spot and angle, not Flash while charging.',
+        'Auto then Skill 3 then auto then Skill 3 is the fastest route to the passive proc and 20% armor shred on one target.',
+        'Hold Skill 2 until damage starts; at 5 stacks the shield is largest and 47% movement speed lets you stick or walk out.'
+      ],
+      summaryAr: 'Flash أثناء الاندفاع بيوصلك للكاري ودرع الستاكات الكاملة بيحميك بعد القفل.',
+      summaryEn: 'Mid-dash Flash reaches the carry and the full-stack shield protects you after the lockdown.'
+    }
+  },
   Xayah: {
     lol: {
       titleAr: 'سحب الريش بـ E-Flash وتجهيز Q-AA-E للـ Root السريع',
