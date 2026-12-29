@@ -2090,17 +2090,17 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'في القتال الفردي (1v1): استخدم Awakened Q (ضربات برق % صحة) لتدمير أي خصم في ثانية؛ وفي التيم فايت استخدم Awakened R للبطء والـ AoE!',
-        'اضرب E على كل بطل في القتال مرة لتثبيتهم كلهم بالترتيب.',
-        'استعمل Awakened W عند انخفاض دمك للحصول على درع وهيل ضخم.'
+        'في القتال الفردي استخدم Awakened Q على هدف معزول عشان البرق يرجعله بدل ما يتوزع، وفي التيم فايت Awakened R بعد ما تضرب الهدف اللي عايز العاصفة تطارده.',
+        'اضرب E على كل بطل مرة واحدة بالترتيب لتثبيت الكل 0.75 ثانية، ومتضيعش ضربة على هدف لسه محصن من تثبيتك.',
+        'العب ضربتين بعد كل موقف قبل التبديل، واستعمل Awakened W ودمك نازل عشان الدرع يتكدس فوق اللي فاضل من الدرع الأول.'
       ],
       tipsEn: [
-        'Use Awakened Q for insane isolated 1v1 burst, or Awakened R for teamfight slows and AoE.',
-        'Cycle E Bear Stance across multiple targets to stun everyone once.',
-        'Pop Awakened W when low for massive sustain.'
+        'Use Awakened Q on an isolated target so the lightning returns to them instead of spreading, and Awakened R in teamfights after hitting the target you want the storm to chase.',
+        'Tag each champion once with E in sequence to stun everyone for 0.75 seconds instead of wasting attacks on a target still immune to your stun.',
+        'Play two attacks after every stance before switching, and use Awakened W while your health is dropping so its shield stacks on the first shield.'
       ],
-      summaryAr: 'اختيار الموقف الصح للـ Awaken (Q أو W أو R) يجعل Udyr متعدد المهام.',
-      summaryEn: 'Choosing the right Awakened stance per fight unlocks Udyr’s full power.'
+      summaryAr: 'اختيار الموقف الصح للإيقاظ وتوقيته هو اللي بيخلي Udyr يقدر يعمل كل حاجة.',
+      summaryEn: 'Choosing the right stance to awaken, and when, is what lets Udyr do everything.'
     }
   },
   Urgot: {
