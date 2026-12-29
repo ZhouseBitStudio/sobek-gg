@@ -1773,22 +1773,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Sona: {
     lol: {
-      titleAr: 'استغلال Power Chord (الأخضر لتقليل الضرر / البنفسجي للبطء)',
-      titleEn: 'Sona Power Chord Discipline (W Exhaust & E Slow)',
+      titleAr: 'ألوان Power Chord وتجميع Accelerando',
+      titleEn: 'Power Chord Colours and Accelerando Stacking',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'مش كل Power Chord لازم يبقى أزرق (Q)! استخدم الأخضر (W Power Chord) على قاتل الخصم لتقليل ضرره 25%+، أو البنفسجي (E) لإبطائه 50%!',
-        'اضرب W أو E في محيط حلفائك عشان الكل ياخد الـ Aura والـ Moonstone/Staff buffs.',
-        'احتفظ بـ R (Crescendo) لصد دخول التانكات والقتلة على خطك الخلفي.'
+        'جهّز شحنتين واختار اللون بالإلقاء التالت: أزرق Q للضرر، أخضر W على القاتل لتقليل ضرره 25% لمدة 3 ثواني، بنفسجي E لتباطؤ 50% على اللي بيطارد الكاري.',
+        'متحرقش W على صحة كاملة؛ العلاج الحقيقي أو الدرع الكافي هو اللي بيديك تكديسة Accelerando لحد 120.',
+        'المس حلفاءك بالهالة وانت بتتحرك، واحتفظ بـ R أو Flash ثم R لتجمع أو دخول على خطك الخلفي.'
       ],
       tipsEn: [
-        'Use W Power Chord on diving assassins to shrink their damage, or E Power Chord to slow fleeing targets.',
-        'Position centrally so your Q/W/E auras tag every nearby teammate.',
-        'Save R to stun grouped divers in teamfights.'
+        'Prime 2 stacks and pick the colour with the third cast: blue Q for damage, green W on the assassin to cut damage by 25% for 3 seconds, purple E for a 50% slow on whoever chases your carry.',
+        'Never burn W on full health; a real heal or sufficient shield grants an Accelerando stack up to 120.',
+        'Tag allies with auras while moving, and hold R or Flash then R for a clump or a backline dive.'
       ],
-      summaryAr: 'تبديل ألوان الـ Power Chord بذكاء يرفع مستوى Sona من عادي لـ Challenger.',
-      summaryEn: 'Smart W/E Power Chord selection turns Sona into a teamfight anchor.'
+      summaryAr: 'اختيار لون الضربة وتجميع التكديسات بأمان بيحول Sona لمحرك هالات لا يتوقف.',
+      summaryEn: 'Choosing chord colours and stacking safely turns Sona into a nonstop aura engine.'
+    },
+    wr: {
+      titleAr: 'ضربة مشحونة صاعقة وهالات مقواة بعد الـUlt',
+      titleEn: 'Stunning Power Chord and Empowered Auras after Ult',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'مفيش ألوان في Wild Rift؛ جهّز شحنتين وبعدين ضربة والمهارة 1 وضربة مشحونة بتصعق 0.5 ثانية.',
+        'الشحنات مبتتصرفش على المينيونز وبترجع كاملة بعد الموت، فامشِ مشحون واضرب أول بطل يقرب.',
+        'الـUlt بيتحرك ببطء فحطه على مدخل هدف أو دخول عدو، وبعده دوّر هالاتك المقواة 20% لمدة 20 ثانية على فريقك.'
+      ],
+      tipsEn: [
+        'There are no colours in Wild Rift; prime 2 stacks, then auto, Skill 1 and an empowered attack stunning for 0.5 seconds.',
+        'Stacks are not spent on minions and return full after respawning, so walk charged and hit the first champion who steps close.',
+        'Ult travels slowly, so place it on an objective entrance or enemy engage, then rotate your 20% empowered auras for 20 seconds across your team.'
+      ],
+      summaryAr: 'صعق الضربة المشحونة وتدوير الهالات المقواة هو قلب Sona في Wild Rift.',
+      summaryEn: 'The stunning empowered attack and empowered aura rotation are the heart of Wild Rift Sona.'
     }
   },
   Soraka: {
