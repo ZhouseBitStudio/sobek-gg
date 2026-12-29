@@ -1796,7 +1796,123 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               whenAlt: 'جانجل، لما التنقل أهم من تكبير الصحة.',
               situational: "Force of Nature ضد سحر مستمر. Randuin's Omen ضد ضرر نقدي تقيل. Frozen Heart ضد رامي سريع الضرب.",
             };
-    const displayAltBuild = isPoppy && altBuild ? poppyAlt : altBuild;
+
+    // Pyke (same final per-skill method as Poppy, Pyke only, both games kept
+    // fully separate): real coloured stats first, then a short plain
+    // explanation; the detailed explanation folds under each skill.
+    const isPyke = activeChamp.id.toLowerCase() === 'pyke';
+    const C_LETH = '#f87171';
+    const pykeSkills: { stats: PoppySeg[][]; short: string }[] =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["Grey health "], ["9%", C_HP], [" of champion damage taken, "], ["40%", C_HP], [" with 2+ visible enemies nearby, cap "], ["80 + 800% bonus AD", C_PHYS], [" • bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" • pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" • mana "], ["70–90", C_MANA], [" • cooldown "], ["10–8s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; hitting a champion refunds the mana." },
+              { stats: [[["Camouflage "], ["5s", C_CD], [" • move speed "], ["45%", C_MS], [" +2% per Lethality", C_LETH], [" decaying • detection radius "], ["600", C_CD], [" • mana "], ["65", C_MANA], [" • cooldown "], ["14–10s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" • stun "], ["1.25s", C_CD], [" +0.1s per 10 Lethality", C_LETH], [" • dash "], ["550", C_CD], [" • mana "], ["40", C_MANA], [" • cooldown "], ["15–11s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250–550 health", C_HP], [" by level "], ["+80% bonus AD", C_PHYS], [" +1.5 per Lethality", C_LETH], [" • above it, half as physical damage • recast "], ["20s", C_CD], [" • mana "], ["100", C_MANA], [" • cooldown "], ["100/85/70s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and grants an assisting ally Your Cut." }
+            ]
+          : [
+              { stats: [[["صحة رمادية "], ["9%", C_HP], [" من ضرر الأبطال، و"], ["40%", C_HP], [" مع عدوين ظاهرين قريبين، بحد "], ["80 + 800% bonus AD", C_PHYS], [" • الصحة الإضافية بتبقى AD: كل "], ["14", C_PHYS], [" صحة = "], ["1 AD", C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
+              { stats: [[["ضرر جسدي "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" • سحب وبطء "], ["90%", C_MS], [" لمدة "], ["1", C_CD], [" ثانية • مانا "], ["70–90", C_MANA], [" • انتظار "], ["10–8", C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وإصابة بطل بترجع المانا." },
+              { stats: [[["تمويه "], ["5", C_CD], [" ثواني • سرعة حركة "], ["45%", C_MS], [" +2% لكل Lethality", C_LETH], [" وبتقل مع الوقت • نطاق الكشف "], ["600", C_CD], [" • مانا "], ["65", C_MANA], [" • انتظار "], ["14–10", C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
+              { stats: [[["ضرر جسدي "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" • تثبيت "], ["1.25", C_CD], [" ثانية "], ["+0.1 لكل 10 Lethality", C_LETH], [" • داش "], ["550", C_CD], [" • مانا "], ["40", C_MANA], [" • انتظار "], ["15–11", C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويثبّت كل اللي في خطه." },
+              { stats: [[["تنفيذ تحت "], ["250–550", C_HP], [" صحة حسب المستوى "], ["+80% bonus AD", C_PHYS], [" +1.5 لكل Lethality", C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["20", C_CD], [" ثانية • مانا "], ["100", C_MANA], [" • انتظار "], ["100/85/70", C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتدي حليف مساعد Your Cut." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["Grey health "], ["10%", C_HP], [" of champion damage taken, "], ["50%", C_HP], [" with 2+ visible enemies nearby • bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" • pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" • half damage to minions and monsters • mana "], ["35–50", C_MANA], [" • cooldown "], ["10–7s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; letting the charge expire refunds half the cooldown and mana." },
+              { stats: [[["Camouflage "], ["5s", C_CD], [" • move speed "], ["40%", C_MS], [" +2% per Armor Pen", C_LETH], [" decaying • mana "], ["50", C_MANA], [" • cooldown "], ["10.5–9s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" • stun "], ["1.5s", C_CD], [" +0.1s per 10 Armor Pen", C_LETH], [" • half damage to minions and monsters • mana "], ["40", C_MANA], [" • cooldown "], ["11–9.5s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250/400/550 health", C_HP], [" "], ["+80% bonus AD", C_PHYS], [" +2.5 per Armor Pen", C_LETH], [" • above it, half as physical damage • recast "], ["15s", C_CD], [" • mana "], ["100", C_MANA], [" • cooldown "], ["80/70/60s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and shares gold with an assisting ally." }
+            ]
+          : [
+              { stats: [[["صحة رمادية "], ["10%", C_HP], [" من ضرر الأبطال، و"], ["50%", C_HP], [" مع عدوين ظاهرين قريبين • الصحة الإضافية بتبقى AD: كل "], ["14", C_PHYS], [" صحة = "], ["1 AD", C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
+              { stats: [[["ضرر جسدي "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" • سحب وبطء "], ["90%", C_MS], [" لمدة "], ["1", C_CD], [" ثانية • النص على المينيونز والوحوش • مانا "], ["35–50", C_MANA], [" • انتظار "], ["10–7", C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وترك الشحن يخلص بيرجع نص الانتظار والمانا." },
+              { stats: [[["تمويه "], ["5", C_CD], [" ثواني • سرعة حركة "], ["40%", C_MS], [" +2% لكل Armor Pen", C_LETH], [" وبتقل مع الوقت • مانا "], ["50", C_MANA], [" • انتظار "], ["10.5–9", C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
+              { stats: [[["ضرر جسدي "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" • صعق "], ["1.5", C_CD], [" ثانية "], ["+0.1 لكل 10 Armor Pen", C_LETH], [" • النص على المينيونز والوحوش • مانا "], ["40", C_MANA], [" • انتظار "], ["11–9.5", C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويصعق كل اللي في خطه." },
+              { stats: [[["تنفيذ تحت "], ["250/400/550", C_HP], [" صحة "], ["+80% bonus AD", C_PHYS], [" +2.5 لكل Armor Pen", C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["15", C_CD], [" ثانية • مانا "], ["100", C_MANA], [" • انتظار "], ["80/70/60", C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتقسم الذهب مع حليف مساعد." }
+            ];
+    const pykeTricks: string[] =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              "E then Flash or R before the phantom returns bends its return line to your new position, stunning a whole line; it must happen before the phantom returns after 1 second.",
+              "If R hits a champion who survives with healing or a shield, you still blink to the X center; have E ready to leave, and know a total miss does not blink you.",
+              "After a trade, break enemy vision in brush or with W so grey health heals; the healing only runs while you are unseen.",
+              "A Q hook that hits a champion refunds its mana, so successful poke from brush is nearly free; a miss or a minion costs the mana and cooldown."
+            ]
+          : [
+              "E ثم Flash أو R قبل رجوع الشبح بيغيّر خط رجوعه لمركزك الجديد، فتقدر تثبّت خط كامل؛ الشرط إن Flash أو R يحصل قبل ما الشبح يرجع بعد ثانية.",
+              "لو R أصابت بطل ونجا بعلاج أو درع، انت بتنتقل لمركز الـX برضه؛ جهّز E بعدها للخروج، ولو ما أصابتش حد مش هتنتقل.",
+              "بعد التريد اخرج من رؤية الأعداء في عشب أو بـW عشان الصحة الرمادية تتعالج؛ العلاج بيشتغل وانت مش متشاف بس.",
+              "خطاف Q لو صاب بطل بيرجعلك ماناه، فالبوك الناجح من العشب شبه مجاني؛ الخيبة أو إصابة مينيون بتكلفك المانا والانتظار."
+            ]
+        : lang === 'en'
+          ? [
+              "Skill 3 then Flash before the phantom returns bends its return line to your new position, stunning a whole line; Flash must happen before the phantom returns after 1 second.",
+              "If you charge Skill 1 and find no angle, let the charge expire without throwing; cancelling refunds half the cooldown and half the mana instead of a full miss.",
+              "Only cast Ult under the execute threshold; a kill inside opens a 15 second recast and bonus gold, while casting above it strands you inside the enemy team."
+            ]
+          : [
+              "المهارة 3 ثم Flash قبل رجوع الشبح بيغيّر خط رجوعه لمركزك الجديد، فتقدر تصعق خط كامل؛ الشرط إن Flash يحصل قبل ما الشبح يرجع بعد ثانية.",
+              "لو شحنت المهارة 1 وملقيتش زاوية، سيب الشحن يخلص من غير رمي؛ الإلغاء بيرجع نص الانتظار ونص المانا بدل خيبة كاملة.",
+              "ما تضربش Ult إلا والهدف تحت حد التنفيذ؛ القتلة جواها بتفتح إعادة 15 ثانية وذهب إضافي، وفوق الحد بتقف في قلبهم من غير إعادة."
+            ];
+    const pykeAlt: AltBuildEntry =
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? {
+              "why": "Main build is support, for vision, picks and R executes. Alternative is mid when you play alone and need waveclear and early damage.",
+              "core": "Umbral Glaive: vision and true damage from out of sight. Youmuu's Ghostblade: roam speed and penetration. Edge of Night: a spell shield that protects your entry. Voltaic Cyclosword: an energized hit that opens the kill. Bloodsong: support upgrade, a hit after an ability.",
+              "boots": "Boots of Swiftness for roaming and slow resist. Ionian Boots of Lucidity if you want Q, E and R back sooner.",
+              "runes": "Hail of Blades: 3 fast attacks with true damage after the pull. Cheap Shot: true damage on slowed or stunned targets. Sixth Sense: senses a nearby ward and marks it for your team. Ultimate Hunter: R returns sooner with each unique takedown. Bone Plating: less damage at fight start. Unflinching: defenses while crowd controlled.",
+              "spells": "Flash + Ignite. Exhaust instead if one diver decides the fight on you or your carry.",
+              "alt": "Profane Hydra, Voltaic Cyclosword, Youmuu's Ghostblade, Axiom Arc, Guardian Angel. Faster waveclear, R refunds on takedowns and one last survival chance.",
+              "runeDiff": "Same Hail of Blades page in mid; the difference is items and playing alone, not runes.",
+              "whenPrimary": "Support, when your team needs vision, picks and executes.",
+              "whenAlt": "Mid, or when you must push waves and kill alone early.",
+              "situational": "Serpent's Fang into heavy shields. Guardian Angel if you die first every fight. Axiom Arc when takedowns chain and you want R sooner."
+}
+          : {
+              "why": "الأساسي سبورت للرؤية والاصطياد وتنفيذ R. البديل ميد لما تلعب لوحدك وتحتاج موجة وضرر بدري.",
+              "core": "Umbral Glaive: رؤية وضربة حقيقية من الاختفاء. Youmuu's Ghostblade: سرعة روم واختراق. Edge of Night: درع مهارة يحمي دخولك. Voltaic Cyclosword: ضربة مشحونة تفتح القتلة. Bloodsong: ترقية السبورت، ضربة بعد مهارة.",
+              "boots": "Boots of Swiftness للروم ومقاومة البطء. Ionian Boots of Lucidity لو عايز Q وE وR أسرع.",
+              "runes": "Hail of Blades: 3 ضربات سريعة بضرر حقيقي بعد السحب. Cheap Shot: ضرر حقيقي على المبطّأ أو المثبّت. Sixth Sense: بيحس بوارد قريب وبيعلمه لفريقك. Ultimate Hunter: R أسرع مع كل قتلة مختلفة. Bone Plating: ضرر أقل أول القتال. Unflinching: دفاعات لما تتثبت.",
+              "spells": "Flash + Ignite. Exhaust بدلها لو غواص واحد بيقرر القتال عليك أو على راميك.",
+              "alt": "Profane Hydra ثم Voltaic Cyclosword ثم Youmuu's Ghostblade ثم Axiom Arc ثم Guardian Angel. موجة أسرع وR ترجع مع القتلات وفرصة نجاة أخيرة.",
+              "runeDiff": "نفس صفحة Hail of Blades في الميد؛ الفرق الآيتمز واللعب لوحدك مش الرونز.",
+              "whenPrimary": "سبورت، وفريقك محتاج رؤية واصطياد وتنفيذات.",
+              "whenAlt": "ميد، أو لما تحتاج تدفع موجة وتقتل لوحدك بدري.",
+              "situational": "Serpent's Fang ضد دروع كتير. Guardian Angel لو انت اللي بيتموت الأول كل قتال. Axiom Arc لو القتلات بتتسلسل وعايز R أسرع."
+}
+        : lang === 'en'
+          ? {
+              "why": "Main build is support penetration, roaming and Ult executes. Alternative is safer, with a spell shield, a last survival chance and haste boots.",
+              "core": "Black Mist Scythe: support item that grows gold and AD. Youmuu's Ghostblade: speed and penetration for roaming. Serpent's Fang: cuts enemy shields. Edge of Night: a spell shield that protects your entry. Amaranth's Twinguard: defenses that grow in long fights.",
+              "boots": "Boots of Dynamism into Armorcrusher Boots for penetration and roaming. Ionian Boots of Lucidity if you want abilities back sooner.",
+              "runes": "Ice Overlord: your immobilize slows around the target and grants you defenses. Unshakeable: tenacity and defenses while immobilized. Second Wind: healing after champion damage. Font of Life: your ally heals on who you hit. Transcendence: Ability Haste and part of an ability cooldown back on hit.",
+              "spells": "Flash + Ignite. Exhaust instead against one diver who decides the fight.",
+              "alt": "Black Mist Scythe, Youmuu's Ghostblade, Serpent's Fang, Edge of Night, Guardian Angel, with Ionian Boots of Lucidity. Lower cooldowns and one last survival chance after engaging.",
+              "runeDiff": "Perseverance instead of Font of Life if crowd control stops your engage; it reduces damage while you are immobilized.",
+              "whenPrimary": "Support, into heavy shields, when you are the one picking and executing.",
+              "whenAlt": "When you die first on every engage or your abilities must return sooner.",
+              "situational": "Serylda's Grudge into heavy armor. Maw of Malmortius into magic burst. Death's Dance if physical damage finishes you before the execute."
+}
+          : {
+              "why": "الأساسي سبورت اختراق وروم وتنفيذ Ult. البديل أأمن بدرع مهارة ونجاة أخيرة وحذاء انتظار.",
+              "core": "Black Mist Scythe: آيتم سبورت بيكبر ذهب وAD. Youmuu's Ghostblade: سرعة واختراق للروم. Serpent's Fang: بيقلل دروع الخصوم. Edge of Night: درع مهارة يحمي دخولك. Amaranth's Twinguard: دفاعات بتكبر في القتال الطويل.",
+              "boots": "Boots of Dynamism بترقية Armorcrusher Boots للاختراق والروم. Ionian Boots of Lucidity لو عايز مهاراتك ترجع أسرع.",
+              "runes": "Ice Overlord: تثبيتك بيبطئ حوالي الهدف ويديك دفاعات. Unshakeable: مقاومة تحكم ودفاعات وانت مثبّت. Second Wind: علاج بعد ضرر بطل. Font of Life: حليفك يتعالج على اللي ضربته. Transcendence: Ability Haste وجزء من انتظار المهارة بيرجع لما تصيب.",
+              "spells": "Flash + Ignite. Exhaust بدلها ضد غواص واحد بيقرر القتال.",
+              "alt": "Black Mist Scythe ثم Youmuu's Ghostblade ثم Serpent's Fang ثم Edge of Night ثم Guardian Angel، مع Ionian Boots of Lucidity. انتظار أقل وفرصة نجاة أخيرة بعد الدخول.",
+              "runeDiff": "Perseverance بدل Font of Life لو التحكم بيوقف دخولك؛ بيقلل الضرر وانت مثبّت.",
+              "whenPrimary": "سبورت، وخصومك دروعهم كتير وانت اللي بيصطاد وينفذ.",
+              "whenAlt": "لما بتموت أول واحد كل دخول أو مهاراتك لازم ترجع أسرع.",
+              "situational": "Serylda's Grudge ضد دروع Armor تقيلة. Maw of Malmortius ضد انفجار سحري. Death's Dance لو الضرر الجسدي بيخلص عليك قبل التنفيذ."
+};
+    const displayAltBuild = isPoppy && altBuild ? poppyAlt : isPyke && altBuild ? pykeAlt : altBuild;
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
@@ -2132,11 +2248,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <Loader2 className="w-4 h-4 animate-spin" />
                           <span>{lang !== 'en' ? 'جاري تحميل المهارات...' : 'Loading abilities...'}</span>
                         </div>
-                      ) : isPoppy ? (
+                      ) : isPoppy || isPyke ? (
                         <div className="space-y-3">
                           {abilitiesList.map((ab, idx) => {
                             const open = Boolean(openSkillDetails[ab.key]);
-                            const sk = poppySkills[idx];
+                            const sk = (isPyke ? pykeSkills : poppySkills)[idx];
                             const detail = championGuide?.skills?.[idx]?.d || ab.desc;
                             const keyLabel =
                               ab.key === 'P'
@@ -2168,14 +2284,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       </p>
                                     ))}
                                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{sk?.short}</p>
-                                    <button type="button" aria-expanded={open} aria-controls={`poppy-skill-detail-${game}-${ab.key}`}
+                                    <button type="button" aria-expanded={open} aria-controls={`${isPyke ? 'pyke' : 'poppy'}-skill-detail-${game}-${ab.key}`}
                                       onClick={() => setOpenSkillDetails((prev) => ({ ...prev, [ab.key]: !prev[ab.key] }))}
                                       className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-extrabold cursor-pointer"
                                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}66`, color: accentText }}>
                                       <span>{lang !== 'en' ? (open ? 'إخفاء الشرح المفصل' : 'شرح مفصل') : (open ? 'Hide detailed explanation' : 'Detailed explanation')}</span>
                                       <ChevronDown className={open ? 'w-4 h-4 shrink-0 rotate-180 transition-transform' : 'w-4 h-4 shrink-0 transition-transform'} />
                                     </button>
-                                    <div id={`poppy-skill-detail-${game}-${ab.key}`} hidden={!open} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                                    <div id={`${isPyke ? 'pyke' : 'poppy'}-skill-detail-${game}-${ab.key}`} hidden={!open} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                                       <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{detail}</p>
                                       {ab.videoUrl && (
                                         <div className="mt-3 max-w-xl">
@@ -3862,7 +3978,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
                           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                         >
-                          {!isPoppy && championGuide.skills.length > 0 && (
+                          {!isPoppy && !isPyke && championGuide.skills.length > 0 && (
                             <div className="space-y-2.5">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
                                 {lang !== 'en'
@@ -3901,7 +4017,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 {lang !== 'en' ? `أهم تركات ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
                               </h3>
                               <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
-                                {(isPoppy ? poppyTricks : championGuide.tricks).map((tipLine, tIdx) => (
+                                {(isPoppy ? poppyTricks : isPyke ? pykeTricks : championGuide.tricks).map((tipLine, tIdx) => (
                                   <li key={tIdx} className="flex gap-2 items-start">
                                     <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
                                     <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
@@ -3913,7 +4029,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             </div>
                           )}
 
-                          {!isPoppy && championGuide.tips.length > 0 && (
+                          {!isPoppy && !isPyke && championGuide.tips.length > 0 && (
                             <div
                               className="rounded-lg px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed border space-y-1.5"
                               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}

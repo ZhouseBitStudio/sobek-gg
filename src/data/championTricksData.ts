@@ -619,22 +619,22 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   },
   Pyke: {
     lol: {
-      titleAr: 'خطاف الهروب + E-Flash Stun في التيم فايت',
-      titleEn: 'E-Flash Curved Stun & R Execute Reset',
+      titleAr: 'تغيير خط شبح E بـFlash أو R',
+      titleEn: 'Bend the E Phantom Line with Flash or R',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'اضغط (E) ثم انتظر ثانية واحدة واضغط Flash أو (R) على هدف بعيد فتغير مسار الشبح ليضرب Stun لـ 3 أعداء في نفس الخط!',
-        'سحبة (Q) السريعة (بدون شحن) تبطئ الخصم وتسمح لك بالاقتراب، أما (Q) المشحونة فتجذبه مسافة ثابتة للخلف.',
-        'إذا اختفى مؤشر القتل بالـ (R) لحظة التنفيذ بسبب Heal، ما زلت تنتقل لمكان الخصم فتستطيع استغلال ذلك لتنفيذ (E)!'
+        'ادش بـE وبعدين Flash أو R قبل ما الشبح يرجع بعد ثانية؛ الشبح بيرجع لمركزك الجديد فخط التثبيت بيعدي على خط كامل.',
+        'لو R أصابت بطل ونجا بعلاج، انت بتنتقل لمركز الـX برضه فجهّز E للخروج؛ الخيبة الكاملة ما بتنقلكش.',
+        'بعد التريد اخرج من رؤية الأعداء في عشب أو بـW عشان الصحة الرمادية تتعالج وانت مش متشاف.'
       ],
       tipsEn: [
-        'Redirect your (E) phantom return with Flash or (R) to stun multiple backline targets.',
-        'Tap (Q) for an instant slow or hold (Q) to flip enemies behind you.',
-        'Use (W) stealth in lane brush to regenerate grey health from (P) rapidly.'
+        'Dash with E, then Flash or R before the phantom returns after 1 second; it homes to your new position, so the stun line crosses a whole line.',
+        'If R hits a champion who survives with healing, you still blink to the X center, so keep E ready to leave; a total miss does not blink you.',
+        'After a trade, break enemy vision in brush or with W so grey health heals while you are unseen.'
       ],
-      summaryAr: 'استخدم (E) مع (R) لتحويل كل عملية إعدام إلى Stun مجاني على باقي الفريق.',
-      summaryEn: 'Chaining (E) into (R) turns every execute into a multi-man stun.'
+      summaryAr: 'خط رجوع الشبح بيتبع مركزك، فغيّر مركزك قبل الرجوع وحوّل تثبيت واحد لخط كامل.',
+      summaryEn: 'The phantom return follows your position, so move before it returns and turn one stun into a whole line.'
     }
   },
   Nautilus: {

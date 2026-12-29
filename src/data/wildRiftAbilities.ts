@@ -3993,8 +3993,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Pyke": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الصحة الرمادية 10% و50% مع عدوين قريبين، والمهارة 1 ضررها على المينيونز والوحوش النص وإلغاء شحنها بيرجع نص الانتظار والمانا، والمهارة 3 بتصعق 1.5 ثانية، والـUlt من مستوى 5 وإعادتها 15 ثانية؛ ترتيب المهارات 1 ثم 3 ثم 2.",
+    "wrDiffEn": "In Wild Rift grey health stores 10%, or 50% with two enemies nearby, Skill 1 deals half damage to minions and monsters and cancelling its charge refunds half the cooldown and mana, Skill 3 stuns for 1.5 seconds, and Ult unlocks at level 5 with a 15 second recast; skill order is 1, then 3, then 2.",
     "skills": [
       {
         "slot": "Passive",
