@@ -1811,24 +1811,43 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Soraka: {
     lol: {
-      titleAr: 'إصابة Q قبل W لنقل Rejuvenation وحفظ E للـ Silence',
-      titleEn: 'Soraka Q-Rejuvenation W Healing & E Silence Peel',
+      titleAr: 'إصابة Q قبل W لنقل Rejuvenation وحفظ E للصمت',
+      titleEn: 'Land Q before W to Pass Rejuvenation, Hold E Silence',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضرب Q على الخصم الأول عشان تاخد Rejuvenation، وبعدين اضغط W على راميك — كده الهيل مبياخدش من دمك وينقل له تجديد صحة إضافي!',
-        'حط E (Equinox Silence) تحت أقدام القاتل اللي نط على راميك (زي Zed أو Katarina) عشان تلغي مهاراته فوراً.',
-        'راقب الخريطة دايماً لإنقاذ التوب أو الميد بالـ R (Wish) من أي مكان.'
+        'اصيب Q على بطل عدو الأول وبعدين عالج بـ W وانت عندك Rejuvenation؛ تكلفة الـ 10% من صحتك القصوى بتقل 80 / 85 / 90 / 95 / 100% وRejuvenation بيتنقل للحليف.',
+        'حط E تحت القاتل اللي نط على الكاري أو على مخرجه؛ الصمت 1.5 ثانية بيقطع كومبوه والروت بيمسك اللي يفضل جوه، واستخدمها لقطع شانل زي Katarina R.',
+        'راقب الخريطة واضرب R لما حليف بعيد يبقى تحت 40% عشان ياخد 50% علاج زيادة، ومتكررش W من غير Q فتموت انت بدل الكاري.'
       ],
       tipsEn: [
-        'Land Q before casting W so Rejuvenation transfers to your carry and cuts your health cost.',
-        'Drop E Silence directly on divers or channels to shut down their combos.',
-        'Watch top/mid skirmishes for cross-map R saves.'
+        'Land Q on an enemy champion first, then heal with W while Rejuvenation is active; the 10% maximum health cost drops by 80 / 85 / 90 / 95 / 100% and Rejuvenation passes to the ally.',
+        'Drop E under the assassin jumping your carry or on their exit; the 1.5 seconds silence cuts their combo, the root holds anyone staying inside, and it cuts channels like Katarina R.',
+        'Watch the map and cast R when a distant ally drops below 40% for 50% more healing, and never repeat W without Q or you die instead of the carry.'
       ],
-      summaryAr: 'ربط Q مع W ووضع E في مسار القتلة يجعل فريقك لا يموت.',
-      summaryEn: 'Landing Q before W and silencing divers with E keeps carries alive.'
+      summaryAr: 'ربط Q مع W ووضع E في طريق القاتل بيخلي فريقك يعيش أطول من ضرر العدو.',
+      summaryEn: 'Chaining Q into W and placing E on the assassin path keeps your team alive longer than enemy damage.'
+    },
+    wr: {
+      titleAr: 'نجمة معززة بعد 3 علاجات وعلاج زائد بيبقى درع',
+      titleEn: 'Empowered Star after 3 Heals, Excess Heal Becomes Shield',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اضرب المهارة 1 على بطل قبل المهارة 2؛ Rejuvenation بيعالجك وبيقلل انتظار العلاج ثانيتين، وفي Wild Rift العلاج مبيخصمش من صحتك ومبينقلش Rejuvenation.',
+        'عد علاجاتك للحلفاء؛ بعد 3 مرات النجمة الجاية أكبر وضررها 140% وتباطؤها 30%، فالعبها في ممر ضيق أو على تجمع.',
+        'عالج بالمهارة 2 قبل اشتباك وشيك حتى لو الحليف ممتلئ فالزائد درع، واحفظ المهارة 3 لصمت القاتل وروته، وUlt تحت 35% بيعالج 50% زيادة.'
+      ],
+      tipsEn: [
+        'Land Skill 1 on a champion before Skill 2; Rejuvenation heals you and cuts the heal cooldown by 2 seconds, and in Wild Rift healing costs you no health and does not pass Rejuvenation.',
+        'Count ally heals; after 3 the next star is bigger, deals 140% damage and slows by 30%, so play it into a narrow corridor or a clump.',
+        'Heal with Skill 2 before an imminent fight even at full health so excess becomes a shield, hold Skill 3 to silence and root the assassin, and Ult heals 50% more below 35%.'
+      ],
+      summaryAr: 'عد العلاج وتوقيت النجمة المعززة والدرع الزائد هو قلب Soraka في Wild Rift.',
+      summaryEn: 'Counting heals and timing the empowered star and excess shield are the heart of Wild Rift Soraka.'
     }
   },
+
   Swain: {
     lol: {
       titleAr: 'تمديد R بالبقاء قريب ومفاجأة سحب E-Passive',
