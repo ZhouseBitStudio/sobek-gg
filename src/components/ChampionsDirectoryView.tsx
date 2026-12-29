@@ -2607,6 +2607,44 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'twitch' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["True damage "], ["1 – 5 +3% AP", C_PHYS], [" per second for "], ["6s", C_CD], [", up to "], ["6 stacks", C_PHYS], [" • every stack feeds E"]]], short: "Keep hitting the same target; stacks are E fuel." },
+              { stats: [[["Cooldown "], ["16s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA], [" • "], ["Camouflage "], ["10 / 11 / 12 / 13 / 14s", C_CD], [", Move Speed "], ["10%", C_MS], [" up to "], ["30%", C_MS], [" toward unseen enemies • exit Attack Speed "], ["40 / 45 / 50 / 55 / 60%", C_PHYS], [" for "], ["6s", C_CD], [", poisoned kill resets"]]], short: "Max second. Flank in, reveal with an attack." },
+              { stats: [[["Cooldown "], ["13 / 12 / 11 / 10 / 9s", C_CD], [" • "], ["Cost "], ["70 Mana", C_MANA], [" • "], ["Range "], ["950", C_CD], [" • "], ["Cloud "], ["3s", C_CD], [", slow "], ["30 / 35 / 40 / 45 / 50%", C_MS], [", stack on hit and each second, up to "], ["4 stacks", C_PHYS], [" from the cask"]]], short: "Max last. Throw on the escape path." },
+              { stats: [[["Cooldown "], ["12 / 11 / 10 / 9 / 8s", C_CD], [" • "], ["Cost "], ["50 / 60 / 70 / 80 / 90 Mana", C_MANA], [" • "], ["Range "], ["1200", C_CD], [" • "], ["Physical damage "], ["20 / 30 / 40 / 50 / 60", C_PHYS], [" plus per stack "], ["15 / 20 / 25 / 30 / 35 +35% bonus AD", C_PHYS], [" and "], ["35% AP", C_MAGIC], [" magic"]]], short: "Max first. Wait for 4 – 6 stacks." },
+              { stats: [[["Cooldown "], ["90s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["6s", C_CD], [" of "], ["+300 range", C_CD], [" and "], ["+30 / 45 / 60 AD", C_PHYS], [", piercing bolts, damage falls "], ["10%", C_PHYS], [" per enemy down to "], ["60%", C_PHYS], [", unlocks "], ["6 / 11 / 16", C_CD]]], short: "Cast R in camouflage, then reveal firing." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["ضرر حقيقي "], ["1 – 5 +3% AP", C_PHYS], [" كل ثانية لمدة "], ["6", C_CD], [" ثواني، لحد "], ["6 ستاكات", C_PHYS], [" • كل ستاك وقود لـ E"]]], short: "كمّل على نفس الهدف، الستاكات وقود E." },
+              { stats: [[["الانتظار "], ["16", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["40 مانا", C_MANA], [" • "], ["تمويه "], ["10 / 11 / 12 / 13 / 14", C_CD], [" ثانية وسرعة حركة "], ["10%", C_MS], [" لحد "], ["30%", C_MS], [" ناحية عدو مش شايفك • سرعة هجوم الخروج "], ["40 / 45 / 50 / 55 / 60%", C_PHYS], [" لمدة "], ["6", C_CD], [" ثواني وقتلة مسمومة بتصفرها"]]], short: "كبّرها تانية. ادخل من جنب واظهر بضربة." },
+              { stats: [[["الانتظار "], ["13 / 12 / 11 / 10 / 9", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["70 مانا", C_MANA], [" • "], ["المدى "], ["950", C_CD], [" • "], ["سحابة "], ["3", C_CD], [" ثواني وبطء "], ["30 / 35 / 40 / 45 / 50%", C_MS], [" وستاك عند الإصابة وكل ثانية، لحد "], ["4 ستاكات", C_PHYS], [" منها لوحدها"]]], short: "كبّرها آخر حاجة. ارميها على طريق الهروب." },
+              { stats: [[["الانتظار "], ["12 / 11 / 10 / 9 / 8", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 60 / 70 / 80 / 90 مانا", C_MANA], [" • "], ["المدى "], ["1200", C_CD], [" • "], ["ضرر فيزيائي "], ["20 / 30 / 40 / 50 / 60", C_PHYS], [" زائد لكل ستاك "], ["15 / 20 / 25 / 30 / 35 +35% AD إضافي", C_PHYS], [" وضرر سحري "], ["35% AP", C_MAGIC]]], short: "كبّرها الأول. استنى 4 – 6 ستاكات." },
+              { stats: [[["الانتظار "], ["90", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["6", C_CD], [" ثواني مدى إضافي "], ["300", C_CD], [" وAD إضافي "], ["30 / 45 / 60", C_PHYS], [" وطلقات مخترقة ضررها بيقل "], ["10%", C_PHYS], [" مع كل عدو لحد "], ["60%", C_PHYS], [" وبتتفتح "], ["6 / 11 / 16", C_CD]]], short: "افتح R في التمويه وبعدين اظهر وانت بتضرب." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'twitch' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["True damage "], ["1 – 5 +3% AP", C_PHYS], [" per second for "], ["5s", C_CD], [", up to "], ["5 stacks", C_PHYS], [" • full stacks spread Skill 3"]]], short: "Keep hitting the same target; stacks are Skill 3 fuel." },
+              { stats: [[["Cooldown "], ["15s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA], [" • "], ["Camouflage "], ["8 / 9 / 10 / 11s", C_CD], [", Move Speed "], ["10%", C_MS], [" up to "], ["20%", C_MS], [" while unseen • exit Attack Speed "], ["35 / 40 / 45 / 50%", C_PHYS], [" for "], ["6s", C_CD], [", poisoned kill resets"]]], short: "Max second. Flank in, reveal with an attack." },
+              { stats: [[["Cooldown "], ["12 / 11 / 10 / 9s", C_CD], [" • "], ["Cost "], ["70 Mana", C_MANA], [" • "], ["Pool "], ["3s", C_CD], [", slow "], ["30 / 35 / 40 / 45%", C_MS], [", stack on landing and each second, grants vision"]]], short: "Max last. Throw on the escape path." },
+              { stats: [[["Cooldown "], ["16 / 15 / 14 / 13s", C_CD], [" • "], ["Cost "], ["35 / 45 / 55 / 65 Mana", C_MANA], [" • "], ["Physical damage "], ["30 / 40 / 50 / 60", C_PHYS], [" plus per stack "], ["20 / 25 / 30 / 35 +35% bonus AD", C_PHYS], [" and "], ["35% AP", C_MAGIC], [" magic, needs poisoned enemy within "], ["1200", C_CD]]], short: "Max first. Wait for 3 – 5 stacks." },
+              { stats: [[["Cooldown "], ["75 / 70 / 65s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["6s", C_CD], [" of "], ["+225 range", C_CD], [" and "], ["+20 / 35 / 50 AD", C_PHYS], [", piercing bolts, unlocks "], ["5 / 9 / 13", C_CD]]], short: "Reveal first, then Ult through the line." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["ضرر حقيقي "], ["1 – 5 +3% AP", C_PHYS], [" كل ثانية لمدة "], ["5", C_CD], [" ثواني، لحد "], ["5 شحنات", C_PHYS], [" • الشحنات الكاملة بتنشر المهارة 3"]]], short: "كمّل على نفس الهدف، الشحنات وقود المهارة 3." },
+              { stats: [[["الانتظار "], ["15", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["40 مانا", C_MANA], [" • "], ["تمويه "], ["8 / 9 / 10 / 11", C_CD], [" ثواني وسرعة حركة "], ["10%", C_MS], [" لحد "], ["20%", C_MS], [" طول ما محدش شايفك • سرعة هجوم الخروج "], ["35 / 40 / 45 / 50%", C_PHYS], [" لمدة "], ["6", C_CD], [" ثواني وقتلة مسمومة بتصفرها"]]], short: "كبّرها تانية. ادخل من جنب واظهر بضربة." },
+              { stats: [[["الانتظار "], ["12 / 11 / 10 / 9", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["70 مانا", C_MANA], [" • "], ["بركة "], ["3", C_CD], [" ثواني وبطء "], ["30 / 35 / 40 / 45%", C_MS], [" وشحنة عند النزول وكل ثانية وبتكشف المنطقة"]]], short: "كبّرها آخر حاجة. ارميها على طريق الهروب." },
+              { stats: [[["الانتظار "], ["16 / 15 / 14 / 13", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["35 / 45 / 55 / 65 مانا", C_MANA], [" • "], ["ضرر فيزيائي "], ["30 / 40 / 50 / 60", C_PHYS], [" زائد لكل شحنة "], ["20 / 25 / 30 / 35 +35% AD إضافي", C_PHYS], [" وضرر سحري "], ["35% AP", C_MAGIC], [" ولازم مسموم في مدى "], ["1200", C_CD]]], short: "كبّرها الأول. استنى 3 – 5 شحنات." },
+              { stats: [[["الانتظار "], ["75 / 70 / 65", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["6", C_CD], [" ثواني مدى إضافي "], ["225", C_CD], [" وAD إضافي "], ["20 / 35 / 50", C_PHYS], [" وضربات مخترقة وبيتفتح "], ["5 / 9 / 13", C_CD]]], short: "اظهر الأول وبعدين Ult على الخط كله." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'thresh' && game === 'lol-pc'
         ? (
       lang === 'en'
