@@ -3809,47 +3809,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Orianna": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الـUlt بيتفتح من مستوى 5 وانتظاره 75/65/55 ثانية، ودرع المهارة 3 بيقعد 4 ثواني، والمهارات الأساسية 4 مستويات بس.",
+    "wrDiffEn": "In Wild Rift her Ult unlocks at level 5 on a 75/65/55 second cooldown, Skill 3 shield lasts 4 seconds, and basic skills have 4 ranks.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "Clockwork Windup",
         "nameAr": "انتهاء التناغم",
-        "descAr": "يلحق هجوم أوريانا ضرر سحر إضافيًا. ويزداد هذا الضرر كلما ازدادت هجمات أوريانا على الهدف ذاته.",
-        "descEn": "Orianna's Attacks deal additional magic damage. This damage increases the more Orianna Attacks the same target.",
+        "descAr": "ضربات أوريانا عليها ضرر سحري إضافي بيزيد مع كل ضربة متتالية على نفس الهدف لحد ستاكين، وبيتصفر لو حولت لهدف تاني. الكرة بترجع لها لو بعدت عنها زيادة.",
+        "descEn": "Orianna's attacks deal bonus magic damage that grows with each consecutive hit on the same target, up to two stacks, resetting when she switches targets. The Ball snaps back if she moves too far from it.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d37d104a81847f7bd01de183065cf66683c3adbf-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Command: Attack",
         "nameAr": "أمر: هجوم",
-        "descAr": "تأمر أوريانا كرتها بالانطلاق نحو موقع معين، فتلحق ضرر السحر بالأهداف في طريقها (ينخفض الضرر من هدف إلى التالي). وتبقى كرتها في موقع الهدف بعد ذلك.",
-        "descEn": "Orianna commands her Ball to fire toward a target location, dealing magic damage to targets along the way (deals less damage to subsequent targets). Her Ball remains at the target location after.",
+        "descAr": "ضربات أوريانا عليها ضرر سحري إضافي بيزيد مع كل ضربة متتالية على نفس الهدف لحد ستاكين، وبيتصفر لو حولت لهدف تاني. الكرة بترجع لها لو بعدت عنها زيادة.",
+        "descEn": "Orianna commands the Ball to fly to a location and remain there, damaging enemies along the way and on arrival, reduced for each extra target. Cooldown 7/6/4/3 seconds, mana 30/35/40/45.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/f0bcd7967ff11ddb8168d150a304f6cf2e9d017e-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "Command: Dissonance",
         "nameAr": "أمر: التنافر",
-        "descAr": "تأمر أوريانا كرتها بإطلاق نبضة من الطاقة تلحق ضرر السحر حولها. ويترك هذا خلفها حقلًا يسرّع حركة الحلفاء ويبطئ الأعداء.",
-        "descEn": "Orianna commands her Ball to release a pulse of energy, dealing magic damage around it. This leaves a field behind that speeds up allies and slows enemies.",
+        "descAr": "ضربات أوريانا عليها ضرر سحري إضافي بيزيد مع كل ضربة متتالية على نفس الهدف لحد ستاكين، وبيتصفر لو حولت لهدف تاني. الكرة بترجع لها لو بعدت عنها زيادة.",
+        "descEn": "The Ball releases a damage pulse and leaves a field that slows enemies and speeds allies by 20/25/30/35%, decaying over time. Cooldown 7 seconds, mana 70/80/90/100.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/54e86149bec0e487f86e7c7964607a9cce245b06-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "Command: Protect",
         "nameAr": "أمر: حماية",
-        "descAr": "تأمر أوريانا كرتها بالالتصاق ببطل حليف لتحميه وتلحق ضرر السحر بأي عدو تمر عبره في طريقها. كذلك تقوم الكرة بمنح دروع ومقاومة سحر إضافية للبطل الذي تلتصق به.",
-        "descEn": "Orianna commands her Ball to attach to an allied champion, Shielding them and dealing magic damage to any enemies it passes through on the way. Additionally, the Ball grants additional Armor and Magic Resist to the champion it is attached to.",
+        "descAr": "ضربات أوريانا عليها ضرر سحري إضافي بيزيد مع كل ضربة متتالية على نفس الهدف لحد ستاكين، وبيتصفر لو حولت لهدف تاني. الكرة بترجع لها لو بعدت عنها زيادة.",
+        "descEn": "Orianna commands the Ball to attach to an ally, damaging enemies it passes through, granting a 4-second shield plus Armor and Magic Resist while attached. Cooldown 9 seconds, mana 60.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/9816b07ca98ec19705049d8f4ae666e206f0dd85-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "Command: Shockwave",
         "nameAr": "أمر: موجة ارتجاجية",
-        "descAr": "تأمر أوريانا كرتها بإطلاق موجة ارتجاجية، مما يلحق ضرر السحر ويطلق الأعداء القريبين نحو الكرة بعد مهلة وجيزة.",
-        "descEn": "Orianna commands her Ball to unleash a shockwave, dealing magic damage and launching nearby enemies towards the Ball after a short delay.",
+        "descAr": "ضربات أوريانا عليها ضرر سحري إضافي بيزيد مع كل ضربة متتالية على نفس الهدف لحد ستاكين، وبيتصفر لو حولت لهدف تاني. الكرة بترجع لها لو بعدت عنها زيادة.",
+        "descEn": "After a short delay the Ball damages nearby enemies, pulls them inward and briefly holds them there. Cooldown 75/65/55 seconds, mana 100, unlocked at level 5.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/eb793c70ee0798f06c31f87c7f617ae06889a679-96x96.jpg?accountingTag=WR"
       }
     ]

@@ -1,6 +1,44 @@
 import type { ChampionProTrick } from './championTricksData';
 
 export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?: ChampionProTrick }> = {
+  Orianna: {
+    lol: {
+      titleAr: 'الكرة المتقدمة و R-Flash المفاجئ',
+      titleEn: 'Forward Ball & Surprise R-Flash',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'خلي الكرة متقدمة جنب موجة الخصم أو في العشب بعد التريد بدل ما ترجعها لنفسك، لأن قربها بيقصر سفر Q وبيخلي W وR شبه فوريين.',
+        'اضغط W أو R وانت الكرة لسه بتتحرك بـQ عشان المهارة تتخزن وتضرب أول ما الكرة توصل، وحط الكرة بـE على حليف الدخول واستنى وصوله وسطهم ثم R.',
+        'لو الكرة عليك وفريقك قريب، R وبعدها Flash فورًا وسط التجمع قبل اكتمال التأخير، واسحب الكرة بـE من خلال خصم اللين لضرر ودرع في نفس اللحظة.'
+      ],
+      tipsEn: [
+        'Leave the Ball forward beside the enemy wave or in brush after a trade instead of pulling it back, because a nearby Ball shortens Q travel and makes W and R nearly instant.',
+        'Press W or R while the Ball is still travelling with Q so it buffers and fires on arrival, and attach the Ball with E to your engager before R.',
+        'With the Ball on you and your team close, R then Flash immediately into the clump before the delay finishes, and drag E through your lane opponent for damage plus a shield.'
+      ],
+      summaryAr: 'مكان الكرة المتقدم هو اللي بيخلي أوريانا تهدد من غير ما تقرب بجسمها.',
+      summaryEn: 'A forward Ball lets Orianna threaten without stepping up herself.'
+    },
+    wr: {
+      titleAr: 'الكرة المتقدمة وشد الـUlt لبرجك',
+      titleEn: 'Forward Ball & Ult Pull Toward Your Tower',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'خلي الكرة متقدمة جنب موجة الخصم أو في العشب بعد التريد بدل ما ترجعها لنفسك، لأن قربها بيقصر سفر المهارة 1 وبيخلي المهارة 2 والـUlt أسرع.',
+        'حط الكرة بالمهارة 3 على حليف الدخول واستنى وصوله وسطهم ثم Ult، وامشِ وراه بمسافة تحافظ على الكرة من الرجوع المفاجئ.',
+        'حط الكرة بالمهارة 1 ورا الهدف قبل الـUlt في مستوى 5 عشان الشد يقربه منك وبرجك، واسحبها بالمهارة 3 من خلال خصم اللين لضرر ودرع 4 ثواني.'
+      ],
+      tipsEn: [
+        'Leave the Ball forward beside the enemy wave or in brush after a trade instead of pulling it back, because a nearby Ball shortens Skill 1 travel and makes Skill 2 and Ult faster.',
+        'Attach the Ball with Skill 3 to your engager and wait until they reach the middle before Ult, staying close enough to stop it snapping back.',
+        'Place the Ball with Skill 1 behind the target before your level 5 Ult so the pull brings them toward you and your tower, and drag Skill 3 through your lane opponent for damage plus a 4-second shield.'
+      ],
+      summaryAr: 'الكرة المتقدمة ومكانها ورا الهدف هما سر تهديد أوريانا وشدها في Wild Rift.',
+      summaryEn: 'A forward Ball placed behind the target is the secret of her threat and pull in Wild Rift.'
+    }
+  },
   Hwei: {
     lol: {
       titleAr: 'ربط كتاب المهارات (QQ / EE / EW) واستغلال الـ Passive',
