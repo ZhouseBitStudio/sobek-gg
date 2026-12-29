@@ -5879,8 +5879,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Viego": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift العلاج الأساسي للاستحواذ 5% من صحة الهدف القصوى وبيزيد مع AD الإضافي وAP وسرعة الهجوم، والمهارة 1 انتظارها 4 / 4 / 3 / 3 وضررها الإضافي 3 / 4 / 5 / 6% من الصحة الحالية وطعنتها 25 / 45 / 65 / 85 وضربتها التانية 15% AD وعلاجها 135%، والمهارة 2 انتظارها 7 وضررها السحري 80 / 150 / 220 / 290 وصعقها 0.4 – 1.25 ثانية، والمهارة 3 انتظارها 12 / 10 / 8 / 6 وسرعة هجومها 35 / 40 / 45 / 50% وسرعة حركتها 25 / 30 / 35 / 40%، وUlt انتظارها 90 / 75 / 60 وضرر الصحة المفقودة 14 / 17 / 20%.",
+    "wrDiffEn": "In Wild Rift the base possession heal is 5% of the target's maximum health scaling with bonus AD, AP and attack speed, Skill 1 has a 4 / 4 / 3 / 3 cooldown with 3 / 4 / 5 / 6% of current health bonus damage, a 25 / 45 / 65 / 85 thrust, a 15% AD second strike and 135% healing, Skill 2 has a 7 second cooldown dealing 80 / 150 / 220 / 290 magic damage with a 0.4 – 1.25 second stun, Skill 3 has a 12 / 10 / 8 / 6 cooldown with 35 / 40 / 45 / 50% attack speed and 25 / 30 / 35 / 40% movement speed, and Ult has a 90 / 75 / 60 cooldown with 14 / 17 / 20% missing-health damage.",
     "skills": [
       {
         "slot": "Passive",

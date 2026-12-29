@@ -2277,6 +2277,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Mid-dash Flash reaches the carry and the full-stack shield protects you after the lockdown.'
     }
   },
+  Viego: {
+    lol: {
+      titleAr: 'علامة Q بين كل قدرة وسلسلة الاستحواذ بـ R المجانية',
+      titleEn: 'Q Mark Between Abilities & Possession Chain Free R',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'بين كل قدرة وضربة عادية استهلك علامة Q، الضربة المزدوجة هي ضررك وعلاجك وضغط القدرات ورا بعض بيضيعها.',
+        'اشحن W جوه ضباب E أو بره الرؤية، وFlash وانت بتشحن وبعدها اطلق على الوصول لصعق مفاجئ.',
+        'متستحوذش فورًا دايمًا، توقيت مهاجمة الشبح ممكن يفادي مهارة قاتلة، وR المجانية بتنهي الجسم فمتضغطهاش إلا لقتلة أو خروج.'
+      ],
+      tipsEn: [
+        'Between every ability and basic attack consume the Q mark; the double strike is your damage and healing and pressing abilities back to back wastes it.',
+        'Charge W inside E mist or out of vision, and Flash mid-charge then release on arrival for a surprise stun.',
+        'Do not possess instantly every time; timing the wraith attack can dodge a lethal ability, and the free R ends the body so only press it for a kill or an exit.'
+      ],
+      summaryAr: 'علامة بين كل قدرة وضربة، واستحواذ في توقيته، وR مجانية للهدف اللي بعده.',
+      summaryEn: 'A mark between every ability and attack, a timed possession, and a free R onto the next target.'
+    },
+    wr: {
+      titleAr: 'الضربة المزدوجة بين المهارات وسلسلة الاستحواذ بـ Ult المجانية',
+      titleEn: 'Double Strike Between Skills & Possession Chain Free Ult',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'بين كل مهارة وضربة عادية استهلك الضربة المزدوجة بتاعة المهارة 1، هي ضررك وعلاجك وضغط المهارات ورا بعض بيضيعها.',
+        'اشحن المهارة 2 جوه ضباب المهارة 3 أو من زاوية جانبية، الشحن المكشوف بيبطئك 10% وبيتكشف.',
+        'متستحوذش فورًا دايمًا، توقيت مهاجمة الشبح ممكن يفادي مهارة قاتلة، وUlt المجانية بتنهي الجسم فمتضغطهاش إلا لقتلة أو خروج.'
+      ],
+      tipsEn: [
+        'Between every ability and basic attack consume the Skill 1 double strike; it is your damage and healing and pressing abilities back to back wastes it.',
+        'Charge Skill 2 inside Skill 3 mist or from a side angle; charging in the open slows you by 10% and telegraphs it.',
+        'Do not possess instantly every time; timing the wraith attack can dodge a lethal ability, and the free Ult ends the body so only press it for a kill or an exit.'
+      ],
+      summaryAr: 'ضربة مزدوجة بين كل مهارة وضربة، واستحواذ في توقيته، وUlt مجانية للهدف اللي بعده.',
+      summaryEn: 'A double strike between every ability and attack, a timed possession, and a free Ult onto the next target.'
+    }
+  },
   Xayah: {
     lol: {
       titleAr: 'سحب الريش بـ E-Flash وتجهيز Q-AA-E للـ Root السريع',
