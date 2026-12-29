@@ -1411,22 +1411,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Seraphine: {
     lol: {
-      titleAr: 'تمديد مدى R عبر الحلفاء والـ Echo W/E',
-      titleEn: 'Seraphine Ally-Extended R & Double-Cast Echo E/W',
+      titleAr: 'جهّز Echo: E للتثبيت وW للعلاج وR عبر الفريق',
+      titleEn: 'Set Echo: E to Root, W to Heal, R Through the Team',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضرب R (Encore) من ورا حلفائك أو الأعداء — كل بطل بتلمسه الموجة بتمدد مدى الـ R من جديد!',
-        'لو حليفك أو عدوك بطيء (بسبب Rylai’s أو مهارة تانية)، ضربة E واحدة بتثبته فوراً؛ ومع Echo E بتعمل Stun.',
-        'احتفظ بالـ Echo (Passive) لـ W (علاج ودرع جماعي) في التيم فايت الطويل.'
+        'Echo على E بيثبّت لوحده لأن الأولى بتبطئ 99% والتانية بتوصل وهو مبطّأ، وEcho على W بيشفي لأن الأولى بتدرّعك والتانية بتلاقيك مدرّعة.',
+        'العب R من ورا حلفائك وعبر الخط الأمامي؛ كل بطل تلمسه الموجة بيجدّد مداها، وبعدها E على المسحورين بيصعقهم.',
+        'إبطاء حليف أو Rylai’s قبل E بيحوّلها لتثبيت، بس Q لوحدها مبتبطئش فمبتجهّزش E، وخليك ورا فريقك لأن معندكيش داش.'
       ],
       tipsEn: [
-        'Fire R through allies and frontline enemies to extend its Charm range massively.',
-        'Pair E with Rylai’s or ally slows for instant Roots/Stuns.',
-        'Save Echo double-casts for W healing/shields in extended teamfights.'
+        'Echoed E roots by itself because the first wave slows by 99% and the second lands on a slowed target; Echoed W heals because the first cast shields you and the second finds you shielded.',
+        'Fire R from behind your allies through the frontline; every champion it touches resets its range, then E the charmed targets to stun them.',
+        'An ally slow or Rylai’s before E upgrades it to a root, but Q alone does not slow and never sets E up; stay behind your team, you have no dash.'
       ],
-      summaryAr: 'تمديد R من خلال الفريق وحفظ Echo لـ W يقلبان التيم فايت.',
-      summaryEn: 'Extending R through teammates and Echo W team heals win late-game fights.'
+      summaryAr: 'Echo متجهّز على المهارة الصح وR عبر الفريق بيقلبوا القتال الجماعي.',
+      summaryEn: 'Echo set on the right ability and R through the team turn teamfights.'
+    },
+    wr: {
+      titleAr: 'جهّز الصدى: المهارة 3 للتثبيت والمهارة 2 للعلاج',
+      titleEn: 'Set Echo: Skill 3 to Root, Skill 2 to Heal',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'صدى المهارة 3 بيثبّت لوحده لأن الأولى بتبطئ 99% والتانية بتوصل وهو مبطّأ، وصدى المهارة 2 بيشفي لأن الأولى بتدرّعك والتانية بتلاقيك مدرّعة.',
+        'العب الـ Ult من ورا حلفائك وعبر الخط الأمامي؛ كل بطل تلمسه الموجة بيطوّل مداها، وبعدها المهارة 3 على المسحورين.',
+        'خليك ورا فريقك وراقب الخطافات، معندكيش داش وانتظار المهارة 2 طويل فمتحرقهاش على بوك خفيف.'
+      ],
+      tipsEn: [
+        'Echoed Skill 3 roots by itself because the first wave slows by 99% and the second lands on a slowed target; Echoed Skill 2 heals because the first cast shields you and the second finds you shielded.',
+        'Fire the Ult from behind your allies through the frontline; every champion it touches extends its range, then Skill 3 the charmed targets.',
+        'Stay behind your team and watch for hooks; you have no dash and Skill 2 has a long cooldown, so do not burn it on light poke.'
+      ],
+      summaryAr: 'صدى متجهّز على المهارة الصح وUlt عبر الفريق بيقلبوا القتال الجماعي.',
+      summaryEn: 'Echo set on the right ability and the Ult through the team turn teamfights.'
     }
   },
   Shyvana: {

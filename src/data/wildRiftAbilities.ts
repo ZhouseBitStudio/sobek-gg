@@ -4545,8 +4545,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Seraphine": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الـ Ult بيفتح مستوى 5 وبيتطوّر في 9 و13 وانتظاره 105/90/75 ثانية وضرره 150/250/350 +70% AP، والنغمات لحد 3 لمدة 5 ثواني، والمهارة 1 بعد تقوية 7.3i ضررها 60/85/110/135 وانتظارها 9/8/7/6 ثواني وإبطاء المهارة 3 بقى 1.2 ثانية، وعلاج المهارة 2 بيزيد مع كل حليف إضافي، وده مختلف عن PC في الأرقام والانتظار.",
+    "wrDiffEn": "In Wild Rift the Ult unlocks at level 5, upgrades at 9 and 13, cools down in 105/90/75s and deals 150/250/350 +70% AP; Notes cap at 3 for 5 seconds; after the 7.3i buff Skill 1 deals 60/85/110/135 on a 9/8/7/6s cooldown and Skill 3 slows for 1.2s; Skill 2 healing grows per extra ally. Numbers and cooldowns differ from PC.",
     "skills": [
       {
         "slot": "Passive",
