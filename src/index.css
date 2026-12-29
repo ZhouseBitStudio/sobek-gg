@@ -40,39 +40,39 @@
   /* Item tooltip stat/damage colors. */
   --stat-ap: #c084fc;
   --stat-mpen: #a78bfa;
-  --stat-mr: #38bdf8;
+  --stat-mr: #f472b6;
   --stat-ad: #fb923c;
   --stat-arpen: #f97316;
-  --stat-as: #fbbf24;
-  --stat-crit: #f87171;
+  --stat-as: #67e8f9;
+  --stat-crit: #fef08a;
   --stat-hp: #4ade80;
   --stat-manaregen: #7dd3fc;
   --stat-mana: #60a5fa;
   --stat-armor: #facc15;
   --stat-haste: #2dd4bf;
-  --stat-ms: #a3e635;
-  --stat-lifesteal: #fb7185;
+  --stat-ms: #67e8f9;
+  --stat-lifesteal: #4ade80;
   --stat-tenacity: #94a3b8;
   --stat-heal: #34d399;
   --stat-gold: #fcd34d;
   --stat-true: #f8fafc;
   --stat-default: #e2e8f0;
-  --stat-shield: #93c5fd;
+  --stat-shield: #fcd34d;
   /* Simple item/rune guide palette (exact requested hexes in Dark Mode) */
   --guide-hp: #1db954;
   --guide-true: #ffffff;
   --guide-phys: #ff7a3c;
   --guide-magic: #b45cff;
-  --guide-ap: #7b9bff;
+  --guide-ap: #b45cff;
   --guide-armor: #f2c14e;
-  --guide-mr: #2fd4c4;
+  --guide-mr: #f472b6;
   --guide-mana: #3b8bff;
   --guide-haste: #7fd4ff;
-  --guide-as: #ffe14d;
-  --guide-crit: #f87171;
-  --guide-vamp: #ff4d6d;
-  --guide-shield: #c9d1d9;
-  --guide-ms: #8be04e;
+  --guide-as: #67e8f9;
+  --guide-crit: #fef08a;
+  --guide-vamp: #3ddc84;
+  --guide-shield: #fcd34d;
+  --guide-ms: #67e8f9;
   --guide-gold: #ffd700;
   --guide-heal: #3ddc84;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
@@ -141,39 +141,39 @@
   --red-text: #b91c1c;
   --stat-ap: #7e22ce;
   --stat-mpen: #6d28d9;
-  --stat-mr: #0369a1;
+  --stat-mr: #be185d;
   --stat-ad: #b45309;
   --stat-arpen: #c2410c;
-  --stat-as: #854d0e;
-  --stat-crit: #dc2626;
+  --stat-as: #0369a1;
+  --stat-crit: #854d0e;
   --stat-hp: #15803d;
   --stat-manaregen: #0369a1;
   --stat-mana: #1d4ed8;
   --stat-armor: #854d0e;
   --stat-haste: #0f766e;
-  --stat-ms: #3f6212;
-  --stat-lifesteal: #be123c;
+  --stat-ms: #0369a1;
+  --stat-lifesteal: #15803d;
   --stat-tenacity: #475569;
   --stat-heal: #047857;
   --stat-gold: #854d0e;
   --stat-true: #0f172a;
   --stat-default: #334155;
-  --stat-shield: #1d4ed8;
+  --stat-shield: #92400e;
   /* High-contrast light-mode equivalents for simple item/rune guides */
   --guide-hp: #15803d;
   --guide-true: #0f172a;
   --guide-phys: #c2410c;
   --guide-magic: #7e22ce;
-  --guide-ap: #1d4ed8;
+  --guide-ap: #7e22ce;
   --guide-armor: #92400e;
-  --guide-mr: #0f766e;
+  --guide-mr: #be185d;
   --guide-mana: #1d4ed8;
   --guide-haste: #0369a1;
-  --guide-as: #a16207;
-  --guide-crit: #dc2626;
-  --guide-vamp: #be123c;
-  --guide-shield: #475569;
-  --guide-ms: #3f6212;
+  --guide-as: #0369a1;
+  --guide-crit: #854d0e;
+  --guide-vamp: #047857;
+  --guide-shield: #92400e;
+  --guide-ms: #0369a1;
   --guide-gold: #a16207;
   --guide-heal: #047857;
   --panel-shadow: none;
@@ -1015,3 +1015,10 @@ html[data-theme="dark"] #root {
 [data-theme='light'] [class*="bg-black"] .text-emerald-400 {
   color: revert-layer;
 }
+
+/* Stat colours that must flip with the theme: true damage is white on dark
+   (near-black on light), crit is pale yellow underlined on dark. */
+.skill-true { color: #ffffff; }
+.skill-crit { color: #fef08a; text-decoration-color: rgba(250, 204, 21, 0.65); }
+[data-theme='light'] .skill-true { color: #0f172a; }
+[data-theme='light'] .skill-crit { color: #854d0e; text-decoration-color: rgba(133, 77, 14, 0.6); }

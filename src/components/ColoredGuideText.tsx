@@ -1,5 +1,6 @@
 import React from 'react';
 import type { SimpleGuideEntry } from '../data/simpleItemsGuide';
+import { colorizeSkillText } from '../utils/abilityExplainer';
 
 // Maps the user's exact dark-mode hex colors to CSS custom properties / theme-safe
 // values so both Dark Mode (exact hexes!) and Light Mode stay high-contrast.
@@ -31,20 +32,51 @@ const SPAN_RE = /<span\s+style="color:(#[0-9a-fA-F]{6})">([\s\S]*?)<\/span>/g;
 export const ColoredGuideText: React.FC<{ text: string; className?: string }> = ({ text, className }) => {
   if (!text) return null;
   const nodes: React.ReactNode[] = [];
-  let last = 0;
   let key = 0;
+  // Plain text between coloured labels still carries numbers ("350 صحة"):
+  // colour them too — a trailing number takes the following label's colour,
+  // any other number takes its stat colour from its own clause.
+  const pushPlain = (plain: string, nextColor: string | null, nextIsCrit: boolean) => {
+    if (!plain) return;
+    const trailing = nextColor ? plain.match(/([+\-]?\d+(?:\.\d+)?%?)\s*$/) : null;
+    const head = trailing ? plain.slice(0, trailing.index) : plain;
+    for (const seg of colorizeSkillText(head)) {
+      nodes.push(
+        seg.cls ? (
+          <bdi key={key++} dir="auto" className={seg.cls} style={{ unicodeBidi: 'isolate' }}>
+            {seg.text}
+          </bdi>
+        ) : (
+          <React.Fragment key={key++}>{seg.text}</React.Fragment>
+        )
+      );
+    }
+    if (trailing && nextColor) {
+      nodes.push(
+        <bdi
+          key={key++}
+          dir="auto"
+          className={nextIsCrit ? 'font-black underline underline-offset-2' : 'font-bold'}
+          style={{ color: nextColor, unicodeBidi: 'isolate' }}
+        >
+          {trailing[1]}
+        </bdi>
+      );
+      nodes.push(<React.Fragment key={key++}> </React.Fragment>);
+    }
+  };
+  let last = 0;
   const re = new RegExp(SPAN_RE.source, 'g');
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    if (m.index > last) {
-      nodes.push(<React.Fragment key={key++}>{text.slice(last, m.index)}</React.Fragment>);
-    }
     const hex = m[1].toLowerCase();
     const cssColor = COLOR_TOKEN_MAP[hex] || hex;
+    const isCrit = hex === '#ff9f1c';
+    if (m.index > last) pushPlain(text.slice(last, m.index), cssColor, isCrit);
     nodes.push(
       <span
         key={key++}
-        className="font-bold"
+        className={isCrit ? 'font-black underline underline-offset-2' : 'font-bold'}
         style={{ color: cssColor }}
       >
         {m[2]}
@@ -52,9 +84,7 @@ export const ColoredGuideText: React.FC<{ text: string; className?: string }> = 
     );
     last = re.lastIndex;
   }
-  if (last < text.length) {
-    nodes.push(<React.Fragment key={key++}>{text.slice(last)}</React.Fragment>);
-  }
+  if (last < text.length) pushPlain(text.slice(last), null, false);
   return <span className={className}>{nodes}</span>;
 };
 

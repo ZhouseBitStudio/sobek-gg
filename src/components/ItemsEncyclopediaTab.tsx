@@ -9,6 +9,7 @@ import { getItemProTip } from '../data/itemProTips';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
 import { loadEnItemDesc, type EnItemDesc } from '../utils/verifiedBuildsLoader';
 import { SimpleGuideCard } from './ColoredGuideText';
+import { colorizeSkillText } from '../utils/abilityExplainer';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
@@ -42,7 +43,8 @@ const STAT_COLORS: Array<[RegExp, string]> = [
   [/سرعة الحركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
   [/سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
   [/الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--stat-tenacity)'],
-  [/علاج|درع|heal|shield/i, 'var(--stat-heal)'],
+  [/درع حماية|شيلد|حاجز|shield/i, 'var(--stat-shield)'],
+  [/علاج|تجديد|يعالج|شفاء|heal|regen/i, 'var(--stat-heal)'],
   [/ذهب|gold/i, 'var(--stat-gold)'],
 ];
 
@@ -119,63 +121,23 @@ export function splitPassiveSections(text: string): Array<{ name: string; text: 
 }
 
 // Colour the numbers in a passive by what they describe, like the game does.
-const DAMAGE_COLORS: Record<'phys' | 'magic' | 'true', string> = {
-  phys: 'var(--stat-ad)',
-  magic: 'var(--stat-ap)',
-  true: 'var(--stat-true)',
-};
-
-function damageTypeOf(word: string): 'phys' | 'magic' | 'true' | null {
-  if (/سحري/.test(word)) return 'magic';
-  if (/حقيقي/.test(word)) return 'true';
-  if (/فيزيائي|مادي|عادي/.test(word)) return 'phys';
-  return null;
-}
-
 function RichText({ text }: { text: string }) {
-  const tokenRe = /(\d+(?:[.,]\d+)?%?)|(ضرر\s+(?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))|((?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))/g;
-  const nodes: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let key = 0;
-  let lastType: 'phys' | 'magic' | 'true' | null = null;
-  let lastTypeIndex = -1;
-  let m: RegExpExecArray | null;
-  while ((m = tokenRe.exec(text)) !== null) {
-    if (m.index > lastIndex) nodes.push(<span key={key++}>{text.slice(lastIndex, m.index)}</span>);
-    if (m[1]) {
-      const near = lastType && m.index - lastTypeIndex <= 90 ? lastType : null;
-      const before = text.slice(Math.max(0, m.index - 70), m.index);
-      let color = near ? DAMAGE_COLORS[near] : 'var(--stat-default)';
-      if (!near) {
-        if (/القوى السحرية|قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
-        else if (/ضرر الهجوم|ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
-        else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = 'var(--stat-hp)';
-        else if (/درع|تدريع|الدروع/.test(before)) color = 'var(--stat-shield)';
-        else if (/ذهب/.test(before)) color = 'var(--stat-gold)';
-        else if (/ثانية|ثواني/.test(before)) color = 'var(--stat-tenacity)';
-      }
-      nodes.push(
-        <span key={key++} dir="ltr" className="font-bold tabular-nums inline-block" style={{ color }}>
-          {m[1]}
-        </span>
-      );
-    } else {
-      const word = m[2] || m[3] || '';
-      const t = damageTypeOf(word);
-      if (t) {
-        lastType = t;
-        lastTypeIndex = m.index;
-      }
-      nodes.push(
-        <span key={key++} className="font-extrabold" style={{ color: t ? DAMAGE_COLORS[t] : undefined }}>
-          {word}
-        </span>
-      );
-    }
-    lastIndex = tokenRe.lastIndex;
-  }
-  if (lastIndex < text.length) nodes.push(<span key={key++}>{text.slice(lastIndex)}</span>);
-  return <>{nodes}</>;
+  // Same colouring engine as champion skills: one colour per stat type,
+  // nearest keyword in the number's own clause (health/regen green, true
+  // white, crit pale yellow underlined, shield amber, MR pink…).
+  return (
+    <>
+      {colorizeSkillText(text).map((seg, i) =>
+        seg.cls ? (
+          <bdi key={i} dir="auto" className={seg.cls} style={{ unicodeBidi: 'isolate' }}>
+            {seg.text}
+          </bdi>
+        ) : (
+          <span key={i}>{seg.text}</span>
+        )
+      )}
+    </>
+  );
 }
 
 interface ItemsEncyclopediaTabProps {

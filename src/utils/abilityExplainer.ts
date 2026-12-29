@@ -40,7 +40,7 @@ const TERMS: TermMatcher[] = [
   },
   {
     id: 'heal',
-    re: /يعالج|تعالج|علاج|شفاء|يستعيد الصحة|يستعيد صحته|heal(?!th)/i,
+    re: /يعالج|تعالج|علاج|شفاء|بيهيل|يهيل|هيل|يستعيد الصحة|يستعيد صحته|heal(?!th)/i,
     ar: 'العلاج (Heal)',
     en: 'Healing',
     explainAr: 'بيرجع جزء من دمك أو دم حليفك.',
@@ -208,7 +208,7 @@ const TAG_MATCHERS: Array<[AbilityTagId, RegExp]> = [
   ['mobility', TERMS.find((t) => t.id === 'dash')!.re],
   // Shield is not armor (دروع), and magic resist alone is not an active defense.
   ['defense', /درع(?!و)|shield|حصانة|محصن|immune|invulnerab|untargetable|غير قابل للاستهداف|dodge|تفادي|spell shield|تقليل الضرر|يقلل الضرر|damage reduction|reduces?[^.]{0,30}damage taken|barrier|protecting them|protects? (?:her|him|itself)|absorbs?[^.]{0,30}damage|parries|حاجز حماية|يحميه من ضرر|تتفادى|يقلص الضرر/i],
-  ['heal', /يعالج|تعالج|علاج|شفاء|يستعيد[^.]*صحة|heal(?!th)|restoring health|سرقة الحياة|lifesteal|omnivamp/i],
+  ['heal', /يعالج|تعالج|علاج|شفاء|بيهيل|يهيل|هيل|يستعيد[^.]*صحة|heal(?!th)|restoring health|سرقة الحياة|lifesteal|omnivamp/i],
   ['vision', /رؤية|يكشف|تكشف|كاشف|كواشف|استكشاف|reveals?|scouting|\bward\b|vision/i],
 ];
 
@@ -394,7 +394,7 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
     has(/(?:يعالج|تعالج|علاج|شفاء)[^.]{0,50}(?:حليف|حلفاء|بطلًا حليفًا|الأبطال الحلفاء|الأبطال الأصدقاء)/, desc) ||
     has(/(?:heals?|healing|restoring health)[^.]{0,50}\\b(?:ally|allies|friendly champion|allied champion)\\b/i, desc) ||
     has(/\\b(?:ally|allies)\\b[^.]{0,40}(?:are healed|is healed|healing value)/i, desc) ||
-    has(/(?:حليف|حلفاء)[^.]{0,50}(?:يعالج|علاج|شفاء|يستعيد الصحة)/, desc);
+    has(/(?:حليف|حلفاء)[^.]{0,50}(?:يعالج|علاج|شفاء|بيهيل|يهيل|هيل|يستعيد الصحة)/, desc);
   const lifesteal = has(/سرقة الحياة|سرقة حياة|lifesteal|omnivamp|شفاء مطلق/i, desc);
   if (healOnEnemy) {
     hints.push({
@@ -711,7 +711,8 @@ export interface SkillTextSegment {
 export const SKILL_STAT_CLASSES = {
   physical: 'text-orange-400 font-bold',
   magic: 'text-purple-400 font-bold',
-  trueDamage: 'text-red-300 font-bold',
+  // True damage is white (near-black in light mode via .skill-true in index.css).
+  trueDamage: 'skill-true font-black',
   damage: 'text-red-400 font-bold',
   heal: 'text-green-400 font-bold',
   shield: 'text-amber-300 font-bold',
@@ -720,36 +721,53 @@ export const SKILL_STAT_CLASSES = {
   speed: 'text-cyan-300 font-bold',
   mana: 'text-blue-400 font-bold',
   cooldown: 'text-slate-300 font-bold',
-  crit: 'text-yellow-200 font-black underline decoration-yellow-400/60 underline-offset-2',
+  crit: 'skill-crit font-black underline underline-offset-2',
   haste: 'text-violet-300 font-bold',
   gold: 'text-yellow-400 font-bold',
   cc: 'text-amber-400 font-bold',
   neutral: 'text-slate-200 font-bold',
 } as const;
 
+// One colour per stat type, everywhere. Order matters only for ties: specific
+// phrases (true damage, magic resist, shield) come before the generic words
+// they contain (damage, magic, armor) so a tie keeps the specific colour.
+// Health covers every spelling the guides use: صحة / صحتك / تجديد / يستعيد /
+// دم, health / heal / regenerate / restore — missing تجديد/صحتك was why
+// Wukong's passive regeneration number took the cooldown colour.
 const COLOR_KEYWORDS: Array<[RegExp, string]> = [
-  [/مانا|mana/gi, SKILL_STAT_CLASSES.mana],
-  [/\bAP\b|قوة المهارات|قوة سحرية|ability power/gi, SKILL_STAT_CLASSES.magic],
-  [/\bAD\b|ضرر الهجوم|attack damage/gi, SKILL_STAT_CLASSES.physical],
-  [/ضرر سحري|سحري|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
-  [/ضرر فيزيائي|ضرر مادي|فيزيائي|مادي|physical/gi, SKILL_STAT_CLASSES.physical],
   [/ضرر حقيقي|true damage/gi, SKILL_STAT_CLASSES.trueDamage],
-  [/علاج|يتعالج|تعالج|يعالج|شفاء|heal(?:ing|s)?/gi, SKILL_STAT_CLASSES.heal],
-  [/درع حماية|درع(?!و)|shield/gi, SKILL_STAT_CLASSES.shield],
-  [/مقاومة سحر|magic resist|\bMR\b/gi, SKILL_STAT_CLASSES.magicResist],
+  [/مقاومة سحر|مقاومة السحر|magic resist|\bMR\b/gi, SKILL_STAT_CLASSES.magicResist],
+  [/ضرر حرج|ضربة حرجة|فرصة حرجة|حرجة|حرج|كريت|كريتيكال|critical strike|critical damage|crit chance|critical|crit/gi, SKILL_STAT_CLASSES.crit],
+  [/درع حماية|شيلد|حاجز|تدريع|shield/gi, SKILL_STAT_CLASSES.shield],
+  [/استعادة المانا|استعادة مانا|تجديد المانا|mana regen/gi, SKILL_STAT_CLASSES.mana],
+  [/مانا|mana/gi, SKILL_STAT_CLASSES.mana],
+  [/تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة|صحت|دمه|دمك|دمها|سرقة حياة|سرقة الحياة|امتصاص|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|lifesteal|omnivamp|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
+  [/\bAP\b|قوة المهارات|قوة سحرية|القوى السحرية|ability power|ضرر سحري|سحري|سحر|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
+  [/\bAD\b|ضرر الهجوم|attack damage|ضرر فيزيائي|ضرر فيزيكال|ضرر جسدي|ضرر مادي|فيزيائي|فيزيكال|جسدي|جسدية|مادي|physical/gi, SKILL_STAT_CLASSES.physical],
+  [/درع(?!و)|shield/gi, SKILL_STAT_CLASSES.shield],
   [/دروع|armor/gi, SKILL_STAT_CLASSES.armor],
-  [/بطء|تباطؤ|يبطئ|slow/gi, SKILL_STAT_CLASSES.speed],
+  [/بطء|تباطؤ|يبطئ|أبطأ|أسرع|سلو|slow/gi, SKILL_STAT_CLASSES.speed],
   [/سرعة حركة|سرعة هجوم|سرعة|move(?:ment)? speed|attack speed/gi, SKILL_STAT_CLASSES.speed],
-  [/صحة|health|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
-  [/ضرر حرج|ضربة حرجة|فرصة حرجة|كريت|كريتيكال|critical strike|critical damage|crit chance|critical|crit/gi, SKILL_STAT_CLASSES.crit],
-  [/ضرر|damage/gi, SKILL_STAT_CLASSES.damage],
-  [/تسريع المهارات|ability haste/gi, SKILL_STAT_CLASSES.haste],
+  [/تسريع المهارات|تسارع قدرة|تسارع|ability haste/gi, SKILL_STAT_CLASSES.haste],
   [/دهب|ذهب|gold/gi, SKILL_STAT_CLASSES.gold],
-  [/صعق|تثبيت|ذهول|stun|root|charm|fear|taunt/gi, SKILL_STAT_CLASSES.cc],
-  [/انتظار|تبريد|cooldown|مدى|range|مدة|ثواني|ثانية|seconds?/gi, SKILL_STAT_CLASSES.cooldown],
+  [/انتظار|تبريد|كولداون|cooldown|مدى|range|مدة|ثواني|ثوانٍ|ثانية|seconds?/gi, SKILL_STAT_CLASSES.cooldown],
+  [/ضرر|damage/gi, SKILL_STAT_CLASSES.damage],
 ];
 
+// A number takes the colour of the nearest stat keyword in its own clause
+// only: a keyword in the previous sentence/clause must not paint it (that
+// cross-clause reach was a second source of wrong colours).
 function numberClass(text: string, start: number, end: number): string {
+  let lo = 0;
+  for (const ch of ['•', '|', '.', '،', ';', '؛', '\n']) {
+    const i = text.lastIndexOf(ch, start - 1);
+    if (i >= lo) lo = i + 1;
+  }
+  let hi = text.length;
+  for (const ch of ['•', '|', '.', '،', ';', '؛', '\n']) {
+    const i = text.indexOf(ch, end);
+    if (i >= 0 && i < hi) hi = i;
+  }
   let best: string = SKILL_STAT_CLASSES.neutral;
   let bestDistance = Infinity;
   for (const [re, cls] of COLOR_KEYWORDS) {
@@ -758,21 +776,31 @@ function numberClass(text: string, start: number, end: number): string {
     while ((m = re.exec(text)) !== null) {
       const mStart = m.index;
       const mEnd = m.index + m[0].length;
-      const distance = mEnd <= start ? start - mEnd : mStart >= end ? mStart - end : 0;
-      // A keyword right after the number ("60% AP") beats one far before it.
-      const weighted = mStart >= end ? distance + 2 : distance;
-      if (weighted < bestDistance) {
-        bestDistance = weighted;
-        best = cls;
+      if (mStart >= lo && mEnd <= hi) {
+        const distance = mEnd <= start ? start - mEnd : mStart >= end ? mStart - end : 0;
+        // A keyword right after the number ("60% AP") beats one far before it,
+        // and a unit right after it ("5 ثواني", "350 صحة") is decisive: that
+        // number is a duration/health amount whatever came before it.
+        const unitAfter =
+          mStart >= end && distance <= 3 && /ثواني|ثوانٍ|ثانية|seconds?|صحة|صحت|مانا|mana|health/i.test(m[0]);
+        // Generic "ضرر/damage" is a fallback: a specific type in the same
+        // clause (AD/AP scaling, فيزيائي, سحري…) paints the number even when
+        // the generic word sits closer to it.
+        const generic = cls === SKILL_STAT_CLASSES.damage ? 18 : 0;
+        const weighted = unitAfter ? -10 : (mStart >= end ? distance + 2 : distance) + generic;
+        if (weighted < bestDistance) {
+          bestDistance = weighted;
+          best = cls;
+        }
       }
       if (m[0].length === 0) re.lastIndex += 1;
     }
   }
-  return bestDistance <= 48 ? best : SKILL_STAT_CLASSES.neutral;
+  return bestDistance <= 64 ? best : SKILL_STAT_CLASSES.neutral;
 }
 
 const SKILL_TOKEN_RE =
-  /(ضرر حرج|ضربة حرجة|فرصة حرجة|ضرر سحري|ضرر فيزيائي|ضرر مادي|ضرر حقيقي|مقاومة سحر|سرعة حركة|سرعة هجوم|درع حماية|critical strike|critical damage|crit chance|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/g;
+  /(ضرر حرج|ضربة حرجة|فرصة حرجة|ضرر سحري|ضرر فيزيائي|ضرر فيزيكال|ضرر مادي|ضرر حقيقي|مقاومة سحر|مقاومة السحر|سرعة حركة|سرعة هجوم|درع حماية|تجديد صحة|تجديد الصحة|critical strike|critical damage|crit chance|true damage|magic resist|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/g;
 
 export function colorizeSkillText(text: string): SkillTextSegment[] {
   if (!text) return [];

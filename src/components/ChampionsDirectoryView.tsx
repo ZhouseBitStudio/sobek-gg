@@ -3388,12 +3388,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       [SKILL_STAT_CLASSES.magic, lang === 'en' ? 'Magic / AP' : 'سحري / AP'],
                       [SKILL_STAT_CLASSES.trueDamage, lang === 'en' ? 'True damage' : 'ضرر حقيقي'],
                       [SKILL_STAT_CLASSES.crit, lang === 'en' ? 'Critical' : 'ضرر حرج'],
-                      [SKILL_STAT_CLASSES.heal, lang === 'en' ? 'Heal / Health' : 'علاج / صحة'],
-                      [SKILL_STAT_CLASSES.shield, lang === 'en' ? 'Shield' : 'درع'],
+                      [SKILL_STAT_CLASSES.heal, lang === 'en' ? 'Heal / Health / Regen' : 'علاج / صحة / تجديد'],
+                      [SKILL_STAT_CLASSES.shield, lang === 'en' ? 'Shield' : 'درع حماية'],
                       [SKILL_STAT_CLASSES.armor, 'Armor'],
                       [SKILL_STAT_CLASSES.magicResist, 'MR'],
                       [SKILL_STAT_CLASSES.speed, lang === 'en' ? 'Speed / Slow' : 'سرعة / بطء'],
                       [SKILL_STAT_CLASSES.mana, lang === 'en' ? 'Mana' : 'مانا'],
+                      [SKILL_STAT_CLASSES.cooldown, lang === 'en' ? 'Cooldown / Range' : 'انتظار / مدى'],
                     ] as Array<[string, string]>).map(([cls, label]) => (
                       <span key={label} className={cls}>{label}</span>
                     ))}
@@ -3632,6 +3633,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         ))}
                                       </div>
                                     )}
+                                    <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                                      {lang !== 'en' ? 'شرح مبسط' : 'Simple explanation'}
+                                    </div>
                                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                                       {renderColored(descTop)}
                                     </p>
@@ -3652,6 +3656,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           </li>
                                         ))}
                                       </ul>
+                                    )}
+                                    {skillStats?.short && (
+                                      <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                        {renderColored(skillStats.short)}
+                                      </p>
                                     )}
                                     {(explanation.length > 0 || hints.length > 0 || terms.length > 0) && (
                                       <div>
