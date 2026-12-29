@@ -5051,8 +5051,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Swain": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت: المهارة 2 ضررها بيزيد 50% على المثبّت ومداها 1500 بس، والمهارة 3 بتضرر رايح جاي وانتظارها 10 ثواني ثابت، والـ Ult انتظاره 75 / 65 / 55 وDemonflare بيتجدد كل 6 ثواني، وعلاج الجزء 4.5 / 5 / 5.5 / 6% و16 صحة قصوى، عكس PC.",
+    "wrDiffEn": "Wild Rift difference: Skill 2 deals 50% bonus damage to immobilised targets at only 1500 range, Skill 3 damages both ways on a flat 10 seconds cooldown, Ult cooldown is 75 / 65 / 55 with Demonflare refreshing every 6 seconds, and fragments heal 4.5 / 5 / 5.5 / 6% for 16 maximum health, unlike PC.",
     "skills": [
       {
         "slot": "Passive",

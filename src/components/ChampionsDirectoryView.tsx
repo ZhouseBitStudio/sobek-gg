@@ -2329,6 +2329,41 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'swain'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Fragment heal "], ["6% max health", C_HP], [" and "], ["+15 max health", C_HP], [" permanent"]], [["From W champion hits, E pull and nearby champion deaths within "], ["1100", C_CD]]], short: "Farm fragments all game; they are your tankiness." },
+              { stats: [[["Cooldown "], ["7 / 6 / 5 / 4 / 3s", C_CD], [" • "], ["Cost "], ["40 / 45 / 50 / 55 / 60 Mana", C_MANA], [" • "], ["Range "], ["750", C_CD]], [["Magic damage "], ["60 / 90 / 120 / 150 / 180 +45% AP", C_MAGIC], ["; extra bolt "], ["15 / 22.5 / 30 / 37.5 / 45 +11.25% AP", C_MAGIC]], [["Total "], ["120 / 180 / 240 / 300 / 360 +90% AP", C_MAGIC], [" point-blank"]]], short: "Max first. Step close so more bolts hit one target." },
+              { stats: [[["Cooldown "], ["20 / 19 / 18 / 17 / 16s", C_CD], [" • "], ["Cost "], ["60 / 65 / 70 / 75 / 80 Mana", C_MANA], [" • "], ["Range "], ["5500 / 6000 / 6500 / 7000 / 7500", C_CD]], [["Magic damage "], ["70 / 115 / 160 / 205 / 250 +60% AP", C_MAGIC], ["; slow "], ["50%", C_MS], [" for "], ["1.5s", C_CD]], [["Champion hit revealed "], ["6s", C_CD], [" and grants a fragment; half damage to minions"]]], short: "Max second. Scout, cut escapes and help side lanes." },
+              { stats: [[["Cooldown "], ["12 / 11.5 / 11 / 10.5 / 10s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 / 70 Mana", C_MANA], [" • "], ["Range "], ["850", C_CD]], [["Return magic damage "], ["90 / 130 / 170 / 210 / 250 +70% AP", C_MAGIC], ["; root and reveal "], ["1.5s", C_CD]], [["Recast pulls rooted champions "], ["290 units", C_CD], [" and takes a fragment from each"]]], short: "Max last. Aim the return across the escape path." },
+              { stats: [[["Cooldown "], ["120s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Radius "], ["650", C_CD], [" • "], ["Unlocks "], ["6 / 11 / 16", C_CD]], [["Drain every "], ["0.5s", C_CD], [": damage "], ["7.5 / 12.5 / 17.5 +2% AP", C_MAGIC], [", heal "], ["7.5 / 15 / 22.5 +2.5% AP +0.75% bonus health", C_HP]], [["Demonflare after "], ["2s", C_CD], [" every "], ["8s", C_CD], [": "], ["150 / 250 / 350 +40% AP", C_MAGIC], [", slow "], ["50%", C_MS]]], short: "Ult inside champions; no champion to drain ends it fast." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["علاج الجزء "], ["6% من الصحة القصوى", C_HP], [" و"], ["+15 صحة قصوى", C_HP], [" دائمة"]], [["من إصابة W لبطل وسحب E وموت بطل قريب في مدى "], ["1100", C_CD]]], short: "اجمع الأجزاء طول الجيم؛ هي تانكيتك." },
+              { stats: [[["الانتظار "], ["7 / 6 / 5 / 4 / 3", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["40 / 45 / 50 / 55 / 60 مانا", C_MANA], [" • "], ["المدى "], ["750", C_CD]], [["ضرر سحري "], ["60 / 90 / 120 / 150 / 180 +45% AP", C_MAGIC], ["؛ قذيفة إضافية "], ["15 / 22.5 / 30 / 37.5 / 45 +11.25% AP", C_MAGIC]], [["المجموع "], ["120 / 180 / 240 / 300 / 360 +90% AP", C_MAGIC], [" من قريب"]]], short: "كبّرها الأول. قرّب عشان قذائف أكتر تصيب نفس الهدف." },
+              { stats: [[["الانتظار "], ["20 / 19 / 18 / 17 / 16", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["60 / 65 / 70 / 75 / 80 مانا", C_MANA], [" • "], ["المدى "], ["5500 / 6000 / 6500 / 7000 / 7500", C_CD]], [["ضرر سحري "], ["70 / 115 / 160 / 205 / 250 +60% AP", C_MAGIC], [" وتباطؤ "], ["50%", C_MS], [" لمدة "], ["1.5 ثانية", C_CD]], [["إصابة بطل بتكشفه "], ["6 ثواني", C_CD], [" وبتديك جزء؛ نص الضرر على المينيونز"]]], short: "كبّرها تانية. اكشف واقطع هروب وساعد سايد لين." },
+              { stats: [[["الانتظار "], ["12 / 11.5 / 11 / 10.5 / 10", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 / 70 مانا", C_MANA], [" • "], ["المدى "], ["850", C_CD]], [["ضرر الرجوع السحري "], ["90 / 130 / 170 / 210 / 250 +70% AP", C_MAGIC], [" وروت وكشف "], ["1.5 ثانية", C_CD]], [["إعادة الإلقاء بتسحب المربوطين "], ["290 وحدة", C_CD], [" وبتاخد جزء من كل واحد"]]], short: "كبّرها آخر حاجة. صوّب الرجوع على طريق الهروب." },
+              { stats: [[["الانتظار "], ["120", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["المدى "], ["650", C_CD], [" • "], ["بيتفتح "], ["6 / 11 / 16", C_CD]], [["سحب كل "], ["0.5 ثانية", C_CD], [": ضرر "], ["7.5 / 12.5 / 17.5 +2% AP", C_MAGIC], [" وعلاج "], ["7.5 / 15 / 22.5 +2.5% AP +0.75% صحة إضافية", C_HP]], [["Demonflare بعد "], ["ثانيتين", C_CD], [" كل "], ["8 ثواني", C_CD], [": "], ["150 / 250 / 350 +40% AP", C_MAGIC], [" وتباطؤ "], ["50%", C_MS]]], short: "فعّله جوه أبطال؛ من غير بطل تسحب منه بيخلص بسرعة." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Fragment heal "], ["4.5 / 5 / 5.5 / 6% max health +0.2% AP", C_HP], [" and "], ["+16 max health", C_HP], [" permanent"]], [["From Skill 2 hits, Skill 3 pull and nearby champion deaths"]]], short: "Farm fragments all game; they are your tankiness." },
+              { stats: [[["Cooldown "], ["6 / 5 / 4 / 3s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 Mana", C_MANA]], [["Magic damage "], ["55 / 85 / 115 / 145", C_MAGIC], ["; extra bolt "], ["10 / 20 / 30 / 40", C_MAGIC]], [["Cap "], ["95 / 165 / 235 / 305", C_MAGIC], [" point-blank"]]], short: "Max first. Step close so more bolts hit one target." },
+              { stats: [[["Cooldown "], ["21 / 20 / 19 / 18s", C_CD], [" • "], ["Cost "], ["65 / 70 / 75 / 80 Mana", C_MANA], [" • "], ["Range "], ["1500", C_CD]], [["Magic damage "], ["80 / 130 / 180 / 230 +55% AP", C_MAGIC], ["; slow "], ["30 / 40 / 50 / 60%", C_MS], [" for "], ["2.5s", C_CD]], [["Immobilised target "], ["+50% damage", C_MAGIC], [" = "], ["120 / 195 / 270 / 345 +82.5% AP", C_MAGIC], ["; reveal "], ["4s", C_CD]]], short: "Max second. Drop it on rooted targets for bonus damage." },
+              { stats: [[["Cooldown "], ["10s", C_CD], [" • "], ["Cost "], ["60 Mana", C_MANA], [" • "], ["Range "], ["850", C_CD]], [["Outbound "], ["35 / 85 / 135 / 185 +25% AP", C_MAGIC], ["; return same base "], ["+40% AP", C_MAGIC], ["; root "], ["1.5s", C_CD]], [["Recast pulls rooted champions "], ["290 units", C_CD], [" and takes a fragment from each"]]], short: "Max last. Aim the return across the escape path." },
+              { stats: [[["Cooldown "], ["75 / 65 / 55s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Unlocks "], ["5 / 9 / 13", C_CD]], [["Drain each second: damage "], ["15 / 35 / 55", C_MAGIC], [", heal "], ["15 / 25 / 35", C_HP], [" per target"]], [["Demonflare after "], ["2s", C_CD], [" every "], ["6s", C_CD], [": "], ["150 / 225 / 300 +45% AP", C_MAGIC], [", slow "], ["60%", C_MS]]], short: "Unlocks at level 5. Ult inside champions, never from far away." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["علاج الجزء "], ["4.5 / 5 / 5.5 / 6% صحة قصوى +0.2% AP", C_HP], [" و"], ["+16 صحة قصوى", C_HP], [" دائمة"]], [["من إصابة المهارة 2 وسحب المهارة 3 وموت بطل قريب"]]], short: "اجمع الأجزاء طول الجيم؛ هي تانكيتك." },
+              { stats: [[["الانتظار "], ["6 / 5 / 4 / 3", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 مانا", C_MANA]], [["ضرر سحري "], ["55 / 85 / 115 / 145", C_MAGIC], ["؛ قذيفة إضافية "], ["10 / 20 / 30 / 40", C_MAGIC]], [["السقف "], ["95 / 165 / 235 / 305", C_MAGIC], [" من قريب"]]], short: "كبّرها الأول. قرّب عشان قذائف أكتر تصيب نفس الهدف." },
+              { stats: [[["الانتظار "], ["21 / 20 / 19 / 18", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["65 / 70 / 75 / 80 مانا", C_MANA], [" • "], ["المدى "], ["1500", C_CD]], [["ضرر سحري "], ["80 / 130 / 180 / 230 +55% AP", C_MAGIC], [" وتباطؤ "], ["30 / 40 / 50 / 60%", C_MS], [" لمدة "], ["2.5 ثانية", C_CD]], [["المثبّت ضرره زيادة "], ["50%", C_MAGIC], [" = "], ["120 / 195 / 270 / 345 +82.5% AP", C_MAGIC], [" وكشف "], ["4 ثواني", C_CD]]], short: "كبّرها تانية. حطها على المثبّت لضرر زيادة." },
+              { stats: [[["الانتظار "], ["10", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 مانا", C_MANA], [" • "], ["المدى "], ["850", C_CD]], [["الذهاب "], ["35 / 85 / 135 / 185 +25% AP", C_MAGIC], [" والرجوع نفس الأساس "], ["+40% AP", C_MAGIC], [" وروت "], ["1.5 ثانية", C_CD]], [["إعادة الإلقاء بتسحب المثبّتين "], ["290 وحدة", C_CD], [" وبتاخد جزء من كل واحد"]]], short: "كبّرها آخر حاجة. صوّب الرجوع على طريق الهروب." },
+              { stats: [[["الانتظار "], ["75 / 65 / 55", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["بيتفتح "], ["5 / 9 / 13", C_CD]], [["سحب كل ثانية: ضرر "], ["15 / 35 / 55", C_MAGIC], [" وعلاج "], ["15 / 25 / 35", C_HP], [" عن كل هدف"]], [["Demonflare بعد "], ["ثانيتين", C_CD], [" كل "], ["6 ثواني", C_CD], [": "], ["150 / 225 / 300 +45% AP", C_MAGIC], [" وتباطؤ "], ["60%", C_MS]]], short: "بيتفتح مستوى 5. فعّله جوه أبطال مش من بعيد." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'sona'
         ? (
       game === 'lol-pc'
@@ -3079,18 +3114,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           );
                         })()}
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{champSkills[selectedAbilityIdx].short}</p>
-                        {skillDetail && (
-                          <div>
-                            <button
-                              onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
-                              className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
-                            >
-                              {lang === 'ar' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
-                            </button>
-                            {openSkillDetail === selectedAbilityIdx && (
-                              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{skillDetail}</p>
-                            )}
-                          </div>
+                      </div>
+                    )}
+                    {skillDetail && (
+                      <div className="mb-4">
+                        <button
+                          onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
+                          className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
+                        >
+                          {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
+                        </button>
+                        {openSkillDetail === selectedAbilityIdx && (
+                          <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{skillDetail}</p>
                         )}
                       </div>
                     )}
@@ -4609,7 +4644,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 const spellSlotTokens = game === 'wild-rift' ? ['1', '2', '3', '4'] : ['Q', 'W', 'E', 'R'];
                 const hasVerifiedGuide = Boolean(
                   championGuide &&
-                    (championGuide.tricks.length > 0 || championGuide.skills.length > 0)
+                    (championGuide.tricks.length > 0 || championGuide.tips.length > 0)
                 );
                 const generatedTricks =
                   directCurated.length > 0 || hasVerifiedGuide
@@ -4686,39 +4721,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
                           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                         >
-                          {championGuide.skills.length > 0 && (
-                            <div className="space-y-2.5">
-                              <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
-                                {lang !== 'en'
-                                  ? game === 'wild-rift'
-                                    ? `ملخص مهارات ${activeChamp.name} (وايلد ريفت)`
-                                    : `ملخص مهارات ${activeChamp.name} (LoL PC)`
-                                  : game === 'wild-rift'
-                                  ? `${activeChamp.name} Ability Summary (Wild Rift)`
-                                  : `${activeChamp.name} Ability Summary (LoL PC)`}
-                              </h3>
-                              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13px] sm:text-sm leading-7">
-                                {championGuide.skills.map((sk, sIdx) => (
-                                  <li
-                                    key={sIdx}
-                                    className="rounded-lg border px-3 py-2 flex items-start gap-2.5"
-                                    style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-                                  >
-                                    <span
-                                      className="shrink-0 px-2 py-0.5 mt-0.5 rounded-md text-[11px] font-black"
-                                      style={{ backgroundColor: `${accent}22`, color: accentText }}
-                                    >
-                                      {sk.k}
-                                    </span>
-                                    <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
-                                      {sk.d}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-
                           {championGuide.tricks.length > 0 && (
                             <div className="space-y-2">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>

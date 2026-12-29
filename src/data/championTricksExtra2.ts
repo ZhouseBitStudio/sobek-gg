@@ -1850,24 +1850,43 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
 
   Swain: {
     lol: {
-      titleAr: 'تمديد R بالبقاء قريب ومفاجأة سحب E-Passive',
-      titleEn: 'Swain E Root Pull & Never-Ending R Drain',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
+      titleAr: 'روت الرجوع ثم W والسحب جواها وتمديد R',
+      titleEn: 'Return Root into W Pull and Extending R',
+      level: 'أساسي',
+      levelEn: 'Basic',
       tipsAr: [
-        'ارمِ E (Nevermove) بزاوية بحيث تنفجر عند العودة على الخصم وتثبته، ثم اسحبه بـ E تاني وحط W تحت رجله.',
-        'طول ما في أبطال أعداء جوه دايرة R (Demonic Ascension)، الـ R مش بتخلص أبداً — تحرك مع التيم فايت.',
-        'استعمل W (Vision of Empire) من بعيد لقطع طريق الهروب وأخذ Soul Fragments.'
+        'ارمِ E بحيث الرجوع يعبر طريق الهروب، وحط W فور الروت ثم اسحب بإعادة E جواها قبل ما يخلص؛ Fragment من W وFragment من السحب.',
+        'قرّب قبل Q عشان قذائف أكتر تصيب نفس الهدف، واجمع Fragments طول الجيم فكل جزء علاج 6% و15 صحة قصوى دائمة.',
+        'فعّل R جوه أبطال أعداء بس؛ من غير بطل تسحب منه الطاقة بتخلص، واحفظ Demonflare للفينيش أو تباطؤ الهروب.'
       ],
       tipsEn: [
-        'Land returning E roots, recast to pull enemies, and drop W underneath them.',
-        'Stay in range of enemy champions during R so Demonic Ascension drains indefinitely.',
-        'Use long-range W to zone escapes or assist side-lane fights.'
+        'Throw E so the return crosses the escape path, drop W on the root, then pull with the E recast into it; a fragment from W and another from the pull.',
+        'Step close before Q so more bolts hit one target, and farm fragments all game for a 6% heal and 15 permanent maximum health each.',
+        'Ult only inside enemy champions; with no champion to drain energy empties, and hold Demonflare to finish or slow runners.'
       ],
-      summaryAr: 'سحب الخصم بالـ E إلى فخ W والبقاء وسط الفايت بالـ R يبني صحة لا نهائية.',
-      summaryEn: 'E-pull into W combos and sustained R drain dominate mid-game fights.'
+      summaryAr: 'صيد E وW والسحب وتمديد R جوه الأبطال هو قلب سواين.',
+      summaryEn: 'E and W picks with the pull and extending R inside champions are the heart of Swain.'
+    },
+    wr: {
+      titleAr: 'مهارة 2 على المثبّت بضرر زيادة 50%',
+      titleEn: 'Skill 2 on Rooted Targets for 50% Bonus Damage',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'ارمِ المهارة 3 بحيث الرجوع يربط، وحط المهارة 2 فورًا على المثبّت فضررها بيزيد 50% في Wild Rift، ثم اسحب بإعادة 3 جواها واضرب المهارة 1 من قريب.',
+        'اجمع Fragments من المهارة 2 وسحب 3؛ كل جزء علاج لحد 6% و16 صحة قصوى دائمة.',
+        'فعّل Ult جوه أبطال بس ومتفجرش Demonflare بدري؛ بيتجدد كل 6 ثواني طول التحول.'
+      ],
+      tipsEn: [
+        'Root with the Skill 3 return, drop Skill 2 on the immobilised target for 50% bonus damage in Wild Rift, then pull with the Skill 3 recast into it and fire Skill 1 point-blank.',
+        'Farm fragments from Skill 2 and Skill 3 pulls; each heals up to 6% and adds 16 permanent maximum health.',
+        'Ult only inside champions and hold Demonflare; it refreshes every 6 seconds while transformed.'
+      ],
+      summaryAr: 'ضرر المهارة 2 الزيادة على المثبّت والسحب جواها هو قلب سواين في Wild Rift.',
+      summaryEn: 'Boosted Skill 2 on rooted targets and pulling into it are the heart of Wild Rift Swain.'
     }
   },
+
   TahmKench: {
     lol: {
       titleAr: 'كومبو Q-W المفاجئ وبلع الحليف أو الخصم بـ R',
