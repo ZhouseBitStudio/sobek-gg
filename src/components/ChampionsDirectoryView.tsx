@@ -2171,11 +2171,35 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               </p>
                     {champSkills && champSkills[selectedAbilityIdx] && (
                       <div className="mb-4 space-y-3">
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                          {champSkills[selectedAbilityIdx].stats[0].map(([txt, cls], i) => (
-                            <span key={i} className={cls}>{txt}</span>
-                          ))}
-                        </p>
+                        {(() => {
+                          const rows: PoppySeg[][] = [[]];
+                          for (const seg of champSkills[selectedAbilityIdx].stats[0]) {
+                            const parts = seg[0].split('•');
+                            parts.forEach((part, pi) => {
+                              if (pi > 0) rows.push([]);
+                              const clean = part.replace(/^\s+|\s+$/g, '');
+                              if (clean) rows[rows.length - 1].push(seg[1] ? [clean, seg[1]] : [clean]);
+                            });
+                          }
+                          const filled = rows.filter((r) => r.length > 0);
+                          const cdIdx = filled.findIndex((r) => r.some(([txt]) => txt.includes('انتظار') || txt.toLowerCase().includes('cooldown')));
+                          const ordered = cdIdx > 0 ? [filled[cdIdx], ...filled.filter((_, i) => i !== cdIdx)] : filled;
+                          return (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {ordered.map((row, ri) => (
+                                <div
+                                  key={ri}
+                                  className={`rounded-lg px-3 py-2 text-sm leading-relaxed ${ri === 0 && cdIdx >= 0 ? 'sm:col-span-2' : ''}`}
+                                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                                >
+                                  {row.map(([txt, cls], i) => (
+                                    <span key={i} className={cls}>{i > 0 ? ' ' : ''}{txt}</span>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        })()}
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{champSkills[selectedAbilityIdx].short}</p>
                         {skillDetail && (
                           <div>
