@@ -346,14 +346,14 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'تحت الأرض اضغط (W) + Flash مباشرة على الخصم لعمل Knockup فوري بدون أن يرى الخصم أنيميشن الخروج.',
+        'تحت الأرض Flash لتحت الخصم وبعدها الخروج بـ(W) فورًا لرفع ثانية واحدة قبل ما يلحق يستخدم هروبه، بشرط حلفاءك قريبين.',
         'استخدم (Q) تحت الأرض لكشف الأدغال والبارون والتنين من بعيد وتجهيز (R) على أي هدف مصاب من مسافة بعيدة.',
-        'فوق الأرض اضرب AA ثم (Q) فوراً لعمل Auto-Attack Reset، وعند امتلاء الـ Fury اضرب (E) لضرر حقيقي (True Damage) مضاعف.'
+        'فوق الأرض اضرب AA ثم (Q) فورًا لإعادة الضربة، وكمل ضربات Q عشان الـFury تكمل وبعدين (E) لضرر حقيقي 120%.'
       ],
       tipsEn: [
-        'Burrowed (W) + Flash guarantees an instant knockup with zero reaction window.',
+        'While burrowed, Flash beneath the target then unburrow with (W) for a 1 second knock-up before they can escape, with allies close.',
         'Use Burrowed (Q) to scout bushes and tag fleeing targets so you can snap onto them with (R).',
-        'Reset your auto-attack with unburrowed (Q) and save (E) for 100 Fury true damage.'
+        'Reset your basic attack with unburrowed (Q), finish its attacks to fill Fury, then (E) for 120% true damage.'
       ],
       summaryAr: 'كومبو الخروج: AA + (Q) + AA + (E) بأقصى Fury ثم (R) لتفادي ضربة الخصم القاضية.',
       summaryEn: 'Always dump 100-Fury (E) after your (Q) auto-reset, then use (R) to dodge key enemy cooldowns.'
@@ -364,14 +364,14 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'ادخل تحت الأرض بـ (2) واقترب بنفق (3) ثم اضغط Flash للخروج الفوري ورفع الخصم في الهواء بلا مهرب.',
+        'ادخل تحت الأرض بـ(2) واقترب بنفق (3)، وبعدين Flash لتحت الخصم والخروج بـ(2) لرفع ثانية واحدة قبل ما يهرب.',
         'استخدم (1) تحت الأرض لكشف الأدغال وتحديد مكان الجنجلر أو الرامي قبل تفعيل (Ult) للقفز عليه.',
-        'فوق الأرض اضرب هجمة عادية ثم (1) فوراً لتسريع الضربات، ولا تضغط (3) إلا عند امتلاء الغضب (100 Fury).'
+        'فوق الأرض اضرب هجمة عادية ثم (1) وكمل ضرباتها عشان الـFury تكمل، وبعدين (3) لضرر حقيقي 150%.'
       ],
       tipsEn: [
         'Tunnel in with (3) while burrowed, then Flash + unburrow (2) for an instant knockup.',
-        'Scout fog with burrowed (1) to mark targets for an unstoppable (Ult) dive.',
-        'Weave an auto-attack into unburrowed (1) reset and cast (3) at max Fury for True Damage.'
+        'Scout fog with burrowed (1): the reveal marks a champion so (Ult) can reach them while you are untargetable.',
+        'Basic attack into unburrowed (1), finish its attacks to fill Fury, then cast (3) at max Fury for 150% true damage.'
       ],
       summaryAr: 'استخدم (Ult) في اللحظة التي يرمي فيها الخصم مهارة التثبيت أو الدمج العالي لأنك تصبح لا تُستهدف.',
       summaryEn: 'Time (Ult) to dodge enemy CC or burst since you become untargetable during the leap.'

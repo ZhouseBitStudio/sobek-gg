@@ -4131,47 +4131,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "RekSai": {
-    "wrDiffAr": "في وايلد ريفت: ريكساي نزلت في باتش 7.3g (ديسمبر 2026) كأحدث جانجلر في اللعبة بتحكم كامل في الـ Burrow والـ Tunnels!",
-    "wrDiffEn": "Released in Wild Rift Patch 7.3g (Dec 2026) as the newest mobile jungler with tuned Burrow & Tunnel controls!",
+    "wrDiffAr": "في وايلد ريفت العلاج من الـFury لحد 10–21% وبيفضل 10 ثواني بره القتال، والمهارة 1 سرعة هجومها 40% وتبريدها 3.5/3/2.5/2 وPrey Seeker ضررها 55/95/135/175، وسرعة المهارة 2 تحت الأرض 25/30/35/40، وعضة المهارة 3 عند Fury كاملة 150% ضرر حقيقي والنفق بيعيش 5 دقايق، والألت من مستوى 5 وتبريدها 70/60/50 وضررها 175/275/375 زائد 15/20/25% من صحة الهدف القصوى؛ بينما في PC العلاج 9–20% والـFury بتقل بعد 8 ثواني وQ سرعة هجومها 35% وPrey Seeker تبريدها 10 ثواني وعضة E عند الاكتمال 120% والنفق بيعيش 10 دقايق وR من مستوى 6 وتبريدها 120/100/80.",
+    "wrDiffEn": "In Wild Rift Fury healing reaches 10-21% and Fury holds 10 seconds out of combat, Skill 1 grants 40% attack speed on a 3.5/3/2.5/2 cooldown with Prey Seeker at 55/95/135/175, Skill 2 burrowed speed is 25/30/35/40, Skill 3 bite at full Fury deals 150% true damage and tunnels last 5 minutes, and Ult unlocks at level 5 on a 70/60/50 cooldown for 175/275/375 plus 15/20/25% of target maximum health; on PC healing is 9-20%, Fury decays after 8 seconds, Q grants 35% attack speed, Prey Seeker has a 10 second cooldown, E bite at full Fury is 120%, tunnels last 10 minutes and R unlocks at level 6 on a 120/100/80 cooldown.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "FURY OF THE XER’SAI",
         "nameAr": "فورة الزيرساي",
-        "descAr": "تولّد هجمات ريكساي الأساسية وإصابات قدراتها الفورة. أثناء وجودها داخل الجحر، تستهلك ريكساي الفورة خلال بضع ثوانٍ لتعالج بنسبة مئوية من صحتها القصوى.",
-        "descEn": "Rek’Sai’s basic attacks and ability hits generate Fury. When Burrowed, Rek’Sai consumes Fury over a few seconds to heal for a percentage of her maximum health.",
+        "descAr": "تولّد هجمات ريكساي الأساسية وإصابات قدراتها الفورة. أثناء وجودها تحت الأرض، تستهلك الفورة على 3 ثوانٍ لتعالج لحد 10–21% من صحتها القصوى حسب المستوى.",
+        "descEn": "Rek’Sai’s basic attacks and ability hits generate Fury. When Burrowed, she consumes Fury over 3 seconds to heal up to 10-21% of her maximum health by level.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/3ae6f1965381a10ac662ad8152b39079cef51f7c-256x256.png?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Queen’s Wrath / Prey Seeker",
         "nameAr": "غضب الملكة / البحث عن الفريسة",
-        "descAr": "لفترة وجيزة، تكسب هجمات ريكساي التالية سرعة هجوم إضافية وضررًا ماديًا إضافيًا. إذا أكملت ريكساي هجومًا، تتجدد المدة. داخل الجحر: تطلق ريكساي صاعقة فويد في الاتجاه المستهدف تنفجر عند إصابة أول عدو، فتلحق ضرر سحر بالأعداء القريبين وتكشفهم لبضع ثوانٍ. إذا أصابت هذه القدرة بطلًا، تولد فورة.",
-        "descEn": "For a brief period, Rek’Sai’s next attacks gain bonus attack speed and bonus physical damage. If Rek’Sai completes an attack, the duration is refreshed. While Burrowed: Rek’Sai fires a Void bolt in target direction that detonates on the first enemy hit, dealing magic damage to nearby enemies and revealing them for a few seconds. If this ability hits a champion, it generates Fury.",
+        "descAr": "لمدة 3 ثوانٍ تكسب ريكساي 40% سرعة هجوم وهجماتها الـ3 التالية ضررًا جسديًا إضافيًا، وكل هجوم يجدد المدة. تحت الأرض: تطلق قذيفة تنفجر عند أول عدو، فتلحق ضررًا سحريًا بالأعداء القريبين وتكشفهم 5 ثوانٍ، وإصابة بطل تولّد فورة وتعلّمه للألت.",
+        "descEn": "For 3 seconds Rek’Sai gains 40% attack speed and her next 3 attacks deal bonus physical damage, each attack refreshing the duration. While Burrowed: she fires a bolt that detonates on the first enemy, dealing magic damage to nearby enemies and revealing them for 5 seconds; hitting a champion generates Fury and marks them for Ult.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8e6bca38be386e26546935576e7290078210c911-64x64.png?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "BURROW / UNBURROW",
         "nameAr": "الدخول في الجحر / الخروج من الجحر",
-        "descAr": "تحفر ريكساي تحت الأرض، فتكسب قدرات جديدة وزيادة في سرعة الحركة. لا يمكنها استخدام الهجمات الأساسية ويتقلص نطاق رؤيتها، لكنها ترصد الأعداء القريبين عبر حاسة استشعار الاهتزاز التي تُظهر تحركاتهم كحلقات على الأرض. داخل الجحر: تستطيع ريكساي تفعيل القدرة مجددًا للخروج من الجحر، فتطيح بالأعداء القريبين إلى الأعلى وتلحق الضرر بهم.",
-        "descEn": "Rek’Sai burrows into the ground, gaining new abilities and increased move speed. She cannot use basic attacks and her vision range is reduced, but she detects nearby enemies by a tremor sense, which shows their movement as rings on the ground. While Burrowed: Rek’Sai can activate the ability again to unburrow, knocking up and damaging nearby enemies.",
+        "descAr": "تحفر ريكساي تحت الأرض، فتكسب قدرات جديدة وسرعة حركة إضافية 25/30/35/40. لا يمكنها استخدام الهجمات الأساسية ويتقلص نطاق رؤيتها، لكن حاسة الاهتزاز تُظهر الأعداء المتحركين غير المرئيين مرة كل ثانية. تحت الأرض: تفعيلها مجددًا يخرجها بضرر سحري ويرفع الأعداء القريبين ثانية واحدة.",
+        "descEn": "Rek’Sai burrows into the ground, gaining new abilities and 25/30/35/40 bonus move speed. She cannot use basic attacks and her vision range is reduced, but Tremor Sense shows unseen moving enemies once per second. While Burrowed: activating again unburrows her for magic damage and knocks nearby enemies up for 1 second.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/40d8ebcabd9243fb22b1c76020bebe9fd9bf7a5f-256x256.png?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "FURIOUS BITE / TUNNEL",
         "nameAr": "عضة الغضب / النفق",
-        "descAr": "تعض ريكساي هدفًا بوحشية، فتلحق ضررًا ماديًا في الحالة العادية، وضررًا حقيقيًا عند بلوغ الحد الأقصى من الفورة. داخل الجحر: تبرز ريكساي إلى الأمام لإنشاء نفق قابل للعبور يدوم لمدة طويلة ويمكنها إعادة استخدامه طالما بقي قائمًا.",
-        "descEn": "Rek’Sai savagely bites a target, dealing physical damage by default, and true damage at max Fury. While Burrowed: Rek’Sai surges forward to create a long-lasting traversable tunnel that she can re-use as long as it remains.",
+        "descAr": "تعض ريكساي هدفًا بضرر جسدي، وعند فورة كاملة الضرر 150% وكله حقيقي. تحت الأرض: تندفع إلى الأمام لإنشاء نفق بمدخلين يدوم 5 دقائق، حتى 8 أنفاق، ويمكنها إعادة استخدامه طالما بقي قائمًا.",
+        "descEn": "Rek’Sai bites a target for physical damage; at max Fury it deals 150% damage, all of it true damage. While Burrowed: she surges forward to create a two-entrance tunnel lasting 5 minutes, up to 8 tunnels, reusable while it remains.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d34176bb564b34df91e45cbc3074f8b3e739cc52-256x256.png?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "VOID RUSH",
         "nameAr": "اندفاع الفويد",
-        "descAr": "قدرة خارقة تضع ريكساي وسمًا بشكل كامن على أبطال العدو الذين تلحق بهم الضرر لبضع ثوانٍ. عند تفعيل اندفاع الفويد، تختفي في أعماق الأرض وتصبح غير قابلة للاستهداف. بعد لحظة، تبرز بالقرب من فريستها، وتنقض لتمزقها، فتلحق ضررًا ماديًا إلى جانب نسبة مئوية من صحة الهدف القصوى.",
-        "descEn": "Ult Rek'Sai passively marks enemy champions she damages for a few seconds. Upon activating Void Rush, she vanishes deep into the ground and becomes untargetable. A moment later, she emerges near her prey, lunges, and slashes them, dealing physical damage along with a percentage of the target’s maximum health.",
+        "descAr": "تعلّم ريكساي أبطال العدو الذين تلحق بهم الضرر لمدة 5 ثوانٍ والألت جاهزة. عند التفعيل تختفي تحت الأرض وتصبح غير قابلة للاستهداف، وبعد 0.9 ثانية تبرز قرب فريستها وتنقض عليها بضرر جسدي زائد 15/20/25% من صحتها القصوى.",
+        "descEn": "Rek’Sai marks enemy champions she damages for 5 seconds while Ult is ready. Upon activating Void Rush she vanishes underground and becomes untargetable; after 0.9 seconds she emerges near her prey and lunges through them, dealing physical damage plus 15/20/25% of the target’s maximum health.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9310fb53e548ac80043d388c3ef6d07378f88456-64x64.png?accountingTag=WR"
       }
     ]
