@@ -4499,8 +4499,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Senna": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراتها 1 و2 و3 والـ Ult بيفتح في 5 و9 و13 وانتظاره 85/80/75 ثانية، وكل شحنة Mist بتدي 0.9 AD وكل 20 شحنة 10% ضربة حرجة وضرباتها الحرجة 80% من العادي، والمهارة 1 ضررها 30/60/90/120 وعلاجها 40/70/100/130، والمهارة 2 ضررها 90/155/220/285 وتثبيتها 1.3 ل2.2 ثانية، والمهارة 3 انتظارها 22/20/18/16 ومدتها 6 ل7.5 ثانية.",
+    "wrDiffEn": "In Wild Rift her abilities are Skills 1, 2, 3 and an Ult at 5, 9 and 13 cooling down in 85/80/75 seconds; each Mist stack grants 0.9 AD, every 20 stacks grant 10% critical strike chance and her crits deal 80% of normal, Skill 1 deals 30/60/90/120 and heals 40/70/100/130, Skill 2 deals 90/155/220/285 with a 1.3 to 2.2 second root, and Skill 3 cools down in 22/20/18/16 for 6 to 7.5 seconds.",
     "skills": [
       {
         "slot": "Passive",

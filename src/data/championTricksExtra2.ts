@@ -1373,22 +1373,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Senna: {
     lol: {
-      titleAr: 'خطف الأرواح بالـ AA-Q السريعة والـ Q عبر الـ Ward',
-      titleEn: 'Senna AA-Q Soul Snatch & Ward-Extended Q Snipes',
+      titleAr: 'اسحب Mist بـ AA-Q وW على المينيون المحتضر',
+      titleEn: 'Pull Mist With AA-Q, W the Dying Minion',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'اضرب ضربة عادية ثم Q فوراً (AA → Q) على الخصم في اللين عشان تسحب الـ Soul وتاخد Fleet/Grasp في نص ثانية.',
-        'حط Ward قدامك واضرب Q من خلالها لاصطياد هدف بعيد أو لقط أرواح بعيدة.',
-        'في بداية الجيم حط W على مينيون على وشك يموت بضربة عشان ينفجر الـ Root على البطل اللي جنبه فوراً!'
+        'AA ثم Q على بطل بيسحب Mist بالضربة التانية وبيشفي وبيضرر في شعاع واحد، متستناش روح على الأرض.',
+        'العب Q عبر حليف أو مينيون أو وارد عشان توصل لبطل وراهم، وارمِ W على مينيون يحتضر جنب بطل عشان التثبيت ينفجر فورًا عند موته.',
+        'E للعبور المخفي مع الجانجلر قبل الأهداف، وR عبر فريقك للدرع الواسع مش على العدو بس، وضرر المنطقة لسه بيصيبك في الضباب.'
       ],
       tipsEn: [
-        'Weave AA → Q quickly on champions to rip Souls effortlessly in lane.',
-        'Place a Ward and cast Q through it to snipe fleeing low-HP enemies.',
-        'Throw W onto a 1-HP minion to trigger an instant AoE root around it.'
+        'Attack then Q a champion to pull Mist on the second hit while healing and damaging in one beam; do not wait for a ground soul.',
+        'Fire Q through an ally, minion or ward to reach a champion behind them, and throw W at a dying minion next to a champion so the root detonates instantly.',
+        'Use E for hidden rotations with your jungler before objectives and R across your team for the wide shield, remembering area damage still hits in the mist.'
       ],
-      summaryAr: 'كومبو AA-Q لسحب الأرواح والـ W على المينيون الضعيف يبنيان مدى لا نهائي.',
-      summaryEn: 'Fast AA-Q soul snatches and dying-minion W roots scale Senna rapidly.'
+      summaryAr: 'ضباب من الأبطال نفسهم، تثبيت فوري من موت المينيون، ودرع جماعي عبر الخريطة.',
+      summaryEn: 'Mist from champions themselves, instant roots from dying minions, and a team shield across the map.'
+    },
+    wr: {
+      titleAr: 'اسحب Mist بـ AA-1 والمهارة 2 على المينيون المحتضر',
+      titleEn: 'Pull Mist With AA-1, Skill 2 the Dying Minion',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'AA ثم المهارة 1 على بطل بيسحب Mist بالضربة التانية وبيشفي وبيضرر في شعاع واحد.',
+        'العب المهارة 1 عبر حليف أو مينيون أو وارد عشان توصل لبطل وراهم، وارمِ المهارة 2 على مينيون يحتضر جنب بطل عشان التثبيت ينفجر فورًا.',
+        'المهارة 3 للتحرك المخفي مع الجانجلر قبل الأهداف، والـ Ult عبر فريقك للدرع الواسع، وضرر المنطقة لسه بيصيبك في الضباب.'
+      ],
+      tipsEn: [
+        'Attack then Skill 1 a champion to pull Mist on the second hit while healing and damaging in one beam.',
+        'Fire Skill 1 through an ally, minion or ward to reach a champion behind them, and throw Skill 2 at a dying minion next to a champion so the root detonates instantly.',
+        'Use Skill 3 for hidden rotations with your jungler before objectives and the Ult across your team for the wide shield, remembering area damage still hits in the mist.'
+      ],
+      summaryAr: 'ضباب من الأبطال نفسهم، تثبيت فوري من موت المينيون، ودرع جماعي عبر الخريطة.',
+      summaryEn: 'Mist from champions themselves, instant roots from dying minions, and a team shield across the map.'
     }
   },
   Seraphine: {
