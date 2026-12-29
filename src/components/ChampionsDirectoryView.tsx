@@ -2435,6 +2435,44 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'teemo' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Invisible after "], ["1.5s", C_CD], [" still; move invisible in brush"]], [["Breaking stealth: attack speed "], ["20 / 40 / 60 / 80%", C_MS], [" for "], ["5s", C_CD]]], short: "Set up in brush, open with attacks." },
+              { stats: [[["Cooldown "], ["7s", C_CD], [" • "], ["Cost "], ["70 / 75 / 80 / 85 / 90 Mana", C_MANA], [" • "], ["Range "], ["680", C_CD]], [["Magic damage "], ["80 / 125 / 170 / 215 / 260 +70% AP", C_MAGIC]], [["Blind "], ["2 / 2.25 / 2.5 / 2.75 / 3s", C_CD], ["; basic attacks miss, abilities still hit"]]], short: "Max second. Blind the commit, not the poke." },
+              { stats: [[["Cooldown "], ["14s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA]], [["Passive move speed "], ["12 / 16 / 20 / 24 / 28%", C_MS], [" after "], ["5s", C_CD], [" without champion or turret damage"]], [["Active "], ["24 / 32 / 40 / 48 / 56%", C_MS], [" for "], ["3s", C_CD], [", not removed by damage"]]], short: "Max last. Hold it for the gank." },
+              { stats: [[["No cost"], [" • "], ["Every basic attack poisons"]], [["On-hit magic damage "], ["9 / 23 / 37 / 51 / 65 +30% AP +5% bonus AD", C_MAGIC]], [["Poison "], ["6 / 12 / 18 / 24 / 30 +10% AP +2.5% bonus AD", C_MAGIC], [" per second for "], ["4s", C_CD], [", refreshed by attacks"]]], short: "Max first. Attack, step back, repeat." },
+              { stats: [[["Cost "], ["75 / 55 / 35 Mana", C_MANA], [" • "], ["Range "], ["600 / 750 / 900", C_CD], [" • "], ["Unlocks "], ["6 / 11 / 16", C_CD]], [["Magic damage "], ["200 / 325 / 450 +50% AP", C_MAGIC], [" over "], ["4s", C_CD], [", slow "], ["30 / 40 / 50%", C_MS]], [["Charges "], ["3 / 4 / 5", C_CD], [", one every "], ["35 / 30 / 25s", C_CD], ["; lasts "], ["5 minutes", C_CD], [", bounces "], ["300 / 400 / 500", C_CD]]], short: "Mine entrances before objectives." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["اختفاء بعد وقوف ثابت "], ["1.5 ثانية", C_CD], [" وتتحرك مختفي في البوش"]], [["الخروج من الاختفاء سرعة هجوم "], ["20 / 40 / 60 / 80%", C_MS], [" لمدة "], ["5 ثواني", C_CD]]], short: "اتجهز في البوش وافتح بضربات." },
+              { stats: [[["الانتظار "], ["7 ثواني", C_CD], [" • "], ["التكلفة "], ["70 / 75 / 80 / 85 / 90 مانا", C_MANA], [" • "], ["المدى "], ["680", C_CD]], [["ضرر سحري "], ["80 / 125 / 170 / 215 / 260 +70% AP", C_MAGIC]], [["عمى "], ["2 / 2.25 / 2.5 / 2.75 / 3 ثواني", C_CD], [" والضربات العادية بتخطئ والمهارات لسه بتضرر"]]], short: "كبّرها تانية. اعمي الالتزام مش البوك." },
+              { stats: [[["الانتظار "], ["14 ثانية", C_CD], [" • "], ["التكلفة "], ["40 مانا", C_MANA]], [["سرعة حركة كامنة "], ["12 / 16 / 20 / 24 / 28%", C_MS], [" بعد "], ["5 ثواني", C_CD], [" من غير ضرر بطل أو برج"]], [["التفعيل "], ["24 / 32 / 40 / 48 / 56%", C_MS], [" لمدة "], ["3 ثواني", C_CD], [" ومبيقعش بالضرب"]]], short: "كبّرها آخر حاجة. احفظها للجانك." },
+              { stats: [[["من غير تكلفة"], [" • "], ["كل ضربة عادية سم"]], [["ضرر سحري لحظة الضربة "], ["9 / 23 / 37 / 51 / 65 +30% AP +5% من AD الإضافي", C_MAGIC]], [["سم "], ["6 / 12 / 18 / 24 / 30 +10% AP +2.5% من AD الإضافي", C_MAGIC], [" كل ثانية لمدة "], ["4 ثواني", C_CD], [" وبيتجدد بالضرب"]]], short: "كبّرها الأول. اضرب وارجع وكرر." },
+              { stats: [[["التكلفة "], ["75 / 55 / 35 مانا", C_MANA], [" • "], ["المدى "], ["600 / 750 / 900", C_CD], [" • "], ["بيتفتح "], ["6 / 11 / 16", C_CD]], [["ضرر سحري "], ["200 / 325 / 450 +50% AP", C_MAGIC], [" خلال "], ["4 ثواني", C_CD], [" وبطء "], ["30 / 40 / 50%", C_MS]], [["شحنات "], ["3 / 4 / 5", C_CD], [" واحدة كل "], ["35 / 30 / 25 ثانية", C_CD], [" وبيفضل "], ["5 دقائق", C_CD], [" وبيتنطط "], ["300 / 400 / 500", C_CD]]], short: "ازرع المداخل قبل الأهداف." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'teemo' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Every basic attack poisons"]], [["On-hit magic damage "], ["8 – 36 by level +20% AP", C_MAGIC]], [["Poison "], ["44 – 212 by level +36% AP", C_MAGIC], [" over "], ["4s", C_CD], [", refreshed by attacks"]]], short: "Attack, step back, let poison work." },
+              { stats: [[["Cooldown "], ["8s", C_CD], [" • "], ["Cost "], ["75 / 80 / 85 / 90 Mana", C_MANA], [" • "], ["Range "], ["550", C_CD]], [["Magic damage "], ["50 / 95 / 140 / 185 +50% AP", C_MAGIC]], [["Blind "], ["1.25 / 1.5 / 1.75 / 2s", C_CD], ["; basic attacks miss, abilities still hit"]]], short: "Max first. Blind the commit." },
+              { stats: [[["Cooldown "], ["17 / 16 / 15 / 14s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA]], [["Passive move speed "], ["15 / 20 / 25 / 30%", C_MS], [" after "], ["5s", C_CD], [" without champion or turret damage"]], [["Active roll and "], ["30 / 40 / 50 / 60%", C_MS], [" for "], ["3s", C_CD], [", not removed by damage"]]], short: "Max last. Roll dodges hooks." },
+              { stats: [[["Cooldown "], ["25 / 23 / 21 / 19s", C_CD], [" • "], ["Delay "], ["0.5s", C_CD]], [["Camouflage "], ["3 / 3.5 / 4 / 4.5s", C_CD], [" moving outside brush; indefinite idle or in brush"]], [["Breaking it: attack speed "], ["30 / 40 / 50 / 60%", C_MS], [" for "], ["3 / 4 / 5 / 6s", C_CD]]], short: "Max second. Ambush from brush or fog." },
+              { stats: [[["Cost "], ["75 Mana", C_MANA], [" • "], ["Range "], ["600 / 750 / 900", C_CD], [" • "], ["Unlocks "], ["5 / 9 / 13", C_CD]], [["Magic damage "], ["225 / 350 / 475 +50% AP", C_MAGIC], [" over "], ["3s", C_CD], [", slow "], ["30 / 40 / 50%", C_MS]], [["Charges "], ["3 / 4 / 5", C_CD], ["; lasts "], ["2 minutes", C_CD], [", bounces up to "], ["300 / 400 / 500", C_CD]]], short: "Mine entrances before objectives." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["كل ضربة عادية سم"]], [["ضرر سحري لحظة الضربة "], ["8 – 36 حسب المستوى +20% AP", C_MAGIC]], [["سم "], ["44 – 212 حسب المستوى +36% AP", C_MAGIC], [" خلال "], ["4 ثواني", C_CD], [" وبيتجدد بالضرب"]]], short: "اضرب وارجع وسيب السم يشتغل." },
+              { stats: [[["الانتظار "], ["8 ثواني", C_CD], [" • "], ["التكلفة "], ["75 / 80 / 85 / 90 مانا", C_MANA], [" • "], ["المدى "], ["550", C_CD]], [["ضرر سحري "], ["50 / 95 / 140 / 185 +50% AP", C_MAGIC]], [["عمى "], ["1.25 / 1.5 / 1.75 / 2 ثانية", C_CD], [" والضربات العادية بتخطئ والمهارات لسه بتضرر"]]], short: "كبّرها الأول. اعمي الالتزام." },
+              { stats: [[["الانتظار "], ["17 / 16 / 15 / 14", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["40 مانا", C_MANA]], [["سرعة حركة كامنة "], ["15 / 20 / 25 / 30%", C_MS], [" بعد "], ["5 ثواني", C_CD], [" من غير ضرر بطل أو برج"]], [["التفعيل تدحرج وسرعة "], ["30 / 40 / 50 / 60%", C_MS], [" لمدة "], ["3 ثواني", C_CD], [" ومبتقعش بالضرب"]]], short: "كبّرها آخر حاجة. التدحرج بيهرب من الخطاف." },
+              { stats: [[["الانتظار "], ["25 / 23 / 21 / 19", C_CD], [" ثانية"], [" • "], ["تأخير "], ["0.5 ثانية", C_CD]], [["تمويه "], ["3 / 3.5 / 4 / 4.5 ثانية", C_CD], [" وانت بتتحرك بره البوش وعلى طول وانت ثابت أو جوه بوش"]], [["الخروج سرعة هجوم "], ["30 / 40 / 50 / 60%", C_MS], [" لمدة "], ["3 / 4 / 5 / 6 ثواني", C_CD]]], short: "كبّرها تانية. كمين من بوش أو ضباب." },
+              { stats: [[["التكلفة "], ["75 مانا", C_MANA], [" • "], ["المدى "], ["600 / 750 / 900", C_CD], [" • "], ["بيتفتح "], ["5 / 9 / 13", C_CD]], [["ضرر سحري "], ["225 / 350 / 475 +50% AP", C_MAGIC], [" خلال "], ["3 ثواني", C_CD], [" وبطء "], ["30 / 40 / 50%", C_MS]], [["شحنات "], ["3 / 4 / 5", C_CD], [" وبيفضل "], ["دقيقتين", C_CD], [" وبيتنطط لحد "], ["300 / 400 / 500", C_CD]]], short: "ازرع المداخل قبل الأهداف." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'taric' && game === 'lol-pc'
         ? (
       lang === 'en'

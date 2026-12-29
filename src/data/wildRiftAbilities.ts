@@ -5281,8 +5281,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Teemo": {
-    "wrDiffAr": "في وايلد ريفت: سموم Toxic Shot بقت Passive، ومهارة (3) بقت Guerrilla Warfare بتخليك تتدحرج وتختفي (Camouflage) في أي مكان!",
-    "wrDiffEn": "Wild Rift difference: Toxic Shot is his Passive, and skill (3) is an active roll + Camouflage anywhere!",
+    "wrDiffAr": "في وايلد ريفت: سموم Toxic Shot بقت Passive، والمهارة (2) Move Quick فيها تدحرج قصير، والمهارة (3) Guerrilla Warfare تمويه (Camouflage) نشط في أي مكان!",
+    "wrDiffEn": "Wild Rift difference: Toxic Shot is his Passive, skill (2) Move Quick has a short roll, and skill (3) Guerrilla Warfare is an active Camouflage anywhere!",
     "skills": [
       {
         "slot": "Passive",

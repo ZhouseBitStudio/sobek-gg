@@ -201,22 +201,40 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Teemo: {
     lol: {
-      titleAr: 'إلغاء الـ Blind على الهجمات وإخفاء الـ Shrooms في الممرات',
-      titleEn: 'Teemo Q Blind Timing & Objective Shroom Traps',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
+      titleAr: 'عمى Q لحظة الالتزام وكمين البوش وفطر يتنطط',
+      titleEn: 'Q Blind on Commit, Brush Ambush and Bouncing Shrooms',
+      level: 'أساسي',
+      levelEn: 'Basic',
       tipsAr: [
-        'ارمِ Q (Blinding Dart) لحظة اندفاع خصمك عليك (زي Camille أو Renekton W) عشان تلغي ضربته الأساسية تماماً.',
-        'اضرب AA-Q-AA بسرعة كـ Reset لتفعيل Electrocute أو Press the Attack في ثانية.',
-        'ازرع الـ R (Shrooms) في مداخل النهر والـ Choke Points قبل التنين بـ 45 ثانية، وممكن ترمي فطر على فطر تاني ليرتد لمسافة أبعد.'
+        'احفظ Q للحظة ما صاحب الضربات يلتزم عليك؛ العمى لحد 3 ثواني بيضيّع ضرباته المهمة، بس مهاراته لسه شغالة.',
+        'اتخفى في البوش قبل ما يوصل وافتح بضربات؛ سرعة هجوم الخروج لحد 80% لمدة 5 ثواني.',
+        'ارمِ فطر على فطر جاهز عشان يتنطط لقدام ويغطي مدخل أبعد من غير ما تتقدم بنفسك.'
       ],
       tipsEn: [
-        'Time Q Blind right as auto-reliant divers commit their empowered hit.',
-        'Weave AA-Q-AA quickly for instant rune procs.',
-        'Bounce R shrooms off existing shrooms to extend range into choke points.'
+        'Save Q for the moment an auto-attacker commits onto you; the blind up to 3 seconds wastes their key attacks, but abilities still work.',
+        'Stealth in brush before they arrive and open with attacks; breaking stealth grants up to 80% attack speed for 5 seconds.',
+        'Throw a mushroom onto a placed one so it bounces forward and covers a farther entrance without you walking up.'
       ],
-      summaryAr: 'توقيت Q وإعادة تدوير الفطر في الممرات الضيقة يخنق فريق الخصم.',
-      summaryEn: 'Clutch Q blinds and choke-point shrooms control every objective.'
+      summaryAr: 'توقيت العمى وكمين البوش وفطر المداخل هو قلب تيمو.',
+      summaryEn: 'Blind timing, brush ambushes and entrance mushrooms are the heart of Teemo.'
+    },
+    wr: {
+      titleAr: 'تمويه المهارة 3 وتدحرج المهارة 2 وفطر يتنطط',
+      titleEn: 'Skill 3 Camouflage, Skill 2 Roll and Bouncing Shrooms',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اختبئ بالمهارة 3 في بوش أو ضباب قبل ما يوصل، وافتح بضربات بسرعة هجوم الخروج من التمويه.',
+        'احفظ تدحرج المهارة 2 لتفادي خطاف أو تحكم، مش للتقدم العشوائي.',
+        'ارمِ فطر Ult على فطر جاهز عشان يتنطط لقدام ويغطي مدخل أبعد من غير ما تتقدم.'
+      ],
+      tipsEn: [
+        'Hide with Skill 3 in brush or fog before they arrive, and open with attacks using post-camouflage attack speed.',
+        'Save the Skill 2 roll to dodge a hook or crowd control, not to walk forward randomly.',
+        'Throw an Ult mushroom onto a placed one so it bounces forward and covers a farther entrance without you walking up.'
+      ],
+      summaryAr: 'التمويه والتدحرج في وقته وفطر المداخل هو قلب تيمو في Wild Rift.',
+      summaryEn: 'Camouflage, a timed roll and entrance mushrooms are the heart of Wild Rift Teemo.'
     }
   },
   Fizz: {
