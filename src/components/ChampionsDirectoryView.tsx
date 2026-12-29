@@ -2435,6 +2435,25 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'taric' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["2 attacks within "], ["5s", C_CD], [", attack speed "], ["+100%", C_MS]], [["Bonus magic damage "], ["25 – 101 +15% bonus armor", C_MAGIC], [" per attack"]], [["Cuts basic cooldowns "], ["1 – 2s", C_CD], [" by haste; charges Q"]]], short: "Ability, two attacks, ability. Never stop." },
+              { stats: [[["Cooldown "], ["3s", C_CD], [" • "], ["Cost "], ["60 Mana", C_MANA], [" • "], ["Radius "], ["325", C_CD]], [["Heal per charge "], ["25 +15% AP +1% max health", C_HP], [", max "], ["5 charges", C_HP]], [["Full heal "], ["125 +75% AP +5% max health", C_HP], ["; stock "], ["15s", C_CD], [" each, max "], ["1 / 2 / 3 / 4 / 5", C_CD]]], short: "Max second. Two charges minimum, usually." },
+              { stats: [[["Cooldown "], ["15s", C_CD], [" • "], ["Cost "], ["60 Mana", C_MANA], [" • "], ["Range "], ["800", C_CD], [" • "], ["Tether "], ["1300", C_CD]], [["Bonus armor "], ["6 / 7 / 8 / 9 / 10% of your armor", C_ARMOR], [" for both"]], [["Shield "], ["7 / 8 / 9 / 10 / 11% max health", C_HP], [" for "], ["2.5s", C_CD], ["; spells cast from ally too"]]], short: "Max last. Tether the diver or the carry." },
+              { stats: [[["Cooldown "], ["16 / 15 / 14 / 13 / 12s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA], [" • "], ["Range "], ["575", C_CD]], [["Magic damage "], ["90 / 130 / 170 / 210 / 250 +50% AP +50% bonus armor", C_MAGIC]], [["Delay "], ["1s", C_CD], [" while moving; stun "], ["1.5s", C_CD], [" from you and W ally"]]], short: "Max first. Aim at the escape path." },
+              { stats: [[["Cooldown "], ["180 / 150 / 120s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Radius "], ["400", C_CD], [" • "], ["Unlocks "], ["6 / 11 / 16", C_CD]], [["Delay "], ["2.5s", C_CD], [", then invulnerable "], ["2.5s", C_CD]], [["Around you and your W ally"]]], short: "Press when the fight starts, not ends." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["ضربتين خلال "], ["5 ثواني", C_CD], [" وسرعة هجوم "], ["+100%", C_MS]], [["ضرر سحري إضافي "], ["25 – 101 +15% من Armor الإضافي", C_MAGIC], [" لكل ضربة"]], [["بيقلل انتظار الأساسيات "], ["1 – 2 ثانية", C_CD], [" حسب السرعة وبيشحن Q"]]], short: "مهارة ثم ضربتين ثم مهارة. متقفش." },
+              { stats: [[["الانتظار "], ["3 ثواني", C_CD], [" • "], ["التكلفة "], ["60 مانا", C_MANA], [" • "], ["المدى "], ["325", C_CD]], [["علاج لكل شحنة "], ["25 +15% AP +1% من الصحة القصوى", C_HP], [" لحد "], ["5 شحنات", C_HP]], [["العلاج الكامل "], ["125 +75% AP +5% من الصحة القصوى", C_HP], [" وشحنة كل "], ["15 ثانية", C_CD], [" لحد "], ["1 / 2 / 3 / 4 / 5", C_CD]]], short: "كبّرها تانية. شحنتين على الأقل غالبًا." },
+              { stats: [[["الانتظار "], ["15 ثانية", C_CD], [" • "], ["التكلفة "], ["60 مانا", C_MANA], [" • "], ["المدى "], ["800", C_CD], [" • "], ["الرابطة "], ["1300", C_CD]], [["Armor إضافي "], ["6 / 7 / 8 / 9 / 10% من Armor بتاعك", C_ARMOR], [" ليك وليه"]], [["درع "], ["7 / 8 / 9 / 10 / 11% من الصحة القصوى", C_HP], [" لمدة "], ["2.5 ثانية", C_CD], [" والمهارات بتطلع من الحليف كمان"]]], short: "كبّرها آخر حاجة. اربط اللي داخل أو الكاري." },
+              { stats: [[["الانتظار "], ["16 / 15 / 14 / 13 / 12", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["40 مانا", C_MANA], [" • "], ["المدى "], ["575", C_CD]], [["ضرر سحري "], ["90 / 130 / 170 / 210 / 250 +50% AP +50% من Armor الإضافي", C_MAGIC]], [["تأخير "], ["ثانية", C_CD], [" وانت بتتحرك وصعق "], ["1.5 ثانية", C_CD], [" منك ومن حليف W"]]], short: "كبّرها الأول. وجّهها على طريق الهروب." },
+              { stats: [[["الانتظار "], ["180 / 150 / 120", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["المدى "], ["400", C_CD], [" • "], ["بتتفتح "], ["6 / 11 / 16", C_CD]], [["تأخير "], ["2.5 ثانية", C_CD], [" ثم حصانة "], ["2.5 ثانية", C_CD]], [["حواليك وحوالين حليف W"]]], short: "اضغطها أول الخناقة مش آخرها." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'tahmkench' && game === 'lol-pc'
         ? (
       lang === 'en'

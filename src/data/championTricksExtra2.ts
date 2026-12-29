@@ -2025,22 +2025,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Taric: {
     lol: {
-      titleAr: 'توجيه E عبر حليف داش وتوقيت R قبل الانفجار بـ 2.5 ثانية',
-      titleEn: 'Taric Bastion E Stun Angles & Proactive R Timing',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
+      titleAr: 'صعق E من الحليف وR بدري ومتضيعش Q بشحنة',
+      titleEn: 'E Stun Through Your Ally, Early R, No One-Charge Q',
+      level: 'أساسي',
+      levelEn: 'Basic',
       tipsAr: [
-        'حط W (Bastion) على بطل بيدخل وسط الخصوم (زي Lee Sin أو Jarvan أو Samira) واضرب E — الشعاع هيطلع من الحليف ويثبت الأعداء!',
-        'الـ R (Cosmic Radiance) بتاخد 2.5 ثانية قبل ما تفعل الحصانة — اضغطها **أول ما يبدأ القتال** مش بعد ما فريقك يموت!',
-        'اضرب ضربتين عاديتين بعد كل مهارة (Bravado) لتصفير الـ Q والـ E بسرعة.'
+        'حط W على اللي هيدخل وسط الخصوم واضرب E قبل ما يوصل بثانية؛ الصعق 1.5 ثانية هيطلع منه وهو في قلبهم وانت بأمان ورا.',
+        'E ثم Flash في آخر لحظة من تأخير الثانية بيغيّر زاوية الشعاع فجأة بعد ما الخصم اختار طريق هروبه.',
+        'R بتاخد 2.5 ثانية قبل الحصانة؛ اضغطها أول ما الخناقة تلتزم، وQ متضيعهاش بشحنة واحدة وماناها ثابتة 60.'
       ],
       tipsEn: [
-        'Bind W to an engaging ally so your E stun fires directly from their dash position.',
-        'Press R proactively at fight start to account for its 2.5s delay.',
-        'Weave 2 Bravado autos between every spell to reset Q and E rapidly.'
+        'Put W on the ally diving in and cast E one second before they arrive; the 1.5 second stun fires from them inside the enemy team while you stay safe.',
+        'E then Flash at the last moment of the 1 second delay suddenly changes the beam angle after the enemy picked an escape path.',
+        'R takes 2.5 seconds before invulnerability; press it as the fight commits, and never waste Q at one charge for the same flat 60 mana.'
       ],
-      summaryAr: 'ربط E بحليف داش وتفعيل R المبكر يحسمان أي تيم فايت.',
-      summaryEn: 'Bastion-linked E stuns and proactive R invulnerability carry fights.'
+      summaryAr: 'صعق من جسم الحليف وR بدري وإيقاع Bravado هو قلب تاريك.',
+      summaryEn: 'Stunning through your ally, early R and the Bravado rhythm are the heart of Taric.'
     }
   },
   Trundle: {
