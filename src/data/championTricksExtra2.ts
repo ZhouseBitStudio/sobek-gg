@@ -2315,6 +2315,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'A double strike between every ability and attack, a timed possession, and a free Ult onto the next target.'
     }
   },
+  Viktor: {
+    lol: {
+      titleAr: 'ترقية E والكانون وحقل W تحت رجليك',
+      titleEn: 'E Augment, Cannon Fragments & W Under Your Feet',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'رقِّ E أول حاجة وخد الكانون دايمًا، 10 شظايا وترقية الشعاع هي أولوية الخط وتنظيف الموجة.',
+        'حط W تحت رجليك أو في ممر ضيق ضد الدايفر، الصعق محتاج الستاك الخامس فمتحطهاش فوق داش جاهز.',
+        'قطع قناة R بيحصل عند الإلقاء الأول بس، احتفظ بيها لقناة خطيرة ووجّه العاصفة فوق الكاري بعدها.'
+      ],
+      tipsEn: [
+        'Augment E first and always take the cannon, 10 fragments and the augmented ray secure waveclear and lane priority.',
+        'Place W under yourself or in a choke against divers, the stun needs the fifth stack so never drop it on a ready dash.',
+        'The R channel interrupt only happens on the initial cast, hold it for a key channel and steer the storm onto the carry after.'
+      ],
+      summaryAr: 'شظايا الكانون وترقية E وحقل في مكانه الصح وعاصفة موجهة طول القتال.',
+      summaryEn: 'Cannon fragments, the E augment, a well-placed field and a steered storm.'
+    },
+    wr: {
+      titleAr: 'تطوير المهارة 3 وحقل المهارة 2 تحتك',
+      titleEn: 'Skill 3 Evolution & Skill 2 Field Under You',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'طوّر المهارة 3 أول حاجة وبعدها 1 وبعدها 2، وUlt بتتطور تلقائيًا بعد الثلاثة من غير شظايا زيادة.',
+        'حط المهارة 2 تحتك أو على طريق الهروب، الصعق محتاج 3 علامات فمتحطهاش فوق داش جاهز.',
+        'اسحب Ult باستمرار فوق التجمع أو الكاري، تركها ثابتة بيضيع ضرباتها الدورية.'
+      ],
+      tipsEn: [
+        'Evolve Skill 3 first, then Skill 1, then Skill 2, with Ult evolving automatically after all three at no extra fragments.',
+        'Place Skill 2 under yourself or on an escape path, the stun needs 3 marks so never drop it on a ready dash.',
+        'Drag Ult continuously onto the clump or carry, leaving it idle wastes its periodic ticks.'
+      ],
+      summaryAr: 'تطوير الشعاع أولًا وحقل في مكانه الصح وعاصفة بتتسحب ورا الهدف.',
+      summaryEn: 'Evolve the beam first, place the field well, and drag the storm after the target.'
+    }
+  },
   Xayah: {
     lol: {
       titleAr: 'سحب الريش بـ E-Flash وتجهيز Q-AA-E للـ Root السريع',

@@ -5925,8 +5925,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Viktor": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الشظايا 3 من المينيون والوحش العادي و5 من الكانون والسوبر والوحش الكبير و25 من مشاركة قتلة بطل، وUlt بتتطور تلقائيًا بعد تطوير المهارات الأساسية الثلاثة من غير 100 زيادة، والمهارة 1 انتظارها 8 / 7 / 6 / 5 وضررها الأول 50 / 70 / 90 / 110 ودرعها المطوّر 50 / 90 / 130 / 170، والمهارة 2 انتظارها 13 / 12 / 11 / 10 وبطؤها 30 / 35 / 40 / 45% وصعقها عند 3 علامات، والمهارة 3 انتظارها 10 / 9 / 8 / 7 وضررها 70 / 115 / 160 / 205 وانفجارها 20 / 60 / 100 / 140، وUlt انتظارها 75 / 65 / 55 وضررها الأول 100 / 175 / 250 وضربتها كل ثانية 50 / 80 / 110.",
+    "wrDiffEn": "In Wild Rift fragments are 3 from minions and normal monsters, 5 from siege, super and epic monsters and 25 from champion takedowns, and Ult evolves automatically after all three basic evolutions with no extra 100, Skill 1 has an 8 / 7 / 6 / 5 cooldown with 50 / 70 / 90 / 110 first damage and a 50 / 90 / 130 / 170 evolved shield, Skill 2 has a 13 / 12 / 11 / 10 cooldown with a 30 / 35 / 40 / 45% slow and a stun at 3 marks, Skill 3 has a 10 / 9 / 8 / 7 cooldown dealing 70 / 115 / 160 / 205 with a 20 / 60 / 100 / 140 explosion, and Ult has a 75 / 65 / 55 cooldown with 100 / 175 / 250 initial damage and 50 / 80 / 110 damage per second.",
     "skills": [
       {
         "slot": "Passive",
