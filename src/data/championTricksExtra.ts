@@ -581,22 +581,22 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Ornn: {
     lol: {
-      titleAr: 'كومبو Q-R-E-R-W-AA لتفجير Triple Brittle',
+      titleAr: 'كومبو Q-R1-W-AA-R2-AA-E وتفجير Brittle كل مرة',
       titleEn: 'Ornn Triple Brittle Combo & W Unstoppable',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'اضغط W (Bellows Breath) لحظة ما تكون هتتثبت — أنت Unstoppable أثناء النفث وبتلغي الـ CC.',
-        'كومبو القتل الكامل: Q → R1 → E في عمود Q → AA → R2 → W → AA لتفجير Brittle ثلاث مرات.',
-        'اشتري أدواتك في اللين بالـ Passive عشان ما تخسرش وقت أو XP في الرجوع للبيز.'
+        'وقّت W (Bellows Breath) في وش إزاحة جاية عليك — أنت Unstoppable ضد الإزاحة أثناء النفث وبتحط Brittle، بس مش بتنضف تحكم موجود ولا بتمنع الصعق العادي.',
+        'كومبو القتل الكامل: Q → R1 → W → AA → R2 → AA → E في عمود أو جدار، وAA بين كل Brittle والتانية عشان ما تتكررش على الفاضي.',
+        'اصنع آيتماتك في اللين بالـ Passive بين الموجات وانت في أمان، لأن قناة التصنيع 4 ثواني وبتتقطع بضرر بطل أو برج، عشان ما تخسرش موجة وXP في الرجوع للبيز.'
       ],
       tipsEn: [
-        'Use W Unstoppable frames to ignore incoming CC like Blitzcrank Q or Mordekaiser R.',
-        'Full combo: Q → R1 → E into Q pillar → AA → R2 → W → AA for Triple Brittle.',
-        'Forge items in lane to maintain XP and wave tempo.'
+        'Time W into incoming displacement like a pull or knockback: you are Unstoppable against displacement while breathing and apply Brittle, but it does not cleanse existing crowd control or stop a plain stun.',
+        'Full combo: Q → R1 → W → AA → R2 → AA → E into a pillar or wall, with an AA between each Brittle so none overlap and go to waste.',
+        'Forge items in lane between waves somewhere safe, because the 4 second forge channel is interrupted by champion or turret damage, to keep your XP and wave tempo.'
       ],
-      summaryAr: 'استغلال W لصد الـ CC وكومبو Brittle الثلاثي يقتل أي خصم في التوب.',
-      summaryEn: 'Unstoppable W timing and Triple Brittle combos melt even tanks.'
+      summaryAr: 'استغلال W ضد الإزاحة وتفجير Brittle بضربة بين كل مصدر والتاني هو قلب ضرر أورن في التوب والتيم فايت.',
+      summaryEn: 'Unstoppable W timing against displacement and popping Brittle between each source is the core of Ornn damage in lane and teamfights.'
     }
   },
   KSante: {

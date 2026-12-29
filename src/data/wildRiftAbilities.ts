@@ -3855,47 +3855,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Ornn": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مفيش ترقيات Masterwork لستاتس الآيتمات؛ بدلها من مستوى 7 و10 و13 الحليف القريب بياخد ستاكات شراء من أي مكان، والـUlt بيتفتح من مستوى 5 وانتظاره 90/80/70 ثانية، وبطء المهارة 1 ‏55%، والمهارات الأساسية 4 مستويات بس.",
+    "wrDiffEn": "In Wild Rift there are no Masterwork stat upgrades for items; instead at levels 7, 10 and 13 a nearby ally gains remote-buy stacks, Ult unlocks at level 5 on a 90/80/70 second cooldown, Skill 1 slows by 55%, and basic skills have only 4 ranks.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "LIVING FORGE",
         "nameAr": "المصهر الحي",
-        "descAr": "يكسب أورن زيادة دروع ومقاومة سحر إضافية من جميع المصادر. يستطيع أورن إنفاق الذهب لتصنيع عناصر غير قابلة للاستهلاك في أي مكان. إضافةً إلى ذلك، عندما يصل أورن إلى مستوى معين، يتيح تصنيعه العناصر للحلفاء القريبين منه القدرة على شراء عنصر واحد من أي مكان على الخريطة. تتاح هذه الميزة كلّ بضعة مستويات.",
-        "descEn": "Ornn gains additional bonus Armor and Magic Resistance from all sources. Ornn can spend gold to forge non-consumable items anywhere. Additionally, when Ornn reaches a certain level, forging items will grant a nearby ally the ability to buy one item from anywhere on the map. This will trigger every few levels.",
+        "descAr": "يكسب أورن صحة وArmor ومقاومة سحر إضافية 7/12/17/22% من جميع المصادر الإضافية بتزيد مع المستوى. يستطيع أورن إنفاق الذهب لتصنيع عناصر غير قابلة للاستهلاك في أي مكان بقناة ثانيتين. ومن مستوى 7 و10 و13، لما يصنع آيتم وهو جنب حليف، الحليف بياخد 5 ستاكات شراء من أي مكان لحد 15 ستاك.",
+        "descEn": "Ornn gains 7/12/17/22% bonus Health, Armor and Magic Resistance from all bonus sources, rising with level. Ornn can spend gold to forge non-consumable items anywhere with a 2 second channel. At levels 7, 10 and 13, forging an item near an ally grants that ally 5 remote-buy stacks, up to 15.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/732f4bb6fee38e4fc2997555c291b4d48a540dcd-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "VOLCANIC RUPTURE",
         "nameAr": "الصدع البركاني",
-        "descAr": "يضرب أورن الأرض، فيُحدث شقًا يمتد ليلحق الضرر بالأعداء المصابين ويبطئ حركتهم. وبعد وقت وجيز، يتشكل عمود من الصهارة في نهاية الصدع.",
-        "descEn": "Ornn slams the ground, sending out a fissure dealing damage and slowing enemies hit. After a small delay, a magma pillar forms at the end location.",
+        "descAr": "يضرب أورن الأرض، فيُحدث شقًا يمتد ليلحق الضرر بالأعداء المصابين ويبطئ حركتهم 55% ثانيتين. وبعد وقت وجيز، يتشكل عمود من الصهارة 4 ثواني في نهاية الصدع ويتحسب جدار لصدمة المهارة 3. مانا 45.",
+        "descEn": "Ornn slams the ground, sending out a fissure dealing damage and slowing enemies hit by 55% for 2 seconds. After a small delay, a magma pillar forms at the end location for 4 seconds and counts as terrain for Skill 3. Costs 45 mana.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/f04d0dd7cd2a3c3e0891dcfda3e69025719e6947-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "BELLOWS BREATH",
         "nameAr": "النفس الناري",
-        "descAr": "يتقدم أورن، وهو ينفث النار. فيصاب الأعداء الذين تطالهم آخر لفحة من اللهب بتأثير الوهن.",
-        "descEn": "Ornn advances, breathing fire. Enemies hit by the final gout of flame become Brittle.",
+        "descAr": "يتقدم أورن وهو ينفث النار بضرر 10–13% من صحة الهدف القصوى، وهو Unstoppable ضد الإزاحة أثناء النفث. الأعداء الذين تطالهم آخر لفحة من اللهب بيصابوا بـBrittle لمدة 3 ثواني: ضربته أو تثبيت عليه بيفجرها بضرر 7–22% من الصحة القصوى حسب مستواه والتثبيت بيطول 30%. مانا 45–60.",
+        "descEn": "Ornn advances breathing fire for 10–13% of the target maximum health, Unstoppable against displacement while breathing. Enemies hit by the final gout become Brittle for 3 seconds: his attack or an immobilize pops it for 7–22% of maximum health based on his level and the immobilize lasts 30% longer. Costs 45–60 mana.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/b30d82913017fa89e1981a4e636952eedc09ba3e-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "SEARING CHARGE",
         "nameAr": "الاندفاع الحارق",
-        "descAr": "يندفع أورن ملحقًا الضرر بالأعداء الذين يمر عبرهم. إن اصطدم أورن بتضاريس المنطقة أثناء الاندفاع، تخلق الصدمة موجة ارتجاجية حوله تلحق الضرر وتطيح بالأعداء في الهواء.",
-        "descEn": "Ornn charges, dealing damage to enemies he passes through. If Ornn collides with terrain while charging, the impact creates a shockwave around him which deals damage and knocks up enemies.",
+        "descAr": "يندفع أورن ملحقًا الضرر بالأعداء الذين يمر عبرهم. إن اصطدم أورن بتضاريس أو عمود المهارة 1 أثناء الاندفاع، تخلق الصدمة موجة حوله تلحق الضرر وترفع الأعداء وتثبتهم 1.25 ثانية وبتكسر العمود. مانا 35–50 وانتظارها 13–10 ثواني.",
+        "descEn": "Ornn charges, dealing damage to enemies he passes through. If Ornn collides with terrain or his Skill 1 pillar while charging, the impact creates a shockwave around him which deals damage, knocks up and stuns enemies for 1.25 seconds, and destroys the pillar. Costs 35–50 mana on a 13–10 second cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b85691454f99e873273a76d9835fc55de13210de-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
-        "nameEn": "CALL OF THE FORGE GOD",
+        "nameEn": "CALL OF THE FORGE",
         "nameAr": "نداء سيد المصهر",
-        "descAr": "يستدعي أورن مخلوق طبيعة ضخمًا في موقع معين يندفع نحوه بسرعة متزايدة، ملحقًا الضرر بالأعداء الذين يدهسهم، كما يتم إبطاؤهم ويصابون بتأثير الوهن. يستطيع أورن إعادة إلقاء القدرة للاندفاع نحو المخلوق، بحيث يعيد توجيهه بالاتجاه الذي يصيبه منه، مما يجعل المخلوق يصيب أي عدو يدهسه ويطيح به في الهواء، فيلحق به الضرر ذاته ويصيبه بتأثير الوهن من جديد.",
-        "descEn": "Ornn summons a massive elemental at a location which travels toward him with increasing speed. Enemies run over by the elemental take damage, are slowed and are made Brittle. Ornn can recast the ability to charge into the elemental, redirecting it in the direction he hits it, causing the elemental to affect any enemies it runs over to be knocked up, dealing the same damage and re-applying Brittle.",
+        "descAr": "يستدعي أورن عنصرًا ضخمًا يندفع نحوه بسرعة متزايدة، ملحقًا الضرر بالأعداء الذين يدهسهم مع بطء وBrittle لمدة 3 ثواني. يستطيع أورن إعادة التفعيل للاندفاع في العنصر وإعادة توجيهه بالاتجاه الذي يصيبه منه، فاللي يدهسهم في الرجعة بيترفعوا وبياخدوا Brittle من جديد. مانا 100 وانتظاره 90/80/70 ثانية وبيتفتح مستوى 5.",
+        "descEn": "Ornn summons a massive elemental which travels toward him with increasing speed. Enemies run over by the elemental take damage, are slowed and are made Brittle for 3 seconds. Ornn can recast to charge into the elemental, redirecting it in the direction he hits it, so enemies it runs over on the way back are knocked up and made Brittle again. Costs 100 mana on a 90/80/70 second cooldown and unlocks at level 5.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/be54ec007415ee6a2524d75f8e587eb9606b1df5-96x96.jpg?accountingTag=WR"
       }
     ]
