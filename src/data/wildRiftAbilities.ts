@@ -3257,51 +3257,51 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "MonkeyKing": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
-    "skills": [
-      {
-        "slot": "Passive",
-        "nameEn": "CRUSHING BLOWS",
-        "nameAr": "الضربات الساحقة",
-        "descAr": "تطبق هجمات وقدرات ووكونغ ونُسخه رزم الضربات الساحقة المتكدسة. ولكل رزمة، يلحق ووكونغ ونُسخه ضررًا إضافيًا بالهدف.",
-        "descEn": "Wukong and his clones' attacks and abilities apply stacks of Crushing Blows. For each stack, Wukong and his clones deal increased damage to the target.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/0655c0b1c759bda95e7bffbbe3a9c167cd98b55e-96x96.jpg?accountingTag=WR"
-      },
-      {
-        "slot": "1",
-        "nameEn": "GOLDEN STAFF",
-        "nameAr": "العصا الذهبية",
-        "descAr": "تمنح هجوم ووكونغ التالي بشكل كامن مدى إضافيًا بعد إلقاء قدرة. كما يلحق هجوم ووكونغ التالي ضررًا إضافيًا ويعالجه.",
-        "descEn": "Passively gives Wukong's next attack bonus range after casting an ability. Wukong's next attack deals additional damage and heals him.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/40dabb603e639bb03b684e2c2f29199395cc42be-96x96.jpg?accountingTag=WR"
-      },
-      {
-        "slot": "2",
-        "nameEn": "WARRIOR TRICKSTER",
-        "nameAr": "محتال محارب",
-        "descAr": "يصبح ووكونغ غير مرئي ويندفع في اتجاه معين، حيث يترك خلفه نُسخة منه تهاجم الأعداء ملحقًا ضررًا منخفضًا، كما يحاكي قدرتي العصا الذهبية والإعصار.",
-        "descEn": "Wukong becomes Invisible and dashes in a direction, leaving behind a clone that will attack enemies for reduced damage, mimicking Golden Staff and Cyclone.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d507fc509c705470c59870b354388ebead4284d9-96x96.jpg?accountingTag=WR"
-      },
-      {
-        "slot": "3",
-        "nameEn": "NIMBUS STRIKE",
-        "nameAr": "ضربة السحاب القاتم",
-        "descAr": "يندفع ووكونغ نحو العدو المنشود ويرسل نُسخه لمهاجمة الأعداء بالقرب من هدفه، فيتم إلحاق الضرر بكل عدو مصاب، كما يمنح ووكونغ زيادة مؤقتة في سرعة الهجوم.",
-        "descEn": "Wukong dashes to a targeted enemy and sends out images to attack enemies near his target, dealing damage to each enemy struck, and grants Wukong a temporary Attack Speed increase.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/e7f19f4008c6d91a449ded2db07185f8f46c616d-96x96.jpg?accountingTag=WR"
-      },
-      {
-        "slot": "4",
-        "nameEn": "CYCLONE",
-        "nameAr": "الإعصار",
-        "descAr": "يمد ووكونغ عصاه ويديرها في الأرجاء بشكل متكرر، فيكسب سرعة الحركة. ويتلقى الأعداء المصابون بها الضرر، كما تتم الإطاحة بهم في الهواء. ويمكن إعادة إلقاء قدرة الإعصار خلال فترة قصيرة من الوقت.",
-        "descEn": "Wukong extends his staff and spins it around repeatedly, gaining Movement Speed. Enemies struck take damage and are knocked up. Cyclone can be recast within a short time window.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/65c4216d32b04b39325af841c1143ed9624af78a-96x96.jpg?accountingTag=WR"
-      }
-    ]
-  },
+  "wrDiffAr": "في Wild Rift الـ Passive بيكدس لحد 3 ستاكات على الأبطال بس بدل 5 على الأبطال والوحوش في PC، والمهارة 1 مفيهاش علاج ولا تقليل Armor وفيها إلقاء مقوى دوري بضرر زيادة 50%، والمهارة 2 نسختها بتتحرك باتجاهك ومدتها 3 – 4.5 ثانية وانتظارها أقصر، والمهارة 3 ضررها فيزيكال وسرعة هجومها 4 ثواني بدل سحري و5 ثواني في PC، وUlt انتظارها 80 – 60 ثانية ورفعها 0.75 ثانية وإلقاؤها التاني بين 3 و8 ثواني.",
+  "wrDiffEn": "In Wild Rift Passive stacks up to 3 times on champions only instead of 5 on champions and monsters in PC, Skill 1 has no healing and no Armor reduction with a periodic empowered cast for 50% bonus damage, Skill 2 clone moves in your direction lasting 3 – 4.5 seconds on a shorter cooldown, Skill 3 deals physical damage with 4 seconds of attack speed instead of magic damage and 5 seconds in PC, and Ult has an 80 – 60 second cooldown with a 0.75 second knockup and second cast between 3 and 8 seconds.",
+  "skills": [
+    {
+      "slot": "Passive",
+      "nameEn": "STONE SKIN",
+      "nameAr": "جلد الحجر",
+      "descAr": "ضرب بطل عدو يكدس لحد 3 ستاكات لمدة 5 ثواني، وكل ستاك يدي ووكونغ Armor إضافي وتجديد صحة، والتكديس بيتجدد مع الضرب.",
+      "descEn": "Damaging an enemy champion stacks up to 3 times for 5 seconds; each stack grants bonus Armor and health regeneration, refreshing on hit.",
+      "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/0655c0b1c759bda95e7bffbbe3a9c167cd98b55e-96x96.jpg?accountingTag=WR"
+    },
+    {
+      "slot": "1",
+      "nameEn": "GOLDEN STAFF",
+      "nameAr": "العصا الذهبية",
+      "descAr": "ضربته الجاية مداها أطول وضررها الفيزيكال أكبر وبتصفر مؤقت ضربته، وكل فترة الإلقاء الجاي بيبقى مقوى بضرر زيادة 50%، ومفيش فيها علاج.",
+      "descEn": "His next attack gains bonus range and bonus physical damage and resets his attack timer; periodically the next cast is empowered for 50% bonus damage, with no healing.",
+      "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/40dabb603e639bb03b684e2c2f29199395cc42be-96x96.jpg?accountingTag=WR"
+    },
+    {
+      "slot": "2",
+      "nameEn": "WARRIOR TRICKSTER",
+      "nameAr": "محتال محارب",
+      "descAr": "بيختفي ثانية ويندفع ويسيب نسخة بتتحرك في نفس اتجاه حركته وقت الإلقاء، بتضرب لوحدها بضرر مخفض وبتحاكي المهارة 1 و3 وUlt ما عدا تقوية المهارة 1 الدورية.",
+      "descEn": "He becomes invisible for 1 second and dashes, leaving a clone moving in his movement direction at cast time that attacks for reduced damage and mimics Skill 1, Skill 3 and Ult except the periodic Skill 1 empowerment.",
+      "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d507fc509c705470c59870b354388ebead4284d9-96x96.jpg?accountingTag=WR"
+    },
+    {
+      "slot": "3",
+      "nameEn": "NIMBUS STRIKE",
+      "nameAr": "ضربة السحاب القاتم",
+      "descAr": "بيندفع لهدف وصوره بتضرب لحد عدوين إضافيين قريبين منه بضرر فيزيكال، وبيكسب سرعة هجوم مؤقتة.",
+      "descEn": "He dashes to a target while images strike up to 2 extra nearby enemies for physical damage, gaining temporary attack speed.",
+      "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/e7f19f4008c6d91a449ded2db07185f8f46c616d-96x96.jpg?accountingTag=WR"
+    },
+    {
+      "slot": "4",
+      "nameEn": "CYCLONE",
+      "nameAr": "الإعصار",
+      "descAr": "بيلف بعصاه لحد ثانيتين بسرعة حركة زيادة، وكل عدو بيترفع مرة واحدة في الإلقاء، والإلقاء التاني بين 3 و8 ثواني من أول إلقاء لرفع جديد.",
+      "descEn": "He spins his staff for up to 2 seconds with bonus move speed, knocking each enemy up once per cast; the second cast comes between 3 and 8 seconds after the first for a new knockup.",
+      "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/65c4216d32b04b39325af841c1143ed9624af78a-96x96.jpg?accountingTag=WR"
+    }
+  ]
+},
   "Mordekaiser": {
     "wrDiffAr": "",
     "wrDiffEn": "",

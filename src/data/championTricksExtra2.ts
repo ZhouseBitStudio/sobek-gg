@@ -882,25 +882,43 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   MonkeyKing: {
-    lol: {
-      titleAr: 'تضليل الخصم بـ W وضربتين R في التيم فايت',
-      titleEn: 'Wukong W Decoy Jukes & Double-Cast R Knockups',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'استعمل W (Decoy) للعبور من الجدران الرفيعة أو اقفز فوقها بـ W واضغط S (Stop) لخداع الخصم يظنك النسخة!',
-        'اضرب Q بعد الضربة العادية لتقليل دروع الخصم 10-30% قبل ما تفتح R.',
-        'استغل شحنتي R (Cyclone) لرفع فريق الخصم مرتين مع تفعيل نسخة W اللي بتدور معاك.'
-      ],
-      tipsEn: [
-        'Use W stealth dashes over thin walls or press S to fake being your own decoy.',
-        'Open with E → AA → Q armor shred before spinning with double-cast R.',
-        'Your W decoy mimics Q and R spins, doubling your teamfight knock-up zone.'
-      ],
-      summaryAr: 'خدع النسخة W والرفع المزدوج بالـ R يربكان أي تيم فايت.',
-      summaryEn: 'Clever W decoy jukes and double R knock-ups decide skirmishes.'
-    }
+  "lol": {
+    "titleAr": "نسخة W قبل R ورفعين متباعدين",
+    "titleEn": "W Clone Before R & Spaced Double Knockup",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "اعمل W قبل R وسط الفريق عشان النسخة الثابتة تلف معاك وتوسع منطقة الرفع، من غير رفعين لنفس العدو في نفس الإلقاء.",
+      "اقف مكانك بـ S لحظة أحيانًا بدل W عشان الخصم يفتكرك النسخة ويصرف مهارته عليك.",
+      "متضغطش إلقاءي R ورا بعض فورًا؛ ارفع وامش معاهم أو اضرب Q وبعدين ارفع تاني خلال 8 ثواني."
+    ],
+    "tipsEn": [
+      "Cast W before R inside a team so the stationary clone spins with you and widens the knockup zone, without two knockups on the same enemy in one cast.",
+      "Sometimes press S and stand still instead of W so the enemy mistakes you for the clone and wastes a spell.",
+      "Do not fire both R casts back to back; knock up, walk with them or land Q, then knock up again within 8 seconds."
+    ],
+    "summaryAr": "نسخة بتلف معاك ورفعين متباعدين في وقتهم يربكان أي تيم فايت.",
+    "summaryEn": "A clone spinning with you and two well-spaced knockups decide teamfights."
   },
+  "wr": {
+    "titleAr": "توجيه النسخة وإلقاء Ult التاني في نافذته",
+    "titleEn": "Aim the Clone & Time the Second Ult",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "وجّه حركتك لحظة المهارة 2 ناحية مكان الخدعة أو القتال، النسخة بتكمل في نفس الاتجاه وبتحاكي مهاراتك هناك.",
+      "اعمل المهارة 2 قبل Ult عشان النسخة تلف معاك وتوسع منطقة الرفع، من غير رفعين لنفس العدو في نفس الإلقاء.",
+      "متضغطش Ult التانية فورًا؛ اضرب المهارة 1 بين الإلقاءين وأعد Ult بين 3 و8 ثواني لما يتجمعوا أو يهربوا."
+    ],
+    "tipsEn": [
+      "Aim your movement the moment you cast Skill 2 toward the trick spot or fight; the clone continues that way and mimics your skills there.",
+      "Cast Skill 2 before Ult so the clone spins with you and widens the knockup zone, without two knockups on the same enemy in one cast.",
+      "Do not fire the second Ult instantly; land Skill 1 between casts and recast between 3 and 8 seconds as they regroup or flee."
+    ],
+    "summaryAr": "نسخة موجهة صح ورفعين متباعدين في نافذتهم يقلبان التيم فايت.",
+    "summaryEn": "A well-aimed clone and two knockups spaced inside their window turn teamfights."
+  }
+},
   Naafiri: {
     lol: {
       titleAr: 'ضمان ضربتين Q للـ Bleed واستخدام الكلاب لصد المهارات',
