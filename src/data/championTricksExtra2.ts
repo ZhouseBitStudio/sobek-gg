@@ -1485,6 +1485,26 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Your position before Skill 3 and Skill 2 timing are Sett fights.'
     }
   },
+  Shaco: {
+    lol: {
+      titleAr: 'صندوق ورا الهدف وانت مختفي وCrit من ورا',
+      titleEn: 'Box Behind Them While Invisible, Crit From Behind',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'إلقاء W وR وانت مختفي بـ Q مش بيكسر الاختفاء، فحط الصندوق في طريق هروب الهدف وانت لسه مش باين وبعدين اضرب من وراه.',
+        'الصندوق قبل ما يختفي يقدر يصد مهارة تصويب واحدة، فحطه في طريق Charm أو Cocoon وانت بتهرب أو بتدخل.',
+        'حرّك الكلون بإعادة إلقاء R وخليه يمشي زي لاعب حقيقي، وابعتُه الأول في العشب المشبوه عشان يكشف الكمين ويفجر الصناديق فيهم.'
+      ],
+      tipsEn: [
+        'Casting W or R while invisible from Q does not break invisibility, so drop the box on their escape path while unseen, then attack from behind.',
+        'Before it stealths, a box can block one skillshot, so place it in the path of Charm or Cocoon while escaping or engaging.',
+        'Move the clone with the R recast and walk it like a real player; send it first into suspicious brush to reveal the ambush and explode its boxes on them.'
+      ],
+      summaryAr: 'صندوق وراه من الاختفاء، ضرب من ورا، وخنجر يخلص.',
+      summaryEn: 'Box behind them from invisibility, hit from behind, shiv to finish.'
+    }
+  },
   Shyvana: {
     lol: {
       titleAr: 'تجميع Fury بالضربات السريعة وقصف Dragon E',

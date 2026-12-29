@@ -2099,6 +2099,25 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'shaco' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+            { stats: [[["Attacks from behind: bonus physical damage "], ["20–35 +20% bonus AD",C_PHYS]], [["E from behind: bonus magic damage "], ["15–30 +10% AP +10% bonus AD",C_MAGIC]]], short: "Always circle behind before striking; front hits lose your best damage." },
+            { stats: [[["Cooldown "], ["13/12.5/12/11.5/11s",C_CD], [" \u2022 "], ["Cost "], ["40 mana",C_MANA]], [["Blink "], ["400",C_CD], [", invisible "], ["2.5/2.75/3/3.25/3.5s",C_CD]], [["First attack bonus physical damage "], ["25/35/45/55/65 +60% bonus AD",C_PHYS]], [["From behind it critically strikes \u2022 W and R do not break invisibility"]]], short: "Max last. Engage and escape in one; do not burn it with no way out." },
+            { stats: [[["Cooldown "], ["15s",C_CD], [" \u2022 "], ["Cost "], ["70/65/60/55/50 mana",C_MANA]], [["Range "], ["425",C_CD], [", stealths after "], ["2s",C_CD], [", lasts up to "], ["40s +10% AP",C_CD]], [["Fear "], ["0.5/0.75/1/1.25/1.5s",C_CD], [" with a brief root on champions"]], [["Magic damage per shot "], ["10/15/20/25/30 +10% AP",C_MAGIC]], [["Single target "], ["25/40/55/70/85 +15% AP",C_MAGIC], [", bonus vs monsters "], ["20/35/50/65/80",C_MAGIC]]], short: "Max first. Place it on the escape path before the fight starts." },
+            { stats: [[["Cooldown "], ["8s",C_CD], [" \u2022 "], ["Cost "], ["75 mana",C_MANA]], [["Range "], ["625",C_CD], [", magic damage "], ["70/95/120/145/170 +80% bonus AD +60% AP",C_MAGIC]], [["Slow "], ["20/22.5/25/27.5/30%",C_MS], [" for "], ["3s",C_CD], [", and on attacks while ready for "], ["2s",C_CD]], [["Below "], ["30% health",C_HP], [" damage rises by "], ["50%",C_MAGIC]]], short: "Max second. Save it to finish from behind; ready E slows your attacks." },
+            { stats: [[["Cooldown "], ["100/90/80s",C_CD], [" \u2022 "], ["Cost "], ["100 mana",C_MANA]], [["Vanish "], ["0.5s",C_CD], [", clone up to "], ["18s",C_CD], [" at "], ["60% attack damage",C_PHYS], [", "], ["30% vs structures",C_PHYS]], [["Explosion magic damage "], ["150/225/300 +70% AP",C_MAGIC]], [["Three mini-boxes activate instantly and fear nearby enemies"]]], short: "Move the clone with the recast; save the vanish for a lethal spell." }
+          ]
+        : [
+            { stats: [[["الضرب من ورا: ضرر مادي إضافي "], ["20–35 +20% bonus AD",C_PHYS]], [["وE من ورا: ضرر سحري إضافي "], ["15–30 +10% AP +10% bonus AD",C_MAGIC]]], short: "لف ورا الهدف قبل ما تضرب، الضرب من قدام بيضيع أهم ضرر عندك." },
+            { stats: [[["الانتظار "], ["13/12.5/12/11.5/11",C_CD], [" ثانية \u2022 "], ["التكلفة "], ["40 مانا",C_MANA]], [["تنقل "], ["400",C_CD], [" واختفاء "], ["2.5/2.75/3/3.25/3.5",C_CD], [" ثانية"]], [["أول ضربة ضررها المادي الإضافي "], ["25/35/45/55/65 +60% bonus AD",C_PHYS]], [["ومن ورا بتبقى Crit \u2022 إلقاء W وR مش بيكسر الاختفاء"]]], short: "كبّرها آخر حاجة. دخول وهروب في مهارة واحدة، متحرقها بلا مخرج." },
+            { stats: [[["الانتظار "], ["15",C_CD], [" ثانية \u2022 "], ["التكلفة "], ["70/65/60/55/50 مانا",C_MANA]], [["المدى "], ["425",C_CD], [" وبيختفي بعد "], ["ثانيتين",C_CD], [" وبيفضل لحد "], ["40 ثانية +10% AP",C_CD]], [["خوف "], ["0.5/0.75/1/1.25/1.5",C_CD], [" ثانية مع تثبيت لحظي للأبطال"]], [["ضرر سحري كل طلقة "], ["10/15/20/25/30 +10% AP",C_MAGIC]], [["على هدف واحد "], ["25/40/55/70/85 +15% AP",C_MAGIC], [" وإضافي ضد الوحوش "], ["20/35/50/65/80",C_MAGIC]]], short: "كبّرها الأول. حطه في طريق الهروب قبل ما القتال يبدأ." },
+            { stats: [[["الانتظار "], ["8",C_CD], [" ثواني \u2022 "], ["التكلفة "], ["75 مانا",C_MANA]], [["المدى "], ["625",C_CD], [" وضرر سحري "], ["70/95/120/145/170 +80% bonus AD +60% AP",C_MAGIC]], [["إبطاء "], ["20/22.5/25/27.5/30%",C_MS], [" لمدة "], ["3",C_CD], [" ثواني، وعلى ضرباتك طول ما هي جاهزة لمدة "], ["ثانيتين",C_CD]], [["تحت "], ["30% صحة",C_HP], [" الضرر بيزيد "], ["50%",C_MAGIC]]], short: "كبّرها تانية. خليها للفينيش من ورا، وهي جاهزة ضرباتك بتبطئ." },
+            { stats: [[["الانتظار "], ["100/90/80",C_CD], [" ثانية \u2022 "], ["التكلفة "], ["100 مانا",C_MANA]], [["اختفاء "], ["0.5",C_CD], [" ثانية وكلون لحد "], ["18",C_CD], [" ثانية بضرر "], ["60% من ضرباتك",C_PHYS], [" و"], ["30% ضد المباني",C_PHYS]], [["ضرر الانفجار السحري "], ["150/225/300 +70% AP",C_MAGIC]], [["3 صناديق صغيرة بتتفعّل فورًا وتخوّف اللي حواليها"]]], short: "حرّك الكلون بإعادة الإلقاء، واحفظ الاختفاء لمهارة قاتلة." }
+          ]
+        )
+
         : activeChamp.id.toLowerCase() === 'sett'
         ? (
       game === 'lol-pc'
