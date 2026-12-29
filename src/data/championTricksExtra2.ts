@@ -1103,22 +1103,24 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Renata: {
     lol: {
-      titleAr: 'توقيت W لإنقاذ الـ Carry و R لعزل فريق الـ AD',
-      titleEn: 'Renata W Bailout Timing & Q-Pull Peel',
+      titleAr: 'توقيت W لإنقاذ الـ Carry ورمي Q و R في الممرات',
+      titleEn: 'Renata W Bailout Timing, Q Throws and Corridor R',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'حط W (Bailout) على اللاعب اللي على وشك يموت وممكن يجيب Kill — لو قتل أي خصم خلال الثواني التلاتة بيرجع يعيش بدم حقيقي!',
-        'لما تصيب Q (Handshake)، اضرب Q تانية عشان تسحب العدو في اتجاه زميله وتثبتهم الاتنين.',
-        'استخدم R (Hostile Takeover) في الممرات الضيقة ضد أبطال الـ Attack Speed عشان يقتلوا بعض!'
+        'حط W على اللي هيكمل ضرب ويقدر يحقق إطاحة قبل ما يموت بلحظة؛ الإطاحة أثناء الحرق بتوقفه وبتثبته على 20% صحة، ولو هارب ومش هيضرب هيموت بالحرق.',
+        'بعد Q ارمِ اللي مسكته في زميله لصعق اللي يخبط فيهم 0.5 ثانية، أو بعيد عن حليفك للحماية؛ الحيطة لوحدها مش صعق.',
+        'وجّه E تعدي على حليفك والعدو معًا للدرع والبطء في إلقاء واحد، واضربها قبل وصول الضرر لأن الدرع 3 ثواني.',
+        'اطلق R في ممر ضيق أو من جنب على فريق متجمع بيعتمد على الضربات العادية، وFlash أثناء الإلقاء بيغيّر زاويتها.'
       ],
       tipsEn: [
-        'Time W Bailout right before your carry gets bursted so a takedown revives them.',
-        'Recast Q to slam your hooked target into another enemy champion for a double stun.',
-        'Fire R through narrow corridors against AA-heavy teams.'
+        'W an ally who will keep attacking and can score a takedown, a moment before they die; a takedown during the burn stops it and sets them to 20% health, while someone fleeing dies to the burn.',
+        'After Q, throw the target into a teammate to stun anyone they collide with for 0.5 seconds, or away from your ally to peel; a wall alone does not stun.',
+        'Aim E through your ally and the enemy together for shield and slow in one cast, and cast it before damage lands because the shield lasts 3 seconds.',
+        'Fire R down a corridor or from the side into a grouped basic-attack team, and Flash during the cast to change its angle.'
       ],
-      summaryAr: 'إنقاذ الـ Carry بـ W ورمي R في ممرات النهر يقلبان أي قتال.',
-      summaryEn: 'Clutch W Bailouts and corridor R Berserks turn losing fights around.'
+      summaryAr: 'W على اللي هيجيب إطاحة، ورمي Q للصعق أو الحماية، وR في الممرات تقلب القتال.',
+      summaryEn: 'W whoever can score the takedown, throw with Q to stun or peel, and corridor R turns the fight.'
     }
   },
   Rumble: {
