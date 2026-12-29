@@ -4223,8 +4223,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Renekton": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت المهارة 1 انتظارها 7 ثواني وضررها 80/130/180/230 وعلاجها على البطل 16/24/32/40، والمهارة 2 انتظارها 14/12/10/8 وضررها 20/60/100/140 والمعززة 30/90/150/210، والمهارة 3 انتظارها 14.5/13/11.5/10 وخفض Armor بتاعها 25/30/35/40%، والـ Ult انتظارها 75/70/65 ومدتها 12 ثانية وصحتها 300/575/850 وبتتفتح مستوى 5، والـ Fury بتقل بعد 6 ثواني بره القتال. دي أرقام وايلد ريفت بس ومش أرقام PC.",
+    "wrDiffEn": "In Wild Rift Skill 1 cools down in 7 seconds for 80/130/180/230 damage and 16/24/32/40 healing per champion, Skill 2 cools down in 14/12/10/8 seconds for 20/60/100/140 damage and 30/90/150/210 empowered, Skill 3 cools down in 14.5/13/11.5/10 seconds with 25/30/35/40% Armor shred, Ult cools down in 75/70/65 seconds for 12 seconds with 300/575/850 bonus Health from level 5, and Fury decays after 6 seconds out of combat. These are Wild Rift numbers only, not PC numbers.",
     "skills": [
       {
         "slot": "Passive",

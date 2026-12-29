@@ -1123,6 +1123,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'W whoever can score the takedown, throw with Q to stun or peel, and corridor R turns the fight.'
     }
   },
+  Renekton: {
+    lol: {
+      titleAr: 'إعادة ضبط W وإلغاء حركتها بـ R وحفظ E التانية للخروج',
+      titleEn: 'Renekton W Reset, R Animation Cancel and Saving Second E',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'AA ثم W ثم AA: W بتعيد ضبط ضربتك، فالترتيب ده بيطلع ثلاث ضربات بسرعة وبيبني Fury وConqueror أسرع.',
+        'فعّل R بعد ما W المعززة توصل عشان تلغي بقية حركتها وتتحرك على طول، وR بدري بتبني Fury لتعزيز تاني.',
+        'E الأولى عبر المينيونز والتانية خروج قبل الرد؛ لو صرفت الاتنين في الدخول هتبقى من غير مخرج وانتظارها طويل بدري.'
+      ],
+      tipsEn: [
+        'AA then W then AA: W resets your attack, so this order lands three strikes quickly and stacks Fury and Conqueror faster.',
+        'Cast R right after empowered W connects to cancel the rest of its animation, and an early R builds Fury for a second empowerment.',
+        'First E in through minions, second E out before the answer; spending both to engage leaves no exit while its cooldown is long early.'
+      ],
+      summaryAr: 'ثلاث ضربات بإعادة ضبط W، وR تلغي حركتها، وE التانية مخرجك مش مطاردتك دايمًا.',
+      summaryEn: 'Three strikes from the W reset, R cancels its animation, and second E is your exit, not always your chase.'
+    },
+    wr: {
+      titleAr: 'بناء Fury قبل الدخول وحفظ الاندفاعة التانية والـ Ult بدري',
+      titleEn: 'Renekton Build Fury First, Save Second Dash, Early Ult',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ابنِ Fury على المينيونز قبل ما تقرب؛ الدخول من غير 50 Fury بيخلي صعق المهارة 2 أقصر وضررك أقل بكتير.',
+        'الاندفاعة الأولى من المهارة 3 دخول والتانية خروج قبل الرد، ومتحرقش الاتنين في المطاردة إلا لو القتل مضمون.',
+        'فعّل الـ Ult أول القتال عشان الصحة والـ Fury اللي بييجي مع الوقت يبنولك مهارة معززة تانية، ومتفعّلهاش عند 100 Fury.'
+      ],
+      tipsEn: [
+        'Build Fury on minions before stepping up; engaging below 50 Fury makes Skill 2 stun shorter and your damage far lower.',
+        'First Skill 3 dash in, second dash out before the answer, and do not burn both chasing unless the kill is certain.',
+        'Cast Ult at the start of the fight so its health and Fury over time build a second empowered ability, and not at 100 Fury.'
+      ],
+      summaryAr: 'Fury جاهزة قبل الدخول، واندفاعة تانية للخروج، وUlt بدري لتعزيز تاني.',
+      summaryEn: 'Fury ready before engaging, second dash to leave, and an early Ult for a second empowerment.'
+    }
+  },
   Rumble: {
     lol: {
       titleAr: 'اللعب في المنطقة الصفراء (50+ Heat) وخطوط R المثالية',
