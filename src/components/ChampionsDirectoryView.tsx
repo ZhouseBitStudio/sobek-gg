@@ -1671,12 +1671,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
 
-    // Poppy (Mostafa's final per-skill method, Poppy only, both games kept
-    // fully separate): real stats with game-coloured numbers first, then a
-    // short plain explanation; the detailed explanation he liked stays as-is
-    // from championGuide.skills and moves up under each skill in a fold.
-    // Tricks stay small and Poppy-specific; runes/build text is shortened.
+    // Additions on the old design only (Poppy and Pyke): coloured skill
+    // stats, a short plain explanation and a folded detailed explanation
+    // under the selected skill. Page shape and videos stay as they were.
     const isPoppy = activeChamp.id.toLowerCase() === 'poppy';
+    const isPyke = activeChamp.id.toLowerCase() === 'pyke';
     const C_PHYS = '#fb923c';
     const C_MAGIC = '#c084fc';
     const C_HP = '#4ade80';
@@ -1690,229 +1689,71 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       game === 'lol-pc'
         ? lang === 'en'
           ? [
-              { stats: [[['+350', C_MS], [' bonus range • bonus magic damage ', ], ['20–180', C_MAGIC], [' by level • shield ', ], ['11–20%', C_HP], [' of max health for ', ], ['3s', C_HP], [' • cooldown ', ], ['16/12/8s', C_CD]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; an enemy can step on it and destroy it.' },
-              { stats: [[['Physical damage per hit ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' and ', ], ['7–9%', C_PHYS], [' of target max health • slow ', ], ['20–32%', C_MS], [' • mana ', ], ['35–55', C_MANA], [' • cooldown ', ], ['8–4s', C_CD]]], short: 'A slam in front of you that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
-              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+16%', C_ARMOR], [', ', ], ['+32%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health • active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher • mana ', ], ['50', C_MANA], [' • cooldown ', ], ['20–12s', C_CD]]], short: 'An aura around you that stops enemy dashes, knocks them up, grounds and slows them. It does not stop blinks.' },
-              { stats: [[['Physical damage ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.6–2s', C_CD], [' stun • mana ', ], ['70', C_MANA], [' • cooldown ', ], ['14–10s', C_CD]]], short: 'Dash to the target and carry them forward. Its value is all in the wall angle.' },
-              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' and a 1s knockup • charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their fountain • charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow • mana ', ], ['100', C_MANA], [' • cooldown ', ], ['140/120/100s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
+              { stats: [[['+350', C_MS], [' bonus range ΓÇó bonus magic damage ', ], ['20ΓÇô180', C_MAGIC], [' by level ΓÇó shield ', ], ['11ΓÇô20%', C_HP], [' of max health for ', ], ['3s', C_HP], [' ΓÇó cooldown ', ], ['16/12/8s', C_CD]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; an enemy can step on it and destroy it.' },
+              { stats: [[['Physical damage per hit ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' and ', ], ['7ΓÇô9%', C_PHYS], [' of target max health ΓÇó slow ', ], ['20ΓÇô32%', C_MS], [' ΓÇó mana ', ], ['35ΓÇô55', C_MANA], [' ΓÇó cooldown ', ], ['8ΓÇô4s', C_CD]]], short: 'A slam in front of you that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
+              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+16%', C_ARMOR], [', ', ], ['+32%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health ΓÇó active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher ΓÇó mana ', ], ['50', C_MANA], [' ΓÇó cooldown ', ], ['20ΓÇô12s', C_CD]]], short: 'An aura around you that stops enemy dashes, knocks them up, grounds and slows them. It does not stop blinks.' },
+              { stats: [[['Physical damage ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.6ΓÇô2s', C_CD], [' stun ΓÇó mana ', ], ['70', C_MANA], [' ΓÇó cooldown ', ], ['14ΓÇô10s', C_CD]]], short: 'Dash to the target and carry them forward. Its value is all in the wall angle.' },
+              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' and a 1s knockup ΓÇó charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their fountain ΓÇó charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow ΓÇó mana ', ], ['100', C_MANA], [' ΓÇó cooldown ', ], ['140/120/100s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
             ]
           : [
-              { stats: [[['مدى زيادة ', ], ['350', C_MS], [' • ضرر سحري إضافي ', ], ['20–180', C_MAGIC], [' حسب المستوى • درع ', ], ['11–20%', C_HP], [' من صحتك القصوى لمدة ', ], ['3', C_HP], [' ثواني • انتظار ', ], ['16/12/8', C_CD]]], short: 'ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو يقدر يدوس عليه ويكسره.' },
-              { stats: [[['ضرر جسدي كل ضربة ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' و', ], ['7–9%', C_PHYS], [' من صحة الهدف القصوى • بطء ', ], ['20–32%', C_MS], [' • مانا ', ], ['35–55', C_MANA], [' • انتظار ', ], ['8–4', C_CD], [' ثواني']]], short: 'ضربة قدامك وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين.' },
-              { stats: [[['سلبية ', ], ['Armor', C_ARMOR], [' و', ], ['Magic Resist', C_MR], [' الكليين ', ], ['+16%', C_ARMOR], ['، و', ], ['+32%', C_ARMOR], [' تحت ', ], ['40%', C_HP], [' صحة • تفعيل سرعة ', ], ['40%', C_MS], [' ثانيتين وضرر سحري ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' للي داشه يقف • مانا ', ], ['50', C_MANA], [' • انتظار ', ], ['20–12', C_CD]]], short: 'هالة حواليك توقف داشات الأعداء وترفعهم وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك.' },
-              { stats: [[['ضرر جسدي ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], ['، ونفسه تاني لو خبط في جدار مع تثبيت ', ], ['1.6–2', C_CD], [' ثانية • مانا ', ], ['70', C_MANA], [' • انتظار ', ], ['14–10', C_CD]]], short: 'بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار.' },
-              { stats: [[['ضغطة: ضرر جسدي ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' ورفع ثانية • مشحونة: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' وطيران ناحية القاعدة • شحن لحد ', ], ['4', C_CD], [' ثواني وانت أبطأ ', ], ['15%', C_MS], [' • مانا ', ], ['100', C_MANA], [' • انتظار ', ], ['140/120/100', C_CD]]], short: 'الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال.' },
+              { stats: [[['┘à╪»┘ë ╪▓┘è╪º╪»╪⌐ ', ], ['350', C_MS], [' ΓÇó ╪╢╪▒╪▒ ╪│╪¡╪▒┘è ╪Ñ╪╢╪º┘ü┘è ', ], ['20ΓÇô180', C_MAGIC], [' ╪¡╪│╪¿ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ╪»╪▒╪╣ ', ], ['11ΓÇô20%', C_HP], [' ┘à┘å ╪╡╪¡╪¬┘â ╪º┘ä┘é╪╡┘ê┘ë ┘ä┘à╪»╪⌐ ', ], ['3', C_HP], [' ╪½┘ê╪º┘å┘è ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['16/12/8', C_CD]]], short: '╪╢╪▒╪¿╪¬┘â ╪º┘ä╪¼╪º┘è╪⌐ ╪¿╪¬╪▒┘à┘è ╪º┘ä╪¬╪▒╪│ ┘à┘å ╪¿╪╣┘è╪». ╪º┘ä╪¬┘é╪╖┘ç ╪¬╪º╪«╪» ╪º┘ä╪»╪▒╪╣╪î ┘ê╪º┘ä╪╣╪»┘ê ┘è┘é╪»╪▒ ┘è╪»┘ê╪│ ╪╣┘ä┘è┘ç ┘ê┘è┘â╪│╪▒┘ç.' },
+              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ┘â┘ä ╪╢╪▒╪¿╪⌐ ', ], ['30/55/80/105/130', C_PHYS], [' +75% bonus AD', C_PHYS], [' ┘ê', ], ['7ΓÇô9%', C_PHYS], [' ┘à┘å ╪╡╪¡╪⌐ ╪º┘ä┘ç╪»┘ü ╪º┘ä┘é╪╡┘ê┘ë ΓÇó ╪¿╪╖╪í ', ], ['20ΓÇô32%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['35ΓÇô55', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['8ΓÇô4', C_CD], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪⌐ ┘é╪»╪º┘à┘â ┘ê╪¿╪¬╪│┘è╪¿ ┘à┘å╪╖┘é╪⌐ ╪¿╪¬┘å┘ü╪¼╪▒ ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ╪¿┘å┘ü╪│ ╪º┘ä╪╢╪▒╪▒. ╪½╪¿┘æ╪¬ ╪º┘ä┘ç╪»┘ü ╪º┘ä╪ú┘ê┘ä ╪╣╪┤╪º┘å ┘è╪º╪«╪» ╪º┘ä╪╢╪▒╪¿╪¬┘è┘å.' },
+              { stats: [[['╪│┘ä╪¿┘è╪⌐ ', ], ['Armor', C_ARMOR], [' ┘ê', ], ['Magic Resist', C_MR], [' ╪º┘ä┘â┘ä┘è┘è┘å ', ], ['+16%', C_ARMOR], ['╪î ┘ê', ], ['+32%', C_ARMOR], [' ╪¬╪¡╪¬ ', ], ['40%', C_HP], [' ╪╡╪¡╪⌐ ΓÇó ╪¬┘ü╪╣┘è┘ä ╪│╪▒╪╣╪⌐ ', ], ['40%', C_MS], [' ╪½╪º┘å┘è╪¬┘è┘å ┘ê╪╢╪▒╪▒ ╪│╪¡╪▒┘è ', ], ['70/110/150/190/230', C_MAGIC], [' +70% AP', C_MAGIC], [' ┘ä┘ä┘è ╪»╪º╪┤┘ç ┘è┘é┘ü ΓÇó ┘à╪º┘å╪º ', ], ['50', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['20ΓÇô12', C_CD]]], short: '┘ç╪º┘ä╪⌐ ╪¡┘ê╪º┘ä┘è┘â ╪¬┘ê┘é┘ü ╪»╪º╪┤╪º╪¬ ╪º┘ä╪ú╪╣╪»╪º╪í ┘ê╪¬╪▒┘ü╪╣┘ç┘à ┘ê╪¬╪½╪¿╪¬┘ç┘à ╪¿╪º┘ä╪ú╪▒╪╢ ┘ê╪¬╪¿╪╖╪ª┘ç┘à. ┘à╪º ╪¿╪¬┘ê┘é┘ü╪┤ ╪º┘ä╪¿┘ä┘è┘å┘â.' },
+              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['40/60/80/100/120', C_PHYS], [' +60% bonus AD', C_PHYS], ['╪î ┘ê┘å┘ü╪│┘ç ╪¬╪º┘å┘è ┘ä┘ê ╪«╪¿╪╖ ┘ü┘è ╪¼╪»╪º╪▒ ┘à╪╣ ╪¬╪½╪¿┘è╪¬ ', ], ['1.6ΓÇô2', C_CD], [' ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º ', ], ['70', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['14ΓÇô10', C_CD]]], short: '╪¿╪¬┘å╪»┘ü╪╣ ╪╣┘ä┘ë ╪º┘ä┘ç╪»┘ü ┘ê╪¬╪»┘ü╪╣┘ç ┘é╪»╪º┘à┘â. ┘é┘è┘à╪¬┘ç╪º ┘â┘ä┘ç╪º ┘ü┘è ╪▓╪º┘ê┘è╪⌐ ╪º┘ä╪¼╪»╪º╪▒.' },
+              { stats: [[['╪╢╪║╪╖╪⌐: ╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['100/150/200', C_PHYS], [' +45% bonus AD', C_PHYS], [' ┘ê╪▒┘ü╪╣ ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪┤╪¡┘ê┘å╪⌐: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê╪╖┘è╪▒╪º┘å ┘å╪º╪¡┘è╪⌐ ╪º┘ä┘é╪º╪╣╪»╪⌐ ΓÇó ╪┤╪¡┘å ┘ä╪¡╪» ', ], ['4', C_CD], [' ╪½┘ê╪º┘å┘è ┘ê╪º┘å╪¬ ╪ú╪¿╪╖╪ú ', ], ['15%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['100', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['140/120/100', C_CD]]], short: '╪º┘ä╪╢╪║╪╖╪⌐ ╪¬╪▒┘ü╪╣ ╪º┘ä┘ä┘è ╪¡┘ê╪º┘ä┘è┘â ┘ü┘è ┘à┘â╪º┘å┘ç┘à. ╪º┘ä╪┤╪¡┘å╪⌐ ╪¬╪╖┘è╪▒ ╪ú┘ê┘ä ╪¿╪╖┘ä ╪¬╪«╪¿╪╖┘ç ┘ê╪º┘ä┘ä┘è ╪¼┘å╪¿┘ç ╪¿╪╣┘è╪» ╪╣┘å ╪º┘ä┘é╪¬╪º┘ä.' },
             ]
         : lang === 'en'
           ? [
-              { stats: [[['Every ', ], ['12s', C_CD], [', less at higher levels • ', ], ['+350', C_MS], [' bonus range • bonus magic damage from ', ], ['20', C_MAGIC], [' scaling with level • shield ', ], ['13%', C_HP], [' of max health for ', ], ['3s', C_HP]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; enemies cannot destroy it.' },
-              { stats: [[['Physical damage per hit ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' and ', ], ['9%', C_PHYS], [' of target max health • slow ', ], ['25–40%', C_MS], [' • mana ', ], ['30–45', C_MANA], [' • cooldown ', ], ['7–4s', C_CD]]], short: 'A slam that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
-              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], [', ', ], ['+24%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health • active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher • mana ', ], ['40', C_MANA], [' • cooldown ', ], ['19/16/14/11s', C_CD]]], short: 'An aura around you that stops enemy dashes, grounds and slows them. It does not stop blinks.' },
-              { stats: [[['Physical damage ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.7–2s', C_CD], [' stun • mana ', ], ['60', C_MANA], [' • cooldown ', ], ['13–10s', C_CD]]], short: 'Dash to the target and push them forward. Its value is all in the wall angle.' },
-              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' and a 1s knockup • charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their base • charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow • mana ', ], ['100', C_MANA], [' • cooldown ', ], ['90/80/70s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
+              { stats: [[['Every ', ], ['12s', C_CD], [', less at higher levels ΓÇó ', ], ['+350', C_MS], [' bonus range ΓÇó bonus magic damage from ', ], ['20', C_MAGIC], [' scaling with level ΓÇó shield ', ], ['13%', C_HP], [' of max health for ', ], ['3s', C_HP]]], short: 'Your next attack throws the buckler from range. Pick it up for the shield; enemies cannot destroy it.' },
+              { stats: [[['Physical damage per hit ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' and ', ], ['9%', C_PHYS], [' of target max health ΓÇó slow ', ], ['25ΓÇô40%', C_MS], [' ΓÇó mana ', ], ['30ΓÇô45', C_MANA], [' ΓÇó cooldown ', ], ['7ΓÇô4s', C_CD]]], short: 'A slam that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land.' },
+              { stats: [[['Passive ', ], ['Armor', C_ARMOR], [' and ', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], [', ', ], ['+24%', C_ARMOR], [' below ', ], ['40%', C_HP], [' health ΓÇó active ', ], ['40%', C_MS], [' move speed for 2s, magic damage ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' to a stopped dasher ΓÇó mana ', ], ['40', C_MANA], [' ΓÇó cooldown ', ], ['19/16/14/11s', C_CD]]], short: 'An aura around you that stops enemy dashes, grounds and slows them. It does not stop blinks.' },
+              { stats: [[['Physical damage ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], [', same again into terrain with a ', ], ['1.7ΓÇô2s', C_CD], [' stun ΓÇó mana ', ], ['60', C_MANA], [' ΓÇó cooldown ', ], ['13ΓÇô10s', C_CD]]], short: 'Dash to the target and push them forward. Its value is all in the wall angle.' },
+              { stats: [[['Tap: physical damage ', ], ['100/150/200', C_PHYS], [' and a 1s knockup ΓÇó charged: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' toward their base ΓÇó charge up to ', ], ['4s', C_CD], [' at ', ], ['15%', C_MS], [' self-slow ΓÇó mana ', ], ['100', C_MANA], [' ΓÇó cooldown ', ], ['90/80/70s', C_CD]]], short: 'Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight.' },
             ]
           : [
-              { stats: [[['كل ', ], ['12', C_CD], [' ثانية وأقل مع المستوى • مدى زيادة ', ], ['350', C_MS], [' • ضرر سحري إضافي بيبدأ ', ], ['20', C_MAGIC], [' وبيكبر مع المستوى • درع ', ], ['13%', C_HP], [' من صحتك القصوى لمدة ', ], ['3', C_HP], [' ثواني']]], short: 'ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو ما يقدرش يكسره.' },
-              { stats: [[['ضرر جسدي كل ضربة ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' و', ], ['9%', C_PHYS], [' من صحة الهدف القصوى • بطء ', ], ['25–40%', C_MS], [' • مانا ', ], ['30–45', C_MANA], [' • انتظار ', ], ['7–4', C_CD], [' ثواني']]], short: 'ضربة وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين.' },
-              { stats: [[['سلبية ', ], ['Armor', C_ARMOR], [' و', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], ['، و', ], ['+24%', C_ARMOR], [' تحت ', ], ['40%', C_HP], [' صحة • تفعيل سرعة ', ], ['40%', C_MS], [' ثانيتين وضرر سحري ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' للي داشه يقف • مانا ', ], ['40', C_MANA], [' • انتظار ', ], ['19/16/14/11', C_CD]]], short: 'هالة حواليك توقف داشات الأعداء وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك.' },
-              { stats: [[['ضرر جسدي ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], ['، ونفسه تاني لو خبط في جدار مع تثبيت ', ], ['1.7–2', C_CD], [' ثانية • مانا ', ], ['60', C_MANA], [' • انتظار ', ], ['13–10', C_CD]]], short: 'بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار.' },
-              { stats: [[['ضغطة: ضرر جسدي ', ], ['100/150/200', C_PHYS], [' ورفع ثانية • مشحونة: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' وطيران ناحية القاعدة • شحن لحد ', ], ['4', C_CD], [' ثواني وانت أبطأ ', ], ['15%', C_MS], [' • مانا ', ], ['100', C_MANA], [' • انتظار ', ], ['90/80/70', C_CD]]], short: 'الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال.' },
+              { stats: [[['┘â┘ä ', ], ['12', C_CD], [' ╪½╪º┘å┘è╪⌐ ┘ê╪ú┘é┘ä ┘à╪╣ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ┘à╪»┘ë ╪▓┘è╪º╪»╪⌐ ', ], ['350', C_MS], [' ΓÇó ╪╢╪▒╪▒ ╪│╪¡╪▒┘è ╪Ñ╪╢╪º┘ü┘è ╪¿┘è╪¿╪»╪ú ', ], ['20', C_MAGIC], [' ┘ê╪¿┘è┘â╪¿╪▒ ┘à╪╣ ╪º┘ä┘à╪│╪¬┘ê┘ë ΓÇó ╪»╪▒╪╣ ', ], ['13%', C_HP], [' ┘à┘å ╪╡╪¡╪¬┘â ╪º┘ä┘é╪╡┘ê┘ë ┘ä┘à╪»╪⌐ ', ], ['3', C_HP], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪¬┘â ╪º┘ä╪¼╪º┘è╪⌐ ╪¿╪¬╪▒┘à┘è ╪º┘ä╪¬╪▒╪│ ┘à┘å ╪¿╪╣┘è╪». ╪º┘ä╪¬┘é╪╖┘ç ╪¬╪º╪«╪» ╪º┘ä╪»╪▒╪╣╪î ┘ê╪º┘ä╪╣╪»┘ê ┘à╪º ┘è┘é╪»╪▒╪┤ ┘è┘â╪│╪▒┘ç.' },
+              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ┘â┘ä ╪╢╪▒╪¿╪⌐ ', ], ['50/70/90/110', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê', ], ['9%', C_PHYS], [' ┘à┘å ╪╡╪¡╪⌐ ╪º┘ä┘ç╪»┘ü ╪º┘ä┘é╪╡┘ê┘ë ΓÇó ╪¿╪╖╪í ', ], ['25ΓÇô40%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['30ΓÇô45', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['7ΓÇô4', C_CD], [' ╪½┘ê╪º┘å┘è']]], short: '╪╢╪▒╪¿╪⌐ ┘ê╪¿╪¬╪│┘è╪¿ ┘à┘å╪╖┘é╪⌐ ╪¿╪¬┘å┘ü╪¼╪▒ ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ╪¿┘å┘ü╪│ ╪º┘ä╪╢╪▒╪▒. ╪½╪¿┘æ╪¬ ╪º┘ä┘ç╪»┘ü ╪º┘ä╪ú┘ê┘ä ╪╣╪┤╪º┘å ┘è╪º╪«╪» ╪º┘ä╪╢╪▒╪¿╪¬┘è┘å.' },
+              { stats: [[['╪│┘ä╪¿┘è╪⌐ ', ], ['Armor', C_ARMOR], [' ┘ê', ], ['Magic Resist', C_MR], [' ', ], ['+12%', C_ARMOR], ['╪î ┘ê', ], ['+24%', C_ARMOR], [' ╪¬╪¡╪¬ ', ], ['40%', C_HP], [' ╪╡╪¡╪⌐ ΓÇó ╪¬┘ü╪╣┘è┘ä ╪│╪▒╪╣╪⌐ ', ], ['40%', C_MS], [' ╪½╪º┘å┘è╪¬┘è┘å ┘ê╪╢╪▒╪▒ ╪│╪¡╪▒┘è ', ], ['95/140/185/230', C_MAGIC], [' +70% AP', C_MAGIC], [' ┘ä┘ä┘è ╪»╪º╪┤┘ç ┘è┘é┘ü ΓÇó ┘à╪º┘å╪º ', ], ['40', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['19/16/14/11', C_CD]]], short: '┘ç╪º┘ä╪⌐ ╪¡┘ê╪º┘ä┘è┘â ╪¬┘ê┘é┘ü ╪»╪º╪┤╪º╪¬ ╪º┘ä╪ú╪╣╪»╪º╪í ┘ê╪¬╪½╪¿╪¬┘ç┘à ╪¿╪º┘ä╪ú╪▒╪╢ ┘ê╪¬╪¿╪╖╪ª┘ç┘à. ┘à╪º ╪¿╪¬┘ê┘é┘ü╪┤ ╪º┘ä╪¿┘ä┘è┘å┘â.' },
+              { stats: [[['╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['75/100/125/150', C_PHYS], [' +50% bonus AD', C_PHYS], ['╪î ┘ê┘å┘ü╪│┘ç ╪¬╪º┘å┘è ┘ä┘ê ╪«╪¿╪╖ ┘ü┘è ╪¼╪»╪º╪▒ ┘à╪╣ ╪¬╪½╪¿┘è╪¬ ', ], ['1.7ΓÇô2', C_CD], [' ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º ', ], ['60', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['13ΓÇô10', C_CD]]], short: '╪¿╪¬┘å╪»┘ü╪╣ ╪╣┘ä┘ë ╪º┘ä┘ç╪»┘ü ┘ê╪¬╪»┘ü╪╣┘ç ┘é╪»╪º┘à┘â. ┘é┘è┘à╪¬┘ç╪º ┘â┘ä┘ç╪º ┘ü┘è ╪▓╪º┘ê┘è╪⌐ ╪º┘ä╪¼╪»╪º╪▒.' },
+              { stats: [[['╪╢╪║╪╖╪⌐: ╪╢╪▒╪▒ ╪¼╪│╪»┘è ', ], ['100/150/200', C_PHYS], [' ┘ê╪▒┘ü╪╣ ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪┤╪¡┘ê┘å╪⌐: ', ], ['200/300/400', C_PHYS], [' +90% bonus AD', C_PHYS], [' ┘ê╪╖┘è╪▒╪º┘å ┘å╪º╪¡┘è╪⌐ ╪º┘ä┘é╪º╪╣╪»╪⌐ ΓÇó ╪┤╪¡┘å ┘ä╪¡╪» ', ], ['4', C_CD], [' ╪½┘ê╪º┘å┘è ┘ê╪º┘å╪¬ ╪ú╪¿╪╖╪ú ', ], ['15%', C_MS], [' ΓÇó ┘à╪º┘å╪º ', ], ['100', C_MANA], [' ΓÇó ╪º┘å╪¬╪╕╪º╪▒ ', ], ['90/80/70', C_CD]]], short: '╪º┘ä╪╢╪║╪╖╪⌐ ╪¬╪▒┘ü╪╣ ╪º┘ä┘ä┘è ╪¡┘ê╪º┘ä┘è┘â ┘ü┘è ┘à┘â╪º┘å┘ç┘à. ╪º┘ä╪┤╪¡┘å╪⌐ ╪¬╪╖┘è╪▒ ╪ú┘ê┘ä ╪¿╪╖┘ä ╪¬╪«╪¿╪╖┘ç ┘ê╪º┘ä┘ä┘è ╪¼┘å╪¿┘ç ╪¿╪╣┘è╪» ╪╣┘å ╪º┘ä┘é╪¬╪º┘ä.' },
             ];
-    const poppyTricks: string[] =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? [
-              'You can cancel R yourself while charging: press Recall, or let the 4s charge run out without recasting. A cancelled R only goes on a 30s cooldown, so threaten it at an objective without spending the full cooldown.',
-              'W stops only one dash per enemy per cast. If they have a second dash, it goes through after the first is stopped.',
-              'Finish a minion with the buckler throw before a trade: the buckler returns to you and the shield is guaranteed.',
-              'The charged R wave stops at the first champion it hits, so whoever stands in front protects the ones behind.',
-            ]
-          : [
-              'تقدر تلغي R بنفسك وانت بتشحنها: دوس Recall، أو سيب شحن الـ4 ثواني يخلص من غير ما تضغطها تاني. الإلغاء بيخلي انتظارها 30 ثانية بس، فخوّف بيها عند الهدف من غير ما تصرف انتظارها الكامل.',
-              'W بتوقف داشة واحدة بس من كل عدو في التفعيلة الواحدة. لو عنده داشة تانية، هتعدي بعد ما الأولى تقف.',
-              'اخلص على مينيون برمية الترس قبل التريد: الترس بيرجعلك والدرع مضمون.',
-              'موجة R المشحونة بتقف عند أول بطل تخبطه، فاللي واقف قدام بيحمي اللي وراه.',
-            ]
-        : lang === 'en'
-          ? [
-              'Throw the buckler from range to proc Grasp and Heartsteel safely, then collect it at your pace: enemies cannot destroy it here.',
-              'If the target dies before the buckler lands, it returns to you and the shield is guaranteed. Do not rush into danger to grab it.',
-              'The charged Ult wave stops at the first champion it hits, so aim it at the enemy jungler before Smite with nobody in the way.',
-            ]
-          : [
-              'ارمِ الترس من بعيد عشان تفعّل Grasp وHeartsteel بأمان، والتقطه على مهلك: العدو هنا ما يقدرش يكسره.',
-              'لو الهدف مات قبل ما الترس يوصله، بيرجعلك والدرع مضمون. ما تستعجلش تلتقطه وسط الخطر.',
-              'موجة الـUlt المشحونة بتقف عند أول بطل تخبطه، فوجّهها للجانجلر الخصم قبل Smite ومحدش واقف في طريقها.',
-            ];
-    const poppyAlt: AltBuildEntry =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? {
-              why: 'Main build is support, to protect the carry and break engages. Alternative is a tougher top build when trades and fights run long.',
-              core: "Dead Man's Plate: speed to reach E angles and stick. Locket of the Iron Solari: team shield against burst. Thornmail: armor and healing cut on attackers. Knight's Vow: part of your carry damage redirects to you. Celestial Opposition: support upgrade, less damage taken and a slow around you.",
-              boots: "Boots of Swiftness for roaming and wall angles. Plated Steelcaps into AD, Mercury's Treads if control and magic stop you.",
-              runes: 'Aftershock: defenses and a burst after the E stun. Font of Life: allies heal hitting who you slowed. Bone Plating: less damage at fight start. Unflinching: less control while low. Hextech Flashtraption: engage from brush while Flash is down. Cosmic Insight: Flash and Locket return sooner.',
-              spells: 'Flash + Ignite. Heal instead if your carry needs survival more.',
-              alt: "Sundered Sky, Winter's Approach, Thornmail, Spirit Visage, Jak'Sho, The Protean. Healing, shielding and resistances so you last in the middle of the fight.",
-              runeDiff: 'Grasp of the Undying instead of Aftershock in top; Shield Bash hits harder with the buckler shield.',
-              whenPrimary: 'Support, against dashes you can punish.',
-              whenAlt: 'Top, or long fights with you in the middle.',
-              situational: "Force of Nature into sustained magic. Frozen Heart into a fast-attacking marksman. Randuin's Omen into heavy critical damage.",
-            }
-          : {
-              why: 'الأساسي سبورت لحماية الرامي وكسر الدخلات. البديل توب أصلب لما التريد والقتال يطولوا.',
-              core: "Dead Man's Plate: سرعة عشان توصل لزاوية E وتلزق. Locket of the Iron Solari: درع جماعي ضد الانفجار. Thornmail: Armor وتقليل علاج اللي بيضربك. Knight's Vow: جزء من ضرر راميك يتحول عليك. Celestial Opposition: ترقية السبورت، ضرر أقل عليك وبطء حواليك.",
-              boots: "Boots of Swiftness للرومينج وزاوية الجدار. Plated Steelcaps ضد AD، وMercury's Treads لو تحكم وسحر بيوقفوك.",
-              runes: 'Aftershock: دفاعات وانفجار بعد تثبيت E. Font of Life: حلفاءك يتعالجوا على اللي عطلته. Bone Plating: ضرر أقل أول القتال. Unflinching: تحكم أقل وانت صحتك واطية. Hextech Flashtraption: دخول من عشب وFlash واقفة. Cosmic Insight: Flash وLocket يرجعوا أسرع.',
-              spells: 'Flash + Ignite. Heal بدلها لو راميك محتاج نجاة أكتر.',
-              alt: "Sundered Sky ثم Winter's Approach ثم Thornmail ثم Spirit Visage ثم Jak'Sho, The Protean. علاج ودرع ودفاعات عشان تكمل في قلب القتال.",
-              runeDiff: 'Grasp of the Undying بدل Aftershock في التوب، وShield Bash بيقوى مع درع الترس.',
-              whenPrimary: 'سبورت، وخصومك فيهم داشات تعاقبها.',
-              whenAlt: 'توب، أو قتالات طويلة وانت في قلبهم.',
-              situational: "Force of Nature ضد سحر مستمر. Frozen Heart ضد رامي سريع الضرب. Randuin's Omen ضد ضرر نقدي تقيل.",
-            }
-        : lang === 'en'
-          ? {
-              why: 'Main build is Baron lane tank stacking health. Alternative is jungle, faster to roam and gank.',
-              core: "Heartsteel: permanent health, and the buckler throw procs it from range. Sunfire Aegis: burn while in their faces. Thornmail: armor and healing cut. Unending Despair: periodic health drain and healing in fights. Amaranth's Twinguard: bigger resistances in long fights.",
-              boots: "Plated Steelcaps into Armored Advance. Mercury's Treads into Chainlaced Crushers if control and magic are heavy.",
-              runes: 'Grasp of the Undying: healing and permanent health, procced from range by the buckler. Demolish: turret damage after your stun. Second Wind: healing against poke. Overgrowth: permanent health over time. Scorch: bonus damage on your first ability hit.',
-              spells: 'Flash + Teleport. Ignite instead for an early kill against healing.',
-              alt: "Unending Despair, Thornmail, Dead Man's Plate, Force of Nature, Amaranth's Twinguard. Speed and health drain to reach ganks and stay in fights.",
-              runeDiff: 'Courage of the Colossus instead of Demolish for a shield on stuns and knockups, mainly jungle.',
-              whenPrimary: 'Baron lane, repeated short trades.',
-              whenAlt: 'Jungle, when roaming matters more than health stacking.',
-              situational: "Force of Nature into sustained magic. Randuin's Omen into heavy critical damage. Frozen Heart into a fast-attacking marksman.",
-            }
-          : {
-              why: 'الأساسي بارون لين تانك بيكبر صحته. البديل جانجل أسرع في التنقل والجانك.',
-              core: "Heartsteel: صحة دائمة، ورمية الترس بتفعله من بعيد. Sunfire Aegis: حرق وانت في وشهم. Thornmail: Armor وتقليل علاج. Unending Despair: سحب صحة وعلاج كل شوية في القتال. Amaranth's Twinguard: دفاعات أكبر في القتال الطويل.",
-              boots: "Plated Steelcaps بترقية Armored Advance. Mercury's Treads بترقية Chainlaced Crushers لو تحكم وسحر تقال.",
-              runes: 'Grasp of the Undying: علاج وصحة دائمة، والترس بيفعله من بعيد. Demolish: ضرر برج بعد التثبيت. Second Wind: علاج ضد البوك. Overgrowth: صحة دائمة مع الوقت. Scorch: ضرر إضافي أول مهارة تصيب بطل.',
-              spells: 'Flash + Teleport. Ignite بدلها لقتل بدري ضد علاج كتير.',
-              alt: "Unending Despair ثم Thornmail ثم Dead Man's Plate ثم Force of Nature ثم Amaranth's Twinguard. سرعة وسحب صحة عشان توصل للجانك وتكمل في القتال.",
-              runeDiff: 'Courage of the Colossus بدل Demolish لو عايز درع مع التثبيت والرفع، خصوصًا في الجانجل.',
-              whenPrimary: 'بارون لين، وتريد قصير متكرر.',
-              whenAlt: 'جانجل، لما التنقل أهم من تكبير الصحة.',
-              situational: "Force of Nature ضد سحر مستمر. Randuin's Omen ضد ضرر نقدي تقيل. Frozen Heart ضد رامي سريع الضرب.",
-            };
-
-    // Pyke (same final per-skill method as Poppy, Pyke only, both games kept
-    // fully separate): real coloured stats first, then a short plain
-    // explanation; the detailed explanation folds under each skill.
-    const isPyke = activeChamp.id.toLowerCase() === 'pyke';
     const C_LETH = '#f87171';
     const pykeSkills: { stats: PoppySeg[][]; short: string }[] =
       game === 'lol-pc'
         ? lang === 'en'
           ? [
-              { stats: [[["Grey health "], ["9%", C_HP], [" of champion damage taken, "], ["40%", C_HP], [" with 2+ visible enemies nearby, cap "], ["80 + 800% bonus AD", C_PHYS], [" • bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
-              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" • pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" • mana "], ["70–90", C_MANA], [" • cooldown "], ["10–8s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; hitting a champion refunds the mana." },
-              { stats: [[["Camouflage "], ["5s", C_CD], [" • move speed "], ["45%", C_MS], [" +2% per Lethality", C_LETH], [" decaying • detection radius "], ["600", C_CD], [" • mana "], ["65", C_MANA], [" • cooldown "], ["14–10s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
-              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" • stun "], ["1.25s", C_CD], [" +0.1s per 10 Lethality", C_LETH], [" • dash "], ["550", C_CD], [" • mana "], ["40", C_MANA], [" • cooldown "], ["15–11s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
-              { stats: [[["Execute below "], ["250–550 health", C_HP], [" by level "], ["+80% bonus AD", C_PHYS], [" +1.5 per Lethality", C_LETH], [" • above it, half as physical damage • recast "], ["20s", C_CD], [" • mana "], ["100", C_MANA], [" • cooldown "], ["100/85/70s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and grants an assisting ally Your Cut." }
+              { stats: [[["Grey health "], ["9%", C_HP], [" of champion damage taken, "], ["40%", C_HP], [" with 2+ visible enemies nearby, cap "], ["80 + 800% bonus AD", C_PHYS], [" ΓÇó bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" ΓÇó pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" ΓÇó mana "], ["70ΓÇô90", C_MANA], [" ΓÇó cooldown "], ["10ΓÇô8s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; hitting a champion refunds the mana." },
+              { stats: [[["Camouflage "], ["5s", C_CD], [" ΓÇó move speed "], ["45%", C_MS], [" +2% per Lethality", C_LETH], [" decaying ΓÇó detection radius "], ["600", C_CD], [" ΓÇó mana "], ["65", C_MANA], [" ΓÇó cooldown "], ["14ΓÇô10s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó stun "], ["1.25s", C_CD], [" +0.1s per 10 Lethality", C_LETH], [" ΓÇó dash "], ["550", C_CD], [" ΓÇó mana "], ["40", C_MANA], [" ΓÇó cooldown "], ["15ΓÇô11s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250ΓÇô550 health", C_HP], [" by level "], ["+80% bonus AD", C_PHYS], [" +1.5 per Lethality", C_LETH], [" ΓÇó above it, half as physical damage ΓÇó recast "], ["20s", C_CD], [" ΓÇó mana "], ["100", C_MANA], [" ΓÇó cooldown "], ["100/85/70s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and grants an assisting ally Your Cut." }
             ]
           : [
-              { stats: [[["صحة رمادية "], ["9%", C_HP], [" من ضرر الأبطال، و"], ["40%", C_HP], [" مع عدوين ظاهرين قريبين، بحد "], ["80 + 800% bonus AD", C_PHYS], [" • الصحة الإضافية بتبقى AD: كل "], ["14", C_PHYS], [" صحة = "], ["1 AD", C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
-              { stats: [[["ضرر جسدي "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" • سحب وبطء "], ["90%", C_MS], [" لمدة "], ["1", C_CD], [" ثانية • مانا "], ["70–90", C_MANA], [" • انتظار "], ["10–8", C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وإصابة بطل بترجع المانا." },
-              { stats: [[["تمويه "], ["5", C_CD], [" ثواني • سرعة حركة "], ["45%", C_MS], [" +2% لكل Lethality", C_LETH], [" وبتقل مع الوقت • نطاق الكشف "], ["600", C_CD], [" • مانا "], ["65", C_MANA], [" • انتظار "], ["14–10", C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
-              { stats: [[["ضرر جسدي "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" • تثبيت "], ["1.25", C_CD], [" ثانية "], ["+0.1 لكل 10 Lethality", C_LETH], [" • داش "], ["550", C_CD], [" • مانا "], ["40", C_MANA], [" • انتظار "], ["15–11", C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويثبّت كل اللي في خطه." },
-              { stats: [[["تنفيذ تحت "], ["250–550", C_HP], [" صحة حسب المستوى "], ["+80% bonus AD", C_PHYS], [" +1.5 لكل Lethality", C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["20", C_CD], [" ثانية • مانا "], ["100", C_MANA], [" • انتظار "], ["100/85/70", C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتدي حليف مساعد Your Cut." }
+              { stats: [[["╪╡╪¡╪⌐ ╪▒┘à╪º╪»┘è╪⌐ "], ["9%", C_HP], [" ┘à┘å ╪╢╪▒╪▒ ╪º┘ä╪ú╪¿╪╖╪º┘ä╪î ┘ê"], ["40%", C_HP], [" ┘à╪╣ ╪╣╪»┘ê┘è┘å ╪╕╪º┘ç╪▒┘è┘å ┘é╪▒┘è╪¿┘è┘å╪î ╪¿╪¡╪» "], ["80 + 800% bonus AD", C_PHYS], [" ΓÇó ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪Ñ╪╢╪º┘ü┘è╪⌐ ╪¿╪¬╪¿┘é┘ë AD: ┘â┘ä "], ["14", C_PHYS], [" ╪╡╪¡╪⌐ = "], ["1 AD", C_PHYS]]], short: "╪¿┘è╪╣╪º┘ä╪¼ ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪▒┘à╪º╪»┘è╪⌐ ┘ê╪º┘å╪¬ ┘à╪┤ ┘à╪¬╪┤╪º┘ü. ╪º┘ä╪ó┘è╪¬┘à╪▓ ┘à╪º ╪¿╪¬┘â╪¿╪▒╪┤ ╪╡╪¡╪¬┘â╪î ╪¿╪¬╪»┘è┘â AD ╪¿╪»┘ä┘ç╪º." },
+              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["100/150/200/250/300", C_PHYS], [" +75% bonus AD", C_PHYS], [" ΓÇó ╪│╪¡╪¿ ┘ê╪¿╪╖╪í "], ["90%", C_MS], [" ┘ä┘à╪»╪⌐ "], ["1", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["70ΓÇô90", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10ΓÇô8", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪╢╪║╪╖╪⌐ ╪│╪▒┘è╪╣╪⌐ ╪╖╪╣┘å╪⌐ ┘é╪▒┘è╪¿╪⌐. ╪º╪┤╪¡┘å┘ç╪º ╪¬╪▒┘à┘è ╪º┘ä╪«╪╖╪º┘ü ┘ê╪¬╪│╪¡╪¿ ╪ú┘ê┘ä ╪╣╪»┘ê ┘è╪¬╪╡╪º╪¿╪î ┘ê╪Ñ╪╡╪º╪¿╪⌐ ╪¿╪╖┘ä ╪¿╪¬╪▒╪¼╪╣ ╪º┘ä┘à╪º┘å╪º." },
+              { stats: [[["╪¬┘à┘ê┘è┘ç "], ["5", C_CD], [" ╪½┘ê╪º┘å┘è ΓÇó ╪│╪▒╪╣╪⌐ ╪¡╪▒┘â╪⌐ "], ["45%", C_MS], [" +2% ┘ä┘â┘ä Lethality", C_LETH], [" ┘ê╪¿╪¬┘é┘ä ┘à╪╣ ╪º┘ä┘ê┘é╪¬ ΓÇó ┘å╪╖╪º┘é ╪º┘ä┘â╪┤┘ü "], ["600", C_CD], [" ΓÇó ┘à╪º┘å╪º "], ["65", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["14ΓÇô10", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪º┘é╪¬╪▒╪º╪¿ ┘ê╪▒┘ê┘à ╪│╪▒┘è╪╣ ┘ê╪º┘å╪¬ ┘à┘à┘ê┘æ┘ç. ╪º┘ä╪ú╪╣╪»╪º╪í ╪º┘ä┘é╪▒┘è╪¿┘è┘å ╪¿┘è╪¬┘å╪¿┘ç┘ê╪º╪î ┘ê╪º┘ä┘ç╪¼┘ê┘à ╪ú┘ê ┘à┘ç╪º╪▒╪⌐ ╪¿┘è┘å┘ç┘è┘ç╪º." },
+              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["100/150/200/250/300", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó ╪¬╪½╪¿┘è╪¬ "], ["1.25", C_CD], [" ╪½╪º┘å┘è╪⌐ "], ["+0.1 ┘ä┘â┘ä 10 Lethality", C_LETH], [" ΓÇó ╪»╪º╪┤ "], ["550", C_CD], [" ΓÇó ┘à╪º┘å╪º "], ["40", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["15ΓÇô11", C_CD], [" ╪½╪º┘å┘è╪⌐"]]], short: "╪º╪»╪┤ ┘à┘å ╪«┘ä╪º┘ä ╪º┘ä┘ç╪»┘ü╪¢ ╪º┘ä╪┤╪¿╪¡ ╪¿┘è╪▒╪¼╪╣┘ä┘â ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ┘ê┘è╪½╪¿┘æ╪¬ ┘â┘ä ╪º┘ä┘ä┘è ┘ü┘è ╪«╪╖┘ç." },
+              { stats: [[["╪¬┘å┘ü┘è╪░ ╪¬╪¡╪¬ "], ["250ΓÇô550", C_HP], [" ╪╡╪¡╪⌐ ╪¡╪│╪¿ ╪º┘ä┘à╪│╪¬┘ê┘ë "], ["+80% bonus AD", C_PHYS], [" +1.5 ┘ä┘â┘ä Lethality", C_LETH], [" ΓÇó ┘ü┘ê┘é ╪º┘ä╪¡╪» ╪º┘ä┘å╪╡ ╪╢╪▒╪▒ ╪¼╪│╪»┘è ΓÇó ╪Ñ╪╣╪º╪»╪⌐ ╪«┘ä╪º┘ä "], ["20", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["100", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["100/85/70", C_CD]]], short: "╪¿┘è┘å┘é┘ä┘â ┘ä┘à╪▒┘â╪▓ ╪º┘ä┘ÇX ┘ê┘è┘å┘ü╪░. ╪º┘ä┘é╪¬┘ä╪⌐ ╪¼┘ê╪º┘ç╪º ╪¿╪¬┘ü╪¬╪¡ ╪º┘ä╪Ñ╪╣╪º╪»╪⌐ ┘ê╪¿╪¬╪»┘è ╪¡┘ä┘è┘ü ┘à╪│╪º╪╣╪» Your Cut." }
             ]
         : lang === 'en'
           ? [
-              { stats: [[["Grey health "], ["10%", C_HP], [" of champion damage taken, "], ["50%", C_HP], [" with 2+ visible enemies nearby • bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
-              { stats: [[["Physical damage "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" • pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" • half damage to minions and monsters • mana "], ["35–50", C_MANA], [" • cooldown "], ["10–7s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; letting the charge expire refunds half the cooldown and mana." },
-              { stats: [[["Camouflage "], ["5s", C_CD], [" • move speed "], ["40%", C_MS], [" +2% per Armor Pen", C_LETH], [" decaying • mana "], ["50", C_MANA], [" • cooldown "], ["10.5–9s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
-              { stats: [[["Physical damage "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" • stun "], ["1.5s", C_CD], [" +0.1s per 10 Armor Pen", C_LETH], [" • half damage to minions and monsters • mana "], ["40", C_MANA], [" • cooldown "], ["11–9.5s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
-              { stats: [[["Execute below "], ["250/400/550 health", C_HP], [" "], ["+80% bonus AD", C_PHYS], [" +2.5 per Armor Pen", C_LETH], [" • above it, half as physical damage • recast "], ["15s", C_CD], [" • mana "], ["100", C_MANA], [" • cooldown "], ["80/70/60s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and shares gold with an assisting ally." }
+              { stats: [[["Grey health "], ["10%", C_HP], [" of champion damage taken, "], ["50%", C_HP], [" with 2+ visible enemies nearby ΓÇó bonus health becomes AD: "], ["14 health = 1 AD", C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" ΓÇó pull and "], ["90%", C_MS], [" slow for "], ["1s", C_CD], [" ΓÇó half damage to minions and monsters ΓÇó mana "], ["35ΓÇô50", C_MANA], [" ΓÇó cooldown "], ["10ΓÇô7s", C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; letting the charge expire refunds half the cooldown and mana." },
+              { stats: [[["Camouflage "], ["5s", C_CD], [" ΓÇó move speed "], ["40%", C_MS], [" +2% per Armor Pen", C_LETH], [" decaying ΓÇó mana "], ["50", C_MANA], [" ΓÇó cooldown "], ["10.5ΓÇô9s", C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó stun "], ["1.5s", C_CD], [" +0.1s per 10 Armor Pen", C_LETH], [" ΓÇó half damage to minions and monsters ΓÇó mana "], ["40", C_MANA], [" ΓÇó cooldown "], ["11ΓÇô9.5s", C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250/400/550 health", C_HP], [" "], ["+80% bonus AD", C_PHYS], [" +2.5 per Armor Pen", C_LETH], [" ΓÇó above it, half as physical damage ΓÇó recast "], ["15s", C_CD], [" ΓÇó mana "], ["100", C_MANA], [" ΓÇó cooldown "], ["80/70/60s", C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and shares gold with an assisting ally." }
             ]
           : [
-              { stats: [[["صحة رمادية "], ["10%", C_HP], [" من ضرر الأبطال، و"], ["50%", C_HP], [" مع عدوين ظاهرين قريبين • الصحة الإضافية بتبقى AD: كل "], ["14", C_PHYS], [" صحة = "], ["1 AD", C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
-              { stats: [[["ضرر جسدي "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" • سحب وبطء "], ["90%", C_MS], [" لمدة "], ["1", C_CD], [" ثانية • النص على المينيونز والوحوش • مانا "], ["35–50", C_MANA], [" • انتظار "], ["10–7", C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وترك الشحن يخلص بيرجع نص الانتظار والمانا." },
-              { stats: [[["تمويه "], ["5", C_CD], [" ثواني • سرعة حركة "], ["40%", C_MS], [" +2% لكل Armor Pen", C_LETH], [" وبتقل مع الوقت • مانا "], ["50", C_MANA], [" • انتظار "], ["10.5–9", C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
-              { stats: [[["ضرر جسدي "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" • صعق "], ["1.5", C_CD], [" ثانية "], ["+0.1 لكل 10 Armor Pen", C_LETH], [" • النص على المينيونز والوحوش • مانا "], ["40", C_MANA], [" • انتظار "], ["11–9.5", C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويصعق كل اللي في خطه." },
-              { stats: [[["تنفيذ تحت "], ["250/400/550", C_HP], [" صحة "], ["+80% bonus AD", C_PHYS], [" +2.5 لكل Armor Pen", C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["15", C_CD], [" ثانية • مانا "], ["100", C_MANA], [" • انتظار "], ["80/70/60", C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتقسم الذهب مع حليف مساعد." }
+              { stats: [[["╪╡╪¡╪⌐ ╪▒┘à╪º╪»┘è╪⌐ "], ["10%", C_HP], [" ┘à┘å ╪╢╪▒╪▒ ╪º┘ä╪ú╪¿╪╖╪º┘ä╪î ┘ê"], ["50%", C_HP], [" ┘à╪╣ ╪╣╪»┘ê┘è┘å ╪╕╪º┘ç╪▒┘è┘å ┘é╪▒┘è╪¿┘è┘å ΓÇó ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪Ñ╪╢╪º┘ü┘è╪⌐ ╪¿╪¬╪¿┘é┘ë AD: ┘â┘ä "], ["14", C_PHYS], [" ╪╡╪¡╪⌐ = "], ["1 AD", C_PHYS]]], short: "╪¿┘è╪╣╪º┘ä╪¼ ╪º┘ä╪╡╪¡╪⌐ ╪º┘ä╪▒┘à╪º╪»┘è╪⌐ ┘ê╪º┘å╪¬ ┘à╪┤ ┘à╪¬╪┤╪º┘ü. ╪º┘ä╪ó┘è╪¬┘à╪▓ ┘à╪º ╪¿╪¬┘â╪¿╪▒╪┤ ╪╡╪¡╪¬┘â╪î ╪¿╪¬╪»┘è┘â AD ╪¿╪»┘ä┘ç╪º." },
+              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["130/195/260/325", C_PHYS], [" +60% bonus AD", C_PHYS], [" ΓÇó ╪│╪¡╪¿ ┘ê╪¿╪╖╪í "], ["90%", C_MS], [" ┘ä┘à╪»╪⌐ "], ["1", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ╪º┘ä┘å╪╡ ╪╣┘ä┘ë ╪º┘ä┘à┘è┘å┘è┘ê┘å╪▓ ┘ê╪º┘ä┘ê╪¡┘ê╪┤ ΓÇó ┘à╪º┘å╪º "], ["35ΓÇô50", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10ΓÇô7", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪╢╪║╪╖╪⌐ ╪│╪▒┘è╪╣╪⌐ ╪╖╪╣┘å╪⌐ ┘é╪▒┘è╪¿╪⌐. ╪º╪┤╪¡┘å┘ç╪º ╪¬╪▒┘à┘è ╪º┘ä╪«╪╖╪º┘ü ┘ê╪¬╪│╪¡╪¿ ╪ú┘ê┘ä ╪╣╪»┘ê ┘è╪¬╪╡╪º╪¿╪î ┘ê╪¬╪▒┘â ╪º┘ä╪┤╪¡┘å ┘è╪«┘ä╪╡ ╪¿┘è╪▒╪¼╪╣ ┘å╪╡ ╪º┘ä╪º┘å╪¬╪╕╪º╪▒ ┘ê╪º┘ä┘à╪º┘å╪º." },
+              { stats: [[["╪¬┘à┘ê┘è┘ç "], ["5", C_CD], [" ╪½┘ê╪º┘å┘è ΓÇó ╪│╪▒╪╣╪⌐ ╪¡╪▒┘â╪⌐ "], ["40%", C_MS], [" +2% ┘ä┘â┘ä Armor Pen", C_LETH], [" ┘ê╪¿╪¬┘é┘ä ┘à╪╣ ╪º┘ä┘ê┘é╪¬ ΓÇó ┘à╪º┘å╪º "], ["50", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["10.5ΓÇô9", C_CD], [" ╪½┘ê╪º┘å┘è"]]], short: "╪º┘é╪¬╪▒╪º╪¿ ┘ê╪▒┘ê┘à ╪│╪▒┘è╪╣ ┘ê╪º┘å╪¬ ┘à┘à┘ê┘æ┘ç. ╪º┘ä╪ú╪╣╪»╪º╪í ╪º┘ä┘é╪▒┘è╪¿┘è┘å ╪¿┘è╪¬┘å╪¿┘ç┘ê╪º╪î ┘ê╪º┘ä┘ç╪¼┘ê┘à ╪ú┘ê ┘à┘ç╪º╪▒╪⌐ ╪¿┘è┘å┘ç┘è┘ç╪º." },
+              { stats: [[["╪╢╪▒╪▒ ╪¼╪│╪»┘è "], ["120/175/230/285", C_PHYS], [" +100% bonus AD", C_PHYS], [" ΓÇó ╪╡╪╣┘é "], ["1.5", C_CD], [" ╪½╪º┘å┘è╪⌐ "], ["+0.1 ┘ä┘â┘ä 10 Armor Pen", C_LETH], [" ΓÇó ╪º┘ä┘å╪╡ ╪╣┘ä┘ë ╪º┘ä┘à┘è┘å┘è┘ê┘å╪▓ ┘ê╪º┘ä┘ê╪¡┘ê╪┤ ΓÇó ┘à╪º┘å╪º "], ["40", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["11ΓÇô9.5", C_CD], [" ╪½╪º┘å┘è╪⌐"]]], short: "╪º╪»╪┤ ┘à┘å ╪«┘ä╪º┘ä ╪º┘ä┘ç╪»┘ü╪¢ ╪º┘ä╪┤╪¿╪¡ ╪¿┘è╪▒╪¼╪╣┘ä┘â ╪¿╪╣╪» ╪½╪º┘å┘è╪⌐ ┘ê┘è╪╡╪╣┘é ┘â┘ä ╪º┘ä┘ä┘è ┘ü┘è ╪«╪╖┘ç." },
+              { stats: [[["╪¬┘å┘ü┘è╪░ ╪¬╪¡╪¬ "], ["250/400/550", C_HP], [" ╪╡╪¡╪⌐ "], ["+80% bonus AD", C_PHYS], [" +2.5 ┘ä┘â┘ä Armor Pen", C_LETH], [" ΓÇó ┘ü┘ê┘é ╪º┘ä╪¡╪» ╪º┘ä┘å╪╡ ╪╢╪▒╪▒ ╪¼╪│╪»┘è ΓÇó ╪Ñ╪╣╪º╪»╪⌐ ╪«┘ä╪º┘ä "], ["15", C_CD], [" ╪½╪º┘å┘è╪⌐ ΓÇó ┘à╪º┘å╪º "], ["100", C_MANA], [" ΓÇó ╪º┘å╪¬╪╕╪º╪▒ "], ["80/70/60", C_CD]]], short: "╪¿┘è┘å┘é┘ä┘â ┘ä┘à╪▒┘â╪▓ ╪º┘ä┘ÇX ┘ê┘è┘å┘ü╪░. ╪º┘ä┘é╪¬┘ä╪⌐ ╪¼┘ê╪º┘ç╪º ╪¿╪¬┘ü╪¬╪¡ ╪º┘ä╪Ñ╪╣╪º╪»╪⌐ ┘ê╪¿╪¬┘é╪│┘à ╪º┘ä╪░┘ç╪¿ ┘à╪╣ ╪¡┘ä┘è┘ü ┘à╪│╪º╪╣╪»." }
             ];
-    const pykeTricks: string[] =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? [
-              "E then Flash or R before the phantom returns bends its return line to your new position, stunning a whole line; it must happen before the phantom returns after 1 second.",
-              "If R hits a champion who survives with healing or a shield, you still blink to the X center; have E ready to leave, and know a total miss does not blink you.",
-              "After a trade, break enemy vision in brush or with W so grey health heals; the healing only runs while you are unseen.",
-              "A Q hook that hits a champion refunds its mana, so successful poke from brush is nearly free; a miss or a minion costs the mana and cooldown."
-            ]
-          : [
-              "E ثم Flash أو R قبل رجوع الشبح بيغيّر خط رجوعه لمركزك الجديد، فتقدر تثبّت خط كامل؛ الشرط إن Flash أو R يحصل قبل ما الشبح يرجع بعد ثانية.",
-              "لو R أصابت بطل ونجا بعلاج أو درع، انت بتنتقل لمركز الـX برضه؛ جهّز E بعدها للخروج، ولو ما أصابتش حد مش هتنتقل.",
-              "بعد التريد اخرج من رؤية الأعداء في عشب أو بـW عشان الصحة الرمادية تتعالج؛ العلاج بيشتغل وانت مش متشاف بس.",
-              "خطاف Q لو صاب بطل بيرجعلك ماناه، فالبوك الناجح من العشب شبه مجاني؛ الخيبة أو إصابة مينيون بتكلفك المانا والانتظار."
-            ]
-        : lang === 'en'
-          ? [
-              "Skill 3 then Flash before the phantom returns bends its return line to your new position, stunning a whole line; Flash must happen before the phantom returns after 1 second.",
-              "If you charge Skill 1 and find no angle, let the charge expire without throwing; cancelling refunds half the cooldown and half the mana instead of a full miss.",
-              "Only cast Ult under the execute threshold; a kill inside opens a 15 second recast and bonus gold, while casting above it strands you inside the enemy team."
-            ]
-          : [
-              "المهارة 3 ثم Flash قبل رجوع الشبح بيغيّر خط رجوعه لمركزك الجديد، فتقدر تصعق خط كامل؛ الشرط إن Flash يحصل قبل ما الشبح يرجع بعد ثانية.",
-              "لو شحنت المهارة 1 وملقيتش زاوية، سيب الشحن يخلص من غير رمي؛ الإلغاء بيرجع نص الانتظار ونص المانا بدل خيبة كاملة.",
-              "ما تضربش Ult إلا والهدف تحت حد التنفيذ؛ القتلة جواها بتفتح إعادة 15 ثانية وذهب إضافي، وفوق الحد بتقف في قلبهم من غير إعادة."
-            ];
-    const pykeAlt: AltBuildEntry =
-      game === 'lol-pc'
-        ? lang === 'en'
-          ? {
-              "why": "Main build is support, for vision, picks and R executes. Alternative is mid when you play alone and need waveclear and early damage.",
-              "core": "Umbral Glaive: vision and true damage from out of sight. Youmuu's Ghostblade: roam speed and penetration. Edge of Night: a spell shield that protects your entry. Voltaic Cyclosword: an energized hit that opens the kill. Bloodsong: support upgrade, a hit after an ability.",
-              "boots": "Boots of Swiftness for roaming and slow resist. Ionian Boots of Lucidity if you want Q, E and R back sooner.",
-              "runes": "Hail of Blades: 3 fast attacks with true damage after the pull. Cheap Shot: true damage on slowed or stunned targets. Sixth Sense: senses a nearby ward and marks it for your team. Ultimate Hunter: R returns sooner with each unique takedown. Bone Plating: less damage at fight start. Unflinching: defenses while crowd controlled.",
-              "spells": "Flash + Ignite. Exhaust instead if one diver decides the fight on you or your carry.",
-              "alt": "Profane Hydra, Voltaic Cyclosword, Youmuu's Ghostblade, Axiom Arc, Guardian Angel. Faster waveclear, R refunds on takedowns and one last survival chance.",
-              "runeDiff": "Same Hail of Blades page in mid; the difference is items and playing alone, not runes.",
-              "whenPrimary": "Support, when your team needs vision, picks and executes.",
-              "whenAlt": "Mid, or when you must push waves and kill alone early.",
-              "situational": "Serpent's Fang into heavy shields. Guardian Angel if you die first every fight. Axiom Arc when takedowns chain and you want R sooner."
-}
-          : {
-              "why": "الأساسي سبورت للرؤية والاصطياد وتنفيذ R. البديل ميد لما تلعب لوحدك وتحتاج موجة وضرر بدري.",
-              "core": "Umbral Glaive: رؤية وضربة حقيقية من الاختفاء. Youmuu's Ghostblade: سرعة روم واختراق. Edge of Night: درع مهارة يحمي دخولك. Voltaic Cyclosword: ضربة مشحونة تفتح القتلة. Bloodsong: ترقية السبورت، ضربة بعد مهارة.",
-              "boots": "Boots of Swiftness للروم ومقاومة البطء. Ionian Boots of Lucidity لو عايز Q وE وR أسرع.",
-              "runes": "Hail of Blades: 3 ضربات سريعة بضرر حقيقي بعد السحب. Cheap Shot: ضرر حقيقي على المبطّأ أو المثبّت. Sixth Sense: بيحس بوارد قريب وبيعلمه لفريقك. Ultimate Hunter: R أسرع مع كل قتلة مختلفة. Bone Plating: ضرر أقل أول القتال. Unflinching: دفاعات لما تتثبت.",
-              "spells": "Flash + Ignite. Exhaust بدلها لو غواص واحد بيقرر القتال عليك أو على راميك.",
-              "alt": "Profane Hydra ثم Voltaic Cyclosword ثم Youmuu's Ghostblade ثم Axiom Arc ثم Guardian Angel. موجة أسرع وR ترجع مع القتلات وفرصة نجاة أخيرة.",
-              "runeDiff": "نفس صفحة Hail of Blades في الميد؛ الفرق الآيتمز واللعب لوحدك مش الرونز.",
-              "whenPrimary": "سبورت، وفريقك محتاج رؤية واصطياد وتنفيذات.",
-              "whenAlt": "ميد، أو لما تحتاج تدفع موجة وتقتل لوحدك بدري.",
-              "situational": "Serpent's Fang ضد دروع كتير. Guardian Angel لو انت اللي بيتموت الأول كل قتال. Axiom Arc لو القتلات بتتسلسل وعايز R أسرع."
-}
-        : lang === 'en'
-          ? {
-              "why": "Main build is support penetration, roaming and Ult executes. Alternative is safer, with a spell shield, a last survival chance and haste boots.",
-              "core": "Black Mist Scythe: support item that grows gold and AD. Youmuu's Ghostblade: speed and penetration for roaming. Serpent's Fang: cuts enemy shields. Edge of Night: a spell shield that protects your entry. Amaranth's Twinguard: defenses that grow in long fights.",
-              "boots": "Boots of Dynamism into Armorcrusher Boots for penetration and roaming. Ionian Boots of Lucidity if you want abilities back sooner.",
-              "runes": "Ice Overlord: your immobilize slows around the target and grants you defenses. Unshakeable: tenacity and defenses while immobilized. Second Wind: healing after champion damage. Font of Life: your ally heals on who you hit. Transcendence: Ability Haste and part of an ability cooldown back on hit.",
-              "spells": "Flash + Ignite. Exhaust instead against one diver who decides the fight.",
-              "alt": "Black Mist Scythe, Youmuu's Ghostblade, Serpent's Fang, Edge of Night, Guardian Angel, with Ionian Boots of Lucidity. Lower cooldowns and one last survival chance after engaging.",
-              "runeDiff": "Perseverance instead of Font of Life if crowd control stops your engage; it reduces damage while you are immobilized.",
-              "whenPrimary": "Support, into heavy shields, when you are the one picking and executing.",
-              "whenAlt": "When you die first on every engage or your abilities must return sooner.",
-              "situational": "Serylda's Grudge into heavy armor. Maw of Malmortius into magic burst. Death's Dance if physical damage finishes you before the execute."
-}
-          : {
-              "why": "الأساسي سبورت اختراق وروم وتنفيذ Ult. البديل أأمن بدرع مهارة ونجاة أخيرة وحذاء انتظار.",
-              "core": "Black Mist Scythe: آيتم سبورت بيكبر ذهب وAD. Youmuu's Ghostblade: سرعة واختراق للروم. Serpent's Fang: بيقلل دروع الخصوم. Edge of Night: درع مهارة يحمي دخولك. Amaranth's Twinguard: دفاعات بتكبر في القتال الطويل.",
-              "boots": "Boots of Dynamism بترقية Armorcrusher Boots للاختراق والروم. Ionian Boots of Lucidity لو عايز مهاراتك ترجع أسرع.",
-              "runes": "Ice Overlord: تثبيتك بيبطئ حوالي الهدف ويديك دفاعات. Unshakeable: مقاومة تحكم ودفاعات وانت مثبّت. Second Wind: علاج بعد ضرر بطل. Font of Life: حليفك يتعالج على اللي ضربته. Transcendence: Ability Haste وجزء من انتظار المهارة بيرجع لما تصيب.",
-              "spells": "Flash + Ignite. Exhaust بدلها ضد غواص واحد بيقرر القتال.",
-              "alt": "Black Mist Scythe ثم Youmuu's Ghostblade ثم Serpent's Fang ثم Edge of Night ثم Guardian Angel، مع Ionian Boots of Lucidity. انتظار أقل وفرصة نجاة أخيرة بعد الدخول.",
-              "runeDiff": "Perseverance بدل Font of Life لو التحكم بيوقف دخولك؛ بيقلل الضرر وانت مثبّت.",
-              "whenPrimary": "سبورت، وخصومك دروعهم كتير وانت اللي بيصطاد وينفذ.",
-              "whenAlt": "لما بتموت أول واحد كل دخول أو مهاراتك لازم ترجع أسرع.",
-              "situational": "Serylda's Grudge ضد دروع Armor تقيلة. Maw of Malmortius ضد انفجار سحري. Death's Dance لو الضرر الجسدي بيخلص عليك قبل التنفيذ."
-};
-    const displayAltBuild = isPoppy && altBuild ? poppyAlt : isPyke && altBuild ? pykeAlt : altBuild;
+    const selectedSkillExtra = isPoppy ? poppySkills[selectedAbilityIdx] : isPyke ? pykeSkills[selectedAbilityIdx] : undefined;
+    const selectedSkillDetail = championGuide?.skills?.[selectedAbilityIdx]?.d;
+    const skillDetailOpen = Boolean(activeAbility && openSkillDetails[activeAbility.key]);
+    const displayAltBuild = altBuild;
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
@@ -2248,63 +2089,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <Loader2 className="w-4 h-4 animate-spin" />
                           <span>{lang !== 'en' ? 'جاري تحميل المهارات...' : 'Loading abilities...'}</span>
                         </div>
-                      ) : isPoppy || isPyke ? (
-                        <div className="space-y-3">
-                          {abilitiesList.map((ab, idx) => {
-                            const open = Boolean(openSkillDetails[ab.key]);
-                            const sk = (isPyke ? pykeSkills : poppySkills)[idx];
-                            const detail = championGuide?.skills?.[idx]?.d || ab.desc;
-                            const keyLabel =
-                              ab.key === 'P'
-                                ? 'Passive'
-                                : game === 'wild-rift' && ab.key === '4'
-                                  ? lang !== 'en'
-                                    ? 'ألت (4)'
-                                    : 'Ult'
-                                  : ab.key;
-                            return (
-                              <article key={ab.key} className="rounded-2xl p-4 sm:p-5" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                                <div className="flex items-start gap-3 sm:gap-4">
-                                  <div className="flex flex-col items-center gap-1 shrink-0 w-14 sm:w-16">
-                                    <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name}
-                                      onError={(event) => { const image = event.currentTarget; if (image.src !== ab.fallbackIcon && ab.fallbackIcon) image.src = ab.fallbackIcon; else image.style.visibility = 'hidden'; }}
-                                      className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover" />
-                                    <span className="text-[10px] font-display font-bold leading-none text-center" style={{ color: accentText }}>{keyLabel}</span>
-                                  </div>
-                                  <div className="min-w-0 flex-1 space-y-2">
-                                    <h3 className="text-base sm:text-lg font-extrabold min-w-0">
-                                      <span style={{ color: accentText }}>{activeChamp.name}</span>{' — '}{ab.name}
-                                    </h3>
-                                    {(sk?.stats || []).map((line, li) => (
-                                      <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                                        {line.map(([txt, color], si) => (
-                                          <span key={si} dir={color ? 'ltr' : undefined}
-                                            style={color ? { color, fontWeight: 800, unicodeBidi: 'isolate' } : undefined}>{txt}</span>
-                                        ))}
-                                      </p>
-                                    ))}
-                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{sk?.short}</p>
-                                    <button type="button" aria-expanded={open} aria-controls={`${isPyke ? 'pyke' : 'poppy'}-skill-detail-${game}-${ab.key}`}
-                                      onClick={() => setOpenSkillDetails((prev) => ({ ...prev, [ab.key]: !prev[ab.key] }))}
-                                      className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-extrabold cursor-pointer"
-                                      style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}66`, color: accentText }}>
-                                      <span>{lang !== 'en' ? (open ? 'إخفاء الشرح المفصل' : 'شرح مفصل') : (open ? 'Hide detailed explanation' : 'Detailed explanation')}</span>
-                                      <ChevronDown className={open ? 'w-4 h-4 shrink-0 rotate-180 transition-transform' : 'w-4 h-4 shrink-0 transition-transform'} />
-                                    </button>
-                                    <div id={`${isPyke ? 'pyke' : 'poppy'}-skill-detail-${game}-${ab.key}`} hidden={!open} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                                      <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{detail}</p>
-                                      {ab.videoUrl && (
-                                        <div className="mt-3 max-w-xl">
-                                          <AbilityVideo url={ab.videoUrl} abilityKey={`${activeChamp.id}-${ab.key}`} lang={lang} color={accentText} />
-                                        </div>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-                              </article>
-                            );
-                          })}
-                        </div>
                       ) : (
                         <>
                           <div className="flex flex-wrap items-center gap-3">
@@ -2386,6 +2170,33 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       .replace(/[ \t]{2,}/g, ' ')
                                   : activeAbility.desc}
                               </p>
+                              {selectedSkillExtra && (
+                                <div className="space-y-2 pt-1">
+                                  {selectedSkillExtra.stats.map((line, li) => (
+                                    <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                      {line.map(([txt, color], si) => (
+                                        <span key={si} dir={color ? 'ltr' : undefined}
+                                          style={color ? { color, fontWeight: 800, unicodeBidi: 'isolate' } : undefined}>{txt}</span>
+                                      ))}
+                                    </p>
+                                  ))}
+                                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{selectedSkillExtra.short}</p>
+                                  {selectedSkillDetail && (
+                                    <>
+                                      <button type="button" aria-expanded={skillDetailOpen} aria-controls={`skill-detail-${game}-${activeAbility.key}`}
+                                        onClick={() => setOpenSkillDetails((prev) => ({ ...prev, [activeAbility.key]: !prev[activeAbility.key] }))}
+                                        className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-extrabold cursor-pointer"
+                                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}66`, color: accentText }}>
+                                        <span>{lang !== 'en' ? (skillDetailOpen ? 'إخفاء الشرح المفصل' : 'شرح مفصل') : (skillDetailOpen ? 'Hide detailed explanation' : 'Detailed explanation')}</span>
+                                        <ChevronDown className={skillDetailOpen ? 'w-4 h-4 shrink-0 rotate-180 transition-transform' : 'w-4 h-4 shrink-0 transition-transform'} />
+                                      </button>
+                                      <div id={`skill-detail-${game}-${activeAbility.key}`} hidden={!skillDetailOpen} className="rounded-xl border px-4 py-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                                        <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{selectedSkillDetail}</p>
+                                      </div>
+                                    </>
+                                  )}
+                                </div>
+                              )}
                               {(() => {
                                 const desc = activeAbility.desc || '';
                                 const sentences = splitAbilitySentences(desc);
@@ -3978,7 +3789,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           className="md:col-span-2 rounded-xl border p-4 sm:p-5 space-y-4"
                           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                         >
-                          {!isPoppy && !isPyke && championGuide.skills.length > 0 && (
+                          {championGuide.skills.length > 0 && (
                             <div className="space-y-2.5">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: accentText }}>
                                 {lang !== 'en'
@@ -4017,7 +3828,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 {lang !== 'en' ? `أهم تركات ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
                               </h3>
                               <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
-                                {(isPoppy ? poppyTricks : isPyke ? pykeTricks : championGuide.tricks).map((tipLine, tIdx) => (
+                                {championGuide.tricks.map((tipLine, tIdx) => (
                                   <li key={tIdx} className="flex gap-2 items-start">
                                     <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
                                     <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
@@ -4029,7 +3840,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             </div>
                           )}
 
-                          {!isPoppy && !isPyke && championGuide.tips.length > 0 && (
+                          {championGuide.tips.length > 0 && (
                             <div
                               className="rounded-lg px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed border space-y-1.5"
                               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
