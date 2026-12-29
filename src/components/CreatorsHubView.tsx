@@ -1552,6 +1552,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       ? 'kick'
       : p.includes('tiktok')
       ? 'tiktok'
+      : p === 'x' || p.startsWith('x ') || p.includes('twitter')
+      ? 'x'
+      : p.includes('instagram')
+      ? 'instagram'
       : 'website';
     return <BrandMark brand={brand} className="w-4 h-4 shrink-0" />;
   };
@@ -1774,6 +1778,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           ? 'تيك توك'
                           : p.platform === 'Facebook'
                           ? 'فيسبوك'
+                          : p.platform === 'Instagram'
+                          ? 'إنستجرام'
+                          : p.platform === 'X'
+                          ? 'X'
                           : p.platform
                         : p.platform;
                     return (
@@ -3612,7 +3620,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <div className="flex items-center gap-2 min-w-0">
                   {[...creator.platforms]
                     .sort((a, b) => {
-                      const order: Record<string, number> = { Twitch: 0, Kick: 1, YouTube: 2, TikTok: 3, Facebook: 4 };
+                      const order: Record<string, number> = { Twitch: 0, Kick: 1, YouTube: 2, TikTok: 3, Facebook: 4, Instagram: 5, X: 6 };
                       return (order[a.platform] ?? 9) - (order[b.platform] ?? 9);
                     })
                     .map((p, idx) => {

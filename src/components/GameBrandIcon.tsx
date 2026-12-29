@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type BrandMarkName = 'wild-rift' | 'lol-pc' | 'valorant' | 'youtube' | 'facebook' | 'twitch' | 'kick' | 'tiktok' | 'website';
+export type BrandMarkName = 'wild-rift' | 'lol-pc' | 'valorant' | 'youtube' | 'facebook' | 'twitch' | 'kick' | 'tiktok' | 'x' | 'instagram' | 'website';
 
 const BRAND_META: Record<BrandMarkName, { color: string }> = {
   'wild-rift': { color: '#58d9ef' },
@@ -11,6 +11,8 @@ const BRAND_META: Record<BrandMarkName, { color: string }> = {
   twitch: { color: '#9146ff' },
   kick: { color: '#53fc18' },
   tiktok: { color: '#25f4ee' },
+  x: { color: '#ffffff' },
+  instagram: { color: '#e1306c' },
   website: { color: '#94a3b8' },
 };
 
@@ -57,6 +59,31 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
       <svg {...common}>
         <rect x="1" y="1" width="22" height="22" rx="5" fill="#111111" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
         <path fill="white" d="M16.1 8.9a3.9 3.9 0 0 1-2.3-.75v4.75a3.75 3.75 0 1 1-3.25-3.72v1.98a1.83 1.83 0 1 0 1.28 1.74V5.5h2a2.26 2.26 0 0 0 2.27 2.27v1.13Z" />
+      </svg>
+    );
+  }
+  if (brand === 'x') {
+    return (
+      <svg {...common}>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#000000" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+        <path fill="white" d="M16.9 6.2h2.2l-4.8 5.5 5.6 7.5h-4.4l-3.4-4.5-4 4.5H5.9l5.1-5.9-5.4-7.1h4.5l3.1 4.1 3.7-4.1Zm-.8 11.7h1.2L9.5 7.4H8.2l7.9 10.5Z" />
+      </svg>
+    );
+  }
+  if (brand === 'instagram') {
+    return (
+      <svg {...common}>
+        <defs>
+          <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#f58529" />
+            <stop offset="50%" stopColor="#dd2a7b" />
+            <stop offset="100%" stopColor="#8134af" />
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="url(#igGrad)" />
+        <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" stroke="white" strokeWidth="1.6" />
+        <circle cx="12" cy="12" r="3.1" stroke="white" strokeWidth="1.6" />
+        <circle cx="16.1" cy="7.9" r="0.95" fill="white" />
       </svg>
     );
   }
