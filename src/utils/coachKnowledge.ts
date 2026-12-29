@@ -241,7 +241,6 @@ export function findMatchedCreators(fullText: string) {
       (c.handle && qLower.includes(c.handle.toLowerCase())) ||
       (/شاهين|حسين شاهين|shaheen/.test(qLower) && c.id === 'creator-leagueofshaheen') ||
       (/زارع|زرعة|زرعه|زلزال|zar3a|zelzal/.test(qLower) && c.id === 'creator-mrzar3a') ||
-      (/عدلي|adly/.test(qLower) && c.id === 'creator-daddyadly') ||
       (/عبده|abdo/.test(qLower) && c.id === 'creator-abdof0g') ||
       (/زعبول|زعبلات|za3bolat/.test(qLower) && c.id === 'creator-za3bolat') ||
       (/فارس|fares/.test(qLower) && c.id === 'creator-faresgaming') ||
@@ -698,7 +697,6 @@ export function buildCoachContext(
       (/شاهين|حسين شاهين|shaheen/.test(qLower) && c.id === 'creator-leagueofshaheen') ||
       (/زارع|زرعة|زرعه|زلزال|zar3a|zelzal/.test(qLower) && c.id === 'creator-mrzar3a') ||
       (/نوبي|انوب|أنوب/.test(qLower) && c.id === 'creator-anubis') ||
-      (/عدلي|adly/.test(qLower) && c.id === 'creator-daddyadly') ||
       (/عبده|abdo/.test(qLower) && c.id === 'creator-abdof0g') ||
       (/زعبول|زعبلات|za3bolat/.test(qLower) && c.id === 'creator-za3bolat') ||
       (/فارس|fares/.test(qLower) && c.id === 'creator-faresgaming') ||

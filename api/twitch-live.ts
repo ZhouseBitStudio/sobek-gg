@@ -39,7 +39,6 @@ const DEFAULT_LOGINS = [
   'helldemon_lol',
   'faresgaming500',
   'mrzar3a',
-  'daddyadly',
   'jskillz_lol',
   'datturaz',
   'rin_ad',

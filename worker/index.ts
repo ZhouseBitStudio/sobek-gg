@@ -180,7 +180,7 @@ const DEFAULT_TWITCH_LOGINS = [
   'thebausffs', 'caedrel', 'tarik', 'tenz', 'gofns', 'officialboaster',
   'gustavosacy', 'kyedae', 'loltyler1', 'lol_nemesis', 'rekkles', 'drututt',
   'alois_nl', 'azzapp', 'keshaeuw', 'snowar12', 'maged_lol', 'helldemon_lol',
-  'faresgaming500', 'mrzar3a', 'daddyadly', 'jskillz_lol', 'datturaz',
+  'faresgaming500', 'mrzar3a', 'jskillz_lol', 'datturaz',
   'rin_ad', 'omaraminz', 'tunavalo', 'spyzera', 'meroxii',
   'xweebmaster', 'shadowza', 'itzstu4rt',
 ];
