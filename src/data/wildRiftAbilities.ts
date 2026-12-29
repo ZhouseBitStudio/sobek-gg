@@ -6017,8 +6017,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Volibear": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift المهارة 1 انتظارها 13 / 12 / 11 / 10 وسرعتها 10 / 15 / 20 / 25% بتتضاعف ناحية الأبطال ولو اتثبتّ مدتها بتتوقف مؤقتًا، والمهارة 2 مش وسم على نفس الهدف لكن هيجان 8 ثواني بعد ضرب بطل أو وحش كبير والعضة أثناءه بضرر 8 / 48 / 88 / 128 (+176% AD) وعلاج 20 / 30 / 40 / 50 زائد 5 / 8 / 11 / 14% من الصحة الناقصة، والمهارة 3 انتظارها 13 ثانية وضررها 80 / 110 / 140 / 170 (+50% AP) زائد 11 / 12 / 13 / 14% من صحة الهدف القصوى ودرعها 2.5 ثانية، وUlt انتظارها 90 / 80 / 70 وبتعطل البرج 3 ثواني دايمًا.",
+    "wrDiffEn": "In Wild Rift Skill 1 has a 13 / 12 / 11 / 10 cooldown with 10 / 15 / 20 / 25% speed doubled toward champions and its duration pauses while immobilized, Skill 2 is not a same-target mark but 8 seconds of Frenzy after hitting a champion or large monster with the Frenzy bite dealing 8 / 48 / 88 / 128 (+176% AD) and healing 20 / 30 / 40 / 50 plus 5 / 8 / 11 / 14% missing health, Skill 3 has a 13 second cooldown dealing 80 / 110 / 140 / 170 (+50% AP) plus 11 / 12 / 13 / 14% target maximum health with a 2.5 second shield, and Ult has a 90 / 80 / 70 cooldown always disabling towers for 3 seconds.",
     "skills": [
       {
         "slot": "Passive",
@@ -6032,7 +6032,7 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "1",
         "nameEn": "THUNDERING SMASH",
         "nameAr": "الرعد الهادر",
-        "descAr": "يكتسب فوليبير سرعة هجوم باتجاه الأعداء، فيصعق أول عدو يهاجمه ويلحق به الضرر.",
+        "descAr": "يكتسب فوليبير سرعة حركة باتجاه الأعداء، فيصعق أول عدو يهاجمه ويلحق به الضرر.",
         "descEn": "Volibear gains speed towards enemies, Stunning and damaging the first one he Attacks.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7febe52e611c29c35b7d80fb29c3dadf85ff3358-96x96.jpg?accountingTag=WR"
       },
@@ -6040,8 +6040,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "2",
         "nameEn": "FRENZIED MAUL",
         "nameAr": "الهجوم الهائج",
-        "descAr": "يلحق فوليبير الضرر بأحد الأعداء، ويطبق تأثيرات الإصابة ويكسب علامة. يؤدي استخدامه لهذه القدرة مرة أخرى على نفس الهدف إلى استهلاك العلامة ليلحق ضررًا إضافيًا ويعالج فوليبير.",
-        "descEn": "Volibear damages an enemy, applying on-hit effects and gaining a mark. Casting this ability again on the same target consumes the mark to deal bonus damage and heal Volibear.",
+        "descAr": "يعض فوليبير عدوًا ملحقًا ضررًا فيزيائيًا، وضرب بطل أو وحش كبير يفعّل الهيجان. العضة أثناء الهيجان ضد بطل أو وحش كبير تلحق ضررًا أكبر وتعالج فوليبير.",
+        "descEn": "Volibear bites an enemy for physical damage, and hitting a champion or large monster starts Frenzy. Biting during Frenzy against a champion or large monster deals bonus damage and heals Volibear.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d54d88bd843372e17b005b04b08be9f9451eaebc-96x96.jpg?accountingTag=WR"
       },
       {

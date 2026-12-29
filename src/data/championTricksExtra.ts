@@ -181,22 +181,40 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Volibear: {
     lol: {
-      titleAr: 'توقيت E فوق الـ Q وإغلاق البرج بـ R',
-      titleEn: 'Volibear E-Q Stun Combo & Turret Dive R',
+      titleAr: 'برق E تحت صعق Q ودايف R على البرج',
+      titleEn: 'E Lightning Under Q Stun & R Tower Dive',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'ارمِ E (Sky Splitter) في المكان اللي هتجري فيه مع الخصم قبل ما تضربه بـ Q عشان ينزل البرق فوقه وهو متثبت وتاخد الدرع.',
-        'عضّة W التانية على نفس الهدف بترجعلك صحة ضخمة — استمر في القتال لحد ما تضربها.',
-        'استخدم R (Stormbringer) لتعطيل برج الخصم 3 ثوانٍ وعمل Dive مضمون مع الجنجلر.'
+        'ارمِ E في مكان هروب الهدف واجري بـ Q فورًا واصعقه تحتها، البرق بينزل بعد ثانيتين فتاخد الضرر والبطء والدرع معًا.',
+        'متبدلش هدف W؛ العضة التانية على الموسوم نفسه بعد 5 ثواني هي العلاج والضرر الكبير.',
+        'انزل بـ R جنب البرج وفريقك داخل مداه، التعطيل 2 / 3 / 4 ثواني حسب الرتبة ومبيتكررش.'
       ],
       tipsEn: [
-        'Place E ahead of the target before landing Q so the lightning + shield hit simultaneously.',
-        'Second W bite on a marked target restores huge HP.',
-        'Use R to disable enemy turrets for clean dives.'
+        'Place E on the escape path and charge Q immediately to stun them inside it, the lightning lands after 2 seconds for damage, slow and shield together.',
+        'Never switch W targets; the second bite on the same marked target after 5 seconds is the heal and big damage.',
+        'Land R beside the tower with your team in range, the 2 / 3 / 4 second disable by rank does not repeat.'
       ],
-      summaryAr: 'كومبو E-Q-W ثم تعطيل البرج بـ R يضمن لك القتل تحت برج الخصم.',
-      summaryEn: 'Landing E inside Q stun and disabling towers with R enables clean dives.'
+      summaryAr: 'برق تحت الصعق وعضتين على نفس الموسوم ودايف بتعطيل البرج.',
+      summaryEn: 'Lightning under the stun, two bites on the same marked target, and a tower-disable dive.'
+    },
+    wr: {
+      titleAr: 'برق المهارة 3 تحت صعق المهارة 1 وعضة الهيجان',
+      titleEn: 'Skill 3 Lightning Under Skill 1 Stun & Frenzy Bite',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'ارمِ المهارة 3 على نفسك أو مكان هروب الهدف واجري بالمهارة 1 فورًا واصعقه تحتها قبل نزول البرق بعد ثانيتين.',
+        'العضة التانية مش لازم نفس الهدف؛ المهم تحصل أثناء الهيجان وضد بطل أو وحش كبير قبل انتهاء 8 ثواني.',
+        'انزل بـ Ult جنب البرج وفريقك داخل مداه، التعطيل 3 ثواني بس.'
+      ],
+      tipsEn: [
+        'Place Skill 3 on yourself or the escape path and charge Skill 1 immediately to stun them inside it before the lightning lands after 2 seconds.',
+        'The second bite need not hit the same target; it must land during Frenzy on a champion or large monster before the 8 seconds end.',
+        'Land Ult beside the tower with your team in range, the disable lasts only 3 seconds.'
+      ],
+      summaryAr: 'برق تحت الصعق وعضة هيجان على بطل ودايف بتعطيل البرج 3 ثواني.',
+      summaryEn: 'Lightning under the stun, a Frenzy bite on a champion, and a 3 second tower-disable dive.'
     }
   },
   Teemo: {
