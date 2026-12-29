@@ -297,45 +297,46 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     difficulty: 'صعب',
     difficultyEn: 'Hard',
     startingItems: [
-      { name: 'Relic Shield', nameAr: 'الدرع الأثري', itemId: '3858' },
+      { name: 'Relic Shield', nameAr: 'الدرع الأثري', itemId: 'relic-shield' },
     ],
     coreItems: [
-      { name: 'Zeke\'s Convergence', nameAr: 'تحالف زيكي', itemId: '3050', tag: '1st' },
-      { name: 'Thornmail', nameAr: 'الدرع الشوكي', itemId: '3075', tag: '2nd' },
-      { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: '3110', tag: '3rd' },
-      { name: 'Force of Nature', nameAr: 'قوة الطبيعة', itemId: '4401', tag: '4th' },
-      { name: 'Protector\'s Vow', nameAr: 'عهد الحامي', itemId: '3109', tag: '5th' },
+      { name: 'Bulwark of the Mountain', nameAr: 'درع الجبل', itemId: 'bulwark-of-the-mountain', tag: '1st' },
+      { name: 'Radiant Virtue', nameAr: 'الفضيلة المشعة', itemId: 'radiant-virtue', tag: '2nd' },
+      { name: 'Mantle of the Twelfth Hour', nameAr: 'عباءة الساعة الثانية عشرة', itemId: 'mantle-of-the-twelfth-hour', tag: '3rd' },
+      { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: 'frozen-heart', tag: '4th' },
+      { name: "Amaranth's Twinguard", nameAr: 'حارس أمارانث المزدوج', itemId: 'amaranths-twinguard', tag: '5th' },
     ],
-    boots: { name: 'Plated Steelcaps (Locket)', nameAr: 'أحذية فولاذية مصفحة + قلادة الشمس', itemId: '3047' },
+    boots: { name: "Mercury's Treads (Chainlaced Crushers)", nameAr: 'أحذية ميركوري + محطمات السلاسل', itemId: 'mercurys-treads' },
     situationalItems: [
-      { name: 'Warmog\'s Armor', nameAr: 'درع وارموغ', itemId: '3083' },
+      { name: 'Thornmail', nameAr: 'درع الأشواك', itemId: 'thornmail' },
+      { name: 'Force of Nature', nameAr: 'قوة الطبيعة', itemId: 'force-of-nature' },
     ],
     runes: {
-      keystone: 'Aftershock',
-      keystoneAr: 'أفترشوك',
+      keystone: 'Ice Overlord',
+      keystoneAr: 'آيس أوفرلورد',
       primaryTree: 'Resolve',
       primaryRunes: ['Font of Life', 'Bone Plating', 'Overgrowth'],
       secondaryTree: 'Inspiration',
       secondaryRunes: ['Hextech Flashtraption'],
     },
     spells: [
-      { name: 'Ignite', spellKey: 'SummonerDot' },
       { name: 'Flash', spellKey: 'SummonerFlash' },
+      { name: 'Ignite', spellKey: 'SummonerDot' },
     ],
-    skillPriority: ['1', '3', '2'],
-    skillOrder15Or18: ['E', 'Q', 'W', 'Q', 'R', 'Q', 'Q', 'E', 'R', 'E', 'E', 'W', 'R', 'W', 'W'],
-    counters: ['Morgana', 'Ezreal', 'Braum'],
+    skillPriority: ['3', '1', '2'],
+    skillOrder15Or18: ['E', 'Q', 'W', 'E', 'R', 'E', 'E', 'Q', 'R', 'Q', 'Q', 'W', 'R', 'W', 'W'],
+    counters: ['Morgana', 'Braum', 'Galio'],
     strongAgainst: ['Jinx', 'Leona', 'Nautilus'],
     tipsAr: [
-      'متبصش في وش الخصم وأنت بترمي الهوك (Q)؛ امشي يمين وارمي الهوك شمال عشان تخدعه.',
-      'تقدر تقفش أي اندفاع (زي لي سين أو تريستانا) لو ضربت E في اتجاه عكسي في اللحظة اللي ينطوا فيها.',
-      'ارمي الفانوس (W) للجانجلر بتاعك قبل ما تدخل الهوك عشان يجيلك في ثانية.'
+      'اقرب واضرب المهارة 3 للخلف الأول عشان تبطئ الخصم وتقربه، وبعدين المهارة 1 أسهل بكتير.',
+      'المهارة 3 بالاتجاه المعاكس بتقطع داشات الدخول لو توقيتها في لحظة الداش.',
+      'ارمِ الفانوس 2 خلف الكاري أو في بوش آمن قبل الخناقة، أو لحليف يدخل معاك بعد الخطاف.',
     ],
     tipsEn: [
-      'Walk one direction while aiming Q another to mask your hook angle.',
-      'Flay (E) interrupts enemy dashes mid-air.',
-      'Throw Lantern (W) backward to pull your jungler into ganks.'
-    ]
+      'Walk up and use Skill 3 backward first to slow and pull the enemy closer; Skill 1 is far easier after it.',
+      'Skill 3 in the opposite direction interrupts engage dashes when timed mid-dash.',
+      'Drop the Skill 2 lantern behind your carry or in safe brush before the fight, or out to a teammate after a hook.',
+    ],
   },
 
   // ================= LEAGUE OF LEGENDS PC =================
@@ -582,42 +583,43 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
       { name: 'World Atlas', nameAr: 'أطلس العالم', itemId: '3865' },
     ],
     coreItems: [
-      { name: 'Locket of the Iron Solari', nameAr: 'قلادة سولاري الحديدي', itemId: '3190', tag: '1st' },
-      { name: 'Zeke\'s Convergence', nameAr: 'تحالف زيكي', itemId: '3050', tag: '2nd' },
-      { name: 'Knight\'s Vow', nameAr: 'عهد الفارس', itemId: 'knights-vow', tag: '3rd' },
-      { name: 'Thornmail', nameAr: 'الدرع الشوكي', itemId: '3075', tag: '4th' },
-      { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: '3110', tag: '5th' },
+      { name: 'Solstice Sleigh', nameAr: 'زلاجة انقلاب الفصول', itemId: '3876', tag: '1st' },
+      { name: 'Locket of the Iron Solari', nameAr: 'قلادة سولاري الحديدي', itemId: '3190', tag: '2nd' },
+      { name: "Knight's Vow", nameAr: 'عهد الفارس', itemId: '3109', tag: '3rd' },
+      { name: "Zeke's Convergence", nameAr: 'تحالف زيكي', itemId: '3050', tag: '4th' },
+      { name: 'Thornmail', nameAr: 'الدرع الشوكي', itemId: '3075', tag: '5th' },
     ],
     boots: { name: 'Boots of Swiftness', nameAr: 'حذاء العجلة', itemId: '3009' },
     situationalItems: [
-      { name: 'Mikael\'s Blessing', nameAr: 'بركة مايكل', itemId: '3222' },
+      { name: "Mikael's Blessing", nameAr: 'بركة مايكل', itemId: '3222' },
+      { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: '3110' },
     ],
     runes: {
       keystone: 'Aftershock',
       keystoneAr: 'أفترشوك',
       primaryTree: 'Resolve',
-      primaryRunes: ['Font of Life', 'Bone Plating', 'Overgrowth'],
+      primaryRunes: ['Font of Life', 'Bone Plating', 'Unflinching'],
       secondaryTree: 'Inspiration',
-      secondaryRunes: ['Hextech Flashtraption', 'Biscuit Delivery'],
+      secondaryRunes: ['Biscuit Delivery', 'Cosmic Insight'],
     },
     spells: [
       { name: 'Flash', spellKey: 'SummonerFlash' },
       { name: 'Ignite', spellKey: 'SummonerDot' },
     ],
-    skillPriority: ['Q', 'W', 'E'],
-    skillOrder15Or18: ['E', 'Q', 'W', 'Q', 'Q', 'R', 'Q', 'W', 'Q', 'W', 'R', 'W', 'W', 'E', 'E', 'R', 'E', 'E'],
+    skillPriority: ['Q', 'E', 'W'],
+    skillOrder15Or18: ['Q', 'E', 'W', 'Q', 'Q', 'R', 'Q', 'E', 'Q', 'E', 'R', 'E', 'E', 'W', 'W', 'R', 'W', 'W'],
     counters: ['Morgana', 'Zyra', 'Heimerdinger'],
     strongAgainst: ['Leona', 'Nautilus', 'Samira'],
     tipsAr: [
-      'اضرب E الأول وبعدين Q من قريب لو تقدر، عشان الإبطاء بتاع E يضمنلك الهوك 100%.',
-      'لو الجانجلر بيهرب أو داخل، ارميله W في طريق حركته مش فوق دماغه بالظبط.',
-      'متجمعش كل الأرواح تحت التور لو هتاخد استنزاف تقيل؛ ارمي W يلمهم لك ببلاش!'
+      'امشِ واضرب E للخلف الأول عشان تبطئ الخصم وتقربه، وبعدين Q أسهل بكتير من خطاف بعيد.',
+      'ارمِ الفانوس W لحليفك وبعدين اتحرك أو Flash لمكان آمن قبل ما يدوس، فيطير لمكانك الجديد.',
+      'الفانوس بيجمع الأرواح البعيدة وبيكشف البوش؛ استخدمه بأمان ومتتقدمش عشان روح واحدة.',
     ],
     tipsEn: [
-      'Lead with Flay (E) slow into guaranteed Hook (Q) at close range.',
-      'Throw Lantern ahead of your teammate\'s path, not behind them.',
-      'Use Lantern (W) to safely collect distant Souls.'
-    ]
+      'Walk up and Flay (E) backward first to slow and pull the enemy closer; Q is far easier than a long hook.',
+      'Throw W to an ally, then move or Flash to safety before they click so they fly to your new position.',
+      'The lantern collects distant Souls and checks brush; use it safely instead of walking up for one Soul.',
+    ],
   }
 ];
 

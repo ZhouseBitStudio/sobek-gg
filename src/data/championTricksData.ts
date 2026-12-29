@@ -925,40 +925,40 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   },
   Thresh: {
     lol: {
-      titleAr: 'تريكات السبورت: الـ Flay العكسي و Lantern+Flash',
-      titleEn: 'E-First Flay into Q, Lantern Plays & Dash Interrupts',
+      titleAr: 'تريكات ثريش: E قبل Q وقطع الداشات والفانوس',
+      titleEn: 'E Before Q, Dash Interrupts & Lantern Plays',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'لا تبدأ دائماً بـ Q؛ امشِ واضرب E (Flay) للخلف أولاً لتبطئ الخصم وتضمن إصابة Q بعدها بنسبة 100%.',
-        'استخدم E بالاتجاه المعاكس لإلغاء قفزات الأعداء في الهواء (مثل Tristana W و Leona E و Zac E).',
-        'ارمِ المصباح W لحليفك ثم اضغط Flash للأمام لتسحبه معك لمسافة مضاعفة.'
+        'امشِ واضرب E للخلف الأول عشان تبطئ الخصم وتقربه، وبعدين Q أسهل بكتير من خطاف بعيد على هدف صاحي.',
+        'E بالاتجاه المعاكس بتقطع داشات وقفزات كتير زي Tristana W وLeona E لو توقيتها في لحظة الداش، بس مش كل حركة.',
+        'ارمِ الفانوس W لحليفك وبعدين اتحرك أو Flash لمكان آمن قبل ما يدوس، فيطير لمكانك الجديد.'
       ],
       tipsEn: [
-        'Walk up and E (Flay) backward first — the slow guarantees an easy follow-up Hook (Q).',
-        'Time Flay mid-air to cancel enemy dashes like Tristana, Leona, or Lee Sin.',
-        'Toss Lantern (W) to a teammate then Flash forward to pull them across double the distance.'
+        'Walk up and Flay (E) backward first to slow and pull the enemy closer; Q is far easier than a blind long-range hook.',
+        'Backward E interrupts many dashes and jumps like Tristana W and Leona E when timed mid-dash, though not every movement spell.',
+        'Throw W to an ally, then move or Flash to safety before they click so they fly to your new position.'
       ],
-      summaryAr: 'البدء بـ Flay ثم Hook أضمن بكثير من رمي Hook عشوائي من بعيد.',
-      summaryEn: 'Leading with Flay into Hook is far more reliable than fishing with blind max-range hooks.'
+      summaryAr: 'E قبل Q وقطع الداشات والفانوس الصح هي قلب ثريش، مش الخطاف البعيد العشوائي.',
+      summaryEn: 'E before Q, dash interrupts and a well-timed lantern are the heart of Thresh, not blind max-range hooks.'
     },
     wr: {
-      titleAr: 'تريكات السبورت: السحب بـ (3) ثم (1) والمصباح المنقذ',
-      titleEn: 'Skill 3 Flay into Hook & Clutch Lantern Saves',
+      titleAr: 'تريكات ثريش: المهارة 3 قبل 1 وقطع الداشات والفانوس',
+      titleEn: 'Skill 3 Before 1, Dash Interrupts & Lantern Plays',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'اقترب واضرب (3) للخلف لتبطيء الخصم أولاً، ثم اضرب (1) ليصعب تفاديه.',
-        'المهارة (3) تعطل اندفاعات الخصوم مثل Leona و Tristana إذا ضغطتها في نفس لحظة دخولهم.',
-        'ارمِ المصباح (2) خلف الرامي أو داخل عشب آمن قبل أن تبدأ الاشتباك ليتمكن من الهروب فوراً.'
+        'اقرب واضرب المهارة 3 للخلف الأول عشان تبطئ الخصم وتقربه، وبعدين المهارة 1 أسهل بكتير.',
+        'المهارة 3 بالاتجاه المعاكس بتقطع داشات الدخول زي Leona وRakan لو توقيتها في لحظة الداش.',
+        'ارمِ الفانوس 2 خلف الكاري أو في بوش آمن قبل الخناقة، أو لحليف يدخل معاك بعد الخطاف.'
       ],
       tipsEn: [
-        'Lead with backward Skill 3 to slow targets before throwing Skill 1.',
-        'Use Skill 3 reactively to cancel incoming dashes mid-flight.',
-        'Drop Skill 2 Lantern behind your carry before engaging so they always have an escape.'
+        'Walk up and use Skill 3 backward first to slow and pull the enemy closer; Skill 1 is far easier after it.',
+        'Skill 3 in the opposite direction interrupts engage dashes like Leona and Rakan when timed mid-dash.',
+        'Drop the Skill 2 lantern behind your carry or in safe brush before the fight, or out to a teammate after a hook.'
       ],
-      summaryAr: 'إلغاء قفزات الخصم بـ (3) يحمي الرامي ويجعل الخصم هدفاً سهلاً.',
-      summaryEn: 'Interrupting dashes with Skill 3 turns enemy engages into free picks.'
+      summaryAr: 'المهارة 3 قبل الخطاف وقطع الداشات والفانوس الصح هي قلب ثريش في Wild Rift.',
+      summaryEn: 'Skill 3 before the hook, dash interrupts and a well-timed lantern are the heart of Thresh in Wild Rift.'
     }
   },
   Ezreal: {

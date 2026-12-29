@@ -5327,8 +5327,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Thresh": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الروح بتدي 2 Armor و2 AP بينما PC بتدي 1 و1. المهارة 1 ضررها 100 / 160 / 220 / 280 (+80% AP) وانتظارها 18 / 15 / 12 / 9 ثواني، بينما Q في PC ضررها 100 / 150 / 200 / 250 / 300 (+90% AP) وانتظارها 19 / 16.5 / 14 / 11.5 / 9 ثواني. درع المهارة 2 هو 50 / 90 / 130 / 170 (+2 لكل روح) بينما W في PC درعها 50 / 70 / 90 / 110 / 130. المهارة 3 بتتكبر الأول وضررها 75 / 115 / 155 / 195 (+60% AP) وشحنتها بتكمل في 6 ثواني، بينما E في PC بتتكبر تانية وشحنتها 10 ثواني. Ult حوائطها 4 ثواني وضررها 250 / 400 / 550 وانتظارها 85 / 80 / 75 ثانية وبتتفتح عند 5 و9 و13، بينما R في PC حوائطها 5 ثواني وضررها 200 / 350 / 500 وانتظارها 120 / 100 / 80 ثانية.",
+    "wrDiffEn": "In Wild Rift a Soul grants 2 Armor and 2 AP while PC grants 1 and 1. Skill 1 deals 100 / 160 / 220 / 280 (+80% AP) on an 18 / 15 / 12 / 9 second cooldown, while PC Q deals 100 / 150 / 200 / 250 / 300 (+90% AP) on 19 / 16.5 / 14 / 11.5 / 9 seconds. Skill 2 shields for 50 / 90 / 130 / 170 (+2 per Soul) while PC W shields for 50 / 70 / 90 / 110 / 130. Skill 3 is maxed first, deals 75 / 115 / 155 / 195 (+60% AP) and charges in 6 seconds, while PC E is maxed second and charges over 10 seconds. Ult walls last 4 seconds, deal 250 / 400 / 550, cool down in 85 / 80 / 75 seconds and unlock at 5, 9 and 13, while PC R walls last 5 seconds, deal 200 / 350 / 500 and cool down in 120 / 100 / 80 seconds.",
     "skills": [
       {
         "slot": "Passive",

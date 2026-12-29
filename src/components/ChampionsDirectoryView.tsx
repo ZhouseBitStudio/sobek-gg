@@ -2473,6 +2473,44 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'thresh' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Souls grant "], ["+1 Armor", C_ARMOR], [" and "], ["+1 AP", C_MAGIC], [" each"]], [["No Armor per level; epic monsters drop "], ["2 Souls", C_CD]], [["Collect near you or your lantern"]]], short: "Collect Souls safely. They are your Armor." },
+              { stats: [[["Cooldown "], ["19 / 16.5 / 14 / 11.5 / 9s", C_CD], [" • "], ["Cost "], ["70 Mana", C_MANA]], [["Magic damage "], ["100 / 150 / 200 / 250 / 300 +90% AP", C_MAGIC]], [["Stun and reveal "], ["1.5s", C_CD], [", tugs twice; hit cuts cooldown "], ["2s", C_CD], ["; recast dashes in"]]], short: "Max first. Only recast if team follows." },
+              { stats: [[["Cooldown "], ["21 / 20 / 19 / 18 / 17s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 / 70 Mana", C_MANA], [" • "], ["Range "], ["950", C_CD]], [["Shield "], ["50 / 70 / 90 / 110 / 130 +2 per Soul", C_HP], [" for "], ["4s", C_CD]], [["Lantern lasts "], ["6s", C_CD], [", sight and Soul pickup; ally clicks to dash to you"]]], short: "Max last. Throw before they are stunned." },
+              { stats: [[["Cooldown "], ["13 / 12.25 / 11.5 / 10.75 / 10s", C_CD], [" • "], ["Cost "], ["60 / 65 / 70 / 75 / 80 Mana", C_MANA]], [["Active magic damage "], ["65 / 110 / 155 / 200 / 245 +60% AP", C_MAGIC], [", slow "], ["20 / 25 / 30 / 35 / 40%", C_MS], [" for "], ["1s", C_CD]], [["Charged attack "], ["1.7 per Soul up to 90 / 120 / 150 / 180 / 210% AD", C_MAGIC], [" over "], ["10s", C_CD]]], short: "Max second. Save it to stop dashes." },
+              { stats: [[["Cooldown "], ["120 / 100 / 80s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Unlocks "], ["6 / 11 / 16", C_CD]], [["Wall break magic damage "], ["200 / 350 / 500 +100% AP", C_MAGIC], [", slow "], ["99%", C_MS], [" for "], ["2s", C_CD]], [["Walls last "], ["5s", C_CD], ["; later walls deal no damage, slow "], ["1s", C_CD]]], short: "Hook first, then Flay them into a wall." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["كل روح "], ["+1 Armor", C_ARMOR], [" و"], ["+1 AP", C_MAGIC]], [["مفيش Armor من الليفل والوحوش الملحمية بتسيب "], ["روحين", C_CD]], [["بتتجمع جنبك أو جنب الفانوس"]]], short: "اجمع الأرواح بأمان، هي درعك." },
+              { stats: [[["الانتظار "], ["19 / 16.5 / 14 / 11.5 / 9", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["70 مانا", C_MANA]], [["ضرر سحري "], ["100 / 150 / 200 / 250 / 300 +90% AP", C_MAGIC]], [["صعق وكشف "], ["1.5 ثانية", C_CD], [" وشد مرتين والإصابة بتقلل الانتظار "], ["ثانيتين", C_CD], [" وإعادة الكاست طيران للهدف"]]], short: "كبّرها الأول. متطيرش إلا لو فريقك يكمل." },
+              { stats: [[["الانتظار "], ["21 / 20 / 19 / 18 / 17", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 / 70 مانا", C_MANA], [" • "], ["المدى "], ["950", C_CD]], [["درع "], ["50 / 70 / 90 / 110 / 130 +2 لكل روح", C_HP], [" لمدة "], ["4 ثواني", C_CD]], [["الفانوس بيقعد "], ["6 ثواني", C_CD], [" وبيكشف وبيجمع أرواح والحليف يدوس ويطير ليك"]]], short: "كبّرها آخر حاجة. ارميها قبل الصعق." },
+              { stats: [[["الانتظار "], ["13 / 12.25 / 11.5 / 10.75 / 10", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 / 65 / 70 / 75 / 80 مانا", C_MANA]], [["ضرر سحري "], ["65 / 110 / 155 / 200 / 245 +60% AP", C_MAGIC], [" وبطء "], ["20 / 25 / 30 / 35 / 40%", C_MS], [" لمدة "], ["ثانية", C_CD]], [["ضربة مشحونة "], ["1.7 لكل روح لحد 90 / 120 / 150 / 180 / 210% AD", C_MAGIC], [" خلال "], ["10 ثواني", C_CD]]], short: "كبّرها تانية. احفظها لقطع الداشات." },
+              { stats: [[["الانتظار "], ["120 / 100 / 80", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["بيتفتح "], ["6 / 11 / 16", C_CD]], [["كسر الحيطة ضرر سحري "], ["200 / 350 / 500 +100% AP", C_MAGIC], [" وبطء "], ["99%", C_MS], [" لمدة "], ["ثانيتين", C_CD]], [["الحوائط بتقعد "], ["5 ثواني", C_CD], [" وباقي الحوائط من غير ضرر وبطء "], ["ثانية", C_CD]]], short: "امسك بالخطاف وبعدين ازقه في حيطة." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'thresh' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Souls grant "], ["+2 Armor", C_ARMOR], [" and "], ["+2 AP", C_MAGIC], [" each"]], [["No Armor per level"]], [["Collect near you or your lantern"]]], short: "Collect Souls safely. They are your Armor." },
+              { stats: [[["Cooldown "], ["18 / 15 / 12 / 9s", C_CD], [" • "], ["Cost "], ["70 Mana", C_MANA]], [["Magic damage "], ["100 / 160 / 220 / 280 +80% AP", C_MAGIC]], [["Stun and reveal "], ["1.5s", C_CD], [", tugs twice; hit cuts cooldown "], ["2s", C_CD], ["; recast dashes in"]]], short: "Max second. Only recast if team follows." },
+              { stats: [[["Cooldown "], ["21 / 19 / 17 / 15s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 Mana", C_MANA]], [["Shield "], ["50 / 90 / 130 / 170 +2 per Soul", C_HP], [" for "], ["4s", C_CD]], [["Lantern lasts "], ["6s", C_CD], [", sight and Soul pickup; ally taps minion button to dash to you"]]], short: "Max last. Throw before they are stunned." },
+              { stats: [[["Cooldown "], ["12 / 11 / 10 / 9s", C_CD], [" • "], ["Cost "], ["60 / 65 / 70 / 75 Mana", C_MANA]], [["Active magic damage "], ["75 / 115 / 155 / 195 +60% AP", C_MAGIC], [", slow "], ["20 / 25 / 30 / 35%", C_MS], [" for "], ["1s", C_CD]], [["Charged attack "], ["2 per Soul up to 80 / 120 / 160 / 200% AD", C_MAGIC], [" over "], ["6s", C_CD]]], short: "Max first. Save it to stop dashes." },
+              { stats: [[["Cooldown "], ["85 / 80 / 75s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Unlocks "], ["5 / 9 / 13", C_CD]], [["Wall break magic damage "], ["250 / 400 / 550 +100% AP", C_MAGIC], [", slow "], ["99%", C_MS], [" for "], ["2s", C_CD]], [["Walls last "], ["4s", C_CD], ["; later walls deal no damage, slow "], ["1s", C_CD]]], short: "Hook first, then Skill 3 into a wall." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["كل روح "], ["+2 Armor", C_ARMOR], [" و"], ["+2 AP", C_MAGIC]], [["مفيش Armor من الليفل"]], [["بتتجمع جنبك أو جنب الفانوس"]]], short: "اجمع الأرواح بأمان، هي درعك." },
+              { stats: [[["الانتظار "], ["18 / 15 / 12 / 9", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["70 مانا", C_MANA]], [["ضرر سحري "], ["100 / 160 / 220 / 280 +80% AP", C_MAGIC]], [["صعق وكشف "], ["1.5 ثانية", C_CD], [" وشد مرتين والإصابة بتقلل الانتظار "], ["ثانيتين", C_CD], [" وإعادة الكاست طيران للهدف"]]], short: "كبّرها تانية. متطيرش إلا لو فريقك يكمل." },
+              { stats: [[["الانتظار "], ["21 / 19 / 17 / 15", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 مانا", C_MANA]], [["درع "], ["50 / 90 / 130 / 170 +2 لكل روح", C_HP], [" لمدة "], ["4 ثواني", C_CD]], [["الفانوس بيقعد "], ["6 ثواني", C_CD], [" وبيكشف وبيجمع أرواح والحليف يدوس زر المينيون ويطير ليك"]]], short: "كبّرها آخر حاجة. ارميها قبل الصعق." },
+              { stats: [[["الانتظار "], ["12 / 11 / 10 / 9", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 / 65 / 70 / 75 مانا", C_MANA]], [["ضرر سحري "], ["75 / 115 / 155 / 195 +60% AP", C_MAGIC], [" وبطء "], ["20 / 25 / 30 / 35%", C_MS], [" لمدة "], ["ثانية", C_CD]], [["ضربة مشحونة "], ["2 لكل روح لحد 80 / 120 / 160 / 200% AD", C_MAGIC], [" خلال "], ["6 ثواني", C_CD]]], short: "كبّرها الأول. احفظها لقطع الداشات." },
+              { stats: [[["الانتظار "], ["85 / 80 / 75", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["بيتفتح "], ["5 / 9 / 13", C_CD]], [["كسر الحيطة ضرر سحري "], ["250 / 400 / 550 +100% AP", C_MAGIC], [" وبطء "], ["99%", C_MS], [" لمدة "], ["ثانيتين", C_CD]], [["الحوائط بتقعد "], ["4 ثواني", C_CD], [" وباقي الحوائط من غير ضرر وبطء "], ["ثانية", C_CD]]], short: "امسك بالخطاف وبعدين المهارة 3 في حيطة." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'taric' && game === 'lol-pc'
         ? (
       lang === 'en'
