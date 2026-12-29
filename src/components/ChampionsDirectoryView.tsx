@@ -3645,7 +3645,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       </ul>
                                     )}
                                     {detailLines.length > 0 && (
-                                      <ul className="space-y-1.5">
+                                      <ul className="space-y-1.5 list-disc ms-4">
                                         {detailLines.map((line, li) => (
                                           <li key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                                             {renderColored(line)}
