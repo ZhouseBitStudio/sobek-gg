@@ -1583,22 +1583,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Singed: {
     lol: {
-      titleAr: 'تريكة Sky Auto-Attack مع E والـ Proxy بين الأبراج',
-      titleEn: 'Singed E-Goo Fling Root & Sky Auto-Attack',
+      titleAr: 'اللاصق وراك والرمي جواه وضربة وهو طاير',
+      titleEn: 'Adhesive Behind You, Fling Into It, Attack Mid-Air',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'حط W (Mega Adhesive) على الأرض وارمِ الخصم جواها بـ E (Fling) عشان يتثبت فوراً (Root) وميقدرش يتحرك.',
-        'أثناء رمي الخصم بـ E في الهوا، اعمل كليك يمين عليه (Sky Auto-Attack) عشان تضربه ضربة مجانية في الطيران!',
-        'اضغط Q بذكاء وأنت بتتراجع قدام المينيونز لترك السّم في مسار مطارديك (قاعدة: ما تجريش ورا Singed).'
+        'حط W وراك في مكان النزول بالظبط وبعدين ارميه بـE جواها، الربط بيخليه واقف في سم Q وميقدرش يداش ولا يعمل Flash.',
+        'اضرب AA وهو طاير من E، ضربة مجانية قبل ما ينزل ويبدأ يتحرك أو يرد عليك.',
+        'اعمل Proxy بين البرجين بـQ بس وانت عارف مكان الجانجلر ومعاك Ghost أو R، واسحب اتنين وراك بعيد عن الهدف.'
       ],
       tipsEn: [
-        'Fling enemies with E straight onto your W adhesive pool for an instant Root.',
-        'Right-click enemies mid-E fling to land a free "Sky Auto-Attack" in mid-air.',
-        'Use R + Ghost + Proxy waves to draw 2-3 enemies away from objectives.'
+        'Drop W behind you exactly where they will land, then fling them into it with E; the root holds them in Q poison with no dash or Flash out.',
+        'Land a basic attack while they are airborne from E, a free hit before they land and can move or answer.',
+        'Proxy between turrets with Q only when you know where the jungler is and Ghost or R is ready, drawing two enemies away from the objective.'
       ],
-      summaryAr: 'تثبيت الخصم بالـ E جوه W وضغط الماب بالـ Proxy يشتت الفريق كله.',
-      summaryEn: 'W-E fling roots and disciplined proxy pressure warp the entire map.'
+      summaryAr: 'لاصق، رمي، ربط في السم، وبروكسي بيجر الفريق وراك.',
+      summaryEn: 'Adhesive, fling, root in the poison, and proxy pressure that drags their team after you.'
+    },
+    wr: {
+      titleAr: 'اللاصق مكان النزول والرمي بالاندفاع',
+      titleEn: 'Adhesive on the Landing Spot and the Dashing Fling',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'حط المهارة 2 مكان نزول الهدف وبعدين ارميه فيها بالمهارة 3، اندفاع الرمي بيساعدك توصله والتثبيت بيخليه في سمك.',
+        'العب المهارة 2 على مدخل حفرة الهدف، التأريض بيمنع اندفاعات العدو وهم داخلين يتنافسوا.',
+        'اشرب Ult وانت قريب من الكاري عشان ياخد 30% من التأثير، ومتضيعهاش للهروب بس.'
+      ],
+      tipsEn: [
+        'Place Skill 2 where the target will land, then fling them into it with Skill 3; the dashing fling helps you reach them and the root holds them in your poison.',
+        'Drop Skill 2 on the objective pit entrance; the ground stops enemy dashes as they try to contest.',
+        'Drink Ult near your carry so they receive 30% of the buff, and do not spend it only to escape.'
+      ],
+      summaryAr: 'لاصق في مكان النزول، رمي بالاندفاع، وUlt بتقويك انت والكاري.',
+      summaryEn: 'Adhesive on the landing spot, a dashing fling, and an Ult that buffs you and your carry.'
     }
   },
   Sivir: {

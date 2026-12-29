@@ -4729,47 +4729,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Singed": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift المهارة 3 بتندفع بدرعك ناحية الهدف وبتزق اللي في طريقك قبل الرمي، بينما E في PC رمي من مسافة قريبة من غير اندفاع. الباسيف في WR سرعة 20% لثانيتين مرة لكل بطل كل 10 ثواني، بينما في PC ستاكات 25% بتتجدد لحد 25 ستاك ونفس البطل كل 8 ثواني. اللاصق في WR بيضرر عند النزول وبطؤه 35% لحد 50% وانتظاره 14/13/12/11، بينما W في PC من غير ضرر وبطؤها 50% لحد 70% وانتظارها 17/16/15/14/13. الـUlt في WR بيفتح مستوى 5 وبيقعد 20 ثانية وبيشارك 30% مع أقرب حليف وانتظاره 70/65/60، بينما R في PC مستوى 6 و25 ثانية ليك لوحدك وانتظاره 100.",
+    "wrDiffEn": "In Wild Rift Skill 3 dashes with your shield toward the target and knocks enemies in the path aside before the fling, while PC E is a close-range fling with no dash. The WR passive is 20% move speed for 2 seconds once per champion every 10 seconds, while PC stacks 25% refreshing up to 25 stacks with the same champion every 8 seconds. WR adhesive damages on landing with a 35% to 50% slow and a 14/13/12/11 cooldown, while PC W deals no damage with a 50% to 70% slow and a 17/16/15/14/13 cooldown. WR Ult unlocks at level 5, lasts 20 seconds, shares 30% with the nearest ally and cools down in 70/65/60, while PC R unlocks at level 6, lasts 25 seconds for you alone and cools down in 100.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "Noxious Slipstream",
         "nameAr": "مسار نوكسوس الانزلاقي",
-        "descAr": "يستفيد سينجد من وجود الأبطال في الجوار، حيث يكسب دفقة من سرعة الحركة عند المرور بهم.",
-        "descEn": "Singed drafts off nearby champions, gaining a burst of movement speed when passing them.",
+        "descAr": "مرورك جنب بطل بيديك 20% سرعة حركة لثانيتين، مرة واحدة لكل بطل كل 10 ثواني.",
+        "descEn": "Passing near a champion grants 20% move speed for 2 seconds, once per champion every 10 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/82bff72f4bf213e63524a8000e7a3e574c6c61c2-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Poison Trail",
         "nameAr": "الأثر المسموم",
-        "descAr": "تترك أثرًا من السم خلف سينجد، مما يلحق الضرر بالأعداء الواقعين فيه.",
-        "descEn": "Leaves a trail of poison behind Singed, dealing damage to enemies caught in the path.",
+        "descAr": "مفتاح تشغيل بيسيب أثر سم وراك بيضرر اللي يمشي فيه كل ثانية وبيستهلك مانا طول ما هو شغال.",
+        "descEn": "Toggle that leaves a poison trail behind you, damaging enemies who walk through it each second while draining mana.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/aaf6fe45c3174c2c04c1f9171753881413759032-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "Mega Adhesive",
         "nameAr": "اللاصق الشديد",
-        "descAr": "يرمي قارورة من اللاصق الشديد على الأرض، مما يبطئ ويثبت من يسيرون فوقه من الأعداء.",
-        "descEn": "Throws a vial of mega adhesive on the ground, slowing and grounding enemies who walk on it.",
+        "descAr": "بركة لاصق بتقعد 3 ثواني، بتضرر عند النزول وبتبطئ وبتأرض اللي يقف عليها فتمنع مهارات الحركة، واللي ترميه فيها بيتثبت مكانه.",
+        "descEn": "Creates a 3-second adhesive pool that damages on landing, slows and grounds enemies inside to prevent movement abilities; enemies flung into it are rooted.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0aeb46cdca0c5ddbe643cafd2ec3b333257a7808-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "Fling",
         "nameAr": "الرمي",
-        "descAr": "تلحق الضرر بالوحدة المعادية المستهدفة، وترمي بها في الهواء خلف سينجد. وإن وقع الهدف المرمي داخل تأثير اللاصق الشديد لدى سينجد فسوف يتم تثبيته في مكانه أيضًا.",
-        "descEn": "Damages target enemy unit and flings them into the air behind Singed. If the target Singed flings lands in his Mega Adhesive, they are also rooted.",
+        "descAr": "بتندفع بدرعك ناحية الهدف وبتزق الأعداء اللي في طريقك على جنب، ولو وصلت له بترميه ورا ضهرك بضرر حسب صحته القصوى، ولو نزل في اللاصق بيتثبت كمان.",
+        "descEn": "Dashes with your shield toward the target, knocking enemies in your path aside, then flings the target behind you for damage based on their maximum health, rooting them if they land in Mega Adhesive.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/343d12652e4cb45e53b6d8dbf1798bbc8e14d3e9-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "Insanity Potion",
         "nameAr": "ترياق الجنون",
-        "descAr": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه إحصاءات قتالية معززة.",
-        "descEn": "Singed drinks a potent brew of chemicals, granting him increased combat stats.",
+        "descAr": "جرعة 20 ثانية بتزود قوتك السحرية ودفاعاتك وسرعتك وتجدد صحتك وماناك، وأقرب حليف بياخد 30% من التأثير، وضررك السحري أثناءها بيقلل شفاء الأعداء.",
+        "descEn": "For 20 seconds, boosts ability power, resistances, move speed and health and mana regeneration, sharing 30% with the nearest ally, while your magic damage reduces enemy healing.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/2b8ae93a939c9c3aab2a0f5555cf8ebb14bf48ed-96x96.jpg?accountingTag=WR"
       }
     ]
