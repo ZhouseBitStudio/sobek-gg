@@ -3901,48 +3901,48 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Pantheon": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift المهارة 1 بتضرب نقديًا تحت 25% صحة وماناها 40 وانتظارها 8.5–7 ثواني وضررها على الوحوش أعلى 10%، والمهارة 3 انتظارها 15–12 ثانية والمعززة سرعة 60% لمدة 2.5 ثانية من غير دفاعات إضافية، والـUlt بتتفتح مستوى 5 وانتظارها 90/80/70 ثانية، والمهارات الأساسية 4 مستويات بس.",
+    "wrDiffEn": "In Wild Rift Skill 1 critically strikes below 25% health, costs 40 mana on an 8.5–7 second cooldown and deals 10% more to monsters, Skill 3 cools down in 15–12 seconds and empowered grants 60% speed for 2.5 seconds with no bonus resistances, Ult unlocks at level 5 on a 90/80/70 second cooldown, and basic skills have only 4 ranks.",
     "skills": [
       {
-        "slot": "Passive",
-        "nameEn": "MORTAL WILL",
-        "nameAr": "إرادة فانية",
-        "descAr": "كل بضع تعويذات أو هجمات، يتم تعزيز تعويذة بانثيون التالية.",
-        "descEn": "Every few spells or attacks, Pantheon's next spell is empowered.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d8edeb2027d59bf58c22269eb9f824751a88762a-96x96.jpg?accountingTag=WR"
+              "slot": "Passive",
+              "nameEn": "MORTAL WILL",
+              "nameAr": "إرادة فانية",
+              "descAr": "بعد خمس ضربات أو مهارات مهارتك الأساسية الجاية بتبقى معززة. جهّز التعزيز قبل الجانك واختار المهارة حسب اللحظة، والـUlt بتجهزه فورًا أول ما تنزل.",
+              "descEn": "After five attacks or abilities your next basic skill is empowered. Prepare it before a gank and pick the skill for the moment; Ult readies it instantly on landing.",
+              "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d8edeb2027d59bf58c22269eb9f824751a88762a-96x96.jpg?accountingTag=WR"
       },
       {
-        "slot": "1",
-        "nameEn": "COMET SPEAR",
-        "nameAr": "رمح المذنّب",
-        "descAr": "يطعن بانثيون برمحه أو يرميه في الاتجاه المنشود. ويتلقى الأعداء منخفضو الصحة ضربة حرجة. إرادة فانية: تلحق ضررًا إضافيًا.",
-        "descEn": "Pantheon either thrusts his spear or throws his spear in the chosen direction. Low health enemies are critically hit. Mortal Will: Deals additional damage.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1aa0152655dbb4def4028e29012e46b311a090d9-96x96.jpg?accountingTag=WR"
+              "slot": "1",
+              "nameEn": "COMET SPEAR",
+              "nameAr": "رمح المذنّب",
+              "descAr": "ضغطة سريعة طعنة بترجع 60% من انتظارها، وشحنها رمية ضررها بيقل للنص بعد أول هدف. الصحة تحت 25% بتتضرب نقديًا، والمعززة بضرر إضافي، وضررها على الوحوش أعلى 10%. مانا 40 وانتظارها 8.5–7 ثواني.",
+              "descEn": "Tap for a thrust refunding 60% of its cooldown, or charge a throw dealing half damage past the first target. Enemies below 25% health are critically struck, empowered adds bonus damage, and it deals 10% more to monsters. Costs 40 mana on an 8.5–7 second cooldown.",
+              "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1aa0152655dbb4def4028e29012e46b311a090d9-96x96.jpg?accountingTag=WR"
       },
       {
-        "slot": "2",
-        "nameEn": "SHIELD VAULT",
-        "nameAr": "قفزة الدرع",
-        "descAr": "يندفع بانثيون نحو هدف، فيلحق به الضرر ويصعقه. إرادة فانية: يتابع مع شن هجوم إضافي يضرب 3 مرات.",
-        "descEn": "Pantheon dashes to a target, damaging and stunning them. Mortal Will: Follows up with an additional attack that strikes 3 times.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e80c2c36a2e0cc0992f920e02883aee50a26bc4-96x96.jpg?accountingTag=WR"
+              "slot": "2",
+              "nameEn": "SHIELD VAULT",
+              "nameAr": "قفزة الدرع",
+              "descAr": "اندفاع موجه لهدف بيضرر جسديًا ويصعقه ثانية واحدة. المعززة بتخلي ضربتك الجاية ثلاث ضربات سريعة بترجعلك شحنات. مانا 55 وانتظارها 12–9 ثواني.",
+              "descEn": "A targeted dash dealing physical damage and stunning for 1 second. Empowered makes your next attack strike three times, rebuilding your stacks. Costs 55 mana on a 12–9 second cooldown.",
+              "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e80c2c36a2e0cc0992f920e02883aee50a26bc4-96x96.jpg?accountingTag=WR"
       },
       {
-        "slot": "3",
-        "nameEn": "AEGIS ASSAULT",
-        "nameAr": "هجوم إيجيس",
-        "descAr": "يهيئ بانثيون درعه، فيصبح منيعًا ضد الضرر من الأمام ويهاجم بشكل متكرر باستخدام رمحه. إرادة فانية: يكسب بانثيون سرعة الحركة.",
-        "descEn": "Pantheon sets his shield, becoming invulnerable to damage from the front and striking repeatedly with his spear. Mortal Will: Pantheon gains movement speed.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f60778df68cafcc4dbe5ac897bb8d9891c5883aa-96x96.jpg?accountingTag=WR"
+              "slot": "3",
+              "nameEn": "AEGIS ASSAULT",
+              "nameAr": "هجوم إيجيس",
+              "descAr": "درع ثانية ونص بيمنع ضرر الأعداء من الأمام فقط، مش البرج، مع طعنات مخروطية وضربة أخيرة، وانت بتتباطأ لو اتحركت عكس اتجاهه. المعززة سرعة حركة 60% لمدة 2.5 ثانية بعد الضربة الأخيرة. مانا 80 وانتظارها 15–12 ثانية.",
+              "descEn": "A 1.5 second shield blocking enemy damage from the front only, not turrets, with cone thrusts and a final slam, and you are slowed moving away from its direction. Empowered grants 60% move speed for 2.5 seconds after the slam. Costs 80 mana on a 15–12 second cooldown.",
+              "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f60778df68cafcc4dbe5ac897bb8d9891c5883aa-96x96.jpg?accountingTag=WR"
       },
       {
-        "slot": "4",
-        "nameEn": "GRAND STARFALL",
-        "nameAr": "سقوط النجوم العظيم",
-        "descAr": "يستجمع بانثيون قوته ثم يقفز في الهواء، ويهبط في موقع يختاره على شكل مذنّب، فيبطئ ويلحق الضرر ضمن خط يشير إلى مكان هبوطه.",
-        "descEn": "Pantheon composes himself and then leaps into the air, landing at a chosen location as a comet, slowing and dealing damage in a line pointing to where he lands.",
-        "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8af60988ad4fef1a9c403c103acbb213d003ce80-96x96.jpg?accountingTag=WR"
+              "slot": "4",
+              "nameEn": "GRAND STARFALL",
+              "nameAr": "سقوط النجوم العظيم",
+              "descAr": "اختراق دروع سلبي 10/20/30%، وقفزة لمكان مختار: رمح بيبطئ 50% ثانيتين ثم نزول بضرر سحري في خط وبتجهز تعزيز Passive فورًا. بتتفتح مستوى 5 وانتظارها 90/80/70 ثانية ومانا 100.",
+              "descEn": "Passive 10/20/30% armor penetration, and a leap to a chosen area: a spear slows by 50% for 2 seconds, then you crash down for magic damage in a line and your Passive empowerment is instantly ready. Unlocks at level 5 on a 90/80/70 second cooldown for 100 mana.",
+              "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8af60988ad4fef1a9c403c103acbb213d003ce80-96x96.jpg?accountingTag=WR"
       }
     ]
   },

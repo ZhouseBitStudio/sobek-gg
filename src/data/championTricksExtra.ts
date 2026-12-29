@@ -521,22 +521,22 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Pantheon: {
     lol: {
-      titleAr: 'توقيت E ضد البرج وأقصى ضرر بـ Empowered W',
-      titleEn: 'Pantheon Empowered W Combo & E Tower Block',
-      level: 'أساسي',
-      levelEn: 'Basic',
+      titleAr: 'حساب الشحنات: الضربة الزيادة قبل Empowered E',
+      titleEn: 'Pantheon Stack Counting: The Extra Attack Before Empowered E',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
       tipsAr: [
-        'ادخل بـ 5 ستاكات: Empowered W (3 ضربات) → AA → Q قصيرة → E، كده بتوصل للـ 5 ستاكات تاني فوراً.',
-        'اضغط Q بضغطة سريعة (Tap) في القريب بدل الشحن لتقليل الـ Cooldown للنصف.',
-        'وجّه درع E (Aegis Assault) ناحية البرج أو الخصم صاحب أعلى ضرر لصد 100% من الضرر.'
+        'ادخل بـ5 شحنات: Empowered W ثم AA الثلاثية ثم Tap Q ثم AA زيادة، وبكده E الجاية Empowered؛ من غير الضربة الزيادة انت عندك 4 شحنات بس وE عادية.',
+        'اضغط Q بضغطة سريعة (Tap) في القريب بدل الشحن، الطعنة بترجع 60% من انتظار Q وضررها بيزيد جدًا تحت 20% صحة.',
+        'وجّه درع E ناحية مصدر ضرر الأعداء الأكبر لصد ضررهم من الأمام، وافتكر إن البرج بيضربك عادي وظهرك مكشوف.'
       ],
       tipsEn: [
-        'Open at 5 stacks: Empowered W → AA → Tap Q → E to instantly recharge 5 stacks.',
-        'Use Tap Q in melee range for half cooldown.',
-        'Face E toward the turret or main enemy burst source to block 100% damage.'
+        'Engage at 5 stacks: Empowered W, triple AA, Tap Q, then one more AA, and the next E is Empowered; without that extra attack you only have 4 stacks and E is plain.',
+        'Tap Q in melee instead of charging; the thrust refunds 60% of Q cooldown and hits far harder below 20% health.',
+        'Face E toward the biggest enemy damage source to block it from the front, and remember turret shots pass through and your back is exposed.'
       ],
-      summaryAr: 'إدارة الـ 5 ستاكات مع Tap Q وصد ضربات البرج بـ E يسيطر على أول 15 دقيقة.',
-      summaryEn: '5-stack W combos, Tap Qs, and E damage immunity dominate early skirmishes.'
+      summaryAr: 'حساب الشحنات صح مع Tap Q واتجاه E هو الفرق بين دخلة كاملة ودخلة ناقصة.',
+      summaryEn: 'Correct stack counting with Tap Q and E facing is the difference between a full entry and a half one.'
     }
   },
   Gangplank: {
