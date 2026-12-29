@@ -123,6 +123,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     featured: false,
     verified: true,
     platforms: [
+      { platform: 'Twitch', url: 'https://www.twitch.tv/ashmawyr1', label: 'Twitch (AshmawyR1)' },
       { platform: 'Kick', url: 'https://kick.com/ashmawyr1', label: 'Kick (AshmawyR1)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/ashmawyr1', label: 'Facebook (AshmawyR1)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@ashmawyr1', label: 'YouTube (AshmawyR1)' },
