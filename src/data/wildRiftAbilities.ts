@@ -5189,8 +5189,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Taliyah": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراتها 1 و2 و3 وUlt: الباسيف سرعته 5 لحد 35% جنب الحيطان، والمهارة 1 انتظارها 6 لحد 3 ثواني وصخرتها الثقيلة بتباطؤ 25 لحد 40% وانتظارها أقل 30% على الأرض المشغولة، والمهارة 3 انتظارها 13 ثانية وتباطؤها 20% لمدة 0.5 ثانية وانفجاراتها لحد 5، والـ Ult بيتفتح مستوى 5 وانتظاره 100 لحد 80 ثانية وحيطته 4 ثواني.",
+    "wrDiffEn": "In Wild Rift her skills are 1, 2, 3 and Ult: passive speed is 5 to 35% near walls, Skill 1 cooldown is 6 to 3 seconds with a 25 to 40% boulder slow and 30% less cooldown on Worked Ground, Skill 3 cooldown is 13 seconds with a 20% slow for 0.5 seconds and up to 5 detonations, and Ult unlocks at level 5 with 100 to 80 seconds cooldown and a 4 second wall.",
     "skills": [
       {
         "slot": "Passive",

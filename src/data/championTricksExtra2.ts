@@ -1949,22 +1949,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
 
   Taliyah: {
     lol: {
-      titleAr: 'حجز الداشات بحقل E وسحب W-E السريع',
-      titleEn: 'Taliyah E Anti-Dash Field & W-E Knockback Combo',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
+      titleAr: 'حقل E أثناء تأخير W وصخرة الأرض المشغولة',
+      titleEn: 'E During the W Delay and the Worked Ground Boulder',
+      level: 'أساسي',
+      levelEn: 'Basic',
       tipsAr: [
-        'حط E (Unraveled Earth) أولاً لما خصمك يكون معاه Dash — لو حاول ينط هيتثبت فوراً، وبعدين اسحبه بـ W لجواها!',
-        'اضرب Q على دايرة الأرض المشغولة (Worked Ground) عشان تطلق صخرة واحدة ثقيلة بضرر مضاعف وبتكلفة مانا قليلة جداً.',
-        'استعمل R (Weaver’s Wall) لقطع طريق هروب الخصم بعد التنين أو لعزل التيم فايت.'
+        'اضرب E أثناء تأخير W في مكان السقوط، مش بعد ما الهدف يقع؛ كده الانفجار والصعقة مضمونين.',
+        'الصخرة الثقيلة من الأرض المشغولة بتصعق الوحوش 3 ثواني وبتكلف 10 مانا؛ خطوة براها بترجع وابل الخمس صخور الكامل.',
+        'R مش لازم تركبه؛ حيطة واقفة بتقطع هروب أحسن من نزول وسطهم، واهدمها لو قطعت فريقك.'
       ],
       tipsEn: [
-        'Place E first against dash champions so any dash stuns them, then flick W.',
-        'Cast Q on Worked Ground for a low-mana, high-damage boulder slow.',
-        'Wall off enemy retreats or split objective fights with R.'
+        'Cast E during the W delay on the landing spot, not after they land; that guarantees detonation and stun.',
+        'The Worked Ground boulder stuns monsters 3 seconds for 10 mana; one step off it restores the full five-rock volley.',
+        'You do not have to ride R; a standing wall cutting escape beats landing inside them, and collapse it if it cuts your team.'
       ],
-      summaryAr: 'التصدي للداشات بـ E وسحب W-E من الجوانب يصنعون ضغطاً هائلاً.',
-      summaryEn: 'Anti-dash E fields and clean W-E flicks control skirmishes.'
+      summaryAr: 'توقيت E مع W وإدارة الأرض المشغولة هو قلب تاليا.',
+      summaryEn: 'Timing E with W and managing Worked Ground are the heart of Taliyah.'
+    },
+    wr: {
+      titleAr: 'المهارة 3 والدفعة بالمهارة 2 وصخرة الأرض المشغولة',
+      titleEn: 'Skill 3, Skill 2 Shove and the Worked Ground Boulder',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'حط المهارة 3 وادفع عبرها بالمهارة 2، أو ادفع الأول وحط الحقل أثناء التأخير على مكان السقوط؛ الطريقتين بيضمنوا الانفجار.',
+        'الصخرة الثقيلة بتصعق الوحوش 3 ثواني وبتكلف 10 مانا؛ خطوة برا الأرض المشغولة بترجع وابل الخمس صخور.',
+        'الـ Ult مش لازم تركبه؛ حيطة واقفة بتفصل الفايت أحسن من نزول وسطهم، واهدمها لو قطعت فريقك.'
+      ],
+      tipsEn: [
+        'Lay Skill 3 and shove across it with Skill 2, or shove first and lay the field during the delay; both guarantee the detonation.',
+        'The boulder stuns monsters 3 seconds for 10 mana; one step off Worked Ground restores the five-rock volley.',
+        'You do not have to ride Ult; a standing wall splitting the fight beats landing inside them, and collapse it if it cuts your team.'
+      ],
+      summaryAr: 'توقيت الحقل مع الدفعة وإدارة الأرض المشغولة هو قلب تاليا في Wild Rift.',
+      summaryEn: 'Timing the field with the shove and managing Worked Ground are the heart of Wild Rift Taliyah.'
     }
   },
   Taric: {

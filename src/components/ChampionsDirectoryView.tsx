@@ -2364,6 +2364,42 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+
+        : activeChamp.id.toLowerCase() === 'taliyah'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Move speed near terrain "], ["10 / 15 / 25 / 40%", C_MS], [" at levels "], ["1 / 9 / 12 / 15", C_CD]], [["Builds over "], ["1s", C_CD], [", decays after "], ["3s", C_CD], [" away from walls"]], [["Combat or casting pauses it; hug walls to rotate"]]], short: "Path along walls and arrive first." },
+              { stats: [[["Cooldown "], ["7 / 6 / 5 / 4 / 3s", C_CD], [" • "], ["Cost "], ["55 / 60 / 65 / 70 / 75 Mana", C_MANA], [" • "], ["Range "], ["1000", C_CD]], [["Five rocks, first magic damage "], ["55 / 72.5 / 90 / 107.5 / 125 +50% AP", C_MAGIC], ["; later hits "], ["40%", C_MAGIC]], [["Worked Ground boulder "], ["99 / 130.5 / 162 / 193.5 / 225 +90% AP", C_MAGIC], [", slow "], ["20 / 25 / 30 / 35 / 40%", C_MS], [" for "], ["1.5s", C_CD], [", cost "], ["10 Mana", C_MANA]]], short: "Max first. Step off Worked Ground for the full volley." },
+              { stats: [[["Cooldown "], ["14 / 12.5 / 11 / 9.5 / 8s", C_CD], [" • "], ["Cost "], ["40 / 30 / 20 / 10 / 0 Mana", C_MANA], [" • "], ["Range "], ["900", C_CD]], [["After "], ["0.792s", C_CD], [" knocks enemies "], ["400 units", C_CD], [" your way over "], ["1s", C_CD]], [["No damage itself; landing spot is the value"]]], short: "Max last. Shove into E or toward your team." },
+              { stats: [[["Cooldown "], ["14s", C_CD], [" • "], ["Cost "], ["90 Mana", C_MANA]], [["Magic damage "], ["70 / 115 / 160 / 205 / 250 +70% AP", C_MAGIC], [", slow "], ["20%", C_MS], [", field "], ["4s", C_CD]], [["Detonation "], ["30 / 45 / 60 / 75 / 90 +30% AP", C_MAGIC], [", stun remaining movement + "], ["0.75s", C_CD], [", monsters "], ["225%", C_MAGIC]]], short: "Max second. Lay it in chokes before objectives." },
+              { stats: [[["Cooldown "], ["180 / 150 / 120s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Range "], ["2500 / 4500 / 6500", C_CD]], [["Wall lasts "], ["4s", C_CD], [" once complete; recast to ride, recast after to collapse"]], [["Cannot cast within "], ["3s", C_CD], [" of champion or turret damage"]]], short: "Cast before the fight, not while fleeing." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["سرعة حركة جنب التضاريس "], ["10 / 15 / 25 / 40%", C_MS], [" عند مستويات "], ["1 / 9 / 12 / 15", C_CD]], [["بتتبني خلال "], ["ثانية", C_CD], [" وبتقل بعد "], ["3 ثواني", C_CD], [" بعيد عن الحيطان"]], [["القتال أو الإلقاء بيوقفها؛ امشِ لازق في الحيطان"]]], short: "امشِ جنب الحيطان واوصل الأول." },
+              { stats: [[["الانتظار "], ["7 / 6 / 5 / 4 / 3", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["55 / 60 / 65 / 70 / 75 مانا", C_MANA], [" • "], ["المدى "], ["1000", C_CD]], [["خمس صخور، أول ضرر سحري "], ["55 / 72.5 / 90 / 107.5 / 125 +50% AP", C_MAGIC], [" واللي بعدها "], ["40%", C_MAGIC]], [["صخرة الأرض المشغولة "], ["99 / 130.5 / 162 / 193.5 / 225 +90% AP", C_MAGIC], [" وتباطؤ "], ["20 / 25 / 30 / 35 / 40%", C_MS], [" لمدة "], ["1.5 ثانية", C_CD], [" بتكلفة "], ["10 مانا", C_MANA]]], short: "كبّرها الأول. اخرج من الأرض المشغولة للوابل الكامل." },
+              { stats: [[["الانتظار "], ["14 / 12.5 / 11 / 9.5 / 8", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["40 / 30 / 20 / 10 / 0 مانا", C_MANA], [" • "], ["المدى "], ["900", C_CD]], [["بعد "], ["0.792 ثانية", C_CD], [" بترمي الأعداء "], ["400 وحدة", C_CD], [" في اتجاهك خلال "], ["ثانية", C_CD]], [["من غير ضرر بنفسها؛ قيمتها في مكان السقوط"]]], short: "كبّرها آخر حاجة. ارمي جوه E أو ناحية فريقك." },
+              { stats: [[["الانتظار "], ["14 ثانية", C_CD], [" • "], ["التكلفة "], ["90 مانا", C_MANA]], [["ضرر سحري "], ["70 / 115 / 160 / 205 / 250 +70% AP", C_MAGIC], [" وتباطؤ "], ["20%", C_MS], [" والحقل "], ["4 ثواني", C_CD]], [["انفجار "], ["30 / 45 / 60 / 75 / 90 +30% AP", C_MAGIC], [" وصعق باقي الحركة + "], ["0.75 ثانية", C_CD], [" والوحوش "], ["225%", C_MAGIC]]], short: "كبّرها تانية. حطها في الممرات قبل الأهداف." },
+              { stats: [[["الانتظار "], ["180 / 150 / 120", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["المدى "], ["2500 / 4500 / 6500", C_CD]], [["الحيطة بتفضل "], ["4 ثواني", C_CD], [" بعد اكتمالها؛ إعادة للركوب وإعادة بعدها للهدم"]], [["ما بيتلقيش خلال "], ["3 ثواني", C_CD], [" من ضرر بطل أو برج"]]], short: "اعمله قبل القتال مش وانت بتتهرب." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Move speed near walls out of combat "], ["5 / 10 / 20 / 35%", C_MS]], [["Hug walls to rotate and arrive first"]]], short: "Path along walls and arrive first." },
+              { stats: [[["Cooldown "], ["6 / 5 / 4 / 3s", C_CD], [" • "], ["Cost "], ["60 / 65 / 70 / 75 Mana", C_MANA]], [["Five rocks, first magic damage "], ["40 / 60 / 80 / 100", C_MAGIC], ["; later hits reduced "], ["60%", C_MAGIC]], [["Worked Ground boulder "], ["100 / 140 / 180 / 220", C_MAGIC], [", slow "], ["25 / 30 / 35 / 40%", C_MS], [" for "], ["1.5s", C_CD], [", cost "], ["10 Mana", C_MANA]]], short: "Max first. Step off Worked Ground for the full volley." },
+              { stats: [[["Cooldown "], ["14 / 12 / 10 / 8s", C_CD], [" • "], ["Cost "], ["30 / 20 / 10 / 0 Mana", C_MANA]], [["After a short delay throws enemies your chosen way"]], [["No damage itself; landing spot is the value"]]], short: "Max last. Shove across Skill 3 or toward your team." },
+              { stats: [[["Cooldown "], ["13s", C_CD], [" • "], ["Cost "], ["90 Mana", C_MANA]], [["Magic damage "], ["65 / 120 / 175 / 230", C_MAGIC], [", slow "], ["20%", C_MS], [" for "], ["0.5s", C_CD]], [["Detonation stun remaining movement + "], ["0.75s", C_CD], [", up to "], ["5 blasts", C_MAGIC], [", one stun per cast"]]], short: "Max second. Lay it in chokes before objectives." },
+              { stats: [[["Cooldown "], ["100 / 90 / 80s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Unlocks "], ["5 / 9 / 13", C_CD]], [["Wall lasts "], ["4s", C_CD], ["; recast at once to ride, recast after to collapse"]], [["Cannot cast within "], ["3s", C_CD], [" of champion or turret damage"]]], short: "Unlocks at level 5. Cast before the fight." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["سرعة حركة جنب الحيطان بره القتال "], ["5 / 10 / 20 / 35%", C_MS]], [["امشِ لازق في الحيطان واوصل الأول"]]], short: "امشِ جنب الحيطان واوصل الأول." },
+              { stats: [[["الانتظار "], ["6 / 5 / 4 / 3", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 / 65 / 70 / 75 مانا", C_MANA]], [["خمس صخور، أول ضرر سحري "], ["40 / 60 / 80 / 100", C_MAGIC], [" واللي بعدها أقل "], ["60%", C_MAGIC]], [["صخرة الأرض المشغولة "], ["100 / 140 / 180 / 220", C_MAGIC], [" وتباطؤ "], ["25 / 30 / 35 / 40%", C_MS], [" لمدة "], ["1.5 ثانية", C_CD], [" بتكلفة "], ["10 مانا", C_MANA]]], short: "كبّرها الأول. اخرج من الأرض المشغولة للوابل الكامل." },
+              { stats: [[["الانتظار "], ["14 / 12 / 10 / 8", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["30 / 20 / 10 / 0 مانا", C_MANA]], [["بعد تأخير قصير بترمي الأعداء في اتجاهك"]], [["من غير ضرر بنفسها؛ قيمتها في مكان السقوط"]]], short: "كبّرها آخر حاجة. ارمي عبر المهارة 3 أو ناحية فريقك." },
+              { stats: [[["الانتظار "], ["13 ثانية", C_CD], [" • "], ["التكلفة "], ["90 مانا", C_MANA]], [["ضرر سحري "], ["65 / 120 / 175 / 230", C_MAGIC], [" وتباطؤ "], ["20%", C_MS], [" لمدة "], ["0.5 ثانية", C_CD]], [["صعق الانفجار باقي الحركة + "], ["0.75 ثانية", C_CD], [" لحد "], ["5 انفجارات", C_MAGIC], [" وصعقة واحدة في الإلقاء"]]], short: "كبّرها تانية. حطها في الممرات قبل الأهداف." },
+              { stats: [[["الانتظار "], ["100 / 90 / 80", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["بيتفتح "], ["5 / 9 / 13", C_CD]], [["الحيطة بتفضل "], ["4 ثواني", C_CD], ["؛ إعادة فورًا للركوب وإعادة بعدها للهدم"]], [["ما بيتلقيش خلال "], ["3 ثواني", C_CD], [" من ضرر بطل أو برج"]]], short: "بيتفتح مستوى 5. اعمله قبل القتال." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'tahmkench' && game === 'lol-pc'
         ? (
       lang === 'en'
