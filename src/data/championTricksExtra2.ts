@@ -1697,22 +1697,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Skarner: {
     lol: {
-      titleAr: 'اندفاع E عبر الجدران وسحب 3 أبطال بالـ R',
-      titleEn: 'Skarner Wall-Phase E Ganks & Multi-Target R Impale',
+      titleAr: 'خبطة حيطة E وصخرة Q وسحب R',
+      titleEn: 'E Wall Slam, Q Boulder and R Drag',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'اندفع بـ E (Ixtal’s Impact) من جوه جدران الجنجل عشان تفاجئ اللينات من زوايا غير متوقعة وتدفعهم في جدار بـ Stun.',
-        'امسك الصخرة بـ Q1 الأول قبل الدخول، واضرب Q2 على الخصم بعد ما تبطئه بالـ W أو تثبته.',
-        'استخدم R (Impale) لسحب لحد 3 خصوم مع بعض في اتجاه فريقك أو تحت البرج.'
+        'صوّب E بحيث الحيطة تكون ورا الهدف؛ الخبطة بتصعق 1.1 ثانية وبتقلل انتظار E بنسبة 35%، ومن غير حيطة مفيش صعق.',
+        'امسك صخرة Q قبل الاندفاع، مدتها بتقف أثناء E، وارمها بإعادة Q لما الهدف يبعد بدل مطاردة الضربة التالتة.',
+        'اعمل Flash قبل R مش أثناءها، وامشِ ناحية فريقك فورًا وانت ساحب لحد 3 أبطال، وفعّل W في الطريق.'
       ],
       tipsEn: [
-        'Phase through jungle walls with E to angle surprise pin-stuns against lane walls.',
-        'Pre-grab your Q1 boulder before entering skirmishes so Q2 is ready to throw.',
-        'Line up R to impale up to 3 enemies and drag them into your team.'
+        'Aim E so a wall sits behind the target; the slam stuns for 1.1 seconds and cuts E cooldown by 35%, and without terrain there is no stun.',
+        'Hold the Q boulder before charging, its duration pauses during E, and throw it with Q recast when the target retreats instead of chasing the third hit.',
+        'Flash before R, never during it, walk toward your team at once while dragging up to 3 champions, and cast W on the way.'
       ],
-      summaryAr: 'مفاجآت الـ E من جوه الجدران وسحب الـ R الجماعي يسيطرون على الخريطة.',
-      summaryEn: 'Wall-phasing E ganks and multi-target R drags dominate objective fights.'
+      summaryAr: 'حيطة ورا الهدف، صخرة جاهزة، وسحب جماعي لفريقك.',
+      summaryEn: 'A wall behind the target, a ready boulder, and a group drag into your team.'
+    },
+    wr: {
+      titleAr: 'خبطة حيطة المهارة 3 وصخرة المهارة 1 وسحب الـUlt',
+      titleEn: 'Skill 3 Wall Slam, Skill 1 Boulder and Ult Drag',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'صوّب المهارة 3 بحيث الحيطة تكون ورا الهدف؛ الخبطة بتصعق 1.5 ثانية، ومن غير حيطة انت بس ساحبه.',
+        'امسك صخرة المهارة 1 قبل الاندفاع، وارمها بإعادة المهارة 1 لما الهدف يبعد عشان تباطؤ 45% يوقفه.',
+        'اعمل Flash قبل الـUlt مش أثناءه، وامشِ ناحية فريقك فورًا وانت ساحب لحد 3 أبطال، وفعّل المهارة 2 في الطريق.'
+      ],
+      tipsEn: [
+        'Aim Skill 3 so a wall sits behind the target; the slam stuns for 1.5 seconds, and without terrain you only drag them.',
+        'Hold the Skill 1 boulder before charging, and throw it with Skill 1 recast when the target retreats so the 45% slow stops them.',
+        'Flash before Ult, never during it, walk toward your team at once while dragging up to 3 champions, and cast Skill 2 on the way.'
+      ],
+      summaryAr: 'حيطة ورا الهدف، صخرة جاهزة، وسحب جماعي لفريقك.',
+      summaryEn: 'A wall behind the target, a ready boulder, and a group drag into your team.'
     }
   },
   Smolder: {

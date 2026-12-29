@@ -4867,8 +4867,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Skarner": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الباسيف ضرره 5 لحد 10% من صحة الهدف القصوى، بينما في PC من 5 لحد 9%. المهارة 1 انتظارها 6/5/4/3 وماناها 45 وضررها 15/30/45/60 وسرعة هجومها 25/30/35/40% وتباطؤ ضربتها التالتة ورميتها 45%، بينما Q في PC انتظارها 8/6.75/5.5/4.25/3 وماناها 30 وضررها 10/20/30/40/50 وسرعة هجومها 20/25/30/35/40% والتباطؤ 40%. المهارة 2 ضررها 50/70/90/110 وتباطؤها 25% وانتظارها 8/7/6/5، بينما W في PC ضررها 50/70/90/110/130 وتباطؤها 20% وانتظارها 10/9/8/7/6، والدرع 8% من الصحة القصوى في اللعبتين. المهارة 3 ضررها 60/90/120/150 وصعق الحيطة 1.5 ثانية وانتظارها 18/16/14/12، بينما E في PC ضررها 30/60/90/120/150 والصعق 1.1 ثانية والانتظار 22/21/20/19/18 وبيقل 35% مع الخبطة. الـUlt بيفتح مستوى 5 وانتظاره 80/70/60، بينما R في PC بيفتح مستوى 6 وانتظاره 120/105/90، والقمع 1.5 ثانية وسرعة الحركة 40% والضرر 150/250/350 في اللعبتين.",
+    "wrDiffEn": "In Wild Rift the passive deals 5 to 10% of the target maximum health, while on PC it is 5 to 9%. Skill 1 cools down in 6/5/4/3 for 45 mana with 15/30/45/60 damage, 25/30/35/40% attack speed and a 45% slow on the third hit and throw, while PC Q cools down in 8/6.75/5.5/4.25/3 for 30 mana with 10/20/30/40/50 damage, 20/25/30/35/40% attack speed and a 40% slow. Skill 2 deals 50/70/90/110 with a 25% slow on an 8/7/6/5-second cooldown, while PC W deals 50/70/90/110/130 with a 20% slow on a 10/9/8/7/6-second cooldown, and the shield is 8% of maximum health in both games. Skill 3 deals 60/90/120/150 with a 1.5-second wall stun on an 18/16/14/12-second cooldown, while PC E deals 30/60/90/120/150 with a 1.1-second stun on a 22/21/20/19/18-second cooldown cut by 35% on a slam. Ult unlocks at level 5 with an 80/70/60-second cooldown, while PC R unlocks at level 6 with a 120/105/90-second cooldown, and suppression is 1.5 seconds with 40% move speed and 150/250/350 damage in both games.",
     "skills": [
       {
         "slot": "Passive",
