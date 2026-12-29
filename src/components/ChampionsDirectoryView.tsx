@@ -959,6 +959,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     };
   }, [activeChamp, selectedSkinNum, game]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
+  const [openSkillDetail, setOpenSkillDetail] = useState<number | null>(null);
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [expandedWildRiftPrimary, setExpandedWildRiftPrimary] = useState<boolean>(false);
@@ -1678,7 +1679,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const C_MANA = 'text-blue-400 font-bold';
     const C_CD = 'text-slate-300 font-bold';
     const C_LETH = 'text-red-400 font-bold';
-    const [openSkillDetail, setOpenSkillDetail] = useState<number | null>(null);
     const champSkills: { stats: PoppySeg[][]; short: string }[] | null =
       activeChamp.id.toLowerCase() === 'poppy'
         ? (
