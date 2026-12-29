@@ -1667,6 +1667,89 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       lang
     );
 
+
+    type PoppySeg = [string, string?];
+    const C_PHYS = 'text-orange-400 font-bold';
+    const C_MAGIC = 'text-purple-400 font-bold';
+    const C_HP = 'text-green-400 font-bold';
+    const C_ARMOR = 'text-yellow-500 font-bold';
+    const C_MR = 'text-sky-400 font-bold';
+    const C_MS = 'text-teal-300 font-bold';
+    const C_MANA = 'text-blue-400 font-bold';
+    const C_CD = 'text-slate-300 font-bold';
+    const C_LETH = 'text-red-400 font-bold';
+    const [openSkillDetail, setOpenSkillDetail] = useState<number | null>(null);
+    const champSkills: { stats: PoppySeg[][]; short: string }[] | null =
+      activeChamp.id.toLowerCase() === 'poppy'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["+350",C_MS], [" bonus range • bonus magic damage "], ["20–180",C_MAGIC], [" by level • shield "], ["11–20%",C_HP], [" of max health for "], ["3s",C_HP], [" • cooldown "], ["16/12/8s",C_CD]]], short: "Your next attack throws the buckler from range. Pick it up for the shield; an enemy can step on it and destroy it." },
+              { stats: [[["Physical damage per hit "], ["30/55/80/105/130",C_PHYS], [" +75% bonus AD",C_PHYS], [" and "], ["7–9%",C_PHYS], [" of target max health • slow "], ["20–32%",C_MS], [" • mana "], ["35–55",C_MANA], [" • cooldown "], ["8–4s",C_CD]]], short: "A slam in front of you that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land." },
+              { stats: [[["Passive "], ["Armor",C_ARMOR], [" and "], ["Magic Resist",C_MR], [" "], ["+16%",C_ARMOR], [", "], ["+32%",C_ARMOR], [" below "], ["40%",C_HP], [" health • active "], ["40%",C_MS], [" move speed for 2s, magic damage "], ["70/110/150/190/230",C_MAGIC], [" +70% AP",C_MAGIC], [" to a stopped dasher • mana "], ["50",C_MANA], [" • cooldown "], ["20–12s",C_CD]]], short: "An aura around you that stops enemy dashes, knocks them up, grounds and slows them. It does not stop blinks." },
+              { stats: [[["Physical damage "], ["40/60/80/100/120",C_PHYS], [" +60% bonus AD",C_PHYS], [", same again into terrain with a "], ["1.6–2s",C_CD], [" stun • mana "], ["70",C_MANA], [" • cooldown "], ["14–10s",C_CD]]], short: "Dash to the target and carry them forward. Its value is all in the wall angle." },
+              { stats: [[["Tap: physical damage "], ["100/150/200",C_PHYS], [" +45% bonus AD",C_PHYS], [" and a 1s knockup • charged: "], ["200/300/400",C_PHYS], [" +90% bonus AD",C_PHYS], [" toward their fountain • charge up to "], ["4s",C_CD], [" at "], ["15%",C_MS], [" self-slow • mana "], ["100",C_MANA], [" • cooldown "], ["140/120/100s",C_CD]]], short: "Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight." }
+            ]
+          : [
+              { stats: [[["مدى زيادة "], ["350",C_MS], [" • ضرر سحري إضافي "], ["20–180",C_MAGIC], [" حسب المستوى • درع "], ["11–20%",C_HP], [" من صحتك القصوى لمدة "], ["3",C_HP], [" ثواني • انتظار "], ["16/12/8",C_CD]]], short: "ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو يقدر يدوس عليه ويكسره." },
+              { stats: [[["ضرر جسدي كل ضربة "], ["30/55/80/105/130",C_PHYS], [" +75% bonus AD",C_PHYS], [" و"], ["7–9%",C_PHYS], [" من صحة الهدف القصوى • بطء "], ["20–32%",C_MS], [" • مانا "], ["35–55",C_MANA], [" • انتظار "], ["8–4",C_CD], [" ثواني"]]], short: "ضربة قدامك وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين." },
+              { stats: [[["سلبية "], ["Armor",C_ARMOR], [" و"], ["Magic Resist",C_MR], [" الكليين "], ["+16%",C_ARMOR], ["، و"], ["+32%",C_ARMOR], [" تحت "], ["40%",C_HP], [" صحة • تفعيل سرعة "], ["40%",C_MS], [" ثانيتين وضرر سحري "], ["70/110/150/190/230",C_MAGIC], [" +70% AP",C_MAGIC], [" للي داشه يقف • مانا "], ["50",C_MANA], [" • انتظار "], ["20–12",C_CD]]], short: "هالة حواليك توقف داشات الأعداء وترفعهم وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك." },
+              { stats: [[["ضرر جسدي "], ["40/60/80/100/120",C_PHYS], [" +60% bonus AD",C_PHYS], ["، ونفسه تاني لو خبط في جدار مع تثبيت "], ["1.6–2",C_CD], [" ثانية • مانا "], ["70",C_MANA], [" • انتظار "], ["14–10",C_CD]]], short: "بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار." },
+              { stats: [[["ضغطة: ضرر جسدي "], ["100/150/200",C_PHYS], [" +45% bonus AD",C_PHYS], [" ورفع ثانية • مشحونة: "], ["200/300/400",C_PHYS], [" +90% bonus AD",C_PHYS], [" وطيران ناحية القاعدة • شحن لحد "], ["4",C_CD], [" ثواني وانت أبطأ "], ["15%",C_MS], [" • مانا "], ["100",C_MANA], [" • انتظار "], ["140/120/100",C_CD]]], short: "الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["Every "], ["12s",C_CD], [", less at higher levels • "], ["+350",C_MS], [" bonus range • bonus magic damage from "], ["20",C_MAGIC], [" scaling with level • shield "], ["13%",C_HP], [" of max health for "], ["3s",C_HP]]], short: "Your next attack throws the buckler from range. Pick it up for the shield; enemies cannot destroy it." },
+              { stats: [[["Physical damage per hit "], ["50/70/90/110",C_PHYS], [" +90% bonus AD",C_PHYS], [" and "], ["9%",C_PHYS], [" of target max health • slow "], ["25–40%",C_MS], [" • mana "], ["30–45",C_MANA], [" • cooldown "], ["7–4s",C_CD]]], short: "A slam that leaves a zone erupting after 1 second for the same damage. Hold the target first so both hits land." },
+              { stats: [[["Passive "], ["Armor",C_ARMOR], [" and "], ["Magic Resist",C_MR], [" "], ["+12%",C_ARMOR], [", "], ["+24%",C_ARMOR], [" below "], ["40%",C_HP], [" health • active "], ["40%",C_MS], [" move speed for 2s, magic damage "], ["95/140/185/230",C_MAGIC], [" +70% AP",C_MAGIC], [" to a stopped dasher • mana "], ["40",C_MANA], [" • cooldown "], ["19/16/14/11s",C_CD]]], short: "An aura around you that stops enemy dashes, grounds and slows them. It does not stop blinks." },
+              { stats: [[["Physical damage "], ["75/100/125/150",C_PHYS], [" +50% bonus AD",C_PHYS], [", same again into terrain with a "], ["1.7–2s",C_CD], [" stun • mana "], ["60",C_MANA], [" • cooldown "], ["13–10s",C_CD]]], short: "Dash to the target and push them forward. Its value is all in the wall angle." },
+              { stats: [[["Tap: physical damage "], ["100/150/200",C_PHYS], [" and a 1s knockup • charged: "], ["200/300/400",C_PHYS], [" +90% bonus AD",C_PHYS], [" toward their base • charge up to "], ["4s",C_CD], [" at "], ["15%",C_MS], [" self-slow • mana "], ["100",C_MANA], [" • cooldown "], ["90/80/70s",C_CD]]], short: "Tap to knock up enemies around you in place. Charge to launch the first champion hit and nearby enemies out of the fight." }
+            ]
+          : [
+              { stats: [[["كل "], ["12",C_CD], [" ثانية وأقل مع المستوى • مدى زيادة "], ["350",C_MS], [" • ضرر سحري إضافي بيبدأ "], ["20",C_MAGIC], [" وبيكبر مع المستوى • درع "], ["13%",C_HP], [" من صحتك القصوى لمدة "], ["3",C_HP], [" ثواني"]]], short: "ضربتك الجاية بترمي الترس من بعيد. التقطه تاخد الدرع، والعدو ما يقدرش يكسره." },
+              { stats: [[["ضرر جسدي كل ضربة "], ["50/70/90/110",C_PHYS], [" +90% bonus AD",C_PHYS], [" و"], ["9%",C_PHYS], [" من صحة الهدف القصوى • بطء "], ["25–40%",C_MS], [" • مانا "], ["30–45",C_MANA], [" • انتظار "], ["7–4",C_CD], [" ثواني"]]], short: "ضربة وبتسيب منطقة بتنفجر بعد ثانية بنفس الضرر. ثبّت الهدف الأول عشان ياخد الضربتين." },
+              { stats: [[["سلبية "], ["Armor",C_ARMOR], [" و"], ["Magic Resist",C_MR], [" "], ["+12%",C_ARMOR], ["، و"], ["+24%",C_ARMOR], [" تحت "], ["40%",C_HP], [" صحة • تفعيل سرعة "], ["40%",C_MS], [" ثانيتين وضرر سحري "], ["95/140/185/230",C_MAGIC], [" +70% AP",C_MAGIC], [" للي داشه يقف • مانا "], ["40",C_MANA], [" • انتظار "], ["19/16/14/11",C_CD]]], short: "هالة حواليك توقف داشات الأعداء وتثبتهم بالأرض وتبطئهم. ما بتوقفش البلينك." },
+              { stats: [[["ضرر جسدي "], ["75/100/125/150",C_PHYS], [" +50% bonus AD",C_PHYS], ["، ونفسه تاني لو خبط في جدار مع تثبيت "], ["1.7–2",C_CD], [" ثانية • مانا "], ["60",C_MANA], [" • انتظار "], ["13–10",C_CD]]], short: "بتندفع على الهدف وتدفعه قدامك. قيمتها كلها في زاوية الجدار." },
+              { stats: [[["ضغطة: ضرر جسدي "], ["100/150/200",C_PHYS], [" ورفع ثانية • مشحونة: "], ["200/300/400",C_PHYS], [" +90% bonus AD",C_PHYS], [" وطيران ناحية القاعدة • شحن لحد "], ["4",C_CD], [" ثواني وانت أبطأ "], ["15%",C_MS], [" • مانا "], ["100",C_MANA], [" • انتظار "], ["90/80/70",C_CD]]], short: "الضغطة ترفع اللي حواليك في مكانهم. الشحنة تطير أول بطل تخبطه واللي جنبه بعيد عن القتال." }
+            ]
+          )
+        : activeChamp.id.toLowerCase() === 'pyke'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["Grey health "], ["9%",C_HP], [" of champion damage taken, "], ["40%",C_HP], [" with 2+ visible enemies nearby, cap "], ["80 + 800% bonus AD",C_PHYS], [" • bonus health becomes AD: "], ["14 health = 1 AD",C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300",C_PHYS], [" +75% bonus AD",C_PHYS], [" • pull and "], ["90%",C_MS], [" slow for "], ["1s",C_CD], [" • mana "], ["70–90",C_MANA], [" • cooldown "], ["10–8s",C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; hitting a champion refunds the mana." },
+              { stats: [[["Camouflage "], ["5s",C_CD], [" • move speed "], ["45%",C_MS], [" +2% per Lethality",C_LETH], [" decaying • detection radius "], ["600",C_CD], [" • mana "], ["65",C_MANA], [" • cooldown "], ["14–10s",C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["100/150/200/250/300",C_PHYS], [" +100% bonus AD",C_PHYS], [" • stun "], ["1.25s",C_CD], [" +0.1s per 10 Lethality",C_LETH], [" • dash "], ["550",C_CD], [" • mana "], ["40",C_MANA], [" • cooldown "], ["15–11s",C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250–550 health",C_HP], [" by level "], ["+80% bonus AD",C_PHYS], [" +1.5 per Lethality",C_LETH], [" • above it, half as physical damage • recast "], ["20s",C_CD], [" • mana "], ["100",C_MANA], [" • cooldown "], ["100/85/70s",C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and grants an assisting ally Your Cut." }
+            ]
+          : [
+              { stats: [[["صحة رمادية "], ["9%",C_HP], [" من ضرر الأبطال، و"], ["40%",C_HP], [" مع عدوين ظاهرين قريبين، بحد "], ["80 + 800% bonus AD",C_PHYS], [" • الصحة الإضافية بتبقى AD: كل "], ["14",C_PHYS], [" صحة = "], ["1 AD",C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
+              { stats: [[["ضرر جسدي "], ["100/150/200/250/300",C_PHYS], [" +75% bonus AD",C_PHYS], [" • سحب وبطء "], ["90%",C_MS], [" لمدة "], ["1",C_CD], [" ثانية • مانا "], ["70–90",C_MANA], [" • انتظار "], ["10–8",C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وإصابة بطل بترجع المانا." },
+              { stats: [[["تمويه "], ["5",C_CD], [" ثواني • سرعة حركة "], ["45%",C_MS], [" +2% لكل Lethality",C_LETH], [" وبتقل مع الوقت • نطاق الكشف "], ["600",C_CD], [" • مانا "], ["65",C_MANA], [" • انتظار "], ["14–10",C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
+              { stats: [[["ضرر جسدي "], ["100/150/200/250/300",C_PHYS], [" +100% bonus AD",C_PHYS], [" • تثبيت "], ["1.25",C_CD], [" ثانية "], ["+0.1 لكل 10 Lethality",C_LETH], [" • داش "], ["550",C_CD], [" • مانا "], ["40",C_MANA], [" • انتظار "], ["15–11",C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويثبّت كل اللي في خطه." },
+              { stats: [[["تنفيذ تحت "], ["250–550",C_HP], [" صحة حسب المستوى "], ["+80% bonus AD",C_PHYS], [" +1.5 لكل Lethality",C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["20",C_CD], [" ثانية • مانا "], ["100",C_MANA], [" • انتظار "], ["100/85/70",C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتدي حليف مساعد Your Cut." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["Grey health "], ["10%",C_HP], [" of champion damage taken, "], ["50%",C_HP], [" with 2+ visible enemies nearby • bonus health becomes AD: "], ["14 health = 1 AD",C_PHYS]]], short: "Heals the grey health back while unseen. Items cannot grow your health; they give AD instead." },
+              { stats: [[["Physical damage "], ["130/195/260/325",C_PHYS], [" +60% bonus AD",C_PHYS], [" • pull and "], ["90%",C_MS], [" slow for "], ["1s",C_CD], [" • half damage to minions and monsters • mana "], ["35–50",C_MANA], [" • cooldown "], ["10–7s",C_CD]]], short: "Tap for a melee stab. Hold to throw the hook and pull the first enemy hit; letting the charge expire refunds half the cooldown and mana." },
+              { stats: [[["Camouflage "], ["5s",C_CD], [" • move speed "], ["40%",C_MS], [" +2% per Armor Pen",C_LETH], [" decaying • mana "], ["50",C_MANA], [" • cooldown "], ["10.5–9s",C_CD]]], short: "Fast camouflaged approach and roam. Nearby enemies are alerted, and attacking or casting ends it." },
+              { stats: [[["Physical damage "], ["120/175/230/285",C_PHYS], [" +100% bonus AD",C_PHYS], [" • stun "], ["1.5s",C_CD], [" +0.1s per 10 Armor Pen",C_LETH], [" • half damage to minions and monsters • mana "], ["40",C_MANA], [" • cooldown "], ["11–9.5s",C_CD]]], short: "Dash through the target; the phantom returns to you after 1 second and stuns everyone on its line." },
+              { stats: [[["Execute below "], ["250/400/550 health",C_HP], [" "], ["+80% bonus AD",C_PHYS], [" +2.5 per Armor Pen",C_LETH], [" • above it, half as physical damage • recast "], ["15s",C_CD], [" • mana "], ["100",C_MANA], [" • cooldown "], ["80/70/60s",C_CD]]], short: "Blink to the X and execute. A kill inside opens the recast and shares gold with an assisting ally." }
+            ]
+          : [
+              { stats: [[["صحة رمادية "], ["10%",C_HP], [" من ضرر الأبطال، و"], ["50%",C_HP], [" مع عدوين ظاهرين قريبين • الصحة الإضافية بتبقى AD: كل "], ["14",C_PHYS], [" صحة = "], ["1 AD",C_PHYS]]], short: "بيعالج الصحة الرمادية وانت مش متشاف. الآيتمز ما بتكبرش صحتك، بتديك AD بدلها." },
+              { stats: [[["ضرر جسدي "], ["130/195/260/325",C_PHYS], [" +60% bonus AD",C_PHYS], [" • سحب وبطء "], ["90%",C_MS], [" لمدة "], ["1",C_CD], [" ثانية • النص على المينيونز والوحوش • مانا "], ["35–50",C_MANA], [" • انتظار "], ["10–7",C_CD], [" ثواني"]]], short: "ضغطة سريعة طعنة قريبة. اشحنها ترمي الخطاف وتسحب أول عدو يتصاب، وترك الشحن يخلص بيرجع نص الانتظار والمانا." },
+              { stats: [[["تمويه "], ["5",C_CD], [" ثواني • سرعة حركة "], ["40%",C_MS], [" +2% لكل Armor Pen",C_LETH], [" وبتقل مع الوقت • مانا "], ["50",C_MANA], [" • انتظار "], ["10.5–9",C_CD], [" ثواني"]]], short: "اقتراب وروم سريع وانت مموّه. الأعداء القريبين بيتنبهوا، والهجوم أو مهارة بينهيها." },
+              { stats: [[["ضرر جسدي "], ["120/175/230/285",C_PHYS], [" +100% bonus AD",C_PHYS], [" • صعق "], ["1.5",C_CD], [" ثانية "], ["+0.1 لكل 10 Armor Pen",C_LETH], [" • النص على المينيونز والوحوش • مانا "], ["40",C_MANA], [" • انتظار "], ["11–9.5",C_CD], [" ثانية"]]], short: "ادش من خلال الهدف؛ الشبح بيرجعلك بعد ثانية ويصعق كل اللي في خطه." },
+              { stats: [[["تنفيذ تحت "], ["250/400/550",C_HP], [" صحة "], ["+80% bonus AD",C_PHYS], [" +2.5 لكل Armor Pen",C_LETH], [" • فوق الحد النص ضرر جسدي • إعادة خلال "], ["15",C_CD], [" ثانية • مانا "], ["100",C_MANA], [" • انتظار "], ["80/70/60",C_CD]]], short: "بينقلك لمركز الـX وينفذ. القتلة جواها بتفتح الإعادة وبتقسم الذهب مع حليف مساعد." }
+            ]
+          )
+        : null;
+    const skillDetail = championGuide?.skills?.[selectedAbilityIdx]?.d;
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
 
     const displayAltBuild = altBuild;
@@ -2086,6 +2169,29 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       .replace(/[ \t]{2,}/g, ' ')
                                   : activeAbility.desc}
                               </p>
+                    {champSkills && champSkills[selectedAbilityIdx] && (
+                      <div className="mb-4 space-y-3">
+                        <p className="text-sm text-slate-200 leading-relaxed">
+                          {champSkills[selectedAbilityIdx].stats[0].map(([txt, cls], i) => (
+                            <span key={i} className={cls}>{txt}</span>
+                          ))}
+                        </p>
+                        <p className="text-sm text-slate-300 leading-relaxed">{champSkills[selectedAbilityIdx].short}</p>
+                        {skillDetail && (
+                          <div>
+                            <button
+                              onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
+                              className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
+                            >
+                              {lang === 'ar' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
+                            </button>
+                            {openSkillDetail === selectedAbilityIdx && (
+                              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{skillDetail}</p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
                               {(() => {
                                 const desc = activeAbility.desc || '';
                                 const sentences = splitAbilitySentences(desc);
