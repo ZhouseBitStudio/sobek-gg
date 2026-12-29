@@ -1277,22 +1277,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Ryze: {
     lol: {
-      titleAr: 'تريكة Q-E-Q-W-Q-E-Q وانتشار Flux وسرعة Stormraider’s Surge',
-      titleEn: 'Ryze E-Q Flux Spread & Stormraider’s Surge Kiting',
+      titleAr: 'رونين للسرعة وFlux على الموجة وStormraider بعد 25%',
+      titleEn: 'Two Runes for Speed, Flux the Wave, Stormraider at 25%',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'للكومبو الكامل: Q → E → Q → W → Q → E → Q (كل E أو W بتصفر الـ Q فوراً، لكن Q بتستهلك الـ Flux فلازم تعيد E قبل W لو عايز تثبيت).',
-        'Phase Rush اتشالت في باتش 26.09 واتبدلت بـ Stormraider’s Surge — بتتفعل لما تعمل ضرر 25% من صحة البطل القصوى خلال 3 ثواني، مش بمجرد 3 ضربات.',
-        'في القتال المتوسط، ادفع المينيونز بـ E-Q أو E-E-Q واستخدم R لنقل فريقك ورا الخصم أو للبارون.'
+        'افتح بـ Q لو خطها فاضي، وبعدين E ثم Q المعززة، وW للإبطاء أو احتفظ بيها للتثبيت بعد E تانية: كل E أو W بتصفر Q وبتشحن Rune.',
+        'حط Flux على المينيونز مرتين واضرب Q فيهم، الانتشار بيوصل للبطل ورا الموجة، ورونين جاهزين بيخلوا سرعة Q هروبك لو الجانجلر ظهر.',
+        'Stormraider’s Surge بيشتغل بعد ضرر 25% من صحة البطل القصوى في 3 ثواني مش بعد 3 ضربات، ومتعملش Zhonya وانت فاتح R لأن البوابة بتتقطع.'
       ],
       tipsEn: [
-        'Max DPS combo: Q → E → Q → W → Q → E → Q (every W/E resets Q; Q consumes Flux so re-apply E before W to root).',
-        'Phase Rush was removed in patch 26.09 and replaced by Stormraider’s Surge (procs at 25% max HP damage within 3s, not 3 hits).',
-        'Use R creatively to flank behind fights or rush Baron.'
+        'Open with Q when the line is clear, then E into the empowered Q, with W as a slow or held for the root after a second E: every E or W resets Q and charges a Rune.',
+        'Flux the minions twice and fire Q into them — the spread reaches the champion behind the wave, and two ready Runes make Q speed your escape if the jungler shows.',
+        'Stormraider’s Surge triggers after dealing 25% of a champion’s maximum health within 3 seconds, not after three hits, and never Zhonya while R channels or the portal cancels.'
       ],
-      summaryAr: 'تصفير Q بين كل E وW وتفعيل Stormraider’s Surge (25% من صحة الخصم في 3 ثواني) أساس احتراف Ryze.',
-      summaryEn: 'Clean Q resets between E/W casts and Stormraider’s Surge kiting carry as Ryze.'
+      summaryAr: 'Q زيادة، Flux على الموجة، ورونين جاهزين للسرعة قبل ما تتقدم.',
+      summaryEn: 'Extra Q, Flux the wave, and two Runes ready for speed before stepping up.'
+    },
+    wr: {
+      titleAr: 'المهارة 3 قبل 2 للتثبيت ورونين لسرعة المهارة 1',
+      titleEn: 'Skill 3 Before 2 to Root, Two Runes for Skill 1 Speed',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'افتح بالمهارة 1 لو خطها فاضي، وبعدين 3 ثم 1 المعززة، والمهارة 2 للإبطاء أو احتفظ بيها للتثبيت بعد 3 تانية: المهارة 2 و3 بيصفروا المهارة 1 وبيشحنوا رون.',
+        'حط التدفق على المينيونز مرتين واضرب المهارة 1 فيهم، الارتداد بيوصل للبطل ورا الموجة، ورونين جاهزين بيخلوا سرعتها هروبك.',
+        'البوابة بتنقل الحلفاء والمينيونز وتصفر مهاراتك الأساسية وبتدي سرعة 35%، بس التحكم بيقطعها ومكان الوصول باين، فافتحها بعيد عن تحكمهم الجاهز.'
+      ],
+      tipsEn: [
+        'Open with Skill 1 when the line is clear, then Skill 3 into the empowered Skill 1, with Skill 2 as a slow or held for the root after a second Skill 3: Skills 2 and 3 reset Skill 1 and charge a Rune.',
+        'Flux the minions twice and fire Skill 1 into them — the bounce reaches the champion behind the wave, and two ready Runes make its speed your escape.',
+        'The portal moves allied champions and minions, resets your basics and grants 35% move speed, but crowd control cancels it and the destination is visible, so open it away from ready crowd control.'
+      ],
+      summaryAr: 'مهارة 1 زيادة، تدفق على الموجة، ورونين جاهزين قبل ما تتقدم.',
+      summaryEn: 'Extra Skill 1, Flux the wave, and two Runes ready before stepping up.'
     }
   },
   Sejuani: {

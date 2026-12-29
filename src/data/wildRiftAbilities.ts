@@ -4407,46 +4407,46 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Ryze": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراته 1 و2 و3 والـ Ult بيفتح في 5 و9 و13 وانتظاره 110/95/80 وبيصفر مهاراتك الأساسية ويدي سرعة 35% بعد النقل، والمهارة 1 انتظارها 5 ثواني وضررها 70/95/120/145 وسرعة الرونين 20–42.5%، والمهارة 2 ضررها 50/90/130/170، والمهارة 3 انتظارها 3/3/2/2 وضررها 80/110/140/170.",
+    "wrDiffEn": "In Wild Rift his abilities are Skills 1, 2, 3 and an Ult at 5, 9 and 13 with a 110/95/80 cooldown that resets his basics and grants 35% move speed after the warp; Skill 1 cools down in 5 seconds for 70/95/120/145 damage with 20–42.5% two-Rune speed, Skill 2 deals 50/90/130/170, and Skill 3 cools down in 3/3/2/2 for 80/110/140/170.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "ARCANE MASTERY",
-        "nameAr": "ARCANE MASTERY",
-        "descAr": "Ryze's spells deal extra damage based on his Bonus Mana, and he gains a percentage increase to his maximum Mana based on his Ability Power.",
+        "nameAr": "إتقان الخبايا",
+        "descAr": "مهارات رايز بتعمل ضرر إضافي حسب المانا الإضافية، وبيكسب زيادة في أقصى مانا حسب الـ AP.",
         "descEn": "Ryze's spells deal extra damage based on his Bonus Mana, and he gains a percentage increase to his maximum Mana based on his Ability Power.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dcaae946c2ff618d130d45a9868324532ee7aef6-800x800.png?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "OVERLOAD",
-        "nameAr": "OVERLOAD",
-        "descAr": "Passively, Ryze's other basic abilities reset the cooldown of Overload and charge a rune. When Ryze casts Overload with 2 runes charged, he gains a brief burst of Move Speed. On cast, Ryze throws a charge of pure energy in a line, dealing damage to the first enemy struck. If the target has Flux on it, Overload deals extra damage and bounces to nearby enemies with Flux.",
+        "nameAr": "الحمل الزائد",
+        "descAr": "سلبيًا المهارة 2 و3 بيصفروا انتظار المهارة 1 وبيشحنوا رون، وعند رونين إلقاؤها بيديه سرعة حركة. بتطلق طاقة في خط بتضرر أول عدو، ولو عليه تدفق الضرر بيزيد وبيرتد على القريبين اللي عليهم تدفق.",
         "descEn": "Passively, Ryze's other basic abilities reset the cooldown of Overload and charge a rune. When Ryze casts Overload with 2 runes charged, he gains a brief burst of Move Speed. On cast, Ryze throws a charge of pure energy in a line, dealing damage to the first enemy struck. If the target has Flux on it, Overload deals extra damage and bounces to nearby enemies with Flux.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/0ff76e7e489a84e8f7a983c2a091242d91dfdbc7-521x521.png?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "RUNE PRISON",
-        "nameAr": "RUNE PRISON",
-        "descAr": "Ryze traps a target in a cage of runes, damaging them and slowing their movement. If the target has Flux on it, they are instead rooted.",
+        "nameAr": "سجن الرون",
+        "descAr": "رايز بيحبس هدف في قفص رونات وبيضرره وبيبطئ حركته، ولو الهدف عليه تدفق بيتثبت مكانه بدل الإبطاء.",
         "descEn": "Ryze traps a target in a cage of runes, damaging them and slowing their movement. If the target has Flux on it, they are instead rooted.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/8c4409b084422321d7b7828cab5838ea0a802efa-512x512.png?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "SPELL FLUX",
-        "nameAr": "SPELL FLUX",
-        "descAr": "Ryze releases an orb of pure magical power that damages an enemy and debuffs all nearby enemies. Ryze's spells have additional effects against the debuffed enemy.",
+        "nameAr": "تدفق التعويذة",
+        "descAr": "رايز بيطلق كرة طاقة بتضرر عدو وبتحط تدفق عليه وعلى اللي حواليه، ومهاراته ليها تأثيرات إضافية على اللي عليهم تدفق.",
         "descEn": "Ryze releases an orb of pure magical power that damages an enemy and debuffs all nearby enemies. Ryze's spells have additional effects against the debuffed enemy.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/6042e5eea881985c2d357ab542db540a5e66e357-800x800.png?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "REALM WARP",
-        "nameAr": "REALM WARP",
-        "descAr": "Passively, Overload deals even more damage against targets with Flux. On cast, Ryze creates a portal to a nearby location. After a few seconds, allies standing near the portal are teleported to the target location.",
+        "nameAr": "نفق العوالم",
+        "descAr": "سلبيًا المهارة 1 بتضرر اللي عليهم تدفق أكتر. تفعيله بيفتح بوابة لمكان قريب، وبعد ثواني الحلفاء اللي واقفين جنبها بيتنقلوا ليه.",
         "descEn": "Passively, Overload deals even more damage against targets with Flux. On cast, Ryze creates a portal to a nearby location. After a few seconds, allies standing near the portal are teleported to the target location.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1cb06298227eb4dd2a9dd8c64588ac664ca0badf-800x800.png?accountingTag=WR"
       }
