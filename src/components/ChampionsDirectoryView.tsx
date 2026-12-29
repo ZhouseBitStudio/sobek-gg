@@ -2569,6 +2569,44 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'twistedfate' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Bonus gold "], ["1 – 6", C_ARMOR], [" on every unit kill • clean farming becomes an item lead"]]], short: "Farm clean; every last hit pays extra." },
+              { stats: [[["Cooldown "], ["6 / 5.75 / 5.5 / 5.25 / 5s", C_CD], [" • "], ["Cost "], ["60 / 70 / 80 / 90 / 100 Mana", C_MANA], [" • "], ["Range "], ["1450", C_CD], [" • "], ["Magic damage "], ["60 / 105 / 150 / 195 / 240 +85% AP +50% bonus AD", C_MAGIC], [" per card, three cards"]]], short: "Max first. Angle through wave and enemy." },
+              { stats: [[["Cooldown "], ["6s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 / 70 Mana", C_MANA], [" • "], ["Blue "], ["40 / 60 / 80 / 100 / 120", C_MAGIC], [" damage, restores "], ["70 / 90 / 110 / 130 / 150 Mana", C_MANA], [" • "], ["Red "], ["30 / 45 / 60 / 75 / 90", C_MAGIC], [" AoE, slow "], ["30 / 35 / 40 / 45 / 50%", C_MS], [" for "], ["2.5s", C_CD], [" • "], ["Gold "], ["15 / 22.5 / 30 / 37.5 / 45", C_MAGIC], [" damage, stun "], ["1 / 1.25 / 1.5 / 1.75 / 2s", C_CD]]], short: "Max second. Blue mana, Red wave, Gold fight." },
+              { stats: [[["No cost"], [" • "], ["Attack speed "], ["15 / 25 / 35 / 45 / 55%", C_PHYS], [" • "], ["Every fourth attack magic damage "], ["65 / 90 / 115 / 140 / 165 +40% AP +20% bonus AD", C_MAGIC], [", half against structures"]]], short: "Max last. Prime the fourth hit with Gold." },
+              { stats: [[["Cooldown "], ["170 / 140 / 110s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Reveal "], ["6 / 8 / 10s", C_CD], [" • "], ["Gate up to "], ["5500", C_CD], [" range after "], ["1.5s", C_CD], [" channel, unlocks "], ["6 / 11 / 16", C_CD]]], short: "Lock Gold before Gate, land on the flank." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["دهب زيادة "], ["1 – 6", C_ARMOR], [" على كل قتلة وحدة • الفارم النضيف بيتحول لتقدم آيتم"]]], short: "افرم نضيف، كل آخر ضربة بتدفع زيادة." },
+              { stats: [[["الانتظار "], ["6 / 5.75 / 5.5 / 5.25 / 5", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 / 70 / 80 / 90 / 100 مانا", C_MANA], [" • "], ["المدى "], ["1450", C_CD], [" • "], ["ضرر سحري "], ["60 / 105 / 150 / 195 / 240 +85% AP +50% AD إضافي", C_MAGIC], [" لكل كارت، تلات كروت"]]], short: "كبّرها الأول. صوب على الموجة والخصم مع بعض." },
+              { stats: [[["الانتظار "], ["6", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 / 70 مانا", C_MANA], [" • "], ["أزرق "], ["40 / 60 / 80 / 100 / 120", C_MAGIC], [" ضرر وبيرجع "], ["70 / 90 / 110 / 130 / 150 مانا", C_MANA], [" • "], ["أحمر "], ["30 / 45 / 60 / 75 / 90", C_MAGIC], [" منطقة وبطء "], ["30 / 35 / 40 / 45 / 50%", C_MS], [" لمدة "], ["2.5", C_CD], [" ثانية • "], ["ذهبي "], ["15 / 22.5 / 30 / 37.5 / 45", C_MAGIC], [" ضرر وستن "], ["1 / 1.25 / 1.5 / 1.75 / 2", C_CD], [" ثانية"]]], short: "كبّرها تانية. أزرق مانا، أحمر موجة، ذهبي قتال." },
+              { stats: [[["من غير تكلفة"], [" • "], ["سرعة هجوم "], ["15 / 25 / 35 / 45 / 55%", C_PHYS], [" • "], ["كل رابع ضربة ضرر سحري "], ["65 / 90 / 115 / 140 / 165 +40% AP +20% AD إضافي", C_MAGIC], [" ونصه ضد المباني"]]], short: "كبّرها آخر حاجة. جهز الرابعة مع الذهبي." },
+              { stats: [[["الانتظار "], ["170 / 140 / 110", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["كشف "], ["6 / 8 / 10", C_CD], [" ثواني"], [" • "], ["Gate لحد "], ["5500", C_CD], [" مسافة بعد قناة "], ["1.5", C_CD], [" ثانية وبيتفتح "], ["6 / 11 / 16", C_CD]]], short: "اقفل الذهبي قبل Gate وانزل على الطرف." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'twistedfate' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Bonus gold "], ["1 – 9", C_ARMOR], [" on every unit kill • clean farming becomes an item lead"]]], short: "Farm clean; every last hit pays extra." },
+              { stats: [[["Cooldown "], ["6s", C_CD], [" • "], ["Cost "], ["60 / 70 / 80 / 90 Mana", C_MANA], [" • "], ["Magic damage "], ["60 / 120 / 180 / 240 +70% AP", C_MAGIC], [" per card, three cards"]]], short: "Max first. Angle through wave and enemy." },
+              { stats: [[["Cooldown "], ["7 / 6 / 6 / 5s", C_CD], [" • "], ["Cost "], ["40 / 60 / 80 / 100 Mana", C_MANA], [" • "], ["Red "], ["30 / 50 / 70 / 90", C_MAGIC], [" AoE, slow "], ["35 / 40 / 45 / 50%", C_MS], [" for "], ["3s", C_CD], [" • "], ["Blue "], ["40 / 65 / 90 / 115", C_MAGIC], [" damage, restores "], ["60 / 90 / 120 / 150 Mana", C_MANA], [" • "], ["Gold "], ["15 / 25 / 35 / 45", C_MAGIC], [" damage, stun "], ["1.25 / 1.5 / 1.75 / 2s", C_CD]]], short: "Max second. Blue mana, Red wave, Gold fight." },
+              { stats: [[["Cooldown "], ["17 / 16 / 15 / 14s", C_CD], [" • "], ["Cost "], ["50 Mana", C_MANA], [" • "], ["Passive attack speed "], ["15 / 20 / 25 / 30%", C_PHYS], [" • "], ["Every fourth attack magic damage "], ["50 / 80 / 110 / 140 +35% AP", C_MAGIC], [" • "], ["Active attack speed "], ["20 / 25 / 30 / 35%", C_PHYS], [" for "], ["3s", C_CD], [", champion hits roll gold dice"]]], short: "Max last. Activate before trading or turrets." },
+              { stats: [[["Cooldown "], ["100 / 90 / 80s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Reveal "], ["6 / 7 / 8s", C_CD], [" • "], ["Gate teleport after "], ["1.5s", C_CD], [" channel, unlocks "], ["5 / 9 / 13", C_CD]]], short: "Lock Gold before Ult, land on the flank." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["دهب زيادة "], ["1 – 9", C_ARMOR], [" على كل قتلة وحدة • الفارم النضيف بيتحول لتقدم آيتم"]]], short: "افرم نضيف، كل آخر ضربة بتدفع زيادة." },
+              { stats: [[["الانتظار "], ["6", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["60 / 70 / 80 / 90 مانا", C_MANA], [" • "], ["ضرر سحري "], ["60 / 120 / 180 / 240 +70% AP", C_MAGIC], [" لكل كارت، تلات كروت"]]], short: "كبّرها الأول. صوب على الموجة والخصم مع بعض." },
+              { stats: [[["الانتظار "], ["7 / 6 / 6 / 5", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["40 / 60 / 80 / 100 مانا", C_MANA], [" • "], ["أحمر "], ["30 / 50 / 70 / 90", C_MAGIC], [" منطقة وبطء "], ["35 / 40 / 45 / 50%", C_MS], [" لمدة "], ["3", C_CD], [" ثواني • "], ["أزرق "], ["40 / 65 / 90 / 115", C_MAGIC], [" ضرر وبيرجع "], ["60 / 90 / 120 / 150 مانا", C_MANA], [" • "], ["ذهبي "], ["15 / 25 / 35 / 45", C_MAGIC], [" ضرر وصعق "], ["1.25 / 1.5 / 1.75 / 2", C_CD], [" ثانية"]]], short: "كبّرها تانية. أزرق مانا، أحمر موجة، ذهبي قتال." },
+              { stats: [[["الانتظار "], ["17 / 16 / 15 / 14", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["50 مانا", C_MANA], [" • "], ["سرعة هجوم كامنة "], ["15 / 20 / 25 / 30%", C_PHYS], [" • "], ["كل رابع ضربة ضرر سحري "], ["50 / 80 / 110 / 140 +35% AP", C_MAGIC], [" • "], ["تفعيل سرعة هجوم "], ["20 / 25 / 30 / 35%", C_PHYS], [" لمدة "], ["3", C_CD], [" ثواني وضرب البطل بيرمي نرد الدهب"]]], short: "كبّرها آخر حاجة. فعّلها قبل التبادل أو البرج." },
+              { stats: [[["الانتظار "], ["100 / 90 / 80", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["كشف "], ["6 / 7 / 8", C_CD], [" ثواني"], [" • "], ["انتقال Gate بعد قناة "], ["1.5", C_CD], [" ثانية وبيتفتح "], ["5 / 9 / 13", C_CD]]], short: "اقفل الذهبي قبل Ult وانزل على الطرف." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'thresh' && game === 'lol-pc'
         ? (
       lang === 'en'
