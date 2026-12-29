@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Hitting champions with abilities or scoring takedowns grants permanent AP, allowing your damage to scale infinitely."},{"k":"Q","d":"Fires a bolt that hits up to two targets, granting permanent AP on unit kills — your primary farming and stacking tool."},{"k":"W","d":"Calls down a meteor after 1.2s for heavy AoE damage; its cooldown decreases as your Passive AP stacks grow."},{"k":"E","d":"Raises a cage after 0.5s lasting 3s: enemies touching the edge are stunned, trapping everyone inside unless they risk walking out or blinking."},{"k":"R","d":"Blasts a single champion with damage scaling up with their missing HP — your finisher once a target is chunked."}],"tricks":["Line up Q through two low-HP minions to earn two AP stacks in one cast, prioritizing cannon minions for extra stacks.","Place the edge of E over where the enemy will be in 0.5s to stun them right as it forms; even if they stay inside, they're trapped for W and Q.","As soon as E stuns someone, cast W immediately so the meteor lands before the stun ends, followed by Q and R.","Poke champions with abilities in lane even if the damage is small — every hit gives permanent AP.","E is also a defensive wall: drop it between you and divers and walk out the opposite side."],"tips":["Your early game is weak with no mobility; focus on farming stacks instead of forcing early skirmishes.","Never waste E on random poke — it's your only defense against dashes.","Save R for genuinely low-HP targets rather than a full-HP tank at the start of a fight."],"with":["Trap enemies inside his E cage — touching the rim stuns them right into his W meteor.","Give him space to farm AP stacks from waves and takedowns; his burst scales without limit.","Peel divers off him — he's a fragile burst mage who relies on spacing and his cage."],"against":["Stay inside the cage without touching the rim and dodge W, or wait out its duration.","Dive him right after he burns E — he has no escape and drops fast.","Build Magic Resist or spell shields and never linger at low HP against R's execute scaling."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Phenomenal Evil Power: each stack grants 1 permanent AP, hitting an enemy champion with an ability grants 1 stack, and a champion takedown grants 5 stacks. Every ability touch and every takedown grows your damage for the rest of the game with no cap, and that is the whole champion. Poke champions with abilities in lane even if the damage is small, and never pass up a takedown because it is five stacks at once. The mistake is playing so passive that you leave lane with few stacks and your damage stays small."
+  },
+  {
+   "k": "Q",
+   "d": "Baleful Strike: Cooldown 6 / 5.5 / 5 / 4.5 / 4 seconds | Cost 30 / 35 / 40 / 45 / 50 mana | Range 1000. A bolt dealing 80 / 120 / 160 / 200 / 240 (+50 / 55 / 60 / 65 / 70% AP) magic damage to the first two enemies hit, and killing a unit with it grants 1 stack, tripled to 3 stacks on large minions and monsters. Max it first, and line it through two low minions for two stacks, or through a low minion into the champion behind for a farm stack and a champion-hit stack in one cast. The mistake is firing it at the first minion you see and wasting the double stack or letting the cannon die without taking it."
+  },
+  {
+   "k": "W",
+   "d": "Dark Matter: Base cooldown 8 seconds, reduced by 10% per 50 stacks | Cost 60 / 65 / 70 / 75 / 80 mana | Range 950. A meteor falls after 1.2 seconds dealing 85 / 140 / 195 / 250 / 305 (+70 / 80 / 90 / 100 / 110% AP) magic damage in an area and revealing it while it falls. Max it second, and cast it the instant the E stun lands so it drops while the target is held, and as your stacks grow its cooldown shrinks so you cast it far more often late. The mistake is throwing it at a free-moving target who simply walks out before it lands."
+  },
+  {
+   "k": "E",
+   "d": "Event Horizon: Cooldown 20 / 18.5 / 17 / 15.5 / 14 seconds | Cost 70 / 75 / 80 / 85 / 90 mana | Range 725. A cage rises after 0.5 seconds and lasts 3 seconds, and enemies touching its edge are stunned for 1.5 / 1.75 / 2 / 2.25 / 2.5 seconds, affected only once per cast. Max it last, and place its edge over where the enemy will be in 0.5 seconds so they are stunned the moment it forms, and if they land inside they are trapped for W and Q. It is your only defense against dashes, so drop it between you and whoever dives you and walk out the other side. The mistake is burning it on random poke and standing exposed with no escape."
+  },
+  {
+   "k": "R",
+   "d": "Primordial Burst: Cooldown 120 / 90 / 60 seconds | Cost 100 mana | Range 650. A targeted blast on one champion dealing a minimum of 175 / 250 / 325 (+65 / 70 / 75% AP) magic damage, rising with the target's missing health up to a maximum of 350 / 500 / 650 (+130 / 140 / 150% AP) magic damage once they drop below 33% health. Finish with it after W and Q on a genuinely low target, and never open with it on a full-health tank because that is its weakest state. The mistake is firing it early at a healthy target and wasting the whole finisher."
+  }
+ ],
+ "tricks": [
+  "Core loop: every ability hit on a champion and every Q kill is a permanent AP stack, so play to stack from minute one and your damage grows without a cap.",
+  "Line Q through two low minions for two stacks in one cast, and prioritize the cannon minion because it grants 3 stacks.",
+  "Aim Q through a low minion into the champion behind it for a farm stack and a champion-hit stack together.",
+  "Place the E edge over where the enemy will be in 0.5 seconds so they stun as the cage forms, and if they land inside they are trapped for 3 seconds under W and Q.",
+  "The instant the E stun lands, cast W so the meteor drops after 1.2 seconds while they are still held, then Q and R to finish.",
+  "The cage is your only protection: drop it between you and a diver or across their escape path and walk out the other side instead of burning it on poke."
+ ],
+ "tips": [
+  "Skill order Q then W then E, R at 6, 11 and 16, start Doran's Ring and Health Potion with Flash and Teleport.",
+  "Your early game is weak with no escape, so farm stacks and do not force early fights while you are still small.",
+  "Stand behind your team at the edge of the fight, cage whoever dives you and finish low targets with R."
+ ],
+ "with": [
+  "Hold enemies inside his E cage or push them toward its edge, anyone touching the rim gets stunned and eats the full W meteor.",
+  "Let him stack AP off minions and champion touches and do not steal his waves, his damage scales without limit the longer the game goes.",
+  "Peel divers off him and stand between him and whoever jumps him, he is a fragile burst mage whose power is range and the cage."
+ ],
+ "against": [
+  "Stay inside the cage without touching its edge and move away from where W will land, or leave with a clean Flash or dash before it forms.",
+  "Dive him the moment he spends E, he has no escape and drops fast before he stacks enough.",
+  "Buy magic resist or a spell shield and never linger at low health against R, its damage peaks below 33% health."
+ ]
+}

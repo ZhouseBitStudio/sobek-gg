@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Phenomenal Evil Power: hitting champions with abilities, killing units with abilities, and champion takedowns grant stacks that permanently increase AP."},{"k":"1","d":"Baleful Strike: fires a bolt damaging the first two enemies hit."},{"k":"2","d":"Dark Matter: drops a meteor after a delay for heavy damage; every 50 Passive stacks reduces its cooldown."},{"k":"3","d":"Event Horizon: summons a cage that stuns anyone crossing its perimeter."},{"k":"Ult","d":"Primordial Burst: blasts an enemy champion with damage scaling up as the target's HP drops."}],"tricks":["Place the cage edge along the enemy's escape path rather than centering the cage over them.","After casting Skill 2, wait a moment before Ult so the meteor drops the target's HP first.","Aim Skill 1 through a low-HP minion into the enemy champion to farm a stack and poke together, since it hits the first two targets.","Every ability hit on a champion grants an AP stack, as do ability kills—poke safely from max range."],"tips":[],"with":["Trap enemies inside his Skill 3 cage—anyone touching the edge gets stunned and eats Skill 2 meteor.","Let him stack AP off minions and champions; his damage scales infinitely.","Protect him from divers—he's a fragile burst mage who relies on range and his cage."],"against":["Wait inside the cage without touching the walls and hit from range, or blink/dash out cleanly.","Dive him right after he spends Event Horizon; he has no escape and dies fast.","Build Magic Resist and don't stick around at low HP against Ult—its damage spikes on low targets."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Phenomenal Evil Power: each stack grants 1 permanent AP, hitting an enemy champion with an ability grants 1 stack, killing a minion or monster with any ability grants 1 stack, and a champion takedown grants 7 stacks. Farming with abilities, champion touches and takedowns all grow your damage for the rest of the game with no cap. Finish minions with abilities and touch champions whenever it is safe, and never pass up a takedown because it is seven stacks at once. The mistake is playing passive and leaving lane with few stacks so your damage stays small."
+  },
+  {
+   "k": "1",
+   "d": "Baleful Strike: Cooldown 5 / 5 / 4 / 4 seconds | Cost 35 / 40 / 45 / 50 mana. A bolt dealing 65 / 125 / 185 / 245 (+55 / 60 / 65 / 70% AP) magic damage to the first two enemies hit, and killing a unit with it grants a permanent AP stack. Max it first, and line it through two low minions for two stacks, or through a low minion into the champion behind for a farm stack and a champion-hit stack in one cast. The mistake is firing it at the first minion you see and wasting the double stack."
+  },
+  {
+   "k": "2",
+   "d": "Dark Matter: Base cooldown 8 seconds, reduced by 10% per 50 stacks | Cost 65 / 70 / 75 / 80 mana. A meteor falls after 1.2 seconds dealing 100 / 160 / 220 / 280 (+95% AP) magic damage in an area. Max it second, and cast it the instant the Skill 3 stun lands so it drops while the target is held, and as your stacks grow its cooldown shrinks so you cast it far more often late. The mistake is throwing it at a free-moving target who walks out before it lands."
+  },
+  {
+   "k": "3",
+   "d": "Event Horizon: Cooldown 18 / 17 / 16 / 15 seconds | Cost 75 / 80 / 85 / 90 mana. A cage rises after 0.5 seconds and lasts 3 seconds, and enemies touching its edge are stunned for 1.75 / 2 / 2.25 / 2.5 seconds, affected only once per cast. Max it last, and place its edge across the enemy escape path or over where they will be so they stun as it forms, and if they land inside they are trapped for Skill 2 and Skill 1. It is your only defense against dashes, so drop it between you and whoever dives you and walk out the other side. The mistake is burning it on random poke and standing exposed with no escape."
+  },
+  {
+   "k": "Ult",
+   "d": "Primordial Burst: Cooldown 60 / 55 / 50 seconds | Cost 100 mana. A targeted blast on one champion dealing a minimum of 185 / 250 / 315 (+75% AP) magic damage, rising up to double with the target's missing health to a maximum of 370 / 500 / 630 (+150% AP) magic damage once they drop below 35% health. Finish with it after the meteor lands and chunks the target, and never open with it on a full-health tank because that is its weakest state. The mistake is firing it early at a healthy target and wasting the whole finisher."
+  }
+ ],
+ "tricks": [
+  "Core loop: every ability hit on a champion and every ability unit kill is a permanent AP stack, so play to stack from minute one and your damage grows without a cap.",
+  "Line Skill 1 through two low minions for two stacks in one cast.",
+  "Aim Skill 1 through a low minion into the champion behind it for a farm stack and a champion-hit stack together.",
+  "Place the cage edge across the enemy escape path rather than centering it over them, anyone touching the rim gets stunned and eats the full meteor.",
+  "The instant the Skill 3 stun lands, cast Skill 2, and wait for the meteor to drop and chunk the target before finishing with Ult so its damage rises.",
+  "The cage is your only protection: drop it between you and a diver and walk out the other side instead of burning it on poke."
+ ],
+ "tips": [
+  "Skill order Skill 1 then Skill 2 then Skill 3, Ult at 5, 9 and 13, start Amplifying Tome with Flash and Barrier.",
+  "Your early game is weak with no escape, so farm stacks and do not force early fights while you are still small.",
+  "Stand behind your team at the edge of the fight, cage whoever dives you and finish low targets with Ult."
+ ],
+ "with": [
+  "Hold enemies inside his Skill 3 cage or push them toward its edge, anyone touching the rim gets stunned and eats the full Skill 2 meteor.",
+  "Let him stack AP off minions and champion touches and do not steal his waves, his damage scales without limit the longer the game goes.",
+  "Peel divers off him and stand between him and whoever jumps him, he is a fragile burst mage whose power is range and the cage."
+ ],
+ "against": [
+  "Stay inside the cage without touching its edge and move away from where Skill 2 will land, or leave with a clean Flash or dash before it forms.",
+  "Dive him the moment he spends Skill 3, he has no escape and drops fast before he stacks enough.",
+  "Buy magic resist and never linger at low health against Ult, its damage peaks below 35% health."
+ ]
+}

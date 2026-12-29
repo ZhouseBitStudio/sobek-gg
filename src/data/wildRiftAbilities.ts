@@ -5695,8 +5695,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Veigar": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift قتل أي وحدة بأي مهارة بيدي ستاك والمشاركة في قتلة بطل بتدي ستاكات 7، والمهارة 2 ضررها 100 / 160 / 220 / 280 وانتظارها بيقل 10% مع كل ستاكات 50، وصعقة القفص 1.75 / 2 / 2.25 / 2.5 ثانية، وUlt انتظارها 60 / 55 / 50 وضررها أقصى حاجة تحت 35% صحة.",
+    "wrDiffEn": "In Wild Rift killing any unit with any ability grants a stack and champion takedowns grant 7 stacks, Skill 2 deals 100 / 160 / 220 / 280 with its cooldown reduced by 10% per 50 stacks, the cage stun lasts 1.75 / 2 / 2.25 / 2.5 seconds, and Ult has a 60 / 55 / 50 second cooldown with maximum damage below 35% health.",
     "skills": [
       {
         "slot": "Passive",

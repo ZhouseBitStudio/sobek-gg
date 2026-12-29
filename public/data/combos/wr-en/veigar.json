@@ -1,1 +1,58 @@
-[{"t":"Core Combo — Veigar (3 → 2 → 1 → Ult)","k":["3","2","1","4"],"s":["Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 2 as the next step in the sequence.","Cast Skill 1 cleanly on the target.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (3 → 2 → 1 → 4) so your setup step (3) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (3) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Veigar (F → 3 → 2 → 1 → Ult)","k":["F","3","2","1","4"],"s":["Use Flash to close the gap, dodge key crowd control, or redirect your ability onto the target.","Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 2 as the next step in the sequence.","Cast Skill 1 cleanly on the target.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (F → 3 → 2 → 1 → 4) so your setup step (F) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) and Flash ready. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (F) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Veigar (1 → 3 → 2 → Ult)","k":["1","3","2","4"],"s":["Cast Skill 1 cleanly on the target.","Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 2 as the next step in the sequence.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up."],"w":"Follows the verified order (1 → 3 → 2 → 4) so your setup step (1) prepares the target before finishing with 4. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (1) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Stun Combo — Veigar (3 → 1 → AA → 2)",
+  "k": [
+   "3",
+   "1",
+   "AA",
+   "2"
+  ],
+  "s": [
+   "Place the Skill 3 edge across the enemy escape path or over where they will be so they stun as the cage forms.",
+   "Hit Skill 1 on the held target, the champion touch grants an AP stack.",
+   "Land one basic attack on the same target while they are held.",
+   "Cast Skill 2 on their position so the meteor drops on them while they are still in the cage."
+  ],
+  "w": "The cage stun holds the target for your hits and the meteor, and three separate hits proc Electrocute.",
+  "m": "Works before Ult with no Flash. The cage rises after 0.5 seconds, lasts 3 seconds and Skill 2 falls after 1.2 seconds.",
+  "f": "If the edge misses and they are inside the cage, hit Skill 1 and step back, and do not burn Ult on an unheld target."
+ },
+ {
+  "t": "Full Combo — Veigar (3 → 2 → 1 → Ult)",
+  "k": [
+   "3",
+   "2",
+   "1",
+   "4"
+  ],
+  "s": [
+   "Place the Skill 3 edge across the enemy escape path so they stun as the cage forms, and if they land inside they are trapped for 3 seconds.",
+   "The instant the stun lands, cast Skill 2 so the meteor drops after 1.2 seconds while the target is held.",
+   "Hit Skill 1 on the held target, the champion touch also grants an AP stack.",
+   "Wait for the meteor to land and chunk them, then finish with Ult, its damage rises with missing health and peaks below 35%."
+  ],
+  "w": "The meteor lands on a held target and Ult finishes at its highest damage on missing health.",
+  "m": "Requires Ult at level 5, no Flash. The cage rises after 0.5 seconds, lasts 3 seconds and Skill 2 falls after 1.2 seconds.",
+  "f": "If the edge misses and they are inside the cage, cast Skill 2 and Skill 1 and hold Ult if their health is still high."
+ },
+ {
+  "t": "Flash Combo — Veigar (F → 3 → 2 → 1 → Ult)",
+  "k": [
+   "F",
+   "3",
+   "2",
+   "1",
+   "4"
+  ],
+  "s": [
+   "Walk at a target who thinks they are out of cage range and Flash into Skill 3 range.",
+   "Place the Skill 3 edge over where they will be for the instant stun as the cage forms.",
+   "Cast Skill 2 immediately so the meteor drops after 1.2 seconds while they are held.",
+   "Hit Skill 1 on the held target.",
+   "Let the meteor chunk them, then finish with Ult on their missing health."
+  ],
+  "w": "A surprise pick on a target who thinks they are out of cage range, with your highest damage in one sequence.",
+  "m": "Requires Ult at level 5 and Flash, only do it when the kill is guaranteed because Flash is your only escape afterwards.",
+  "f": "If the edge misses, they are trapped inside the cage for 3 seconds, cast Skill 2 and Skill 1, hold Ult if their health is still high and fall back behind your team."
+ }
+]

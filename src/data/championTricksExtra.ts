@@ -726,7 +726,7 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       tipsAr: [
         'اضرب Q على مينيونين ضعاف في نفس الخط عشان تاخد 2 AP Stacks من ضربة واحدة.',
         'حط حافة القفص E (Event Horizon) فوق مكان الخصم مباشرةً عشان يتثبت فوراً بدون فرصة يوقف جوه.',
-        'ارمِ W قبل ما Stun الـ E يخلص بنص ثانية لضمان سقوط النيزك.'
+        'أول ما Stun الـ E يمسك ارمِ W فورًا عشان النيزك ينزل بعد 1.2 ثانية والهدف مثبت، وبعدين Q وR على صحة ناقصة.'
       ],
       tipsEn: [
         'Line up two low-HP minions to gain double AP stacks per Q.',
@@ -735,6 +735,24 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       ],
       summaryAr: 'تصفيف المينيونز بالـ Q وحجز الخصم بحافة E يحسم الجيم بـ AP لا نهائي.',
       summaryEn: 'Double-stacking Qs and placing E walls directly on enemies wins fights.'
+    },
+    wr: {
+      titleAr: 'حجز الخصم بحافة القفص وحصد ستاكين بالمهارة 1',
+      titleEn: 'Veigar Cage Edge Stun & Double-Stack Skill 1 Farming',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اضرب المهارة 1 على مينيونين ضعاف في نفس الخط عشان تاخد ستاكين AP من ضربة واحدة.',
+        'حط حافة القفص على طريق هروب العدو لا مركزه فوقه، واللي يلمس الحافة بيتصعق وبياكل النيزك كامل.',
+        'أول ما صعقة المهارة 3 تمسك ارمِ المهارة 2 فورًا، واستنى النيزك ينقص الهدف قبل Ult عشان ضررها يزيد.'
+      ],
+      tipsEn: [
+        'Line up two low-HP minions to gain double AP stacks per Skill 1.',
+        'Place the cage edge across the enemy escape path rather than centering it over them.',
+        'Cast Skill 2 the instant the Skill 3 stun lands, and wait for the meteor to chunk before Ult so its damage rises.'
+      ],
+      summaryAr: 'تصفيف المينيونز بالمهارة 1 وحجز الخصم بحافة القفص يحسم الجيم بـ AP لا نهائي.',
+      summaryEn: 'Double-stacking Skill 1 and placing cage walls on escape paths wins fights.'
     }
   },
   Vladimir: {

@@ -1,1 +1,54 @@
-[{"t":"Core Combo — Veigar (Q → Q)","k":["Q","Q"],"s":["Cast Q cleanly on your target.","Cast Q cleanly on your target."],"w":"Follows the verified order (Q → Q) so your setup step (Q) prepares the target before finishing with Q. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (Q) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Veigar (E → E → Q → R)","k":["E","E","Q","R"],"s":["Cast E to apply its effect, control, or repositioning.","Cast E to apply its effect, control, or repositioning.","Cast Q cleanly on your target.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready."],"w":"Follows the verified order (E → E → Q → R) so your setup step (E) prepares the target before finishing with R. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Veigar (F → E → W → Q → R)","k":["F","E","W","Q","R"],"s":["Use Flash to close the gap, dodge key crowd control, or redirect your ability onto the target.","Cast E to apply its effect, control, or repositioning.","Cast W next in the sequence.","Cast Q cleanly on your target.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready."],"w":"Follows the verified order (F → E → W → Q → R) so your setup step (F) prepares the target before finishing with R. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) and Flash ready. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (F) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Stacking Combo — Veigar (Q → Q)",
+  "k": [
+   "Q",
+   "Q"
+  ],
+  "s": [
+   "Line Q through two low minions or a low minion into the champion behind it, the first two targets take the damage and a unit kill grants a stack while the champion touch grants another.",
+   "Step back, wait for the cooldown and repeat on the next wave, prioritizing the cannon minion because it grants 3 stacks."
+  ],
+  "w": "Permanent AP stacks from farming and champion touches grow your damage without limit over time, and this is your core lane pattern.",
+  "m": "Works before R with no Flash. Q costs 30 / 35 / 40 / 45 / 50 mana on a 6 / 5.5 / 5 / 4.5 / 4 second cooldown.",
+  "f": "If the wave is not lined up or the enemy is pressuring you, do not step up for a stack, farm from range and hold E for protection."
+ },
+ {
+  "t": "Full Combo — Veigar (E → W → Q → R)",
+  "k": [
+   "E",
+   "W",
+   "Q",
+   "R"
+  ],
+  "s": [
+   "Place the E edge over where the enemy will be in 0.5 seconds so they stun as the cage forms, and if they land inside they are trapped for 3 seconds.",
+   "The instant the stun lands, cast W so the meteor drops after 1.2 seconds while the target is held.",
+   "Hit Q on the held target, the champion touch also grants an AP stack.",
+   "Finish with R once their health is down, its damage rises with missing health and peaks below 33%."
+  ],
+  "w": "The meteor lands on a held target and R finishes at its highest damage on missing health.",
+  "m": "Requires R at level 6, no Flash. The cage rises after 0.5 seconds, lasts 3 seconds and W falls after 1.2 seconds.",
+  "f": "If the edge misses and they are inside the cage, cast W and Q and hold R if their health is still high, and do not chase while exposed."
+ },
+ {
+  "t": "Flash Combo — Veigar (F → E → W → Q → R)",
+  "k": [
+   "F",
+   "E",
+   "W",
+   "Q",
+   "R"
+  ],
+  "s": [
+   "Walk at a target who thinks they are out of cage range and Flash into E range.",
+   "Place the E edge over where they will be in 0.5 seconds for the instant stun as the cage forms.",
+   "Cast W immediately so the meteor drops after 1.2 seconds while they are held.",
+   "Hit Q on the held target.",
+   "Finish with R on their missing health."
+  ],
+  "w": "A surprise pick on a target who thinks they are out of cage range, with your highest damage in one sequence.",
+  "m": "Requires R at level 6 and Flash, only do it when the kill is guaranteed because Flash is your only escape afterwards.",
+  "f": "If the edge misses, they are trapped inside the cage for 3 seconds, cast W and Q, hold R if their health is still high and fall back behind your team."
+ }
+]
