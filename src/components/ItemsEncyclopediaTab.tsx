@@ -510,6 +510,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [enItemDesc, setEnItemDesc] = useState<EnItemDesc | null>(null);
+  const [openItemDetail, setOpenItemDetail] = useState<boolean>(false);
+  React.useEffect(() => { setOpenItemDetail(false); }, [selectedItem?.id]);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
   const [fullTree, setFullTree] = useState<boolean>(false);
   const scrollBeforeItemRef = React.useRef<number>(0);
@@ -975,7 +977,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 {/* 1. Official Effect & Passive (always visible first!) */}
                 <div className="space-y-3">
                   <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'التفاصيل والأرقام الرسمية' : 'Official Effect & Passive'}
+                    {lang !== 'en' ? 'الأساس والأرقام' : 'Basics & Numbers'}
                   </div>
                   <div className="space-y-4 max-w-[68ch]">
                     {(selectedItem.passive
@@ -1004,77 +1006,107 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           </div>
                         )}
                         <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
-                          <RichText text={section.text} />
+                          <RichText text={section.text.split(/(?<=[.!؟])\s+/)[0]} />
                         </p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* 2. Simple color-coded explanation underneath (Arabic) or verified English summary */}
-                {simpleGuide && (
-                  <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                      بتعمل إيه الأداة دي ببساطة؟
-                    </div>
-                    <SimpleGuideCard
-                      entry={simpleGuide}
-                      game={game}
-                      accentColor={accentText}
-                    />
+                {/* 2. Simple explanation, short, right under the item's own text */}
+                <div className="pt-5 border-t space-y-2" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en' ? 'شرح بسيط' : 'Simple explanation'}
                   </div>
-                )}
-                {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
-                  <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                      Quick Summary &amp; When to Build
+                  <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
+                    {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
+                  </p>
+                </div>
+
+                {/* 3. Rich detailed explanation under its own button */}
+                <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <button
+                    onClick={() => setOpenItemDetail(!openItemDetail)}
+                    className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
+                  >
+                    {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openItemDetail ? '▲' : '▼'}
+                  </button>
+                  {openItemDetail && (
+                    <div className="space-y-5">
+                      {selectedItem.passive && (
+                        <div className="space-y-3">
+                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                            {lang !== 'en' ? 'إزاي بتشتغل بالتفصيل' : 'How it works in detail'}
+                          </div>
+                          <div className="space-y-4 max-w-[68ch]">
+                            {splitPassiveSections(selectedItem.passive).map((section, idx) => (
+                              <div key={idx}>
+                                {section.name && (
+                                  <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
+                                    {section.name}
+                                  </div>
+                                )}
+                                <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-secondary)' }}>
+                                  <RichText text={section.text} />
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {simpleGuide && (
+                        <div className="space-y-3">
+                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                            {lang !== 'en' ? 'إمتى تشتريها وليه' : 'When to buy it, and why'}
+                          </div>
+                          <SimpleGuideCard entry={simpleGuide} game={game} accentColor={accentText} />
+                        </div>
+                      )}
+                      {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
+                        <div className="space-y-3">
+                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                            When to buy it, and why
+                          </div>
+                          <div
+                            className="rounded-xl border p-4 space-y-2.5 text-[13px] leading-relaxed"
+                            style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+                          >
+                            {enItemDesc.s && (
+                              <p style={{ color: 'var(--text-secondary)' }}>
+                                <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
+                                {enItemDesc.s}
+                              </p>
+                            )}
+                            {enItemDesc.p && (
+                              <p style={{ color: 'var(--text-primary)' }}>
+                                <strong style={{ color: accentText }}>Effect: </strong>
+                                {enItemDesc.p}
+                              </p>
+                            )}
+                            {enItemDesc.w && (
+                              <p style={{ color: 'var(--text-secondary)' }}>
+                                <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
+                                {enItemDesc.w}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                      <div className="space-y-2">
+                        <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                          {lang !== 'en' ? 'مين يشتريها' : 'Who buys it'}
+                        </div>
+                        <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                          {lang !== 'en' ? rec.rolesAr : rec.rolesEn}
+                          {rec.champs.length > 0 && <> — {rec.champs.join('، ')}</>}
+                        </p>
+                      </div>
                     </div>
-                    <div
-                      className="rounded-xl border p-4 space-y-2.5 text-[13px] leading-relaxed"
-                      style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-                    >
-                      {enItemDesc.s && (
-                        <p style={{ color: 'var(--text-secondary)' }}>
-                          <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
-                          {enItemDesc.s}
-                        </p>
-                      )}
-                      {enItemDesc.p && (
-                        <p style={{ color: 'var(--text-primary)' }}>
-                          <strong style={{ color: accentText }}>Effect: </strong>
-                          {enItemDesc.p}
-                        </p>
-                      )}
-                      {enItemDesc.w && (
-                        <p style={{ color: 'var(--text-secondary)' }}>
-                          <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
-                          {enItemDesc.w}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             );
           })()}
-
-          {/* Pro Tip sits cleanly below the item's core effect */}
-          <div
-            className="p-4 rounded-lg border space-y-2"
-            style={{
-              borderColor: 'var(--border-subtle)',
-              backgroundColor: 'var(--bg-muted)',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'تريكة الأداة — متى تشتريها؟' : 'Pro Tip — When & Why to Buy'}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-              {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
-            </p>
-          </div>
 
           {/* Interactive In-Game Crafting Tree (Builds Into & Builds From) */}
           {(selectedItem.into.length > 0 || selectedItem.from.length > 0) && (() => {

@@ -90,6 +90,7 @@ import {
   colorizeSkillText,
   detectAbilityTerms,
   splitSkillGuide,
+  splitAbilitySentences,
 } from '../utils/abilityExplainer';
 
 interface AbilityMeta {
@@ -3494,17 +3495,62 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 });
                                 const guideParts = splitSkillGuide(skillDetail || '');
                                 const skillStats = champSkills?.[selectedAbilityIdx] || null;
-                                // Damage, numbers and details live above, always visible.
-                                // With curated coloured stats, numeric guide sentences would
-                                // only duplicate them, so only mechanic lines stay above.
-                                const detailLines = skillStats
+                                // Above the fold: one simple line saying what the
+                                // ability is, then cooldown/cost and the core
+                                // coloured numbers as short bullets. The rest of
+                                // the official text, mechanic lines and terms live
+                                // in the fold — basics only, no essay.
+                                const descSentences = splitAbilitySentences(desc);
+                                const descTop = descSentences[0] || '';
+                                const descRest = descSentences.slice(1).join(' ');
+                                const detailLines = skillStats ? [] : guideParts.details;
+                                const mechanicLines = skillStats
                                   ? guideParts.details.filter((line) => !/\d|%/.test(line))
-                                  : guideParts.details;
-                                const explanation = guideParts.explanation.length
-                                  ? guideParts.explanation
-                                  : skillStats?.short
-                                    ? [skillStats.short]
-                                    : [];
+                                  : [];
+                                // The fold is a real guide, in sections: how it
+                                // works in detail, when/why to use it, the common
+                                // mistake, and this ability's own tricks — built
+                                // from the guide data, never repeating the basics
+                                // shown above.
+                                const mistakeLines = guideParts.explanation.filter((l) =>
+                                  /^(الغلطة|غلطة|Mistake|The mistake)/i.test(l)
+                                );
+                                const howLines = guideParts.explanation.filter(
+                                  (l) => !mistakeLines.includes(l)
+                                );
+                                const howItWorks = [
+                                  ...(descRest ? [descRest] : []),
+                                  ...mechanicLines,
+                                  ...guideParts.secondary,
+                                ];
+                                const guideKey =
+                                  championGuide?.skills?.[selectedAbilityIdx]?.k ||
+                                  activeAbility.key;
+                                const trickRe =
+                                  guideKey === 'Passive' || guideKey === 'P'
+                                    ? /باسيف|passive/i
+                                    : guideKey === 'Ult'
+                                      ? /\bUlt\b|ألت|المهارة الخارقة/i
+                                      : /^[123]$/.test(guideKey)
+                                        ? new RegExp(`المهارة\\s*${guideKey}|skill\\s*${guideKey}`, 'i')
+                                        : new RegExp(`(^|[^A-Za-z])${guideKey}([^A-Za-z]|$)`);
+                                const skillTricks = (championGuide?.tricks || [])
+                                  .filter(
+                                    (t) =>
+                                      trickRe.test(t) &&
+                                      !howLines.some((l) => t.includes(l.slice(0, 30)))
+                                  )
+                                  .slice(0, 3);
+                                const explanation = [
+                                  ...howItWorks,
+                                  ...howLines,
+                                  ...mistakeLines,
+                                  ...skillTricks,
+                                ];
+                                if (!explanation.length && skillStats?.short) {
+                                  howLines.push(skillStats.short);
+                                  explanation.push(skillStats.short);
+                                }
                                 const renderColored = (text: string) =>
                                   colorizeSkillText(text).map((seg, i) =>
                                     seg.cls ? (
@@ -3515,6 +3561,25 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       <span key={i}>{seg.text}</span>
                                     )
                                   );
+                                const foldSection = (title: string, lines: string[]) =>
+                                  lines.length ? (
+                                    <div>
+                                      <div
+                                        className="text-xs font-extrabold mb-1"
+                                        style={{ color: accentText }}
+                                      >
+                                        {title}
+                                      </div>
+                                      <ul
+                                        className="text-sm leading-relaxed space-y-1 list-disc ms-4"
+                                        style={{ color: 'var(--text-secondary)' }}
+                                      >
+                                        {lines.map((line, li) => (
+                                          <li key={li}>{renderColored(line)}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ) : null;
                                 const statRows = (() => {
                                   if (!skillStats) return [] as PoppySeg[][];
                                   const rows: PoppySeg[][] = [[]];
@@ -3568,7 +3633,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       </div>
                                     )}
                                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                      {renderColored(desc)}
+                                      {renderColored(descTop)}
                                     </p>
                                     {statRows.length > 0 && (
                                       <ul className="space-y-1.5">
@@ -3588,26 +3653,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         ))}
                                       </ul>
                                     )}
-                                    {terms.length > 0 && (
-                                      <div>
-                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
-                                          {lang === 'en'
-                                            ? `Terms in this ability (${terms.length})`
-                                            : `مصطلحات في المهارة (${terms.length})`}
-                                        </div>
-                                        <ul className="text-xs leading-relaxed space-y-1" style={{ color: 'var(--text-secondary)' }}>
-                                          {terms.map((term) => (
-                                            <li key={term.id}>
-                                              <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
-                                                {abilityTermLabel(term, lang)}:
-                                              </span>{' '}
-                                              {abilityTermExplain(term, lang)}
-                                            </li>
-                                          ))}
-                                        </ul>
-                                      </div>
-                                    )}
-                                    {(explanation.length > 0 || hints.length > 0) && (
+                                    {(explanation.length > 0 || hints.length > 0 || terms.length > 0) && (
                                       <div>
                                         <button
                                           onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
@@ -3616,23 +3662,65 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
                                         </button>
                                         {openSkillDetail === selectedAbilityIdx && (
-                                          <div className="mt-2 space-y-2">
-                                            {explanation.map((line, li) => (
-                                              <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                                {line}
-                                              </p>
-                                            ))}
+                                          <div className="mt-2 space-y-3">
+                                            {foldSection(
+                                              lang === 'en'
+                                                ? 'How it works in detail'
+                                                : 'إزاي بتشتغل بالتفصيل',
+                                              howItWorks
+                                            )}
+                                            {foldSection(
+                                              lang === 'en'
+                                                ? 'When to use it, and why'
+                                                : 'إمتى تستخدمها وليه',
+                                              howLines
+                                            )}
                                             {hints.length > 0 && (
+                                              <ul
+                                                className="text-xs leading-relaxed space-y-1 list-disc ms-4"
+                                                style={{ color: 'var(--text-secondary)' }}
+                                              >
+                                                {hints.map((h, i) => (
+                                                  <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
+                                                ))}
+                                              </ul>
+                                            )}
+                                            {foldSection(
+                                              lang === 'en'
+                                                ? 'The common mistake'
+                                                : 'الغلطة الشائعة',
+                                              mistakeLines
+                                            )}
+                                            {foldSection(
+                                              lang === 'en'
+                                                ? 'Tips for this ability'
+                                                : 'نصايح خاصة بيها',
+                                              skillTricks
+                                            )}
+                                            {terms.length > 0 && (
                                               <div>
-                                                <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
-                                                  {lang === 'en' ? 'How to use it' : 'تستخدمها في إيه؟'}
+                                                <div
+                                                  className="text-xs font-extrabold mb-1"
+                                                  style={{ color: accentText }}
+                                                >
+                                                  {lang === 'en'
+                                                    ? `Terms in this ability (${terms.length})`
+                                                    : `مصطلحات في المهارة (${terms.length})`}
                                                 </div>
                                                 <ul
-                                                  className="text-xs leading-relaxed space-y-1 list-disc ms-4"
+                                                  className="text-xs leading-relaxed space-y-1"
                                                   style={{ color: 'var(--text-secondary)' }}
                                                 >
-                                                  {hints.map((h, i) => (
-                                                    <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
+                                                  {terms.map((term) => (
+                                                    <li key={term.id}>
+                                                      <span
+                                                        className="font-bold"
+                                                        style={{ color: 'var(--text-primary)' }}
+                                                      >
+                                                        {abilityTermLabel(term, lang)}:
+                                                      </span>{' '}
+                                                      {abilityTermExplain(term, lang)}
+                                                    </li>
                                                   ))}
                                                 </ul>
                                               </div>

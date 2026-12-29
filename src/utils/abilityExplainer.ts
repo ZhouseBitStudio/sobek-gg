@@ -597,54 +597,110 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
 export interface SkillGuideParts {
   details: string[];
   explanation: string[];
+  /** Secondary numbers/mechanics moved off the top, for the fold. */
+  secondary: string[];
 }
 
 const HOW_AR =
   /^(?:كبّرها|كبرها|فعّلها|فعلها|حطه|حطها|استخدمها|استخدمه|راقب|غلطة|استنى|ارمِ|ارمي|ادخل|افتح|اظهر|اصطف|فجّر|فجر|صوّب|صوب|اختر|استخدم|خلي|خلّي|حافظ|راقب|ابعد|اقرب|اضرب|اسرق|افتكر|خد بالك|مكانك|دي زر|الغلطة|الأفضل|أحسن وقت|استغل|عاقب|امسك|جرّب|جرب|سيب|حطها|حطه|العب|قاتل|مت|ما ت|ودّي|ثبّت الخصم|احفظها|متخانقش|متدخلش)/;
 const HOW_EN =
   /^(?:Max (?:first|second|third|last)|Attack between|Aim|Never|Wait|Throw|Enter|Use|Save|Steal what|Position|Don't|Do not|Cast|Open|Hold|Keep|Focus|Avoid|Bait|Punish|Play|Fight|Take|Leave|Place|Put|Land it|Fire it|Dash in|Go in|Trade|Poke|Kite|Stay|Move|Walk|Stand|Hit|Pop|Detonate|Choose|Pick|Time it|Your .* (?:tool|button))/i;
-const HOW_MID_AR = /[،,؛;]\s*(?:و)?(?:مت|ما ت|استنى|ارمِ|ارمي|ادخل|افتح|فجّر|فجر|صوّب|صوب|استخدم|خلي|خلّي|ابعد|اضرب|احفظها|عاقب|استغل)/;
-const HOW_MID_EN = /[,;]\s*(?:and\s+)?(?:never|don't|do not|wait|aim|use|save|throw|enter|hold|keep|avoid|punish|bait)/i;
 
+
+const CORE_STAT =
+  /ضرر|علاج|يتعالج|شفاء|درع|انتظار|تكلفة|بطء|صعق|تثبيت|إسكات|سرعة|صحة|مانا|مدى|ثواني|ثانية|ستاك|نسبة|دروع|مقاومة|اختراق|حرج|كريت|اختفاء|damage|heal|shield|cooldown|cost|slow|stun|root|silence|speed|health|mana|range|seconds|stack|armor|resist|penetration|lethality|crit|stealth|invisib|empower/i;
+const HEADER_STAT = /انتظار|تكلفة|cooldown|cost|مفيش زر|no cost|passive/i;
+// Derived totals, charge-scaling, monster caps and cooldown refunds are
+// secondary detail: they belong in the fold, not above it.
+const SECONDARY =
+  /^(?:يعني|أي إن|i\.e\.|that is|which is|total(?:ling)?\b|بيزيد|يزيد|بتزيد|rising|increas(?:es|ing) with|بحد أقصى ضد الوحوش|capped? (?:at|against)|ضرر حقيقي ضد الوحوش|true damage (?:against|to) monsters|مع شحن|تفجير ستاك.*بيقلل انتظار|.*refunds? .*cooldown|تقدر تفعّلها أثناء|and it can be cast during)/i;
+
+function skillClauses(sentence: string): string[] {
+  const out: string[] = [];
+  for (const part of sentence.replace(/\.$/, '').split(/\s*[،,؛;|]\s*/)) {
+    // Split a long Arabic clause at "و + verb" so each bullet is one fact.
+    for (const sub of part.split(/\s+(?=و(?:بي|بت|ي|ت)[\u0600-\u06FF]{2,})/u)) {
+      let x = sub.trim();
+      if (/^وب|^وي|^وت/.test(x)) x = x.slice(1).trim();
+      x = x.replace(/^و(?=ال|ضرر|مع\s|مهاراتك)/, '');
+      if (x) out.push(x);
+    }
+  }
+  const merged: string[] = [];
+  let pending = '';
+  for (const x0 of out) {
+    let x = x0;
+    if (/^and [A-Z]$/.test(x)) { pending = `${x}, `; continue; }
+    if (pending) { x = pending + x; pending = ''; }
+    if (
+      merged.length &&
+      ((merged[merged.length - 1].length < 14 && !/\d/.test(merged[merged.length - 1])) ||
+        /\b[A-Z]$/.test(merged[merged.length - 1]))
+    ) {
+      merged[merged.length - 1] += `, ${x}`;
+    } else merged.push(x);
+  }
+  return merged;
+}
+
+/**
+ * Above the fold is the basics only: cooldown/cost plus the core coloured
+ * numbers, as short bullets (max 6, ~460 chars). Everything else — derived
+ * totals, secondary scaling, mechanics, how-to, the mistake — goes into the
+ * "شرح مفصل" fold. Nothing is deleted; it is only moved.
+ */
 export function splitSkillGuide(detail: string): SkillGuideParts {
-  const details: string[] = [];
+  const rawDetails: string[] = [];
   const explanation: string[] = [];
-  if (!detail) return { details, explanation };
+  if (!detail) return { details: [], explanation, secondary: [] };
   const clean = detail.replace(/^[A-Za-z][A-Za-z0-9 /'’-]{1,40}[:：]\s*/, '');
   let explaining = false;
   for (const sentence of splitAbilitySentences(clean)) {
     const isHow = HOW_AR.test(sentence) || HOW_EN.test(sentence);
     const hasNumber = /\d|%/.test(sentence);
     if (!explaining && isHow && hasNumber) {
-      // Mixed sentence: numeric clauses are details, imperative clauses explain.
-      for (const clause of sentence.split(/\s*[،,؛;]\s*/).filter(Boolean)) {
+      for (const clause of skillClauses(sentence)) {
         if (HOW_AR.test(clause) || HOW_EN.test(clause) || /^(?:و)?(?:مت|ما ت)/.test(clause)) {
           explanation.push(clause);
           explaining = true;
         } else if (explaining && !/\d|%/.test(clause)) {
           explanation.push(clause);
         } else {
-          details.push(clause);
+          rawDetails.push(clause);
         }
       }
       continue;
     }
-    if (!explaining && (isHow || HOW_MID_AR.test(sentence) || HOW_MID_EN.test(sentence)) && !hasNumber) {
-      explaining = true;
-    }
-    const detailHeavy =
-      hasNumber &&
-      /ضرر|علاج|درع|انتظار|تكلفة|مدى|ثواني|بطء|صعق|تثبيت|damage|heal(?!th)|shield|cooldown|cost|range|seconds|slow|stun|root/i.test(sentence);
-    if (explaining && detailHeavy && !isHow && !HOW_MID_AR.test(sentence) && !HOW_MID_EN.test(sentence)) {
-      // A numeric detail sentence never stays hidden in the fold, even when
-      // the guide wrote it after a how-to sentence.
-      details.push(sentence);
-    } else if (explaining) explanation.push(sentence);
-    else details.push(sentence);
+    if (!explaining && isHow && !hasNumber) explaining = true;
+    if (explaining) explanation.push(sentence.replace(/\.$/, ''));
+    else rawDetails.push(sentence.replace(/\.$/, ''));
   }
-  // A guide that is only explanation leaves details to the official text/stats.
-  return { details, explanation };
+  const details: string[] = [];
+  const foldExtra: string[] = [];
+  const seen = new Set<string>();
+  let topChars = 0;
+  for (const raw of rawDetails) {
+    for (const clause of skillClauses(raw)) {
+      const key = clause.replace(/\s+/g, '');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const isHeader = HEADER_STAT.test(clause) && details.length < 2;
+      const isCore = /\d|%/.test(clause) && CORE_STAT.test(clause);
+      const isShortMech =
+        !/\d/.test(clause) && clause.length <= 55 && /مفيش|بدون|no |none|passive|كامن/i.test(clause);
+      if (SECONDARY.test(clause) || !(isHeader || isCore || isShortMech)) {
+        foldExtra.push(clause);
+      } else if (details.length >= 6 || topChars + clause.length > 460) {
+        foldExtra.push(clause);
+      } else {
+        details.push(clause);
+        topChars += clause.length;
+      }
+    }
+  }
+  return { details, explanation, secondary: foldExtra };
 }
+
 
 /** One fixed colour per stat type, everywhere: AD orange, AP purple, heal green… */
 export interface SkillTextSegment {
