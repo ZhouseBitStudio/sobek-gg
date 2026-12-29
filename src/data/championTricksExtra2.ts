@@ -2125,22 +2125,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Varus: {
     lol: {
-      titleAr: 'تفجير 3 شحنات Blight بـ WQ أو E وكمبو R-W-Q',
-      titleEn: 'Varus 3-Stack Blight Pop & R-W-Q Execute',
+      titleAr: 'تفجير 3 ستاكات Blight بـ W وQ وسلسلة R المزدوجة',
+      titleEn: 'Varus 3-Stack Blight Pop, W-Q Execute & Double R Detonation',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'اضرب 3 ضربات عادية على الخصم الأول، ثم اضغط W + Q مشحونة لتفجير 3 ستاكات Blight مع ضرر % صحة مفقودة!',
-        'بعد ما ترمي R (Chain of Corruption)، استنى ثانية لحد ما الـ R تشحن 3 ستاكات تلقائياً وبعدين اضرب E أو W-Q.',
-        'ارمِ E لتبطيء الخصم وتطبيق Anti-Heal مبكر قبل إكمال الضربات.'
+        'اضرب 3 ضربات عادية على الهدف نفسه الأول، وبعدين فعّل W واشحن Q لتفجير 3 ستاكات Blight مع ضرر الصحة الناقصة.',
+        'لو الهدف عليه 3 ستاكات قبل R، السلسلة هتفجرهم وبعدين هتحط 3 جداد على مدار التثبيت، فاستنى تكمل وفجر تاني.',
+        'E هي التفجير السريع لما مفيش وقت تشحن: بطء وتقليل علاج وتفجير ستاكات في ضغطة واحدة على طريق الهروب.'
       ],
       tipsEn: [
-        'Stack 3 Blight autos before releasing W-empowered Q for massive %missing-HP burst.',
-        'Let R automatically build 3 Blight stacks before popping them with E or Q.',
-        'Use E early for built-in Grievous Wounds against healing lanes.'
+        'Land 3 basic attacks on the same target first, then activate W and charge Q to pop 3 Blight stacks with missing-health damage.',
+        'If the target already has 3 stacks before R, the chain pops them then builds 3 fresh ones over the root, so wait and pop again.',
+        'E is the fast pop when there is no time to charge: slow, anti-heal and stack detonation in one press on the escape path.'
       ],
-      summaryAr: 'تفجير 3 ستاكات Blight بالـ W-Q يذيب التانكات والراميين على حد سواء.',
-      summaryEn: '3-stack Blight pops with W-Q and R-spread combos melt every target.'
+      summaryAr: 'تفجير 3 ستاكات Blight بـ W وQ وسلسلة R اللي بتفجر مرتين هي لحظات فاروس الحقيقية.',
+      summaryEn: '3-stack Blight pops with W-Q and the double-detonation R chain are Varus real moments.'
     }
   },
   Velkoz: {
