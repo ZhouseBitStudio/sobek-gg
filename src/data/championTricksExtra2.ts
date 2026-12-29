@@ -1239,22 +1239,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Rumble: {
     lol: {
-      titleAr: 'اللعب في المنطقة الصفراء (50+ Heat) وخطوط R المثالية',
-      titleEn: 'Rumble Danger Zone Management & Equalizer Angles',
+      titleAr: 'حساب الحرارة: 50 للتبادل و90 للسخونية الزيادة',
+      titleEn: 'Rumble Heat Math: 50 to Trade, 90 to Overheat',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'حافظ على عداد الحرارة بين 50 و 80 (Danger Zone) قبل القتال عشان مهاراتك تاخد +50% ضرر وحجم.',
-        'لو وصلت 100 Heat (Overheat) في قتال 1v1، استمر في الضرب العادي لأن ضرباتك العادية بتزيد بضرر سحري عالي وسرعة هجوم!',
-        'ارمِ R (The Equalizer) بالعرض في ممرات الجنجل أو فوق فريق محصور لإجبارهم يمشوا في النار.'
+        'كل مهارة أساسية 20 Heat: من 50–69 تلعب 4 مهارات معززة من غير Overheat، ومن 90–109 تلات مهارات بيوصلوك Overheat قصدًا وانت قريب.',
+        'سخّن بـ W على الموجة قبل التبادل، وابدأ بـ E لخفض المقاومة والإبطاء وبعدين Q كاملة، واحتفظ بالحربة التانية لاندفاعة الخصم.',
+        'ارسم R بالعرض على طريق الهروب أو عبر ممر، ومتسخنش زيادة قبله لأنك مش هتعرف تلقيه وانت مقفول عليك 4 ثواني.'
       ],
       tipsEn: [
-        'Hover between 50-80 Heat (Danger Zone) before trades for 50% bonus spell damage.',
-        'Don’t fear Overheating in melee duels — your empowered autos deal massive magic DPS.',
-        'Angle R across choke points or retreats so enemies walk the full length of the fire.'
+        'Each basic cast is 20 Heat: from 50–69 you get four empowered casts with no Overheat, and from 90–109 three casts Overheat you on purpose in melee range.',
+        'Warm up with W on the wave, open with E for shred and slow into a full Q, and hold the second harpoon for his dash.',
+        'Draw R across the escape path or a corridor, and never Overheat before it — you cannot cast it while locked out for 4 seconds.'
       ],
-      summaryAr: 'إدارة الحرارة في الـ Danger Zone ورسم خط R بالعرض يحرق التيم فايت.',
-      summaryEn: 'Danger Zone heat control and choke-point Equalizers melt entire teams.'
+      summaryAr: 'احسب الحرارة قبل التبادل، حربة قبل النار، وR بالعرض على طريق الهروب.',
+      summaryEn: 'Count Heat before trading, harpoon before flames, R across the escape path.'
+    },
+    wr: {
+      titleAr: 'حرارة 40–60 وحربة قبل النار وUlt يدوي',
+      titleEn: 'Rumble 40–60 Heat, Harpoon First, Manual Ult',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'ادخل التبادل وانت عند 40–60 حرارة، وابدأ بالمهارة 3 لخفض المقاومة والإبطاء وبعدين المهارة 1 كاملة وانت ماشي مع الهدف.',
+        'احتفظ بالحربة التانية لاندفاعة الخصم، والإصابة على هدف مبطأ أصلًا بتزود الإبطاء وخفض المقاومة.',
+        'وجّه الـ Ult يدويًا بالعرض على طريق الهروب، والسخونية الزيادة بس وانت قريب وبعد صرف مهاراتك.'
+      ],
+      tipsEn: [
+        'Start trades at 40–60 Heat, open with Skill 3 for shred and slow, then a full Skill 1 while walking with the target.',
+        'Hold the second harpoon for his dash; hitting an already slowed enemy raises the slow and shred.',
+        'Aim the Ult manually across the escape path, and Overheat only in melee range after spending your spells.'
+      ],
+      summaryAr: 'حرارة جاهزة، حربة قبل النار، وUlt مرسوم يدويًا بالعرض.',
+      summaryEn: 'Heat ready, harpoon before flames, Ult drawn manually across the path.'
     }
   },
   Ryze: {

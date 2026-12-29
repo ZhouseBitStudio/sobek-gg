@@ -4361,8 +4361,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Rumble": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراته 1 و2 و3 والـ Ult بيفتح في 5 و9 و13، والمهارة 1 انتظارها 8/7/6/5 وضررها على المينيونز 105%، والمهارة 2 انتظارها 5 ثواني، والحربة بتبطئ 30–45% وبتخفض المقاومة 8–20% وبتزيد على الهدف المبطأ، والـ Ult بيولع 5 ثواني بضرر 800/1200/1600 وإبطاء 45%.",
+    "wrDiffEn": "In Wild Rift his abilities are Skills 1, 2, 3 and an Ult at 5, 9 and 13; Skill 1 cools down in 8/7/6/5 and deals 105% to minions, Skill 2 cools down in 5 seconds, the harpoon slows 30–45% and shreds 8–20% rising on slowed targets, and the Ult burns for 5 seconds for 800/1200/1600 with a 45% slow.",
     "skills": [
       {
         "slot": "Passive",
