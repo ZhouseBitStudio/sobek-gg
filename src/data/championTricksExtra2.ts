@@ -2105,22 +2105,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Urgot: {
     lol: {
-      titleAr: 'إلغاء الـ CC بـ E وتريكة الـ 3-AA + Toggle W (W-AA)',
+      titleAr: 'تريكة Toggle W وقلبة E-Flash وخوف إعدام R',
       titleEn: 'Urgot W-Toggle DPS Trick & E-Flash Flip',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'بعد Level 9 (W Max): اعمل **3 ضربات W ثم طفي W، اضرب AA عادية، ثم افتح W تاني فوراً** — ده بيزود ضررك على الأبراج والأبطال 30%+!',
-        'اضغط E (Disdain) لحظة ما يقرب منك Stun عشان تكمل الطيران وتقلب الخصم، وتقدر تعمل E-Flash لمفاجأته.',
-        'امشِ حوالين الخصم أثناء W لتفجير كل أرجل الـ Shotgun (Passive) الستة.'
+        'بعد ما W تتمكس وتبقى Toggle: تلات ضربات W وبعدين طفيها واضرب AA عادية كاملة الضرر وافتحها تاني، وكررها على الأبراج والأهداف الثابتة.',
+        'اضغط E (Disdain) لحظة ما يوصلك الصعق أو الهوك عشان تكمل الاندفاعة وتقلب الخصم، وتقدر تعمل E وبعدها Flash فورًا لمفاجأة اللي بره المدى.',
+        'اعمل Flash وسط فريق العدو أثناء قناة سحب R عشان خوف الإعدام يمسك اللي حواليك كلهم، وامشِ حوالين الخصم أثناء W لتشغيل رجول المدافع الستة بالترتيب.'
       ],
       tipsEn: [
-        'At Level 9, toggle W off after 3 ticks for 1 normal auto-attack, then toggle W back on for massive extra DPS.',
-        'Buffer E against incoming CC or use E-Flash to flip unsuspecting carries.',
-        'Circle around flipped enemies to trigger all 6 Passive shotgun knees.'
+        'Once W is maxed and becomes a toggle: three W shots, toggle off for a full-damage normal AA, toggle back on, and repeat it on turrets and stationary targets.',
+        'Buffer E as a stun or hook lands to finish the dash and flip the enemy, or E then Flash instantly to surprise targets out of range.',
+        'Flash into the enemy team during the R reel channel so the execute fear catches everyone around you, and circle the enemy during W to fire all six shotgun legs in sequence.'
       ],
-      summaryAr: 'تريكة W-Toggle بعد Level 9 مع قلبة E-Flash تفجر أي توب لينر.',
-      summaryEn: 'Level-9 W-toggling and E-Flash flips maximize Urgot’s skirmish DPS.'
+      summaryAr: 'Toggle W بعد ما تتمكس وقلبة E-Flash وخوف إعدام R في النص هي لحظات أورغوت الحقيقية.',
+      summaryEn: 'Maxed W toggling, E-Flash flips and an R execute fear in the middle are Urgot’s real moments.'
     }
   },
   Varus: {
