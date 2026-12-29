@@ -1313,6 +1313,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Extra Skill 1, Flux the wave, and two Runes ready before stepping up.'
     }
   },
+  Samira: {
+    lol: {
+      titleAr: 'W بضربتيها حوالين E+Q ومتفتحش R قبل تحكمهم',
+      titleEn: 'Split W Around E+Q, Never R Into Ready CC',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'كومبو S السريع: AA ثم ضربة W الأولى ثم E+Q أثناء الاندفاعة ثم ضربة W التانية ثم AA ثم R، بشرط كل ضربة تصيب بطل وبطل يفضل جوه W التانية.',
+        'W بتمسح المقذوفات 0.75 ثانية بس مبتحميش من تحكم فوري أو قريب ولا ضربات البرج، فاحتفظ بيها للمقذوف اللي هيوقف R.',
+        'E بتندفع بس ناحية عدو أو مبنى والإطاحة بتجددها، فخطط لطريق الخروج قبل الدخول ومتفتحش R وتحكمهم الرئيسي جاهز.'
+      ],
+      tipsEn: [
+        'Fast S combo: AA, first W slash, E+Q during the dash, second W slash, AA, then R, as long as every hit lands on a champion and one stays inside the second W.',
+        'W clears projectiles for 0.75 seconds but does not block instant or melee crowd control or turret shots, so hold it for the projectile that would stop R.',
+        'E only dashes toward an enemy or structure and takedowns reset it, so plan the exit before going in and never open R into ready key crowd control.'
+      ],
+      summaryAr: 'عدّ درجاتك، اقسم W حوالين الاندفاعة، وافتح R بعد تحكمهم بس.',
+      summaryEn: 'Count your grades, split W around the dash, and open R only after their crowd control.'
+    },
+    wr: {
+      titleAr: 'المهارة 2 بضربتيها حوالين 3 مع 1 والـ Ult بعد تحكمهم',
+      titleEn: 'Split Skill 2 Around 3+1, Ult After Their CC',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'كومبو S السريع: AA ثم ضربة المهارة 2 الأولى ثم المهارة 3 مع 1 أثناء الاندفاعة ثم ضربة 2 التانية ثم AA ثم الـ Ult، بشرط كل ضربة تصيب بطل.',
+        'المهارة 2 بتمسح المقذوفات 0.75 ثانية وهي دفاعك الوحيد ضد تحكم بعيد، فمتضيعهاش على الموجة واحتفظ بيها للي هيوقف الـ Ult.',
+        'المهارة 3 بتندفع بس ناحية عدو أو مبنى والإطاحة بتجددها، فخطط للخروج قبل الدخول ومتفتحش الـ Ult وتحكمهم الرئيسي جاهز.'
+      ],
+      tipsEn: [
+        'Fast S combo: AA, first Skill 2 slash, Skill 3 with Skill 1 during the dash, second Skill 2 slash, AA, then the Ult, as long as every hit lands on a champion.',
+        'Skill 2 clears projectiles for 0.75 seconds and is your only defense against ranged crowd control, so never waste it on the wave and hold it for what would stop the Ult.',
+        'Skill 3 only dashes toward an enemy or structure and takedowns reset it, so plan the exit before going in and never open the Ult into ready key crowd control.'
+      ],
+      summaryAr: 'عدّ درجاتك، اقسم المهارة 2 حوالين الاندفاعة، وافتح الـ Ult بعد تحكمهم بس.',
+      summaryEn: 'Count your grades, split Skill 2 around the dash, and open the Ult only after their crowd control.'
+    }
+  },
   Sejuani: {
     lol: {
       titleAr: 'تريكة Q-Flash والوصول لـ 4 ستاكات E بمساعدة Melee',

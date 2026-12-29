@@ -4453,8 +4453,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Samira": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراتها 1 و2 و3 والـ Ult بيفتح في 5 و9 و13 وانتظاره 6 ثواني ومن غير مانا وبيحتاج درجة S، والمهارة 1 ضررها 15/20/25/30 +115% AD، والمهارة 2 انتظارها 22/20/18/16 وضرر كل ضربة 20/40/60/80، والمهارة 3 سرعة هجومها 25/30/35/40% لثواني وضررها السحري 45/60/75/90.",
+    "wrDiffEn": "In Wild Rift her abilities are Skills 1, 2, 3 and an Ult at 5, 9 and 13 with a 6 second cooldown, no mana cost and an S rank requirement; Skill 1 deals 15/20/25/30 +115% AD, Skill 2 cools down in 22/20/18/16 for 20/40/60/80 per slash, and Skill 3 grants 25/30/35/40% attack speed for 3 seconds with 45/60/75/90 magic damage.",
     "skills": [
       {
         "slot": "Passive",
