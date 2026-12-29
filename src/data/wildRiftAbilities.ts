@@ -5971,8 +5971,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Vladimir": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift التحويل أقوى: AP يساوي 5% من الصحة الإضافية والصحة تساوي 150% من AP، والمهارة 1 انتظارها 9 / 7 / 6 / 4 وضررها 70 / 100 / 130 / 160 وعلاجها 15 / 20 / 25 / 30 والمعززة بضرر زيادة 85%، والمهارة 2 انتظارها 25 / 22 / 19 / 16 وبتكلف 20% من الصحة الحالية وعلاجها 15% من ضررها، والمهارة 3 انتظارها 12 / 10 / 7 / 5 وضررها الأدنى 30 / 50 / 70 / 90 (+35% AP) (+2% صحة قصوى) وبطؤها 40 / 45 / 50 / 55%، وUlt انتظارها 90 ثانية وبتنفجر بعد 4 ثواني بضرر أساسي 150 زائد 10% من الضرر اللي الهدف خده وهو مصاب وعلاج 150 عن أول بطل.",
+    "wrDiffEn": "In Wild Rift the conversion is stronger: AP equal to 5% of bonus health and health equal to 150% of AP, Skill 1 has a 9 / 7 / 6 / 4 cooldown dealing 70 / 100 / 130 / 160 with 15 / 20 / 25 / 30 healing and 85% bonus empowered damage, Skill 2 has a 25 / 22 / 19 / 16 cooldown costing 20% current health and healing 15% of its damage, Skill 3 has a 12 / 10 / 7 / 5 cooldown with 30 / 50 / 70 / 90 (+35% AP) (+2% maximum health) minimum damage and a 40 / 45 / 50 / 55% slow, and Ult has a 90 second cooldown bursting after 4 seconds for 150 base damage plus 10% of the damage each target took while infected with 150 healing for the first champion.",
     "skills": [
       {
         "slot": "Passive",

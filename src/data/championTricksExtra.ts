@@ -757,22 +757,40 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Vladimir: {
     lol: {
-      titleAr: 'تريكة شحن E جوه W (Pool) والـ Empowered Q-Flash',
-      titleEn: 'Vladimir E-W Combo & Crimson Rush Flash Burst',
-      level: 'احترافي',
-      levelEn: 'Pro',
+      titleAr: 'شحن E جوه البركة وFlash بالـ Crimson Rush',
+      titleEn: 'E Charge Inside Pool & Crimson Rush Flash',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
       tipsAr: [
-        'اشحن E (Tides of Blood) الأول وبعدين اضغط W (Sanguine Pool) وأنت لسه شاحن E عشان تهرب أو تدخل بدم آمن وتنفجر فوقهم.',
-        'لما شريط Q يبقى أحمر (Empowered Q)، استخدم R + E + Flash + Q على الرامي في ثانية واحدة.',
-        'لا تصرف W بدري في اللين؛ احتفظ بيها لتفادي الـ Gank أو المهارات القاتلة.'
+        'اشحن E الأول وبعدها ادخل W أثناء الشحن واطلق E وانت جوه البركة، إطلاقها مش بيلغي البركة.',
+        'ابنِ نقطتي Crimson Rush على المينيونز وادخل بالـ Q المعززة على البطل قبل انتهاء نافذة 2.5 ثانية.',
+        'حط R قبل ضررك وضرر فريقك عشان زيادة 10% تشمل الكومبو كله، ومتصرفش W للبوك في الخط.'
       ],
       tipsEn: [
-        'Channel E before pressing W Pool so E continues charging while untargetable.',
-        'Combo R → charged E → Flash → Empowered Q for unavoidable backline deletion.',
-        'Never waste W casually in lane; it is your only gank escape.'
+        'Charge E first, enter W while charging and release E inside the pool, releasing does not cancel the pool.',
+        'Build both Crimson Rush points on minions and step in with empowered Q on the champion before the 2.5 second window ends.',
+        'Place R before your damage and your team damage so the 10% covers the whole combo, and never spend W to poke in lane.'
       ],
-      summaryAr: 'إتقان شحن E جوه البركة مع الـ Crimson Rush يحول Vladimir لقنبلة موقوتة.',
-      summaryEn: 'Charging E inside W Pool and flashing with Crimson Rush deletes carries.'
+      summaryAr: 'شحن E جوه البركة ودخول بالمعززة في نافذتها وR قبل الضرر كله.',
+      summaryEn: 'Charge E inside the pool, enter with the empowered cast in its window, and R before all the damage.'
+    },
+    wr: {
+      titleAr: 'شحن المهارة 3 جوه البركة وPhase Rush بالمعززة',
+      titleEn: 'Skill 3 Charge Inside Pool & Empowered Phase Rush',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'اشحن المهارة 3 الأول وبعدها ادخل بالمهارة 2 واطلق الشحنة وانت جوه البركة، إطلاقها مش بيلغي البركة.',
+        'ابنِ ستاكي المهارة 1 على التوابع وادخل بالمعززة على البطل قبل انتهاء نافذة Crimson Rush.',
+        'حط Ult أولًا على التجمع وبعدها انفجر قبل انتهاء الأربع ثواني، ضررك أثناء الإصابة بيزود انفجارها وعلاجها.'
+      ],
+      tipsEn: [
+        'Charge Skill 3 first, enter Skill 2 while charging and release the charge inside the pool, releasing does not cancel the pool.',
+        'Build both Skill 1 stacks on minions and step in with the empowered cast on the champion before the Crimson Rush window ends.',
+        'Place Ult first on the clump then burst before the four seconds end, your damage during the infection raises its burst and healing.'
+      ],
+      summaryAr: 'شحن المهارة 3 جوه البركة ودخول بالمعززة في نافذتها وUlt قبل الانفجار كله.',
+      summaryEn: 'Charge Skill 3 inside the pool, enter with the empowered cast in its window, and Ult before the whole burst.'
     }
   },
   Kassadin: {
