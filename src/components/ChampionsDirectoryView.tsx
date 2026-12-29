@@ -2182,21 +2182,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             });
                           }
                           const filled = rows.filter((r) => r.length > 0);
-                          const cdIdx = filled.findIndex((r) => r.some(([txt]) => txt.includes('انتظار') || txt.toLowerCase().includes('cooldown')));
-                          const ordered = cdIdx > 0 ? [filled[cdIdx], ...filled.filter((_, i) => i !== cdIdx)] : filled;
+                          const isCd = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('انتظار') || txt.toLowerCase().includes('cooldown'));
+                          const isCost = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('مانا') || txt.toLowerCase().includes('mana'));
+                          const cdRow = filled.find(isCd);
+                          const costRow = filled.find(isCost);
+                          const bodyRows = filled.filter((r) => r !== cdRow && r !== costRow);
+                          const renderRow = (row: PoppySeg[]) =>
+                            row.map(([txt, cls], i) => (
+                              <span key={i} className={cls}>{i > 0 ? ' ' : ''}{txt}</span>
+                            ));
                           return (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                              {ordered.map((row, ri) => (
-                                <div
-                                  key={ri}
-                                  className={`rounded-lg px-3 py-2 text-sm leading-relaxed ${ri === 0 && cdIdx >= 0 ? 'sm:col-span-2' : ''}`}
-                                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-                                >
-                                  {row.map(([txt, cls], i) => (
-                                    <span key={i} className={cls}>{i > 0 ? ' ' : ''}{txt}</span>
-                                  ))}
+                            <div className="space-y-2">
+                              {(cdRow || costRow) && (
+                                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                                  {cdRow && <span>{renderRow(cdRow)}</span>}
+                                  {costRow && <span>{renderRow(costRow)}</span>}
                                 </div>
-                              ))}
+                              )}
+                              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                {bodyRows.map((row, ri) => (
+                                  <span key={ri}>{ri > 0 ? ' • ' : ''}{renderRow(row)}</span>
+                                ))}
+                              </p>
                             </div>
                           );
                         })()}
