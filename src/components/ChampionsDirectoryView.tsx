@@ -2473,6 +2473,44 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'tristana' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Bonus range "], ["0 – 150 by level", C_CD]], [["Attack range "], ["550 – 700", C_CD], ["; E and R range grows too"]], [["Weak and short early, long range late"]]], short: "Farm safe early. Range is your power." },
+              { stats: [[["Cooldown "], ["20 / 19 / 18 / 17 / 16s", C_CD], [" • "], ["Cost "], ["15 / 20 / 25 / 30 / 35 Mana", C_MANA]], [["Attack speed "], ["+40 / 60 / 80 / 100 / 120%", C_MS], [" for "], ["7s", C_CD]], [["Use after the bomb to land 4 stacks"]]], short: "Max second. Bomb first, then Q." },
+              { stats: [[["Cooldown "], ["22 / 20 / 18 / 16 / 14s", C_CD], [" • "], ["Cost "], ["30 / 35 / 40 / 45 / 50 Mana", C_MANA], [" • "], ["Range "], ["900", C_CD]], [["Magic damage "], ["70 / 105 / 140 / 175 / 210 +100% bonus AD +50% AP", C_MAGIC], [", slow "], ["40%", C_MS], [" for "], ["2s", C_CD]], [["Resets on takedown or full-stack bomb; cast mid-jump"]]], short: "Max last. Count stacks before jumping in." },
+              { stats: [[["Cooldown "], ["16 / 15.5 / 15 / 14.5 / 14s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 / 70 Mana", C_MANA], [" • "], ["Range "], ["550 – 700", C_CD]], [["Bomb physical damage "], ["60 / 85 / 110 / 135 / 160 +80% bonus AD +50% AP", C_PHYS]], [["Each hit "], ["+25% damage", C_PHYS], [" up to "], ["4 stacks", C_CD], ["; explodes after "], ["4s", C_CD], ["; passive kill blast "], ["45 / 60 / 75 / 90 / 105 +25% AP", C_MAGIC]]], short: "Max first. Four hits, full explosion." },
+              { stats: [[["Cooldown "], ["100s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Range "], ["550 – 700", C_CD]], [["Magic damage "], ["225 / 275 / 325 +70% bonus AD +100% AP", C_MAGIC]], [["Knockback "], ["600", C_CD], [", stun "], ["0.4 / 0.55 / 0.7s", C_CD], ["; unlocks "], ["6 / 11 / 16", C_CD]]], short: "Peel the diver or finish the runner." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["مدى إضافي "], ["0 – 150 مع الليفل", C_CD]], [["مدى الضربة "], ["550 – 700", C_CD], [" ومدى E وR بيزيد معاه"]], [["ضعيفة وقصيرة بدري وطويلة المدى آخر الجيم"]]], short: "فارم بأمان بدري، مداك هو قوتك." },
+              { stats: [[["الانتظار "], ["20 / 19 / 18 / 17 / 16", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["15 / 20 / 25 / 30 / 35 مانا", C_MANA]], [["سرعة هجوم "], ["+40 / 60 / 80 / 100 / 120%", C_MS], [" لمدة "], ["7 ثواني", C_CD]], [["فعّلها بعد القنبلة عشان تكمل 4 ستاكات"]]], short: "كبّرها تانية. القنبلة الأول وبعدين Q." },
+              { stats: [[["الانتظار "], ["22 / 20 / 18 / 16 / 14", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["30 / 35 / 40 / 45 / 50 مانا", C_MANA], [" • "], ["المدى "], ["900", C_CD]], [["ضرر سحري "], ["70 / 105 / 140 / 175 / 210 +100% AD إضافي +50% AP", C_MAGIC], [" وبطء "], ["40%", C_MS], [" لمدة "], ["ثانيتين", C_CD]], [["بتتصفر بالتاكداون أو تفجير قنبلة كاملة وتقدر تكاست وانت طاير"]]], short: "كبّرها آخر حاجة. احسب الستاكات قبل القفز." },
+              { stats: [[["الانتظار "], ["16 / 15.5 / 15 / 14.5 / 14", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 / 70 مانا", C_MANA], [" • "], ["المدى "], ["550 – 700", C_CD]], [["ضرر القنبلة فيزيائي "], ["60 / 85 / 110 / 135 / 160 +80% AD إضافي +50% AP", C_PHYS]], [["كل إصابة "], ["+25% ضرر", C_PHYS], [" لحد "], ["4 ستاكات", C_CD], [" وبتنفجر بعد "], ["4 ثواني", C_CD], [" وانفجار القتل السلبي "], ["45 / 60 / 75 / 90 / 105 +25% AP", C_MAGIC]]], short: "كبّرها الأول. أربع إصابات وانفجار كامل." },
+              { stats: [[["الانتظار "], ["100", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["المدى "], ["550 – 700", C_CD]], [["ضرر سحري "], ["225 / 275 / 325 +70% AD إضافي +100% AP", C_MAGIC]], [["زقة "], ["600", C_CD], [" وصعق "], ["0.4 / 0.55 / 0.7 ثانية", C_CD], [" وبتتفتح "], ["6 / 11 / 16", C_CD]]], short: "ازق الغواص أو خلص على الهارب." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'tristana' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Base range "], ["575", C_CD], [" + "], ["10 per level", C_CD]], [["Attack, Skill 3 and Ult range grows"]], [["Weak early, long range late"]]], short: "Farm safe early. Range is your power." },
+              { stats: [[["Cooldown "], ["17 / 16 / 15 / 14s", C_CD], [" • "], ["No mana cost"]], [["Attack speed "], ["+60 / 80 / 100 / 120%", C_MS], [" for "], ["7s", C_CD]], [["Use after the bomb to land 4 stacks"]]], short: "Max second. Bomb first, then Skill 1." },
+              { stats: [[["Cooldown "], ["20 / 18 / 16 / 14s", C_CD], [" • "], ["Cost "], ["60 Mana", C_MANA]], [["Magic damage "], ["80 / 120 / 160 / 200 +80% bonus AD +50% AP", C_MAGIC], [", slow "], ["50%", C_MS], [" for "], ["2s", C_CD]], [["Resets on takedown or full-stack bomb"]]], short: "Max last. Count stacks before jumping in." },
+              { stats: [[["Cooldown "], ["16 / 15 / 14 / 13s", C_CD], [" • "], ["Cost "], ["55 / 60 / 65 / 70 Mana", C_MANA]], [["Bomb physical damage "], ["80 / 110 / 140 / 170 +120% bonus AD +50% AP", C_PHYS]], [["Each hit "], ["+25% damage", C_PHYS], [" up to "], ["4 stacks", C_CD], ["; explodes after "], ["4s", C_CD], ["; passive kill blast "], ["60 / 90 / 120 / 150 +25% AP", C_MAGIC]]], short: "Max first. Four hits, full explosion." },
+              { stats: [[["Cooldown "], ["70 / 65 / 60s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA]], [["Magic damage "], ["300 / 350 / 400 +70% bonus AD +100% AP", C_MAGIC]], [["Knockback and stun "], ["0.4s", C_CD], ["; unlocks "], ["5 / 9 / 13", C_CD], ["; hit adds a bomb stack"]]], short: "Peel the diver or finish the runner." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["مدى أساسي "], ["575", C_CD], [" وبيزيد "], ["10 كل ليفل", C_CD]], [["مدى الضربة والمهارة 3 وUlt بيزيد"]], [["ضعيفة بدري وطويلة المدى آخر الجيم"]]], short: "فارم بأمان بدري، مداك هو قوتك." },
+              { stats: [[["الانتظار "], ["17 / 16 / 15 / 14", C_CD], [" ثانية"], [" • "], ["من غير مانا"]], [["سرعة هجوم "], ["+60 / 80 / 100 / 120%", C_MS], [" لمدة "], ["7 ثواني", C_CD]], [["فعّلها بعد القنبلة عشان تكمل 4 ستاكات"]]], short: "كبّرها تانية. القنبلة الأول وبعدين المهارة 1." },
+              { stats: [[["الانتظار "], ["20 / 18 / 16 / 14", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["60 مانا", C_MANA]], [["ضرر سحري "], ["80 / 120 / 160 / 200 +80% AD إضافي +50% AP", C_MAGIC], [" وبطء "], ["50%", C_MS], [" لمدة "], ["ثانيتين", C_CD]], [["بتتصفر بالتاكداون أو تفجير قنبلة كاملة"]]], short: "كبّرها آخر حاجة. احسب الستاكات قبل القفز." },
+              { stats: [[["الانتظار "], ["16 / 15 / 14 / 13", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["55 / 60 / 65 / 70 مانا", C_MANA]], [["ضرر القنبلة فيزيائي "], ["80 / 110 / 140 / 170 +120% AD إضافي +50% AP", C_PHYS]], [["كل إصابة "], ["+25% ضرر", C_PHYS], [" لحد "], ["4 ستاكات", C_CD], [" وبتنفجر بعد "], ["4 ثواني", C_CD], [" وانفجار القتل السلبي "], ["60 / 90 / 120 / 150 +25% AP", C_MAGIC]]], short: "كبّرها الأول. أربع إصابات وانفجار كامل." },
+              { stats: [[["الانتظار "], ["70 / 65 / 60", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA]], [["ضرر سحري "], ["300 / 350 / 400 +70% AD إضافي +100% AP", C_MAGIC]], [["زقة وصعق "], ["0.4 ثانية", C_CD], [" وبتتفتح "], ["5 / 9 / 13", C_CD], [" وإصابتها بتحسب ستاك قنبلة"]]], short: "ازق الغواص أو خلص على الهارب." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'thresh' && game === 'lol-pc'
         ? (
       lang === 'en'

@@ -5373,8 +5373,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Tristana": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مداها الأساسي 575 وبيزيد 10 كل ليفل، بينما PC مداها 550 وبيوصل 700. المهارة 1 سرعة هجومها 60 / 80 / 100 / 120% وانتظارها 17 / 16 / 15 / 14 ثانية من غير مانا، بينما Q في PC سرعة هجومها 40 / 60 / 80 / 100 / 120% وانتظارها 20 / 19 / 18 / 17 / 16 ثانية وبتكلف مانا. ضرر القفزة 2 هو 80 / 120 / 160 / 200 (+80% AD إضافي) وبطئها 50%، بينما W في PC ضررها 70 / 105 / 140 / 175 / 210 (+100% AD إضافي) وبطئها 40%. قنبلة المهارة 3 ضررها 80 / 110 / 140 / 170 (+120% AD إضافي) وانتظارها 16 / 15 / 14 / 13 ثانية، بينما E في PC ضررها بيبدأ 60 / 85 / 110 / 135 / 160 (+80% AD إضافي). Ult ضررها 300 / 350 / 400 وانتظارها 70 / 65 / 60 ثانية وبتتفتح عند 5 و9 و13، بينما R في PC ضررها 225 / 275 / 325 وانتظارها 100 ثانية.",
+    "wrDiffEn": "In Wild Rift her base range is 575 and grows by 10 per level, while PC range is 550 growing to 700. Skill 1 grants 60 / 80 / 100 / 120% attack speed on a 17 / 16 / 15 / 14 second cooldown with no mana cost, while PC Q grants 40 / 60 / 80 / 100 / 120% on 20 / 19 / 18 / 17 / 16 seconds and costs mana. Skill 2 deals 80 / 120 / 160 / 200 (+80% bonus AD) with a 50% slow, while PC W deals 70 / 105 / 140 / 175 / 210 (+100% bonus AD) with a 40% slow. The Skill 3 bomb deals 80 / 110 / 140 / 170 (+120% bonus AD) on a 16 / 15 / 14 / 13 second cooldown, while PC E starts at 60 / 85 / 110 / 135 / 160 (+80% bonus AD). Ult deals 300 / 350 / 400 on a 70 / 65 / 60 second cooldown unlocked at 5, 9 and 13, while PC R deals 225 / 275 / 325 on a 100 second cooldown.",
     "skills": [
       {
         "slot": "Passive",
