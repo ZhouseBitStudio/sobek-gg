@@ -786,14 +786,14 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'خذ عنصر العشب (Grass W) في التيم فايت واضرب Q لتستخبى جوه السحابة لحد ما ترجعلك الـ Cooldowns.',
-        'لما تعمل E على الخصم، اضرب Q فوراً أثناء الداش — الـ Q بتتجه تلقائياً عليه (Auto-aim)!',
-        'اضرب R ناحية أي جدار أو النهر أو العشب لتثبيت الخصم وأنت متأكد إنه مش هيهرب.'
+        'خد عنصر العشب في التيم فايت واضرب Q عشان تختفي جوه السحابة لحد ما ترجع انتظارك، وW أثناءها ما بيكسرش الاختفاء.',
+        'لما تعمل E على الخصم اضرب Q أثناء الداش؛ بتتصوب تلقائيًا بس لو الهدف قريب جدًا عند نهاية الداش.',
+        'وجّه R بحيث الموجة تعدي على نهر أو عشب أو توصل لحدود جدار جنب الأعداء، مش في المفتوح.'
       ],
       tipsEn: [
-        'Grab Grass element for stealth zones while waiting on cooldowns in teamfights.',
-        'Casting Q during E dash auto-aims directly onto your dash target.',
-        'Angle R into walls, river, or brush to guarantee the stun.'
+        'Grab the brush element in teamfights and cast Q to stay invisible in the trail until cooldowns return; W does not break the stealth.',
+        'Cast Q during the E dash; it only auto-aims if the target is very close at the end of the dash.',
+        'Angle R so the wave crosses river or brush, or reaches wall edges beside the enemies, not into open ground.'
       ],
       summaryAr: 'الربط بين Grass Q وكمبو E-Q التلقائي وR الجدران يحسم التيم فايت.',
       summaryEn: 'Grass stealth resets and auto-aimed E-Q into R stuns make Qiyana lethal.'
