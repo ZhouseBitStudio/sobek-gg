@@ -4085,8 +4085,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Rammus": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت الباسيف سرعة بره القتال 32–60 وبتزيد أثناء المهارة 1، والمهارة 2 شوكاتها ضرر سحري على الضربات و175% منه على الوحوش، والمهارة 3 فيها سرعة هجوم إضافية، والألت بتتفتح مستوى 5 وهزاتها بتضر وتبطئ بالتراكم؛ بينما في PC الباسيف AD من الدفاعات وE من غير سرعة هجوم وR من مستوى 6 وهزاتها بتجدد البطء بس.",
+    "wrDiffEn": "In Wild Rift the passive is out-of-combat speed 32–60 rising during Skill 1, Skill 2 spikes add magic damage on attacks at 175% against monsters, Skill 3 grants bonus attack speed, and Ult unlocks at level 5 with damaging stacking aftershocks; on PC the passive is AD from resistances, E grants no attack speed, R unlocks at level 6 and its aftershocks only refresh the slow.",
     "skills": [
       {
         "slot": "Passive",
@@ -4108,8 +4108,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "2",
         "nameEn": "DEFENSIVE BALL CURL",
         "nameAr": "دحرجة الكرة الدفاعية",
-        "descAr": "يدخل راموس في تشكيل دفاعي، مما يزيد من قوة درعه ومقاومته للسحر بشكل كبير، ويضخم ضرر القذائف المسمارية، ويرد الضرر للأعداء ممن يشنون عليه هجمات أساسية، ولكن يتم إبطاؤه أيضًا خلال ذلك الوقت.",
-        "descEn": "Rammus goes into a defensive formation, vastly increasing his Armor and Magic Resistance, amplifying Spiked Shells' damage, and returning damage to enemies that basic attack him, but he is also slowed during this time.",
+        "descAr": "يدخل راموس في تشكيل دفاعي، مما يزيد من قوة درعه ومقاومته للسحر بشكل كبير، ويضخم ضرر الشوكات، ويرد الضرر للأعداء ممن يشنون عليه هجمات أساسية.",
+        "descEn": "Rammus goes into a defensive formation, vastly increasing his Armor and Magic Resistance, amplifying Spiked Shell damage, and returning damage to enemies that basic attack him.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/083cf8d1bb9e619da9be78399b3dee81df51620c-96x96.jpg?accountingTag=WR"
       },
       {

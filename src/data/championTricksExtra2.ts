@@ -1050,14 +1050,14 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'ادخل بـ Q (Powerball) وصدم الخصم → اضرب E (Taunt) → وبعدين شغّل W (Defensive Ball Curl) عشان يعكس ضرر ضرباته عليه!',
+        'ادخل بـ Q (Powerball) واصطدم بالخصم نفسه من زاوية نظيفة → اضرب E (Taunt) فورًا → وبعدين شغّل W (Defensive Ball Curl) عشان ضرباته تدخل في الدرع ورد الضرر!',
         'كل ما سرعتك تزيد بـ Q، مدى قفزة الـ R (Soaring Slam) بيكبر بشكل ضخم — تقدر تنط من ورا الجدار مباشرةً.',
-        'اضغط W مرة تانية لو عايز تلغيها وتجري بسرعة بعد ما الـ Taunt يخلص.'
+        'إنهاء W مبكرًا مش بيديك سرعة؛ Q نفسها بتنهيها لو هتطارد أو تنسحب بيها بعد الـ Taunt.'
       ],
       tipsEn: [
-        'Open with Q knock-up → E Taunt → W curl so auto-attackers shred themselves.',
+        'Collide with Q from a clean angle → E Taunt at once → W curl so forced attacks land in your reflect.',
         'Higher Q Move Speed drastically increases R leap range over walls.',
-        'Cancel W early if you need to chase or disengage at normal speed.'
+        'Ending W early grants no speed; Q itself ends it if you want to chase or disengage.'
       ],
       summaryAr: 'السرعة القصوى بـ Q قبل R ثم E-W تجعل Rammus كابوس الـ AD.',
       summaryEn: 'High-speed Q-R engages into E-W Taunt locks destroy AD teams.'
