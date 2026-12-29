@@ -2157,41 +2157,45 @@ async function checkDailyCoachQuota(
   kind: 'chat' | 'image'
 ): Promise<{ allowed: boolean; limit: number; used: number }> {
   const limit = kind === 'image' ? COACH_DAILY_IMAGE_LIMIT : COACH_DAILY_CHAT_LIMIT;
-  if (!env.PUSH_SUBS) return { allowed: true, limit, used: 0 };
+  if (!env.DB) return { allowed: true, limit, used: 0 };
   const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const keys: string[] = [];
   if (ip && ip !== 'unknown' && ip !== 'anon') {
     keys.push(`quota:${kind}:${day}:ip:${ip}`);
   }
-  if (env.DB) {
-    try {
-      const user = await getSessionUser(request, env.DB);
-      if (user?.id) keys.push(`quota:${kind}:${day}:u:${user.id}`);
-    } catch {
-      // ignore session lookup error; IP key still applies
-    }
+  try {
+    const user = await getSessionUser(request, env.DB);
+    if (user?.id) keys.push(`quota:${kind}:${day}:u:${user.id}`);
+  } catch {
+    // ignore session lookup error; IP key still applies
   }
   if (keys.length === 0) return { allowed: true, limit, used: 0 };
 
   let maxUsed = 0;
-  const counts: Array<{ key: string; count: number }> = [];
   try {
+    const db = env.DB;
+    await db.prepare(
+      'CREATE TABLE IF NOT EXISTS coach_quota (key TEXT PRIMARY KEY, count INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+    ).run();
+    const counts: Array<{ key: string; count: number }> = [];
     for (const key of keys) {
-      const raw = await env.PUSH_SUBS.get(key);
-      const count = raw ? Math.max(0, Number.parseInt(raw, 10) || 0) : 0;
+      const row = await db.prepare('SELECT count FROM coach_quota WHERE key = ?').bind(key).first<{ count: number }>();
+      const count = row?.count ? Math.max(0, Number(row.count) || 0) : 0;
       counts.push({ key, count });
       if (count > maxUsed) maxUsed = count;
     }
     if (maxUsed >= limit) {
       return { allowed: false, limit, used: maxUsed };
     }
+    const now = Date.now();
     for (const item of counts) {
-      await env.PUSH_SUBS.put(item.key, String(item.count + 1), { expirationTtl: 90000 });
+      await db.prepare(
+        'INSERT INTO coach_quota (key, count, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET count = excluded.count, updated_at = excluded.updated_at'
+      ).bind(item.key, item.count + 1, now).run();
     }
     return { allowed: true, limit, used: maxUsed + 1 };
   } catch (err) {
-    // Gracefully fail open if KV free-tier quota is temporarily 429-limited.
-    console.warn('Coach quota KV check failed:', err);
+    console.warn('Coach quota D1 check failed:', err);
     return { allowed: true, limit, used: maxUsed };
   }
 }
