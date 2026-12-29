@@ -988,17 +988,19 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'ارفع W (Steadfast Presence) عند دخول أبطال الداشات زي Lee Sin وRiven وYasuo وZac — هتمنعهم تماماً وتثبتهم!',
-        'دايماً دور على زاوية تدفع بيها الخصم في جدار بـ E (Heroic Charge) لتضمن الضربتين بتوع Q.',
-        'اضغط R بضغطة سريعة (Tap R) في القتال لرفع الخصم في الهوا ثانية واحدة بدل ما تطيره بعيد عن فريقك!'
+        'فعّل W ردًا على داشة بدأت فعلًا زي Lee Sin Q أو Zac E عشان توقفها وتثبت صاحبها بالأرض؛ البلينك وFlash والداشة غير القابلة للإيقاف مش بيقفوا.',
+        'دوّر على زاوية تدفع بيها الخصم في جدار أو برج بـ E قبل الدخول، لأن التثبيت بيضمن ضربتي Q؛ من غير جدار استنى أو افصل بس.',
+        'اضغط R ضغطة سريعة Tap R في قلب القتال للرفع الفوري في المكان، واشحنها بس لإبعاد غواص أو جانجلر عن هدف ناحية قاعدته.',
+        'ارمِ الترس قبل التريد والتقطه للدرع، وافتكر إن العدو في PC يقدر يدوس عليه ويكسره فمتسيبوش في طريقه.'
       ],
       tipsEn: [
-        'Pop W reactively against dashes (Lee Sin Q, Zac E, Tristana W) to ground and stop them cold.',
-        'Angle E to pin enemies into walls, guaranteeing both Q shockwaves.',
-        'Tap R instead of charging when you want an instant knock-up without knocking enemies away.'
+        'Activate W in reaction to a dash that has actually started, like Lee Sin Q or Zac E, to stop and ground the dasher; blinks, Flash and unstoppable dashes are not stopped.',
+        'Find the E angle into a wall or turret before going in, because the stun guarantees both Q hits; without terrain, wait or peel only.',
+        'Tap R for the instant in-place knockup mid-fight, and charge it only to remove a diver or jungler from an objective toward their base.',
+        'Throw the buckler before a trade and pick it up for the shield, remembering enemies on PC can step on and destroy it.'
       ],
-      summaryAr: 'إلغاء الداشات بـ W والـ Tap R للفصل السريع يصنعان تفوقاً دفاعياً مذهلاً.',
-      summaryEn: 'Reactive W anti-dash zones and Tap-R knock-ups shut down divers.'
+      summaryAr: 'إلغاء الداشات بـ W والتثبيت في الجدران بـ E والـ Tap R للفصل السريع يصنعون تفوقًا دفاعيًا مذهلًا.',
+      summaryEn: 'Reactive W anti-dash zones, E wall pins and Tap-R knock-ups shut down divers.'
     }
   },
   Quinn: {

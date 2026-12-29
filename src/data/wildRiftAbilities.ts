@@ -3947,8 +3947,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Poppy": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الترس كل 12 ثانية والعدو ما يقدرش يكسره، والمهارة 2 دفاعاتها بتتضاعف تحت 40% صحة، والـUlt من مستوى 5 وبتتشحن لحد 4 ثواني؛ ترتيب المهارات 1 ثم 3 ثم 2.",
+    "wrDiffEn": "In Wild Rift the buckler returns every 12 seconds and enemies cannot destroy it, Skill 2 defenses double below 40% health, and Ult unlocks at level 5 and charges up to 4 seconds; skill order is 1, then 3, then 2.",
     "skills": [
       {
         "slot": "Passive",
