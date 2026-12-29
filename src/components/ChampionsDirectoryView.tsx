@@ -82,12 +82,14 @@ import { DragScrollRow } from './DragScrollRow';
 import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
 import { RuneTreeBrowser } from './RuneTreeBrowser';
 import {
+  SKILL_STAT_CLASSES,
   abilityHints,
   abilityTags,
   abilityTermExplain,
   abilityTermLabel,
+  colorizeSkillText,
   detectAbilityTerms,
-  splitAbilitySentences,
+  splitSkillGuide,
 } from '../utils/abilityExplainer';
 
 interface AbilityMeta {
@@ -1674,11 +1676,17 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const C_MAGIC = 'text-purple-400 font-bold';
     const C_HP = 'text-green-400 font-bold';
     const C_ARMOR = 'text-yellow-500 font-bold';
-    const C_MR = 'text-sky-400 font-bold';
-    const C_MS = 'text-teal-300 font-bold';
+    const C_MR = 'text-pink-400 font-bold';
+    const C_MS = 'text-cyan-300 font-bold';
     const C_MANA = 'text-blue-400 font-bold';
     const C_CD = 'text-slate-300 font-bold';
     const C_LETH = 'text-red-400 font-bold';
+    const C_CRIT = SKILL_STAT_CLASSES.crit;
+    const C_TRUE = SKILL_STAT_CLASSES.trueDamage;
+    const C_SHIELD = SKILL_STAT_CLASSES.shield;
+    const C_GOLD = SKILL_STAT_CLASSES.gold;
+    const C_HASTE = SKILL_STAT_CLASSES.haste;
+    void C_CRIT; void C_TRUE; void C_SHIELD; void C_GOLD; void C_HASTE;
     const champSkills: { stats: PoppySeg[][]; short: string }[] | null =
       activeChamp.id.toLowerCase() === 'poppy'
         ? (
@@ -3057,6 +3065,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     // Verified Arabic "how to play against" guides come first; custom/Riot tips
     // serve as fallback for English UI or any missing entry.
     const customVsTips = lang !== 'en' ? CHAMPION_VS_TIPS[activeChamp.id] : undefined;
+    const enemyTipsFromCustom = !verifiedAgainstTips.length && Boolean(customVsTips?.length);
     const enemyTips = verifiedAgainstTips.length
       ? verifiedAgainstTips
       : customVsTips?.length
@@ -3372,6 +3381,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         ? 'المهارات (Passive + Q / W / E / R)'
                         : 'Abilities (Passive + Q / W / E / R)'}
                   </h2>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    {([
+                      [SKILL_STAT_CLASSES.physical, lang === 'en' ? 'Physical / AD' : 'فيزيائي / AD'],
+                      [SKILL_STAT_CLASSES.magic, lang === 'en' ? 'Magic / AP' : 'سحري / AP'],
+                      [SKILL_STAT_CLASSES.trueDamage, lang === 'en' ? 'True damage' : 'ضرر حقيقي'],
+                      [SKILL_STAT_CLASSES.crit, lang === 'en' ? 'Critical' : 'ضرر حرج'],
+                      [SKILL_STAT_CLASSES.heal, lang === 'en' ? 'Heal / Health' : 'علاج / صحة'],
+                      [SKILL_STAT_CLASSES.shield, lang === 'en' ? 'Shield' : 'درع'],
+                      [SKILL_STAT_CLASSES.armor, 'Armor'],
+                      [SKILL_STAT_CLASSES.magicResist, 'MR'],
+                      [SKILL_STAT_CLASSES.speed, lang === 'en' ? 'Speed / Slow' : 'سرعة / بطء'],
+                      [SKILL_STAT_CLASSES.mana, lang === 'en' ? 'Mana' : 'مانا'],
+                    ] as Array<[string, string]>).map(([cls, label]) => (
+                      <span key={label} className={cls}>{label}</span>
+                    ))}
+                  </div>
 
                   {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -3440,95 +3465,94 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 </h3>
                                 <div className="text-xs font-display font-bold" style={{ color: 'var(--text-secondary)' }}>
                                   {activeAbility.cd && (
-                                    <span>
+                                    <span className={SKILL_STAT_CLASSES.cooldown}>
                                       {lang !== 'en'
                                         ? `التبريد: ${activeAbility.cd === 'Passive' ? 'سلبي (Passive)' : activeAbility.cd}`
                                         : `CD: ${activeAbility.cd}`}
                                     </span>
                                   )}
                                   {activeAbility.cost && (
-                                    <span> • {lang !== 'en' ? 'التكلفة' : 'Cost'}: {activeAbility.cost}</span>
+                                    <span> • {lang !== 'en' ? 'التكلفة' : 'Cost'}: <span className={/مانا|mana/i.test(activeAbility.cost) ? SKILL_STAT_CLASSES.mana : /صحة|health/i.test(activeAbility.cost) ? SKILL_STAT_CLASSES.heal : SKILL_STAT_CLASSES.neutral}>{activeAbility.cost}</span></span>
                                   )}
                                 </div>
                               </div>
-                              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                {lang !== 'en'
-                                  ? (activeAbility.desc || '')
-                                      .replace(/([.!?])(?=[\u0600-\u06FF])/g, '$1 ')
-                                      .replace(/%(\d+(?:\.\d+)?)/g, '$1%')
-                                      .replace(/[ \t]{2,}/g, ' ')
-                                  : activeAbility.desc}
-                              </p>
-                    {champSkills && champSkills[selectedAbilityIdx] && (
-                      <div className="mb-4 space-y-3">
-                        {(() => {
-                          const rows: PoppySeg[][] = [[]];
-                          for (const seg of champSkills[selectedAbilityIdx].stats[0]) {
-                            const parts = seg[0].split('•');
-                            parts.forEach((part, pi) => {
-                              if (pi > 0) rows.push([]);
-                              const clean = part.replace(/^\s+|\s+$/g, '');
-                              if (clean) rows[rows.length - 1].push(seg[1] ? [clean, seg[1]] : [clean]);
-                            });
-                          }
-                          const filled = rows.filter((r) => r.length > 0);
-                          const isCd = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('انتظار') || txt.toLowerCase().includes('cooldown'));
-                          const isCost = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('مانا') || txt.toLowerCase().includes('mana'));
-                          const cdRow = filled.find(isCd);
-                          const costRow = filled.find(isCost);
-                          const headerHasCd = Boolean(activeAbility.cd && activeAbility.cd !== 'Passive');
-                          const headerHasCost = Boolean(activeAbility.cost);
-                          const bodyRows = filled.filter((r) => !(headerHasCd && r === cdRow) && !(headerHasCost && r === costRow));
-                          // Cooldown + cost already sit on top of the card (old design header,
-                          // like the in-game tooltip), so they are not repeated here. The
-                          // passive has no header cost/cooldown value, so its cooldown row
-                          // stays as the first stat line.
-                          const statRows = selectedAbilityIdx === 0 && cdRow ? [cdRow, ...bodyRows] : bodyRows;
-                          const renderRow = (row: PoppySeg[]) =>
-                            row.map(([txt, cls], i) => (
-                              <span key={i}>
-                                {i > 0 && !/^[,.!?;:%\u060C\u061B\u061F)]/.test(txt) ? ' ' : ''}
-                                {cls ? (
-                                  <bdi dir="ltr" className={cls} style={{ unicodeBidi: 'isolate' }}>{txt}</bdi>
-                                ) : (
-                                  <span>{txt}</span>
-                                )}
-                              </span>
-                            ));
-                          return (
-                            <ul className="space-y-1.5">
-                              {statRows.map((row, ri) => (
-                                <li key={ri} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                                  {renderRow(row)}
-                                </li>
-                              ))}
-                            </ul>
-                          );
-                        })()}
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{champSkills[selectedAbilityIdx].short}</p>
-                      </div>
-                    )}
-                    {skillDetail && (
-                      <div className="mb-4">
-                        <button
-                          onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
-                          className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
-                        >
-                          {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
-                        </button>
-                        {openSkillDetail === selectedAbilityIdx && (
-                          <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{skillDetail}</p>
-                        )}
-                      </div>
-                    )}
                               {(() => {
-                                const desc = activeAbility.desc || '';
-                                const sentences = splitAbilitySentences(desc);
+                                const desc = (activeAbility.desc || '')
+                                  .replace(/%i:[^%]+%/g, '')
+                                  .replace(/\{\{[^}]+\}\}/g, '')
+                                  .replace(/@[^@]+@/g, '')
+                                  .replace(/([.!?])(?=[\u0600-\u06FF])/g, '$1 ')
+                                  .replace(/%(\d+(?:\.\d+)?)/g, '$1%')
+                                  .replace(/[ \t]{2,}/g, ' ')
+                                  .trim();
                                 const tags = abilityTags(desc);
                                 const terms = detectAbilityTerms(desc);
-                                const hints = abilityHints(desc, activeAbility.key);
+                                const hints = abilityHints(desc, activeAbility.key, {
+                                  champId: activeChamp.id,
+                                  game,
+                                  name: activeAbility.name,
+                                });
+                                const guideParts = splitSkillGuide(skillDetail || '');
+                                const skillStats = champSkills?.[selectedAbilityIdx] || null;
+                                // Damage, numbers and details live above, always visible.
+                                // With curated coloured stats, numeric guide sentences would
+                                // only duplicate them, so only mechanic lines stay above.
+                                const detailLines = skillStats
+                                  ? guideParts.details.filter((line) => !/\d|%/.test(line))
+                                  : guideParts.details;
+                                const explanation = [
+                                  ...(skillStats?.short ? [skillStats.short] : []),
+                                  ...guideParts.explanation,
+                                ];
+                                const renderColored = (text: string) =>
+                                  colorizeSkillText(text).map((seg, i) =>
+                                    seg.cls ? (
+                                      <bdi key={i} dir="auto" className={seg.cls} style={{ unicodeBidi: 'isolate' }}>
+                                        {seg.text}
+                                      </bdi>
+                                    ) : (
+                                      <span key={i}>{seg.text}</span>
+                                    )
+                                  );
+                                const statRows = (() => {
+                                  if (!skillStats) return [] as PoppySeg[][];
+                                  const rows: PoppySeg[][] = [[]];
+                                  for (const line of skillStats.stats) {
+                                    for (const seg of line) {
+                                      const parts = seg[0].split('•');
+                                      parts.forEach((part, pi) => {
+                                        if (pi > 0) rows.push([]);
+                                        const clean = part.replace(/^\s+|\s+$/g, '');
+                                        if (clean) rows[rows.length - 1].push(seg[1] ? [clean, seg[1]] : [clean]);
+                                      });
+                                    }
+                                    rows.push([]);
+                                  }
+                                  const filled = rows.filter((r) => r.length > 0);
+                                  const isCd = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('انتظار') || txt.toLowerCase().includes('cooldown'));
+                                  const isCost = (r: PoppySeg[]) => r.some(([txt]) => txt.includes('مانا') || txt.toLowerCase().includes('mana'));
+                                  const cdRow = filled.find(isCd);
+                                  const costRow = filled.find(isCost);
+                                  const headerHasCd = Boolean(activeAbility.cd && activeAbility.cd !== 'Passive');
+                                  const headerHasCost = Boolean(activeAbility.cost);
+                                  const bodyRows = filled.filter((r) => !(headerHasCd && r === cdRow) && !(headerHasCost && r === costRow));
+                                  return selectedAbilityIdx === 0 && cdRow ? [cdRow, ...bodyRows] : bodyRows;
+                                })();
+                                const renderStatRow = (row: PoppySeg[]) =>
+                                  row.map(([txt, cls], i) => (
+                                    <span key={i}>
+                                      {i > 0 && !/^[,.!?;:%\u060C\u061B\u061F)]/.test(txt) ? ' ' : ''}
+                                      {/كريت|كريتيكال|حرج|crit/i.test(txt) ? (
+                                        <bdi dir="auto" className={SKILL_STAT_CLASSES.crit} style={{ unicodeBidi: 'isolate' }}>{txt}</bdi>
+                                      ) : cls ? (
+                                        <bdi dir="auto" className={cls} style={{ unicodeBidi: 'isolate' }}>{txt}</bdi>
+                                      ) : (
+                                        renderColored(txt)
+                                      )}
+                                    </span>
+                                  ));
                                 return (
-                                  <div className="space-y-3 pt-2">
+                                  <div className="space-y-3">
                                     {tags.length > 0 && (
                                       <div className="flex flex-wrap gap-1.5">
                                         {tags.map((tag) => (
@@ -3542,20 +3566,26 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         ))}
                                       </div>
                                     )}
-                                    {sentences.length > 1 && (
-                                      <div>
-                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
-                                          {lang === 'en' ? 'In short' : 'ببساطة'}
-                                        </div>
-                                        <ul
-                                          className="text-xs leading-relaxed space-y-1 list-disc ms-4"
-                                          style={{ color: 'var(--text-secondary)' }}
-                                        >
-                                          {sentences.slice(0, 8).map((s, i) => (
-                                            <li key={i}>{s}</li>
-                                          ))}
-                                        </ul>
-                                      </div>
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                      {renderColored(desc)}
+                                    </p>
+                                    {statRows.length > 0 && (
+                                      <ul className="space-y-1.5">
+                                        {statRows.map((row, ri) => (
+                                          <li key={ri} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                            {renderStatRow(row)}
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                    {detailLines.length > 0 && (
+                                      <ul className="space-y-1.5">
+                                        {detailLines.map((line, li) => (
+                                          <li key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                            {renderColored(line)}
+                                          </li>
+                                        ))}
+                                      </ul>
                                     )}
                                     {terms.length > 0 && (
                                       <div>
@@ -3576,19 +3606,38 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         </ul>
                                       </div>
                                     )}
-                                    {hints.length > 0 && (
+                                    {(explanation.length > 0 || hints.length > 0) && (
                                       <div>
-                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
-                                          {lang === 'en' ? 'How to use it' : 'تستخدمها في إيه؟'}
-                                        </div>
-                                        <ul
-                                          className="text-xs leading-relaxed space-y-1 list-disc ms-4"
-                                          style={{ color: 'var(--text-secondary)' }}
+                                        <button
+                                          onClick={() => setOpenSkillDetail(openSkillDetail === selectedAbilityIdx ? null : selectedAbilityIdx)}
+                                          className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
                                         >
-                                          {hints.map((h, i) => (
-                                            <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
-                                          ))}
-                                        </ul>
+                                          {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openSkillDetail === selectedAbilityIdx ? '▲' : '▼'}
+                                        </button>
+                                        {openSkillDetail === selectedAbilityIdx && (
+                                          <div className="mt-2 space-y-2">
+                                            {explanation.map((line, li) => (
+                                              <p key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                                {line}
+                                              </p>
+                                            ))}
+                                            {hints.length > 0 && (
+                                              <div>
+                                                <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
+                                                  {lang === 'en' ? 'How to use it' : 'تستخدمها في إيه؟'}
+                                                </div>
+                                                <ul
+                                                  className="text-xs leading-relaxed space-y-1 list-disc ms-4"
+                                                  style={{ color: 'var(--text-secondary)' }}
+                                                >
+                                                  {hints.map((h, i) => (
+                                                    <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
+                                                  ))}
+                                                </ul>
+                                              </div>
+                                            )}
+                                          </div>
+                                        )}
                                       </div>
                                     )}
                                   </div>
@@ -3717,14 +3766,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <ShieldAlert className="w-4 h-4" />
                         <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
                       </h3>
-                      {lang !== 'en' && customVsTips?.length ? (
+                      {lang !== 'en' && enemyTipsFromCustom ? (
                         <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
+                          {game === 'wild-rift'
+                            ? 'الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. أزرار المهارات هنا 1/2/3 وألت (4).'
+                            : 'الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. أزرار المهارات هنا Q/W/E/R.'}
                         </p>
                       ) : null}
                       {(() => {
                         const shown = enemyTips
-                          .slice(0, customVsTips?.length ? 6 : 3)
+                          .slice(0, enemyTipsFromCustom ? 6 : 3)
                           .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip, lang) : tip, lang));
                         return (
                           <>

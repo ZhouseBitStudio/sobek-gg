@@ -26,8 +26,8 @@ const TERMS: TermMatcher[] = [
     re: /تحكم|ذهول|تثبيت|إسكات|إعاقة حركة|خضوع|إخافة|فتنة|استفزاز|crowd control|\bcc\b|stun|root|silence|knock|charm|taunt|fear|suspend|displace/i,
     ar: 'تأثيرات التحكم (CC)',
     en: 'Crowd Control (CC)',
-    explainAr: 'أي حاجة تمنعك تتحرك أو ترمي مهاراتك: ذهول، تثبيت، إسكات، رفع في الهوا… عشان كده استنى الـ CC بتاع الخصم يخلص قبل ما تدخل.',
-    explainEn: 'Anything that stops you moving or casting: stun, root, silence, knock-up… wait for the enemy CC before going in.',
+    explainAr: 'أي حاجة تمنع الهدف يتحرك أو يرمي مهاراته: ذهول، تثبيت، إسكات، رفع في الهوا… حسب نوع التحكم المكتوب في المهارة نفسها.',
+    explainEn: 'Anything that stops a target moving or casting: stun, root, silence, knock-up… exactly as written in the ability itself.',
   },
   {
     id: 'shield',
@@ -35,12 +35,12 @@ const TERMS: TermMatcher[] = [
     re: /درع(?!و)|shield/i,
     ar: 'الدرع (Shield)',
     en: 'Shield',
-    explainAr: 'حماية مؤقتة بتمتص ضرر قبل ما يوصل لدمك، وبتختفي بعد مدة أو لما تتنطق.',
+    explainAr: 'حماية مؤقتة بتمتص ضرر قبل ما يوصل للدم، وبتختفي بعد مدة أو لما تتكسر.',
     explainEn: 'Temporary protection that soaks damage before your health, then expires or breaks.',
   },
   {
     id: 'heal',
-    re: /يعالج|علاج|يستعيد الصحة|تعالجك|heal(?!th)/i,
+    re: /يعالج|تعالج|علاج|شفاء|يستعيد الصحة|يستعيد صحته|heal(?!th)/i,
     ar: 'العلاج (Heal)',
     en: 'Healing',
     explainAr: 'بيرجع جزء من دمك أو دم حليفك.',
@@ -56,27 +56,27 @@ const TERMS: TermMatcher[] = [
   },
   {
     id: 'dash',
-    re: /اندفاع|وثبة|يندفع|يقفز|ينتقل|blink|dash|leap|charge/i,
+    re: /اندفاع|وثبة|يندفع|ينقض|يقفز|ينتقل|يشد نفسه|يسحب نفسه|يثب|يتشقلب|يتدحرج|يطير نحو|يطير لمسافة|يحلق|تتقدم|blink|dash|leap|lunges?|charges? (?:at|toward|to|forward)|pulls? (?:himself|herself|itself)|tumbles?|rolls? evasively|steps? forward|flies (?:to|a short)|takes flight|propels? (?:himself|herself|itself|her|him) to|launch(?:es)? (?:himself|herself|itself)|teleport(?:s|ing)? to/i,
     ar: 'الاندفاع (Dash)',
     en: 'Dash',
-    explainAr: 'حركة سريعة لمسافة قصيرة؛ بتنفع تدخل بيها أو تهرب أو تفادي مهارة.',
-    explainEn: 'Quick movement over a short distance: engage, escape, or dodge.',
+    explainAr: 'حركة سريعة لمسافة قصيرة؛ اتجاهها وهدفها حسب المهارة نفسها: فيه داش داخل على عدو، وفيه داش لمكان أو لحليف.',
+    explainEn: 'Quick movement over a short distance; its direction and target depend on the ability itself — some dash onto an enemy, others to a location or ally.',
   },
   {
     id: 'stealth',
     re: /اختفاء|متخف|غير مرئي|stealth|invisib/i,
     ar: 'الاختفاء (Stealth)',
     en: 'Stealth',
-    explainAr: 'بتختفي من نظر الخصم؛ الكواشف والفلاش والضرر المساحي ممكن يكشفوك.',
-    explainEn: 'Hides you from enemies; wards, flashes and area damage can reveal you.',
+    explainAr: 'بتتخفى عن نظر الخصم؛ القرب الشديد أو أدوات الكشف ممكن تفضحك حسب نوع التخفي المكتوب في المهارة.',
+    explainEn: 'Hides you from enemies; close proximity or reveal tools can expose you, depending on the stealth type written in the ability.',
   },
   {
     id: 'true',
     re: /ضرر حقيقي|true damage/i,
     ar: 'الضرر الحقيقي (True Damage)',
     en: 'True Damage',
-    explainAr: 'بيتخطى الدروع ومقاومة السحر، فمفيش حاجة تقلله غير الحصانة.',
-    explainEn: 'Ignores armor and magic resist; only immunity reduces it.',
+    explainAr: 'بيتخطى الدروع ومقاومة السحر، فالدفاع العادي مش بيقلله.',
+    explainEn: 'Ignores armor and magic resist, so ordinary defenses do not reduce it.',
   },
   {
     id: 'ad',
@@ -147,8 +147,8 @@ const TERMS: TermMatcher[] = [
     re: /إعدام|حسم|execute/i,
     ar: 'الإعدام (Execute)',
     en: 'Execute',
-    explainAr: 'بيقتل الهدف لما دمه ينزل تحت حد معين.',
-    explainEn: 'Kills the target below a health threshold.',
+    explainAr: 'ضرر أو قتل بيشتغل أقوى لما دم الهدف ينزل تحت حد معين، حسب المكتوب في المهارة.',
+    explainEn: 'Damage or a kill that becomes stronger below a health threshold, as written in the ability.',
   },
   {
     id: 'antiheal',
@@ -163,8 +163,8 @@ const TERMS: TermMatcher[] = [
     re: /رؤية|كاشف|كواشف|وارد|\bward\b|vision/i,
     ar: 'الكواشف والرؤية (Vision)',
     en: 'Wards & Vision',
-    explainAr: 'بتكشف الخصم والكواشف المخفية؛ الرؤية قبل الأهداف الكبيرة بتكسب المباراة.',
-    explainEn: 'Reveals enemies and hidden wards; vision wins around objectives.',
+    explainAr: 'بتكشف منطقة أو أعداء أو كواشف مخفية، حسب المكتوب في المهارة نفسها.',
+    explainEn: 'Reveals an area, enemies, or hidden wards, exactly as written in the ability itself.',
   },
   {
     id: 'untargetable',
@@ -203,17 +203,23 @@ const TAG_META: Record<AbilityTagId, AbilityTag> = {
 
 const TAG_MATCHERS: Array<[AbilityTagId, RegExp]> = [
   // "يتلقى الضرر" (taking damage) is not damage this ability deals.
-  ['damage', /يلحق[^.]*ضرر|تلحق[^.]*ضرر|ضرر إضافي|ضرر سحري|ضرر فيزيائي|ضرر حقيقي|deals?[^.]*damage|bonus damage/i],
+  ['damage', /يلحق[^.]*ضرر|تلحق[^.]*ضرر|ضرر إضافي|ضرر سحري|ضرر فيزيائي|ضرر مادي|ضرر حقيقي|deals?[^.]*damage|bonus damage/i],
   ['cc', TERMS.find((t) => t.id === 'cc')!.re],
   ['mobility', TERMS.find((t) => t.id === 'dash')!.re],
-  ['defense', /درع|shield|حصانة|immune|مقاومة|dodge|تفادي/i],
-  ['heal', /علاج|heal|سرقة الحياة|lifesteal/i],
-  ['vision', /رؤية|كاشف|كواشف|\bward\b|vision/i],
+  // Shield is not armor (دروع), and magic resist alone is not an active defense.
+  ['defense', /درع(?!و)|shield|حصانة|محصن|immune|invulnerab|untargetable|غير قابل للاستهداف|dodge|تفادي|spell shield/i],
+  ['heal', /يعالج|تعالج|علاج|شفاء|يستعيد[^.]*صحة|heal(?!th)|سرقة الحياة|lifesteal|omnivamp/i],
+  ['vision', /رؤية|يكشف|تكشف|كاشف|كواشف|reveals?|\bward\b|vision/i],
 ];
 
 export function abilityTags(desc: string): AbilityTag[] {
   if (!desc) return [];
-  return TAG_MATCHERS.filter(([, re]) => re.test(desc)).map(([id]) => TAG_META[id]);
+  const antiHealOnly =
+    /healing reduction|reduces?[^.]{0,40}healing|تقليص العلاج|تقلص علاج|يقلل[^.]{0,30}علاج|تقليل العلاج/i.test(desc) &&
+    !/يعالج|تعالج|heals? (?:himself|herself|itself|an ally|allies)|healing (?:himself|herself|allies)/i.test(desc);
+  return TAG_MATCHERS.filter(([id, re]) => re.test(desc) && !(id === 'heal' && antiHealOnly)).map(
+    ([id]) => TAG_META[id]
+  );
 }
 
 export function detectAbilityTerms(desc: string): AbilityTerm[] {
@@ -247,59 +253,428 @@ export interface AbilityHint {
   en: string;
 }
 
-/** Usage hints derived from what the ability actually does. */
-export function abilityHints(desc: string, slotKey: string): AbilityHint[] {
+export interface AbilityHintContext {
+  champId?: string;
+  game?: 'wild-rift' | 'lol-pc';
+  name?: string;
+}
+
+const has = (re: RegExp, text: string) => re.test(text);
+
+/**
+ * Usage hints derived from what the ability actually does — direction and
+ * target first. A dash that only goes onto an enemy (Sylas Kingslayer) is an
+ * engage-and-stick tool, never an escape; a heal that comes from hitting an
+ * enemy is used inside the fight, not after it. Generic advice that does not
+ * match the written mechanic is omitted instead of guessed.
+ */
+export function abilityHints(desc: string, slotKey: string, context: AbilityHintContext = {}): AbilityHint[] {
   const hints: AbilityHint[] = [];
+  if (!desc) return hints;
   const tags = new Set(abilityTags(desc).map((t) => t.id));
+  const champ = (context.champId || '').toLowerCase();
+  const isUlt = slotKey === 'R' || slotKey === '4';
+
   if (slotKey === 'P') {
     hints.push({
       ar: 'دي الباسيف: شغالة على طول من غير ما تضغط زر — العب عليها بدل ما تنساها.',
       en: 'Passive: always on, no button — play around it.',
     });
   }
+
+  // --- Mobility: read the direction/target written in the description. ---
+  const enemyDash =
+    has(/(?:يندفع|ينقض|يقفز|ينتقل|يتشد|يشد نفسه|يسحب نفسه|يثب(?!ت))[^.]{0,35}?(?:نحو|على|إلى|عبر|قرب|صوب|باتجاه|ناحية)\s*(?:أحد الأعداء|عدو|أعداء|بطل معاد|بطل عدو|البطل المستهدف|الهدف(?! موقع)|هدفه|هدفها)/, desc) ||
+    has(/(?:lung(?:e|es|ing)|dash(?:es|ing)?|leap(?:s|ing)?|jump(?:s|ing)?|blink(?:s|ing)?|pull(?:s|ing)? (?:himself|herself|itself)|launch(?:es|ing)? (?:himself|herself|itself))[^.]{0,60}(?:at|to|toward|onto|into|through|near)\s+(?:an?\s+|the\s+|his\s+|her\s+)?(?:enemy|target(?!ed| location| area)|marked target|first enemy)/i, desc) ||
+    has(/teleport(?:s|ing)? (?:him|her|itself) to (?:his|her|the) target|lunges forward and bites|يندفع للأمام ويعض/i, desc) ||
+    has(/(?:يندفع|ينقض)[^.]{0,25}(?:أمام|للأمام|إلى الأمام)[^.]{0,25}(?:لضرب هدف|ويعض هدف|عدو)/, desc) ||
+    has(/dashes forward to strike|targeted dash[^.]{0,60}(?:damage|stun)|اندفاع موجه لهدف[^.]{0,60}(?:يضرر|يصعق|ضرر)/i, desc) ||
+    has(/(?:pulls?|يسحب)[^.]{0,30}(?:to the enemy|نحو العدو|إليه)/i, desc) && has(/enemy|عدو/i, desc);
+  const allyDash =
+    has(/(?:يندفع|يقفز|ينتقل|يشد نفسه|يسحب نفسه|يطير)[^.]{0,60}(?:حليف|حلفاء)/, desc) ||
+    has(/(?:dash|leap|blink|jump|flies)[^.]{0,60}(?:ally|allied)/i, desc);
+  const locationDash =
+    has(/(?:يندفع|يقفز|ينتقل|وثبة|اندفاع|يثب|يتشقلب|يتدحرج|يطير|يحلق|تتقدم)[^.]{0,60}(?:موقع|اتجاه|مكان|مسافة|للأمام|للامام|إلى الأمام|خلف|وراء|جدار|حيطة)/, desc) ||
+    has(/(?:dash|leap|blink|jump|tumble|roll|step|flies|flight|propel)[^.]{0,60}(?:location|direction|forward|backward|area|cursor|distance|terrain|wall)/i, desc) ||
+    has(/dashes a short distance|dashes forward|steps forward|tumbles|rolls evasively|takes flight|flips backward|يتشقلب[^.]{0,30}الخلف|يتدحرج|تتقدم[^.]{0,30}الأمام/i, desc);
+  const bothTargetDash =
+    (allyDash && enemyDash && has(/enemy|عدو/i, desc) && has(/ally|allied|حليف/i, desc)) ||
+    has(/leaps toward a unit|يقفز باتجاه وحدة|cast on an ally[^.]*cast on an enemy|على حليف[^.]*على عدو/i, desc);
+  const pullThenDash =
+    has(/(?:pulls them toward him|يسحبه نحوه)[\s\S]*?(?:second time|مرة ثانية)[\s\S]*?(?:pulls|سحب)/i, desc);
+  const explicitLocationFirst =
+    has(/dashes to a location|يندفع[^.]{0,30}إلى موقع|flips backward|يتشقلب[^.]{0,30}الخلف|rolls evasively|يتدحرج/i, desc);
+  const freeDashWithAllyBonus = allyDash && (locationDash || has(/if (?:he|she) dashes to an ally|إذا اندفع نحو حليف/i, desc)) && !enemyDash;
+  const petPounce = has(/توجيه وولف لينقض|directs Wolf to pounce/i, desc);
+  const recastEnemyDash =
+    enemyDash && has(/recast|re-cast|إعادة إلقاء|إعادة الإلقاء|second time|مرة ثانية/i, desc);
+  const pullEnemy =
+    (has(/(?:يسحب|يشد|يجذب)[^.]{0,50}(?:عدو|أعداء|الهدف|خصم)/, desc) && !enemyDash) ||
+    has(/(?:pulls?|drags?|hooks?|grab)[^.]{0,60}(?:enemy|target|opponent)[^.]{0,50}(?:to|toward|into|back to)/i, desc);
+  const selfKnockback = has(/recoil knocks|الارتداد يطيح|يطيح الارتداد/i, desc);
+  const ramKnockback = has(/rams a target|يصدم[^.]{0,30}هدف|dashes to the target and pushes|تندفع[^.]{0,40}الهدف وتدفعه|flings the target|يرميه ورا/i, desc);
+  const moveSpeedOnly =
+    !tags.has('mobility') && has(/سرعة حركة|move(?:ment)? speed/i, desc);
+
+  if (bothTargetDash) {
+    hints.push({
+      ar: 'حركتها على هدف تختاره: على الحليف للحماية أو الرجوع له، وعلى العدو للدخول والضرب — مش داش حر في أي اتجاه.',
+      en: 'It moves to a chosen target: onto an ally to protect or return, onto an enemy to engage and hit — not a free dash in any direction.',
+    });
+  } else if (pullThenDash) {
+    hints.push({
+      ar: 'الأولى سحب: بتجيب العدو ليك، وإعادة التفعيل اختيارك تدخل عنده بنفسك — متدخلش إلا لو فريقك جاهز يخلص عليه.',
+      en: 'First a pull: it brings the enemy to you, and reactivating is your choice to go to them — only go in if your team can finish them.',
+    });
+  } else if (recastEnemyDash && explicitLocationFirst) {
+    hints.push({
+      ar: 'مرحلتين: الأولى داش لمكان أو رجوع، وإعادة الإلقاء دخول على العدو والالتصاق بيه — متصرفش الإعادة لو مش عايز تدخل.',
+      en: 'Two phases: the first dash repositions or backs off, the recast goes onto the enemy and sticks — do not spend the recast unless you want in.',
+    });
+  } else if (ramKnockback) {
+    hints.push({
+      ar: 'دي دخول بزقة: ادخل بيها وازق الهدف بعيد عن فريقه أو ناحية فريقك، مش داش هروب.',
+      en: 'An engage with a knockback: go in and shove the target away from their team or toward yours — not an escape dash.',
+    });
+  } else if (allyDash && !has(/(?:dash|leap|lunge|يندفع|يقفز)[^.]{0,50}(?:enemy|عدو)/i, desc)) {
+    hints.push({
+      ar: 'حركتها مربوطة بحليف: استخدمها للوصول لحليفك أو الرجوع له، مش للهروب لوحدك في أي اتجاه.',
+      en: 'Its movement is tied to an ally: use it to reach or return to your ally, not as a free escape in any direction.',
+    });
+  } else if (enemyDash && !petPounce && (!locationDash || !explicitLocationFirst)) {
+    hints.push({
+      ar: 'دي داش داخل على العدو: ادخل بيها والزق فيه واضرب، مش أداة هروب — متدخلش بيها لو مفيش خروج أو فريق وراك.',
+      en: 'This dashes onto the enemy: go in, stick to them and hit — it is not an escape, so do not commit without a way out or your team behind you.',
+    });
+  } else if (freeDashWithAllyBonus) {
+    hints.push({
+      ar: 'داش حر في اتجاه، ولو وجهته لحليف بيبقى أطول أو بيحميكم: للدخول أو الهروب أو الرجوع لحليفك حسب الموقف.',
+      en: 'A free directional dash that goes farther or protects when aimed at an ally: engage, escape, or return to your ally as the moment needs.',
+    });
+  } else if (allyDash && !enemyDash) {
+    hints.push({
+      ar: 'حركتها مربوطة بحليف: استخدمها للوصول لحليفك أو الرجوع له، مش للهروب لوحدك في أي اتجاه.',
+      en: 'Its movement is tied to an ally: use it to reach or return to your ally, not as a free escape in any direction.',
+    });
+  } else if (tags.has('mobility')) {
+    hints.push({
+      ar: 'بتنقلك بسرعة لمكان أو اتجاه: للدخول أو الهروب أو تفادي مهارة — بس خد بالك من فترة تبريدها قبل ما تدخل.',
+      en: 'Fast repositioning to a place or direction: engage, escape, or dodge — mind the cooldown before committing.',
+    });
+  } else if (selfKnockback) {
+    hints.push({
+      ar: 'ارتدادها بيبعدك انت: استخدمها تفتح مسافة وانت بترجع، وصوّب الشبكة أو المهارة على اللي بيطاردك.',
+      en: 'Its recoil knocks you back: use it to open distance while retreating, aimed at whoever is chasing you.',
+    });
+  } else if (pullEnemy) {
+    hints.push({
+      ar: 'دي بتجيب العدو ليك مش بتنقلك انت: صوّبها على اللي عايز تسحبه لفريقك، ومتضيعهاش على هدف مش هتقدر تخلص عليه.',
+      en: 'This brings the enemy to you instead of moving you: aim it at the target you want pulled into your team.',
+    });
+  } else if (moveSpeedOnly) {
+    hints.push({
+      ar: 'سرعة حركة بس، مش داش: بتنفع للمطاردة أو إعادة التموضع أو الهروب جريًا، ومش هتعديك من حيطة أو تحكم.',
+      en: 'Move speed only, not a dash: chase, reposition, or run out — it will not cross walls or break crowd control.',
+    });
+  }
+
+  // --- Healing: where does the health actually come from? ---
+  const healOnEnemy =
+    has(/(?:يعالج|تعالج|علاج|شفاء)[^.]{0,70}(?:أمام أبطال العدو|ضد أبطال العدو|من ضرب العدو|بضرب العدو|أبطال العدو|كل بطل عدو|بناءً على[^.]{0,30}عدو)/, desc) ||
+    has(/(?:heal(?:s|ing)?)[^.]{0,70}(?:against enemy champions|when damaging enemy|on damaging enemy|by damaging|based on enemy champions|each enemy champion|damage dealt to champions)/i, desc) ||
+    has(/(?:لدى إلحاق الضرر|عند إلحاق الضرر|when damaging|on damaging)[^.]{0,60}(?:يعالج|heal(?!th))/i, desc) ||
+    has(/(?:يعالج|heal(?!th)s?)[^.]{0,30}(?:نفسه|himself|herself|itself)[^.]{0,40}(?:أمام أبطال العدو|against enemy)/i, desc) ||
+    has(/(?:يعالجه بناءً على|heals him, based on|heals her, based on)/i, desc) ||
+    has(/hits an enemy[^.]{0,50}heal(?!th)s?|enemy champion is hit[^.]{0,70}(?:heal|recovers health)|burst hit an enemy[^.]{0,50}heal(?!th)s?/i, desc) ||
+    has(/drains?[^.]{0,70}enemies[^.]{0,70}heal|steals life from[^.]{0,40}enemy|healing as (?:she|he) deals damage to champions/i, desc) ||
+    has(/(?:basic attack|next attack|third attack)[^.]{0,70}heal(?!th)s?|heal(?!th)s? for (?:a portion|some) of (?:the )?damage|healing for damage dealt/i, desc) ||
+    has(/يستنزف[^.]{0,70}(?:أعداء|عدو)|يسرق الحياة من[^.]{0,40}عدو|هجومه الأساسي[^.]{0,70}يعالج|الضربة التالية[^.]{0,70}(?:يعالج|تستعيد الصحة)|إذا أصاب[^.]{0,50}عدو[^.]{0,70}يعالج|أصاب بطل عدو[^.]{0,70}(?:يعالج|يستعيد الصحة)|يعالجه بناءً على|يعالج لدى إلحاق الضرر|علاج[^.]{0,50}من الضرر الملحق بالأبطال|يعالج نفسه إذا كان الهدف بطل|heals himself if the target is a champion/i, desc);
+  const healAlly =
+    has(/(?:يعالج|تعالج|علاج|شفاء)[^.]{0,50}(?:حليف|حلفاء|بطلًا حليفًا|الأبطال الحلفاء|الأبطال الأصدقاء)/, desc) ||
+    has(/(?:heals?|healing|restoring health)[^.]{0,50}\\b(?:ally|allies|friendly champion|allied champion)\\b/i, desc) ||
+    has(/\\b(?:ally|allies)\\b[^.]{0,40}(?:are healed|is healed|healing value)/i, desc) ||
+    has(/(?:حليف|حلفاء)[^.]{0,50}(?:يعالج|علاج|شفاء|يستعيد الصحة)/, desc);
+  const lifesteal = has(/سرقة الحياة|سرقة حياة|lifesteal|omnivamp|شفاء مطلق/i, desc);
+  if (healOnEnemy) {
+    hints.push({
+      ar: 'علاجها بييجي من ضرب العدو نفسه: استخدمها وانت جوه القتال على العدو، خصوصًا ودمك نازل، مش بعد ما تطلع من الخناقة.',
+      en: 'Its healing comes from hitting the enemy: use it inside the fight on the enemy, especially at low health — not after leaving the fight.',
+    });
+  } else if (healAlly) {
+    hints.push({
+      ar: 'علاج للحلفاء: احفظها للحظة اللي حليفك هيقع فيها أو قبل ما الضرر الكبير يوصل له.',
+      en: 'Ally healing: hold it for the moment your ally is about to fall or before the big damage lands.',
+    });
+  } else if (lifesteal) {
+    hints.push({
+      ar: 'سرقة حياة: دمك بيرجع طول ما انت بتضرب، فالوقوف والضرب بيعالجك والهروب بيوقف العلاج.',
+      en: 'Lifesteal: your health returns while you keep hitting, so standing and attacking heals you and running stops it.',
+    });
+  } else if (tags.has('heal')) {
+    hints.push({
+      ar: 'بتشحن دمك: استخدمها في الوقت اللي العلاج هيفرق فيه فعلًا، مش ودمك مليان.',
+      en: 'Restores health: use it when the healing actually matters, not at full health.',
+    });
+  }
+
+  // --- Crowd control: peel, setup, or neither. ---
   if (tags.has('cc')) {
-    hints.push({
-      ar: 'استخدمها قبل مهاراتك التانية عشان الخصم ما يهربش، أو للدفاع عن نفسك وقت الهروب.',
-      en: 'Use it before your other skills so the target cannot escape, or defensively while retreating.',
-    });
+    const peel =
+      has(/(?:يدفع|يرمي|يبعد|يقذف)[^.]{0,50}(?:عدو|أعداء|الهدف)|knock(?:s|ing)?\s*(?:back|away)|push(?:es)?[^.]{0,40}(?:enemy|away)/i, desc);
+    const hardSetup =
+      has(/ذهول|تثبيت|إسكات|خضوع|استفزاز|فتنة|إخافة|stun|root|silence|taunt|charm|fear|suspend/i, desc);
+    if (peel && !hardSetup) {
+      hints.push({
+        ar: 'تحكمها إبعاد: استخدمها تبعد اللي داخل على فريقك أو تقطع دخوله، مش تفتح بيها خناقة من بعيد.',
+        en: 'Its control is a knock-away: peel whoever dives your team or cut their engage, rather than opening a fight from range.',
+      });
+    } else if (hardSetup) {
+      hints.push({
+        ar: 'ثبّت الخصم بيها قبل مهاراتك التانية عشان تضمن إصابتها، أو امسك بيها اللي داخل عليك وانت بترجع.',
+        en: 'Lock the target with it before your other skills so they land, or catch whoever dives you while you retreat.',
+      });
+    }
   }
-  if (tags.has('mobility')) {
-    hints.push({
-      ar: 'بتنقلك بسرعة: للدخول، الهروب، أو تفادي مهارة — بس خد بالك من فترة تبريدها قبل ما تدخل.',
-      en: 'Fast repositioning: engage, escape, or dodge — mind the cooldown before committing.',
-    });
-  }
+
+  // --- Defense: shield target / immunity / dodge are different tools. ---
   if (tags.has('defense')) {
-    hints.push({
-      ar: 'بتخفف الضرر: استخدمها قبل ما الخصم يرمي مهاراته الكبيرة، مش بعد ما تضرب.',
-      en: 'Mitigates damage: use it before the enemy burst lands, not after.',
-    });
+    const shieldAlly =
+      has(/درع(?!و)[^.]{0,60}(?:حليف|حلفاء)|shield[^.]{0,60}(?:ally|allies)/i, desc);
+    const immunity = has(/حصانة|محصن|immune|invulnerab|untargetable|غير قابل للاستهداف/i, desc);
+    const dodge = has(/تفادي|dodge/i, desc);
+    if (shieldAlly) {
+      hints.push({
+        ar: 'درع للحليف: حطه على اللي الضرر رايح له قبل ما يوصل، مش بعد ما يقع.',
+        en: 'Ally shield: put it on whoever the damage is heading to before it lands.',
+      });
+    } else if (immunity) {
+      hints.push({
+        ar: 'حصانة أو عدم استهداف: شغّلها على المهارة الكبيرة اللي جاية عليك، ومتحرقهاش على ضرر صغير.',
+        en: 'Immunity or untargetability: spend it on the big ability coming at you, not on small damage.',
+      });
+    } else if (dodge) {
+      hints.push({
+        ar: 'تفادي ضربات: شغّلها وانت في وش الضربات العادية، وافتكر إن مهارات التصويب لسه ممكن تصيبك.',
+        en: 'Attack dodge: use it facing basic attacks, and remember aimed abilities can still hit you.',
+      });
+    } else {
+      hints.push({
+        ar: 'بتخفف الضرر: استخدمها قبل ما الخصم يرمي مهاراته الكبيرة، مش بعد ما تضرب.',
+        en: 'Mitigates damage: use it before the enemy burst lands, not after.',
+      });
+    }
   }
-  if (tags.has('heal')) {
-    hints.push({
-      ar: 'بتشحن دمك: استخدمها بعد التبادل أو قبل ما تدخل تاني.',
-      en: 'Restores health: use it after a trade or before re-engaging.',
-    });
+
+  // --- Damage: only specific, written shapes get advice. ---
+  if (tags.has('damage') && !enemyDash) {
+    if (has(/إعدام|حسم|execute|missing health|صحة مفقودة|صحته الناقصة/i, desc)) {
+      hints.push({
+        ar: 'ضررها بيكبر على الدم النازل: احفظها للإنهاء، ومتفتحش بيها على هدف دمُه مليان.',
+        en: 'Its damage grows on low health: hold it to finish, do not open with it on a full-health target.',
+      });
+    } else if (has(/نسبة من صح|%[^.]{0,30}(?:صحة|health)|max(?:imum)? health|صحة قصوى/i, desc)) {
+      hints.push({
+        ar: 'ضررها نسبة من الصحة: قيمتها أعلى على التانكات وأصحاب الدم الكبير، مش على الأهداف الهشة.',
+        en: 'Percent-health damage: it is worth most on tanks and high-health targets, not fragile ones.',
+      });
+    } else if (has(/مساحة|في نطاق|حولك|منطقة|area|around/i, desc)) {
+      hints.push({
+        ar: 'ضرر في مساحة: قيمتها بتكبر لما الأعداء يتجمعوا، وبتقل على هدف واحد واقف لوحده.',
+        en: 'Area damage: its value grows when enemies group up and drops on a single isolated target.',
+      });
+    } else if (has(/مقذوف|projectile|skillshot|خط مستقيم|in a line/i, desc)) {
+      hints.push({
+        ar: 'مهارة تصويب: صوّب على مكان الخصم الجاي مش مكانه الحالي، والمينيونز ممكن تحجبها لو مكتوب إنها بتقف عند أول هدف.',
+        en: 'Aimed ability: aim where the enemy will be, not where they are; minions can block it if it stops on the first target.',
+      });
+    }
   }
-  if (tags.has('damage')) {
-    hints.push({
-      ar: 'أساس الكومبوهات: جربها بعد ما تثبّت الخصم عشان تضمن الإصابة.',
-      en: 'Core damage: land it after locking the target down for a guaranteed hit.',
-    });
-  }
+
+  // --- Vision: placing a ward is not revealing an area. ---
   if (tags.has('vision')) {
-    hints.push({
-      ar: 'بتكشف اللي حواليك: حطها قبل الأهداف الكبيرة وفي غابة الخصم.',
-      en: 'Reveals the area: place it before objectives and in the enemy jungle.',
-    });
+    const ward = has(/وارد|كواشف|ward/i, desc) && has(/يضع|حط|place|put/i, desc);
+    if (ward) {
+      hints.push({
+        ar: 'بتتحط كوارد: حطها قبل الأهداف الكبيرة وفي مداخل غابة الخصم.',
+        en: 'Placed as a ward: put it before big objectives and at enemy jungle entrances.',
+      });
+    } else {
+      hints.push({
+        ar: 'بتكشف منطقة أو أعداء: استخدمها تشيك على جنط أو هدف قبل ما تدخل، مش أداة زرع رؤية دائمة.',
+        en: 'Reveals an area or enemies: check a bush or objective before entering; it is not permanent placed vision.',
+      });
+    }
   }
-  if (slotKey === 'R' || slotKey === '4') {
-    hints.push({
-      ar: 'دي المهارة الخارقة (الألتيميت): أقوى مهارة عندك وأطول فترة تبريد — احتفظ بها للحظة الحاسمة.',
-      en: 'Ultimate: your strongest skill with the longest cooldown — save it for a decisive moment.',
-    });
+
+  // --- Ultimate: transforms/stances/empowers are not "save it" buttons. ---
+  if (isUlt) {
+    const transform =
+      has(/يتحول إلى (?:هيئة|شكل|تنين|مطرقة|مدفع)|هيئة شيطانية|هيئة تنين|شكل التنين|transforms? into (?:a )?(?:demon|dragon|form|stance|cougar|hammer|cannon)|\bstance\b/i, desc) ||
+      ['udyr', 'jayce', 'elise', 'nidalee', 'shyvana', 'swain', 'nasus', 'renekton', 'aatrox', 'ksante'].includes(champ);
+    const empower = ['karma', 'heimerdinger'].includes(champ);
+    if (empower) {
+      hints.push({
+        ar: 'دي بتقوّي مهارتك الجاية: اختار المهارة اللي الموقف محتاجها قبل ما تضغطها، مش أي مهارة وخلاص.',
+        en: 'This empowers your next ability: choose the ability the moment needs before pressing it.',
+      });
+    } else if (transform) {
+      hints.push({
+        ar: 'دي تحوّل أو موقف قتال: قيمتها في مدة الشكل والقتال جواه، مش ضربة واحدة تستناها لآخر لحظة.',
+        en: 'This is a transformation or stance: its value is fighting inside the form, not one saved burst moment.',
+      });
+    } else {
+      hints.push({
+        ar: 'دي المهارة الخارقة (الألتيميت): أقوى مهارة عندك — احتفظ بها للحظة اللي هتقلب القتال، ومتحرقهاش على هدف هيموت من غيرها.',
+        en: 'Ultimate: your strongest skill — save it for the moment that turns the fight, not on a target dying anyway.',
+      });
+    }
   }
   return hints.slice(0, 4);
+}
+
+/** Split a verified guide text into above-the-fold details vs explanation. */
+export interface SkillGuideParts {
+  details: string[];
+  explanation: string[];
+}
+
+const HOW_AR =
+  /^(?:كبّرها|كبرها|فعّلها|فعلها|حطه|حطها|استخدمها|استخدمه|راقب|غلطة|استنى|ارمِ|ارمي|ادخل|افتح|اظهر|اصطف|فجّر|فجر|صوّب|صوب|اختر|استخدم|خلي|خلّي|حافظ|راقب|ابعد|اقرب|اضرب|اسرق|افتكر|خد بالك|مكانك|دي زر|الغلطة|الأفضل|أحسن وقت|استغل|عاقب|امسك|جرّب|جرب|سيب|حطها|حطه|العب|قاتل|مت|ما ت|ودّي|ثبّت الخصم|احفظها|متخانقش|متدخلش)/;
+const HOW_EN =
+  /^(?:Max (?:first|second|third|last)|Attack between|Aim|Never|Wait|Throw|Enter|Use|Save|Steal what|Position|Don't|Do not|Cast|Open|Hold|Keep|Focus|Avoid|Bait|Punish|Play|Fight|Take|Leave|Place|Put|Land it|Fire it|Dash in|Go in|Trade|Poke|Kite|Stay|Move|Walk|Stand|Hit|Pop|Detonate|Choose|Pick|Time it|Your .* (?:tool|button))/i;
+const HOW_MID_AR = /[،,؛;]\s*(?:و)?(?:مت|ما ت|استنى|ارمِ|ارمي|ادخل|افتح|فجّر|فجر|صوّب|صوب|استخدم|خلي|خلّي|ابعد|اضرب|احفظها|عاقب|استغل)/;
+const HOW_MID_EN = /[,;]\s*(?:and\s+)?(?:never|don't|do not|wait|aim|use|save|throw|enter|hold|keep|avoid|punish|bait)/i;
+
+export function splitSkillGuide(detail: string): SkillGuideParts {
+  const details: string[] = [];
+  const explanation: string[] = [];
+  if (!detail) return { details, explanation };
+  const clean = detail.replace(/^[A-Za-z][A-Za-z0-9 /'’-]{1,40}[:：]\s*/, '');
+  let explaining = false;
+  for (const sentence of splitAbilitySentences(clean)) {
+    const isHow = HOW_AR.test(sentence) || HOW_EN.test(sentence);
+    const hasNumber = /\d|%/.test(sentence);
+    if (!explaining && isHow && hasNumber) {
+      // Mixed sentence: numeric clauses are details, imperative clauses explain.
+      for (const clause of sentence.split(/\s*[،,؛;]\s*/).filter(Boolean)) {
+        if (HOW_AR.test(clause) || HOW_EN.test(clause) || /^(?:و)?(?:مت|ما ت)/.test(clause)) {
+          explanation.push(clause);
+          explaining = true;
+        } else if (explaining && !/\d|%/.test(clause)) {
+          explanation.push(clause);
+        } else {
+          details.push(clause);
+        }
+      }
+      continue;
+    }
+    if (!explaining && (isHow || HOW_MID_AR.test(sentence) || HOW_MID_EN.test(sentence)) && !hasNumber) {
+      explaining = true;
+    }
+    const detailHeavy =
+      hasNumber &&
+      /ضرر|علاج|درع|انتظار|تكلفة|مدى|ثواني|بطء|صعق|تثبيت|damage|heal(?!th)|shield|cooldown|cost|range|seconds|slow|stun|root/i.test(sentence);
+    if (explaining && detailHeavy && !isHow && !HOW_MID_AR.test(sentence) && !HOW_MID_EN.test(sentence)) {
+      // A numeric detail sentence never stays hidden in the fold, even when
+      // the guide wrote it after a how-to sentence.
+      details.push(sentence);
+    } else if (explaining) explanation.push(sentence);
+    else details.push(sentence);
+  }
+  // A guide that is only explanation leaves details to the official text/stats.
+  return { details, explanation };
+}
+
+/** One fixed colour per stat type, everywhere: AD orange, AP purple, heal green… */
+export interface SkillTextSegment {
+  text: string;
+  cls?: string;
+}
+
+export const SKILL_STAT_CLASSES = {
+  physical: 'text-orange-400 font-bold',
+  magic: 'text-purple-400 font-bold',
+  trueDamage: 'text-red-300 font-bold',
+  damage: 'text-red-400 font-bold',
+  heal: 'text-green-400 font-bold',
+  shield: 'text-amber-300 font-bold',
+  armor: 'text-yellow-500 font-bold',
+  magicResist: 'text-pink-400 font-bold',
+  speed: 'text-cyan-300 font-bold',
+  mana: 'text-blue-400 font-bold',
+  cooldown: 'text-slate-300 font-bold',
+  crit: 'text-yellow-200 font-black underline decoration-yellow-400/60 underline-offset-2',
+  haste: 'text-violet-300 font-bold',
+  gold: 'text-yellow-400 font-bold',
+  cc: 'text-amber-400 font-bold',
+  neutral: 'text-slate-200 font-bold',
+} as const;
+
+const COLOR_KEYWORDS: Array<[RegExp, string]> = [
+  [/مانا|mana/gi, SKILL_STAT_CLASSES.mana],
+  [/\bAP\b|قوة المهارات|قوة سحرية|ability power/gi, SKILL_STAT_CLASSES.magic],
+  [/\bAD\b|ضرر الهجوم|attack damage/gi, SKILL_STAT_CLASSES.physical],
+  [/ضرر سحري|سحري|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
+  [/ضرر فيزيائي|ضرر مادي|فيزيائي|مادي|physical/gi, SKILL_STAT_CLASSES.physical],
+  [/ضرر حقيقي|true damage/gi, SKILL_STAT_CLASSES.trueDamage],
+  [/علاج|يتعالج|تعالج|يعالج|شفاء|heal(?:ing|s)?/gi, SKILL_STAT_CLASSES.heal],
+  [/درع حماية|درع(?!و)|shield/gi, SKILL_STAT_CLASSES.shield],
+  [/مقاومة سحر|magic resist|\bMR\b/gi, SKILL_STAT_CLASSES.magicResist],
+  [/دروع|armor/gi, SKILL_STAT_CLASSES.armor],
+  [/بطء|تباطؤ|يبطئ|slow/gi, SKILL_STAT_CLASSES.speed],
+  [/سرعة حركة|سرعة هجوم|سرعة|move(?:ment)? speed|attack speed/gi, SKILL_STAT_CLASSES.speed],
+  [/صحة|health|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
+  [/ضرر حرج|ضربة حرجة|فرصة حرجة|كريت|كريتيكال|critical strike|critical damage|crit chance|critical|crit/gi, SKILL_STAT_CLASSES.crit],
+  [/ضرر|damage/gi, SKILL_STAT_CLASSES.damage],
+  [/تسريع المهارات|ability haste/gi, SKILL_STAT_CLASSES.haste],
+  [/دهب|ذهب|gold/gi, SKILL_STAT_CLASSES.gold],
+  [/صعق|تثبيت|ذهول|stun|root|charm|fear|taunt/gi, SKILL_STAT_CLASSES.cc],
+  [/انتظار|تبريد|cooldown|مدى|range|مدة|ثواني|ثانية|seconds?/gi, SKILL_STAT_CLASSES.cooldown],
+];
+
+function numberClass(text: string, start: number, end: number): string {
+  let best: string = SKILL_STAT_CLASSES.neutral;
+  let bestDistance = Infinity;
+  for (const [re, cls] of COLOR_KEYWORDS) {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+      const mStart = m.index;
+      const mEnd = m.index + m[0].length;
+      const distance = mEnd <= start ? start - mEnd : mStart >= end ? mStart - end : 0;
+      // A keyword right after the number ("60% AP") beats one far before it.
+      const weighted = mStart >= end ? distance + 2 : distance;
+      if (weighted < bestDistance) {
+        bestDistance = weighted;
+        best = cls;
+      }
+      if (m[0].length === 0) re.lastIndex += 1;
+    }
+  }
+  return bestDistance <= 48 ? best : SKILL_STAT_CLASSES.neutral;
+}
+
+const SKILL_TOKEN_RE =
+  /(ضرر حرج|ضربة حرجة|فرصة حرجة|ضرر سحري|ضرر فيزيائي|ضرر مادي|ضرر حقيقي|مقاومة سحر|سرعة حركة|سرعة هجوم|درع حماية|critical strike|critical damage|crit chance|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/g;
+
+export function colorizeSkillText(text: string): SkillTextSegment[] {
+  if (!text) return [];
+  const segments: SkillTextSegment[] = [];
+  let last = 0;
+  SKILL_TOKEN_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = SKILL_TOKEN_RE.exec(text)) !== null) {
+    if (m.index > last) segments.push({ text: text.slice(last, m.index) });
+    if (m[1]) {
+      const cls = numberClass(m[1], 0, m[1].length);
+      segments.push({ text: m[1], cls });
+    } else {
+      segments.push({ text: m[2], cls: numberClass(text, m.index, m.index + m[2].length) });
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) segments.push({ text: text.slice(last) });
+  return segments;
 }
 
 export const abilityTermLabel = (term: AbilityTerm, lang: Lang): string => (lang === 'en' ? term.en : term.ar);
