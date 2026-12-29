@@ -2364,6 +2364,25 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'tahmkench' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["3 stacks, "], ["5s", C_CD], [", expire one per "], ["0.67s", C_CD]], [["Bonus magic damage "], ["5–60 +4% bonus health", C_MAGIC]], [["At 3 stacks Q stuns and R devours an enemy"]]], short: "Bonus health is your damage. Count to 3." },
+              { stats: [[["Cooldown "], ["7 / 6.5 / 6 / 5.5 / 5s", C_CD], [" • "], ["Cost "], ["50 / 46 / 42 / 38 / 34 Mana", C_MANA], [" • "], ["Range "], ["900", C_CD]], [["Magic damage "], ["75 / 120 / 165 / 210 / 255 +100% AP", C_MAGIC], ["; slow "], ["50%", C_MS], [" for "], ["2s", C_CD]], [["Champion heal "], ["10 / 20 / 30 / 40 / 50 +5–7% missing health", C_HP], ["; 3 stacks stun "], ["1.5s", C_CD]]], short: "Max first. Hit champions, not minions." },
+              { stats: [[["Cooldown "], ["21 / 20 / 19 / 18 / 17s", C_CD], [" • "], ["Cost "], ["60 / 75 / 90 / 105 / 120 Mana", C_MANA], [" • "], ["Range "], ["1000–1200", C_CD]], [["Channel "], ["1.35s", C_CD], [", marker after "], ["0.75s", C_CD], ["; magic damage "], ["100 / 135 / 170 / 205 / 240 +150% AP", C_MAGIC]], [["Knock up and stun "], ["1s", C_CD], ["; champion hit refunds "], ["40–50%", C_CD], [" cooldown"]]], short: "Max second. Dive from fog or after Q slow." },
+              { stats: [[["Cooldown "], ["3s", C_CD], [" • "], ["No cost"]], [["Grey health stored "], ["15 / 23 / 31 / 39 / 47%", C_HP], [", near 2 enemies "], ["42–50%", C_HP]], [["Heal back "], ["60–100%", C_HP], [" after "], ["4s", C_CD], [" safe; active shield "], ["2.5s", C_CD]]], short: "Max last. Shield only when you would die." },
+              { stats: [[["Cooldown "], ["120 / 100 / 80s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Range "], ["250", C_CD], [" • "], ["Unlocks "], ["6 / 11 / 16", C_CD]], [["Ally shield "], ["650 / 800 / 950 +100% AP", C_HP], ["; your speed "], ["+60%", C_MS], ["; carry up to "], ["3s", C_CD]], [["Enemy spit magic damage "], ["100 / 250 / 400 +15% max health", C_MAGIC], ["; you slowed "], ["40%", C_MS]]], short: "Save the carry, or isolate a 3-stack enemy." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["3 ستاكات لمدة "], ["5 ثواني", C_CD], [" وبتقع واحدة كل "], ["0.67 ثانية", C_CD]], [["ضرر سحري إضافي "], ["5–60 +4% صحة إضافية", C_MAGIC]], [["عند 3 ستاكات Q بتصعق وR بتبلع العدو"]]], short: "الصحة الإضافية هي ضررك. عد لحد 3." },
+              { stats: [[["الانتظار "], ["7 / 6.5 / 6 / 5.5 / 5", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 46 / 42 / 38 / 34 مانا", C_MANA], [" • "], ["المدى "], ["900", C_CD]], [["ضرر سحري "], ["75 / 120 / 165 / 210 / 255 +100% AP", C_MAGIC], [" وبطء "], ["50%", C_MS], [" لمدة "], ["ثانيتين", C_CD]], [["علاج ضد بطل "], ["10 / 20 / 30 / 40 / 50 +5–7% صحة ناقصة", C_HP], [" و3 ستاكات صعق "], ["1.5 ثانية", C_CD]]], short: "كبّرها الأول. اصيب البطل مش المينيون." },
+              { stats: [[["الانتظار "], ["21 / 20 / 19 / 18 / 17", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["60 / 75 / 90 / 105 / 120 مانا", C_MANA], [" • "], ["المدى "], ["1000–1200", C_CD]], [["قناة "], ["1.35 ثانية", C_CD], [" والعلامة بعد "], ["0.75 ثانية", C_CD], [" وضرر سحري "], ["100 / 135 / 170 / 205 / 240 +150% AP", C_MAGIC]], [["رفع وصعق "], ["ثانية", C_CD], [" وإصابة بطل بترجع "], ["40–50%", C_CD], [" من الانتظار"]]], short: "كبّرها تانية. اغطس من الضباب أو بعد بطء Q." },
+              { stats: [[["الانتظار "], ["3 ثواني", C_CD], [" • "], ["من غير تكلفة"]], [["صحة رمادية بتتخزن "], ["15 / 23 / 31 / 39 / 47%", C_HP], [" وجنب عدوين "], ["42–50%", C_HP]], [["علاج راجع "], ["60–100%", C_HP], [" بعد "], ["4 ثواني", C_CD], [" أمان، والأكتيف درع "], ["2.5 ثانية", C_CD]]], short: "كبّرها آخر حاجة. الدرع بس لو هتموت." },
+              { stats: [[["الانتظار "], ["120 / 100 / 80", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["المدى "], ["250", C_CD], [" • "], ["بيتفتح "], ["6 / 11 / 16", C_CD]], [["درع الحليف "], ["650 / 800 / 950 +100% AP", C_HP], [" وسرعتك "], ["+60%", C_MS], [" وبتشيله لحد "], ["3 ثواني", C_CD]], [["بصق العدو ضرر سحري "], ["100 / 250 / 400 +15% صحة قصوى", C_MAGIC], [" وانت مبطأ "], ["40%", C_MS]]], short: "انقذ الكاري، أو اعزل عدو أبو 3 ستاكات." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'swain'
         ? (
       game === 'lol-pc'

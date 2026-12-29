@@ -1928,24 +1928,25 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
 
   TahmKench: {
     lol: {
-      titleAr: 'كومبو Q-W المفاجئ وبلع الحليف أو الخصم بـ R',
-      titleEn: 'Tahm Kench 3-Stack Q-Stun / R Devour & W Dive',
+      titleAr: 'عد الستاكات وغطس بالحليف ومتحرقش الصحة الرمادية',
+      titleEn: 'Count Stacks, Dive With Your Ally, Keep Grey Health',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضرب 3 ضربات (Passive) ثم اضغط Q للـ Stun، أو اضغط R لبلع الخصم ورميه تحت برجك!',
-        'تقدر تضغط Q وأنت لسه جوه طيران الـ W أو تضرب Q من بعيد وبعدها تدخل بـ W في اللحظة اللي اللسان يلمس الخصم.',
-        'في التيم فايت، تقدر تبلع راميك بالـ R لإنقاذه من أي قاتل أو Ult قاتلة.'
+        'الستاكات بتقع واحدة كل 0.67 ثانية بعد مدتها، فعند ستاكتين اضرب مرة بسرعة بدل ما تبدأ من صفر.',
+        'تقدر تستخدم W وانت شايل حليف في R؛ الإنقاذ الحقيقي R ثم W بعيد، وعلامة W بتظهر للعدو بعد 0.75 ثانية فغطس من الضباب.',
+        'متحولش الصحة الرمادية لدرع بـ E إلا لو هتموت؛ لو خرجت من الضرر 4 ثواني بترجع علاج كبير.'
       ],
       tipsEn: [
-        'Apply 3 Passive stacks to either stun with Q or Devour enemies with R into your turret.',
-        'Always use R defensively to swallow and save your carry from assassins.',
-        'Time E shield right after absorbing burst to retain maximum grey health.'
+        'Stacks expire one every 0.67 seconds after their duration, so at two stacks hit once quickly instead of restarting.',
+        'W works while carrying an ally in R; the real save is R then W away, and the W marker shows after 0.75 seconds so dive from fog.',
+        'Only convert grey health with E when you would die; avoid damage for 4 seconds and it returns as a large heal.'
       ],
-      summaryAr: 'بلع الخصم تحت البرج أو إنقاذ الرامي بالـ R يجعل Tahm Kench سداً منيعاً.',
-      summaryEn: 'Clutch R Devours and 3-stack Q stuns control both lane and teamfights.'
+      summaryAr: 'عد الستاكات والإنقاذ بـ R وW والصحة الرمادية هي قلب تام كينش.',
+      summaryEn: 'Stack counting, R plus W saves and grey health are the heart of Tahm Kench.'
     }
   },
+
   Taliyah: {
     lol: {
       titleAr: 'حجز الداشات بحقل E وسحب W-E السريع',
