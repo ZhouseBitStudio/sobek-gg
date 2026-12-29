@@ -5235,8 +5235,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Talon": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراته 1 و2 و3 وUlt: الباسيف نزيفه 100 لحد 300 و90% على الوحوش وسرعة 50% لو بطل مات وهو بينزف، والمهارة 1 انتظارها 7 لحد 5.5 ثواني وقتلها بيعالج 35 لحد 70 وبيقلل الانتظار 65% وسرعة نطتها بتزيد مع اختراق الدروع، والمهارة 2 راجعتها بتباطؤ 40 لحد 55% و80% على الوحوش، والمهارة 3 حيطةها بتقفل 135 لحد 60 ثانية، والـ Ult بيتفتح مستوى 5 وانتظاره 65 لحد 45 ثانية وإعادة إلقائه بعد ثانية بتجمع الشفرات.",
+    "wrDiffEn": "In Wild Rift his skills are 1, 2, 3 and Ult: passive bleed is 100 to 300 at 90% against monsters with 50% move speed if a champion dies bleeding, Skill 1 cooldown is 7 to 5.5 seconds with a kill healing 35 to 70 and cutting cooldown by 65% and dash speed scaling with armor penetration, Skill 2 return slows 40 to 55% at 80% against monsters, Skill 3 wall locks 135 to 60 seconds, and Ult unlocks at level 5 with 65 to 45 seconds cooldown and a recast after 1 second converging the blades.",
     "skills": [
       {
         "slot": "Passive",

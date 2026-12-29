@@ -1985,6 +1985,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Timing the field with the shove and managing Worked Ground are the heart of Wild Rift Taliyah.'
     }
   },
+  Talon: {
+    lol: {
+      titleAr: 'كومبو Flower بـ R في نص نطة Q وحيطة الخروج',
+      titleEn: 'Flower Combo With R Mid-Q Leap and the Exit Wall',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'في Flower اضرب W ثم Q واضرب R وانت في نص النطة؛ الضربة العادية عند الوصول بتجمع الشفرات على الهدف وبتفتح النزيف.',
+        'من قريب Q كريتيكال 150% وبتصفّر الضربة؛ AA ثم Q ثم AA أسرع انفجار من غير R.',
+        'اختار حيطة خروج مختلفة قبل الدخول؛ الحيطة اللي نطيتها بـ E بتقفل عليك مدة طويلة.'
+      ],
+      tipsEn: [
+        'In Flower cast W then Q and press R mid-leap; the basic attack on arrival converges the blades on the target and triggers the bleed.',
+        'Up close Q crits for 150% and resets the attack; AA, Q, AA is your fastest burst without R.',
+        'Pick a different exit wall before going in; the wall you vaulted with E locks for a long time.'
+      ],
+      summaryAr: 'توقيت R مع نطة Q وإدارة الحيطان هو قلب تالون.',
+      summaryEn: 'Timing R with the Q leap and managing walls are the heart of Talon.'
+    },
+    wr: {
+      titleAr: 'المهارة 2 والـ Ult وكسر الاختفاء بالمهارة 1',
+      titleEn: 'Skill 2, Ult and Breaking Stealth With Skill 1',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'اضرب المهارة 2 ثم Ult واكسر الاختفاء بالمهارة 1 على الهدف؛ الشفرات كلها بتتجمع عليه والضربة بتفتح النزيف.',
+        'من قريب المهارة 1 كريتيكال 150% وبتصفّر الضربة، وقتلها بيقلل انتظارها 65% فتقدر تنط على هدف تاني.',
+        'اختار حيطة خروج مختلفة قبل الدخول؛ الحيطة اللي نطيتها بالمهارة 3 بتقفل عليك مدة طويلة.'
+      ],
+      tipsEn: [
+        'Cast Skill 2 then Ult and break stealth with Skill 1 on the target; every blade converges on them and the attack triggers the bleed.',
+        'Up close Skill 1 crits for 150% and resets the attack, and a kill cuts its cooldown by 65% so you can leap to a second target.',
+        'Pick a different exit wall before going in; the wall you vaulted with Skill 3 locks for a long time.'
+      ],
+      summaryAr: 'توقيت Ult مع المهارة 2 وإدارة الحيطان هو قلب تالون في Wild Rift.',
+      summaryEn: 'Timing Ult with Skill 2 and managing walls are the heart of Wild Rift Talon.'
+    }
+  },
   Taric: {
     lol: {
       titleAr: 'توجيه E عبر حليف داش وتوقيت R قبل الانفجار بـ 2.5 ثانية',

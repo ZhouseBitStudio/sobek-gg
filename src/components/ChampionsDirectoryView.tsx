@@ -2365,6 +2365,41 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         )
 
 
+        : activeChamp.id.toLowerCase() === 'talon'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Wound stacks "], ["3", C_PHYS], [" for "], ["6s", C_CD]], [["Basic attack at 3 stacks bleeds "], ["80 – 280 +210% bonus AD", C_PHYS], [" over "], ["2s", C_CD]], [["Each W and R blade pass adds a stack"]]], short: "Land the basic attack at 3 stacks." },
+              { stats: [[["Cooldown "], ["8 / 7.5 / 7 / 6.5 / 6s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA], [" • "], ["Range "], ["575", C_CD]], [["Leap stab physical damage "], ["65 / 85 / 105 / 125 / 145 +100% bonus AD", C_PHYS]], [["Melee crit "], ["150%", C_PHYS], [", bonus range "], ["75", C_CD], ["; kill heals "], ["9 – 55", C_HP], [" and cuts cooldown "], ["50%", C_CD]]], short: "Max second. R can be cast mid-leap." },
+              { stats: [[["Cooldown "], ["9 / 8.5 / 8 / 7.5 / 7s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 / 70 Mana", C_MANA]], [["Out physical damage "], ["50 / 60 / 70 / 80 / 90 +40% bonus AD", C_PHYS], [", pause "], ["0.7s", C_CD]], [["Return "], ["60 / 90 / 120 / 150 / 180 +90% bonus AD", C_PHYS], [", slow "], ["40 / 45 / 50 / 55 / 60%", C_MS], [" for "], ["1s", C_CD]]], short: "Max first. The return is the stronger half." },
+              { stats: [[["No cost"], [" • "], ["Cooldown "], ["2s", C_CD], [" • "], ["Vault up to "], ["800 units", C_CD]], [["Same wall locks "], ["160 / 135 / 110 / 85 / 60s", C_CD]], [["Unobstructed vision crossing; revealed "], ["0.6s", C_CD], [" if seen landing"]]], short: "Max last. Plan a different exit wall." },
+              { stats: [[["Cooldown "], ["100 / 80 / 60s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA]], [["Blade ring physical damage "], ["90 / 135 / 180 +100% bonus AD", C_PHYS], [" each pass"]], [["Invisible, move speed "], ["40 / 55 / 70%", C_MS], [" up to "], ["2.5s", C_CD], ["; break stealth on target to converge"]]], short: "Cast mid-Q leap for the Flower combo." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["ستاكات Wound "], ["3", C_PHYS], [" لمدة "], ["6 ثواني", C_CD]], [["ضربة عادية عند 3 ستاكات نزيف "], ["80 – 280 +210% من AD الإضافي", C_PHYS], [" خلال "], ["ثانيتين", C_CD]], [["كل مرور لشفرات W وR بستاك"]]], short: "اوصل للضربة العادية عند 3 ستاكات." },
+              { stats: [[["الانتظار "], ["8 / 7.5 / 7 / 6.5 / 6", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["40 مانا", C_MANA], [" • "], ["المدى "], ["575", C_CD]], [["نطة وضربة بضرر فيزيائي "], ["65 / 85 / 105 / 125 / 145 +100% من AD الإضافي", C_PHYS]], [["من قريب كريتيكال "], ["150%", C_PHYS], [" ومدى زيادة "], ["75", C_CD], ["؛ القتل بيعالج "], ["9 – 55", C_HP], [" وبيقلل الانتظار "], ["50%", C_CD]]], short: "كبّرها تانية. R بيتلقي في نص النطة." },
+              { stats: [[["الانتظار "], ["9 / 8.5 / 8 / 7.5 / 7", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 / 70 مانا", C_MANA]], [["الرايحة بضرر فيزيائي "], ["50 / 60 / 70 / 80 / 90 +40% من AD الإضافي", C_PHYS], [" ووقفة "], ["0.7 ثانية", C_CD]], [["الراجعة "], ["60 / 90 / 120 / 150 / 180 +90% من AD الإضافي", C_PHYS], [" وتباطؤ "], ["40 / 45 / 50 / 55 / 60%", C_MS], [" لمدة "], ["ثانية", C_CD]]], short: "كبّرها الأول. الراجعة هي الأقوى." },
+              { stats: [[["من غير تكلفة"], [" • "], ["الانتظار "], ["ثانيتين", C_CD], [" • "], ["نطة لحد "], ["800 وحدة", C_CD]], [["نفس الحيطة بتقفل "], ["160 / 135 / 110 / 85 / 60 ثانية", C_CD]], [["رؤية من غير حجب وانت بتعدي؛ بتتكشف "], ["0.6 ثانية", C_CD], [" لو اتشافت وانت نازل"]]], short: "كبّرها آخر حاجة. خطط لحيطة خروج تانية." },
+              { stats: [[["الانتظار "], ["100 / 80 / 60", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA]], [["حلقة شفرات بضرر فيزيائي "], ["90 / 135 / 180 +100% من AD الإضافي", C_PHYS], [" كل مرور"]], [["اختفاء وسرعة حركة "], ["40 / 55 / 70%", C_MS], [" لحد "], ["2.5 ثانية", C_CD], ["؛ اكسر الاختفاء على الهدف للتجميع"]]], short: "اضربه في نص نطة Q لكومبو Flower." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" • "], ["Wound stacks "], ["3", C_PHYS], [" for "], ["6s", C_CD]], [["Basic attack at 3 stacks bleeds "], ["100 – 300 +210% bonus AD", C_PHYS], [" over "], ["2s", C_CD], [", monsters "], ["90%", C_PHYS]], [["Kill while bleeding: move speed "], ["50%", C_MS], [" decaying over "], ["2s", C_CD]]], short: "Land the basic attack at 3 stacks." },
+              { stats: [[["Cooldown "], ["7 / 6.5 / 6 / 5.5s", C_CD], [" • "], ["Cost "], ["40 Mana", C_MANA]], [["Leap stab physical damage "], ["75 / 100 / 125 / 150 +100% bonus AD", C_PHYS]], [["Melee crit "], ["150%", C_PHYS], [" at "], ["113 / 150 / 188 / 225", C_PHYS], ["; kill heals "], ["35 – 70", C_HP], [" and cuts cooldown "], ["65%", C_CD]]], short: "Max first. Dash speeds up with armor penetration." },
+              { stats: [[["Cooldown "], ["8 / 7.5 / 7 / 6.5s", C_CD], [" • "], ["Cost "], ["50 / 55 / 60 / 65 Mana", C_MANA]], [["Out physical damage "], ["40 / 50 / 60 / 70 +45% bonus AD", C_PHYS], [", pause "], ["0.75s", C_CD], [", monsters "], ["80%", C_PHYS]], [["Return "], ["60 / 100 / 140 / 180 +100% bonus AD", C_PHYS], [", slow "], ["40 / 45 / 50 / 55%", C_MS], [" for "], ["1s", C_CD]]], short: "Max second. The return is the stronger half." },
+              { stats: [[["No cost"], [" • "], ["Cooldown "], ["1s", C_CD], [" • "], ["Vault up to "], ["800 units", C_CD]], [["Same wall locks "], ["135 / 110 / 85 / 60s", C_CD]], [["Unobstructed vision crossing; Ult can be cast mid-vault"]]], short: "Max last. Plan a different exit wall." },
+              { stats: [[["Cooldown "], ["65 / 55 / 45s", C_CD], [" • "], ["Cost "], ["100 Mana", C_MANA], [" • "], ["Unlocks "], ["5 / 9 / 13", C_CD]], [["Blade ring physical damage "], ["90 / 135 / 180 +110% bonus AD", C_PHYS], [" each pass"]], [["Invisible, move speed "], ["40 / 55 / 70%", C_MS], [" up to "], ["2.5s", C_CD], ["; recast after "], ["1s", C_CD], [" to converge"]]], short: "Unlocks at level 5. Break stealth on the target." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" • "], ["ستاكات Wound "], ["3", C_PHYS], [" لمدة "], ["6 ثواني", C_CD]], [["ضربة عادية عند 3 ستاكات نزيف "], ["100 – 300 +210% من AD الإضافي", C_PHYS], [" خلال "], ["ثانيتين", C_CD], [" والوحوش "], ["90%", C_PHYS]], [["قتلة أثناء النزيف: سرعة حركة "], ["50%", C_MS], [" بتقل خلال "], ["ثانيتين", C_CD]]], short: "اوصل للضربة العادية عند 3 ستاكات." },
+              { stats: [[["الانتظار "], ["7 / 6.5 / 6 / 5.5", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["40 مانا", C_MANA]], [["نطة وضربة بضرر فيزيائي "], ["75 / 100 / 125 / 150 +100% من AD الإضافي", C_PHYS]], [["من قريب كريتيكال "], ["150%", C_PHYS], [" بضرر "], ["113 / 150 / 188 / 225", C_PHYS], ["؛ القتل بيعالج "], ["35 – 70", C_HP], [" وبيقلل الانتظار "], ["65%", C_CD]]], short: "كبّرها الأول. سرعة النطة بتزيد مع اختراق الدروع." },
+              { stats: [[["الانتظار "], ["8 / 7.5 / 7 / 6.5", C_CD], [" ثواني"], [" • "], ["التكلفة "], ["50 / 55 / 60 / 65 مانا", C_MANA]], [["الرايحة بضرر فيزيائي "], ["40 / 50 / 60 / 70 +45% من AD الإضافي", C_PHYS], [" ووقفة "], ["0.75 ثانية", C_CD], [" والوحوش "], ["80%", C_PHYS]], [["الراجعة "], ["60 / 100 / 140 / 180 +100% من AD الإضافي", C_PHYS], [" وتباطؤ "], ["40 / 45 / 50 / 55%", C_MS], [" لمدة "], ["ثانية", C_CD]]], short: "كبّرها تانية. الراجعة هي الأقوى." },
+              { stats: [[["من غير تكلفة"], [" • "], ["الانتظار "], ["ثانية", C_CD], [" • "], ["نطة لحد "], ["800 وحدة", C_CD]], [["نفس الحيطة بتقفل "], ["135 / 110 / 85 / 60 ثانية", C_CD]], [["رؤية من غير حجب وانت بتعدي؛ Ult بيتلقي في نص النطة"]]], short: "كبّرها آخر حاجة. خطط لحيطة خروج تانية." },
+              { stats: [[["الانتظار "], ["65 / 55 / 45", C_CD], [" ثانية"], [" • "], ["التكلفة "], ["100 مانا", C_MANA], [" • "], ["بيتفتح "], ["5 / 9 / 13", C_CD]], [["حلقة شفرات بضرر فيزيائي "], ["90 / 135 / 180 +110% من AD الإضافي", C_PHYS], [" كل مرور"]], [["اختفاء وسرعة حركة "], ["40 / 55 / 70%", C_MS], [" لحد "], ["2.5 ثانية", C_CD], ["؛ إعادة بعد "], ["ثانية", C_CD], [" للتجميع"]]], short: "بيتفتح مستوى 5. اكسر الاختفاء على الهدف." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'taliyah'
         ? (
       game === 'lol-pc'
