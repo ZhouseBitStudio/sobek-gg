@@ -1025,22 +1025,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Rakan: {
     lol: {
-      titleAr: 'تريكة R-W-Flash للـ Engage المستحيل الهروب منه',
-      titleEn: 'Rakan R-W Instant Charm-Knockup & E Escape',
+      titleAr: 'تريكة R ثم Flash ثم W والخروج بـE',
+      titleEn: 'Rakan R, Flash, W Engage and E Escape',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'فعل R (The Quickness) الأول ثم Flash → W وسط فريق الخصم عشان تسحرهم وترفعهم قبل ما يلمسوا Flash!',
-        'اتأكد إن معاك حليف قريب في مدى الـ E عشان ترجع بأمان بعد الـ Engage، ولو معاك Xayah مدى E بيتضاعف.',
-        'استخدم Q أثناء القتال وعالج حليفك بلمسه فوراً.'
+        'فعّل R واستنى لحظة التفعيل تخلص، وبعدين Flash وسط التجمع وW عشان السحر يمسكهم قبل الرفع.',
+        'اتأكد إن معاك حليف قريب في مدى E عشان ترجع بأمان بعد الدخول، ومع Xayah مدى E بيزيد من 700 لـ1000.',
+        'استخدم Q على بطل أثناء القتال والمس حليفك فورًا عشان العلاج يشتغل بدل انتظار 3 ثواني.'
       ],
       tipsEn: [
-        'Activate R before Flashing and W-ing into enemies so they get Charmed before they can Flash your knock-up.',
-        'Always verify an ally is in E dash range before diving in.',
-        'Remember E range doubles when dashing to Xayah.'
+        'Cast R and let the cast finish, then Flash into the group and W so the charm holds them before the knock-up.',
+        'Make sure an ally is in E range to return to safely; with Xayah, E range rises from 700 to 1000.',
+        'Hit Q on a champion during the fight and touch your ally at once so the heal triggers instead of waiting 3 seconds.'
       ],
-      summaryAr: 'تشغيل R قبل W-Flash والخروج بـ E هو أسرع Engage في اللعبة.',
-      summaryEn: 'Pre-cast R into Flash-W engages and safe E snapbacks win teamfights.'
+      summaryAr: 'R ثم Flash ثم W بيمسك التجمع بالسحر والرفع، وإعادة E هي مخرجك.',
+      summaryEn: 'R into Flash and W locks a group with charm and knock-up, and the E recast is your way out.'
     }
   },
   Rammus: {

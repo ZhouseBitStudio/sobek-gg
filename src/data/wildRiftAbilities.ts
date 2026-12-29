@@ -4039,8 +4039,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Rakan": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت الألت بتتفتح مستوى 5 وسرعتها 60% وانتظارها 80/70/60، والمهارات الأساسية 4 مستويات بأرقام مختلفة عن PC. المهارة 3 على Xayah درعها أكبر بـ25% وانتظارها أقل، بينما في PC مدى E على Xayah بيزيد من 700 لـ1000 والدرع نفسه مش بيكبر.",
+    "wrDiffEn": "In Wild Rift the Ult unlocks at level 5 with 60% move speed on an 80/70/60 cooldown, and basic abilities have 4 ranks with different numbers from PC. Skill 3 on Xayah shields 25% more on a shorter cooldown, while on PC E range to Xayah rises from 700 to 1000 and the shield itself does not grow.",
     "skills": [
       {
         "slot": "Passive",
@@ -4070,8 +4070,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "3",
         "nameEn": "BATTLE DANCE",
         "nameAr": "رقصة القتال",
-        "descAr": "يطير نحو بطل حليف ليمنحه درعًا. يمكن إعادة إلقاء القدرة مجانًا لمدة قصيرة. لدى إلقاء القدرة على زايا، تتضاعف أرقام الدرع وتتقلص فترة التبريد.",
-        "descEn": "Flies to an allied champion granting them a shield. Can be re-cast for free for a short duration. When cast on Xayah, the shield amount is doubled and the cooldown is reduced.",
+        "descAr": "يطير نحو بطل حليف ليمنحه درعًا. يمكن إعادة إلقاء القدرة مجانًا لمدة قصيرة. لدى إلقاء القدرة على زايا، يزيد الدرع بنسبة 25% وتتقلص فترة التبريد.",
+        "descEn": "Flies to an allied champion granting them a shield. Can be re-cast for free for a short duration. When cast on Xayah, the shield amount is increased by 25% and the cooldown is reduced.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/927167ecd7b9d5512852779ac45b249828acb13e-96x96.jpg?accountingTag=WR"
       },
       {
