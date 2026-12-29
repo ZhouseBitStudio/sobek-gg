@@ -2530,6 +2530,45 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+
+        : activeChamp.id.toLowerCase() === 'tryndamere' && game === 'lol-pc'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Fury "], ["5", C_PHYS], [" per attack, "], ["10", C_PHYS], [" per crit or kill, max "], ["100", C_PHYS], [" • "], ["Crit chance "], ["0.5% per Fury", C_PHYS], [", up to "], ["+50%", C_PHYS], [" • "], ["Decays after "], ["8s", C_CD], [" out of combat"]]], short: "Charge Fury on the wave before fighting." },
+              { stats: [[["Cooldown "], ["12s", C_CD], [" • "], ["Cost all Fury"], [" • "], ["Bonus AD up to "], ["20 / 35 / 50 / 65 / 80", C_PHYS], [" at 90% missing health • "], ["Heal "], ["30 / 40 / 50 / 60 / 70", C_HP], [" + "], ["0.5 / 0.95 / 1.4 / 1.85 / 2.3 per Fury", C_HP], [", max "], ["80 / 135 / 190 / 245 / 300", C_HP]]], short: "Max first. Heal as you leave, not while swinging." },
+              { stats: [[["Cooldown "], ["14s", C_CD], [" • "], ["No cost"], [" • "], ["Range "], ["850", C_CD], [" • "], ["Bonus AD cut "], ["20 / 35 / 50 / 65 / 80", C_PHYS], [" for "], ["4s", C_CD], [" • "], ["Slow facing away "], ["30 / 35 / 40 / 45 / 50%", C_MS], [" for "], ["3.25s", C_CD]]], short: "Max last. Hold it for the back-turn." },
+              { stats: [[["Cooldown "], ["12 / 11 / 10 / 9 / 8s", C_CD], [" • "], ["No cost"], [" • "], ["Range "], ["660", C_CD], [" • "], ["Physical damage "], ["80 / 120 / 160 / 200 / 240 +100% bonus AD +80% AP", C_PHYS], [" • "], ["Fury "], ["2", C_PHYS], [" per enemy, "], ["5", C_PHYS], [" per champion • crit cuts cooldown "], ["0.75s", C_CD], [", "], ["1.5s", C_CD], [" on champions"]]], short: "Max second. Crits bring the spin back." },
+              { stats: [[["Cooldown "], ["120 / 100 / 80s", C_CD], [" • "], ["No cost"], [" • "], ["Duration "], ["5s", C_CD], [" • "], ["Health cannot drop below "], ["30 / 50 / 70", C_HP], [" • "], ["Fury at once "], ["50 / 75 / 100", C_PHYS], ["; castable while locked down, unlocks "], ["6 / 11 / 16", C_CD]]], short: "Press it late, heal with Q before it ends." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["Fury "], ["5", C_PHYS], [" على الضربة و"], ["10", C_PHYS], [" على الكريت أو القتلة لحد "], ["100", C_PHYS], [" • "], ["فرصة كريت "], ["0.5% لكل Fury", C_PHYS], [" لحد "], ["+50%", C_PHYS], [" • "], ["بيقل بعد "], ["8", C_CD], [" ثواني بره القتال"]]], short: "اشحن Fury على الموجة قبل الخناقة." },
+              { stats: [[["الانتظار "], ["12", C_CD], [" ثانية"], [" • "], ["التكلفة كل الـ Fury"], [" • "], ["AD إضافي لحد "], ["20 / 35 / 50 / 65 / 80", C_PHYS], [" عند 90% صحة ناقصة • "], ["علاج "], ["30 / 40 / 50 / 60 / 70", C_HP], [" زائد "], ["0.5 / 0.95 / 1.4 / 1.85 / 2.3 لكل Fury", C_HP], [" لحد "], ["80 / 135 / 190 / 245 / 300", C_HP]]], short: "كبّرها الأول. عالج وانت طالع مش وانت بتضرب." },
+              { stats: [[["الانتظار "], ["14", C_CD], [" ثانية"], [" • "], ["من غير تكلفة"], [" • "], ["المدى "], ["850", C_CD], [" • "], ["خفض Bonus AD "], ["20 / 35 / 50 / 65 / 80", C_PHYS], [" لمدة "], ["4", C_CD], [" ثواني • "], ["بطء اللي لافف ضهره "], ["30 / 35 / 40 / 45 / 50%", C_MS], [" لمدة "], ["3.25", C_CD], [" ثانية"]]], short: "كبّرها آخر حاجة. احفظها للفّة الضهر." },
+              { stats: [[["الانتظار "], ["12 / 11 / 10 / 9 / 8", C_CD], [" ثواني"], [" • "], ["من غير تكلفة"], [" • "], ["المدى "], ["660", C_CD], [" • "], ["ضرر فيزيائي "], ["80 / 120 / 160 / 200 / 240 +100% AD إضافي +80% AP", C_PHYS], [" • "], ["Fury "], ["2", C_PHYS], [" عن كل عدو و"], ["5", C_PHYS], [" عن البطل • الكريت بيقلل الانتظار "], ["0.75", C_CD], [" ثانية و"], ["1.5", C_CD], [" على الأبطال"]]], short: "كبّرها تانية. الكريت بيرجع الاندفاعة." },
+              { stats: [[["الانتظار "], ["120 / 100 / 80", C_CD], [" ثانية"], [" • "], ["من غير تكلفة"], [" • "], ["المدة "], ["5", C_CD], [" ثواني • "], ["الصحة مش بتنزل تحت "], ["30 / 50 / 70", C_HP], [" • "], ["Fury فورًا "], ["50 / 75 / 100", C_PHYS], [" وتتضغط وانت متثبت وبتتفتح "], ["6 / 11 / 16", C_CD]]], short: "اضغطها متأخر وعالج بـ Q قبل ما تخلص." }
+            ]
+        )
+
+        : activeChamp.id.toLowerCase() === 'tryndamere' && game === 'wild-rift'
+        ? (
+      lang === 'en'
+        ? [
+              { stats: [[["No cost"], [" • "], ["Crit chance "], ["0.5% per Fury", C_PHYS], [", up to "], ["+50%", C_PHYS], [" at "], ["100 Fury", C_PHYS], [" • "], ["Crit above "], ["100%", C_PHYS], [" converts to AD, "], ["1 per 1%", C_PHYS], [" • "], ["Fury from attacks, crits and kills"]]], short: "Charge Fury before fighting; excess crit becomes AD." },
+              { stats: [[["Cooldown "], ["10.5s", C_CD], [" • "], ["Cost all Fury"], [" • "], ["Bonus AD "], ["0.3 / 0.5 / 0.7 / 0.9", C_PHYS], [" per 1% health missing • "], ["Heal "], ["55 / 65 / 75 / 85 +30% AP", C_HP], [" + "], ["1.5 / 2.1 / 2.7 / 3.3 per Fury", C_HP], [", max "], ["205 / 275 / 345 / 415", C_HP]]], short: "Max first. Heal as you leave, not while swinging." },
+              { stats: [[["Cooldown "], ["12s", C_CD], [" • "], ["No cost"], [" • "], ["AD cut "], ["20 / 40 / 60 / 80", C_PHYS], [" for "], ["3s", C_CD], [" • "], ["Slow moving away "], ["25 / 30 / 35 / 40%", C_MS]]], short: "Max last. Hold it for the back-turn." },
+              { stats: [[["Cooldown "], ["11 / 10 / 9 / 8s", C_CD], [" • "], ["No cost"], [" • "], ["Physical damage "], ["80 / 130 / 180 / 230 +110% bonus AD +80% AP", C_PHYS], [" • "], ["Fury "], ["4", C_PHYS], [" per enemy hit • crit cuts cooldown "], ["1s", C_CD], [", "], ["2s", C_CD], [" on champions; crosses terrain"]]], short: "Max second. Spin through waves to charge Fury." },
+              { stats: [[["Cooldown "], ["90 / 80 / 70s", C_CD], [" • "], ["No cost"], [" • "], ["Cannot die for "], ["5s", C_CD], [" • "], ["Fury at once "], ["50 / 75 / 100", C_PHYS], ["; castable while crowd controlled, unlocks "], ["5 / 9 / 13", C_CD]]], short: "Press it late, heal with Skill 1 before it ends." }
+            ]
+        : [
+              { stats: [[["من غير تكلفة"], [" • "], ["فرصة كريت "], ["0.5% لكل Fury", C_PHYS], [" لحد "], ["+50%", C_PHYS], [" عند "], ["100 Fury", C_PHYS], [" • "], ["الكريت فوق "], ["100%", C_PHYS], [" بيتحول AD بمعدل "], ["1 لكل 1%", C_PHYS], [" • "], ["Fury من الضربات والكريت والقتل"]]], short: "اشحن Fury قبل الخناقة، والكريت الزيادة بيبقى AD." },
+              { stats: [[["الانتظار "], ["10.5", C_CD], [" ثانية"], [" • "], ["التكلفة كل الـ Fury"], [" • "], ["AD إضافي "], ["0.3 / 0.5 / 0.7 / 0.9", C_PHYS], [" عن كل 1% صحة ناقصة • "], ["علاج "], ["55 / 65 / 75 / 85 +30% AP", C_HP], [" زائد "], ["1.5 / 2.1 / 2.7 / 3.3 لكل Fury", C_HP], [" لحد "], ["205 / 275 / 345 / 415", C_HP]]], short: "كبّرها الأول. عالج وانت طالع مش وانت بتضرب." },
+              { stats: [[["الانتظار "], ["12", C_CD], [" ثانية"], [" • "], ["من غير تكلفة"], [" • "], ["خفض AD "], ["20 / 40 / 60 / 80", C_PHYS], [" لمدة "], ["3", C_CD], [" ثواني • "], ["بطء اللي بيبعد "], ["25 / 30 / 35 / 40%", C_MS]]], short: "كبّرها آخر حاجة. احفظها للفّة الضهر." },
+              { stats: [[["الانتظار "], ["11 / 10 / 9 / 8", C_CD], [" ثواني"], [" • "], ["من غير تكلفة"], [" • "], ["ضرر فيزيائي "], ["80 / 130 / 180 / 230 +110% AD إضافي +80% AP", C_PHYS], [" • "], ["Fury "], ["4", C_PHYS], [" عن كل عدو • الكريت بيقلل الانتظار "], ["1", C_CD], [" ثانية و"], ["2", C_CD], [" على الأبطال وبتعدي التضاريس"]]], short: "كبّرها تانية. اندفع وسط الموجة لشحن Fury." },
+              { stats: [[["الانتظار "], ["90 / 80 / 70", C_CD], [" ثانية"], [" • "], ["من غير تكلفة"], [" • "], ["مش بتموت لمدة "], ["5", C_CD], [" ثواني • "], ["Fury فورًا "], ["50 / 75 / 100", C_PHYS], [" وتتضغط وانت متوقف وبتتفتح "], ["5 / 9 / 13", C_CD]]], short: "اضغطها متأخر وعالج بالمهارة 1 قبل ما تخلص." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'thresh' && game === 'lol-pc'
         ? (
       lang === 'en'
