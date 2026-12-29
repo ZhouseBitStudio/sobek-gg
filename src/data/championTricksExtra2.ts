@@ -1887,6 +1887,45 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
 
+  Sylas: {
+    lol: {
+      titleAr: 'ضربة باسيف بين كل مهارة وسرقة R قبل الخناقة',
+      titleEn: 'Passive Attack Between Spells and Stealing R Early',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'مهارة ثم ضربة باسيف ثم مهارة؛ رمي المهارات ورا بعض بيضيع شحنات الباسيف وأغلب ضررك.',
+        'اضرب W وانت في داش E1 ثم E2 من قريب، واحفظ W التانية وانت قليل عشان علاجها يوصل للضعف.',
+        'اسرق R اللي فريقك محتاجه قبل الخناقة، وادخل بـ E2 ونفذها من قلب التجمع.'
+      ],
+      tipsEn: [
+        'Ability, passive attack, ability; dumping spells wastes passive charges and most of your damage.',
+        'Cast W during the E1 dash then E2 point-blank, and hold the next W while low for double healing.',
+        'Steal the R your team needs before the fight, enter with E2 and cast it inside the group.'
+      ],
+      summaryAr: 'إيقاع الضربة بين المهارات وسرقة R الصح هو قلب سايلاس.',
+      summaryEn: 'The attack-between-spells rhythm and the right R steal are the heart of Sylas.'
+    },
+    wr: {
+      titleAr: 'مهارة 1 وضربة والمهارة 2 من غير صرف المهارة 3',
+      titleEn: 'Skill 1, Attack, Skill 2 Without Spending Skill 3',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'تريد قصير بالمهارة 1 ثم ضربة باسيف ثم المهارة 2، وخلي المهارة 3 للخروج أو الدخول المضمون.',
+        'إعادة المهارة 3 بتصعق وبترفع، فاضرب المهارة 1 وهو مرفوع عشان الانفجار ميضيعش.',
+        'اسرق Ult قبل الخناقة وبيفضل معاك؛ متسرقش عشوائي ونفس البطل مقفول 200% وبحد أدنى 40 ثانية.'
+      ],
+      tipsEn: [
+        'Short trade Skill 1, passive attack, Skill 2, keeping Skill 3 for exit or guaranteed entry.',
+        'The Skill 3 recast stuns and knocks up, so cast Skill 1 while they are airborne and the explosion lands.',
+        'Steal Ult before the fight and hold it; never steal blindly, same champion locks for 200%, minimum 40 seconds.'
+      ],
+      summaryAr: 'التريد القصير وسرقة Ult قبل الخناقة هو قلب سايلاس في Wild Rift.',
+      summaryEn: 'Short trades and stealing Ult before the fight are the heart of Wild Rift Sylas.'
+    }
+  },
+
   TahmKench: {
     lol: {
       titleAr: 'كومبو Q-W المفاجئ وبلع الحليف أو الخصم بـ R',

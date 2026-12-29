@@ -5097,8 +5097,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Sylas": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift مهاراته 1 و2 و3 وUlt: المهارة 1 انفجارها على المينيونز 35% وتباطؤها 20 لحد 35%، والمهارة 2 علاجها 30 لحد 120 وبيكبر 6.5% من الصحة الإضافية، وإعادة المهارة 3 بتصعق 0.5 ثانية ثم ترفع 0.5 ثانية، والـ Ult بيتفتح مستوى 5 وسرقته بتفضل معاك ونفس البطل مقفول 200% وبحد أدنى 40 ثانية.",
+    "wrDiffEn": "In Wild Rift his skills are 1, 2, 3 and Ult: Skill 1 explosion deals 35% to minions with a 20 to 35% slow, Skill 2 heals 30 to 120 scaling with 6.5% bonus health, the Skill 3 recast stuns 0.5 seconds then knocks up 0.5 seconds, and Ult unlocks at level 5 with the steal held and the same champion locked for 200%, minimum 40 seconds.",
     "skills": [
       {
         "slot": "Passive",
