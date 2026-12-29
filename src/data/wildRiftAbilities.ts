@@ -4821,8 +4821,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Sivir": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift الباسيف سرعته 55 لحد 70 حسب المستوى، بينما في PC بيوصل 75. المهارة 1 انتظارها 9/9/8/8 وضررها 70/100/130/160 وضررها على غير الأبطال 75% وسرعة هجومك بتقصر رميها، بينما Q في PC انتظارها 10/9.5/9/8.5/8 وضررها بيقل مع الوحدات غير الأبطال لحد 40%. المهارة 2 سرعة هجومها 25% ثابتة وارتدادها 37.5/40/42.5/45% AD، بينما W في PC سرعة هجومها 20/25/30/35/40% وارتدادها لحد 8 مرات بضرر 40 لحد 50% AD. المهارة 3 درعها ثانيتين ولو مصدش بيرجع 50% من الانتظار وانتظارها 22/20/18/16، بينما E في PC درعها 1.5 ثانية وانتظارها 24/22.5/21/19.5/18 ومن غير رجوع انتظار. الـUlt بيفتح مستوى 5 وسرعته 15/20/25% وبيقلل انتظار مهاراتك 20/25/30% وبيجمع حماس بيزود AD وبيجدد مدته عند 8 تكديسات، بينما R في PC بيفتح مستوى 6 وسرعته 20/25/30% وضرباتك بتقلل الانتظار 0.5 ثانية والإطاحة بتجدد المدة.",
+    "wrDiffEn": "In Wild Rift the passive speed is 55 to 70 by level, while on PC it reaches 75. Skill 1 cools down in 9/9/8/8 with 70/100/130/160 damage, 75% damage to non-champions, and your attack speed shortens its cast, while PC Q cools down in 10/9.5/9/8.5/8 and its damage falls with non-champion hits down to 40%. Skill 2 grants a flat 25% attack speed with 37.5/40/42.5/45% AD bounces, while PC W grants 20/25/30/35/40% attack speed and bounces up to 8 times for 40 to 50% AD. Skill 3 is a 2-second shield that refunds 50% of its 22/20/18/16-second cooldown if it blocks nothing, while PC E is a 1.5-second shield on a 24/22.5/21/19.5/18-second cooldown with no refund. Ult unlocks at level 5 with 15/20/25% speed, cuts your cooldowns by 20/25/30%, and builds Morale that adds AD and refreshes the duration at 8 stacks, while PC R unlocks at level 6 with 20/25/30% speed, attacks cutting cooldowns by 0.5 seconds, and takedowns refreshing the duration.",
     "skills": [
       {
         "slot": "Passive",

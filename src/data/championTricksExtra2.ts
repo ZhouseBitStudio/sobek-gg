@@ -1659,22 +1659,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Sivir: {
     lol: {
-      titleAr: 'استغلال E للهيل وتصفير الـ W على الأهداف',
-      titleEn: 'Sivir W Auto-Reset & Reactive E Spellshield',
+      titleAr: 'تصفير W ورجوع Q ودرع لأخطر مهارة',
+      titleEn: 'W Reset, Q Return Path and Shield for the Deadliest Spell',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'اضغط W (Ricochet) مباشرةً بعد الضربة العادية (AA → W) كـ Auto-Reset، والشفرات هترتد تضرب الخط الخلفي كله!',
-        'استعمل E (Spell Shield) لصد أخطر مهارة جاية عليك (زي Blitzcrank Q أو Morgana Q) وهتاخد صحة إضافية فوراً.',
-        'اضغط R أول ما فريقك يبدأ هجوم أو تراجع سريع عشان تدي سرعة للجميع.'
+        'فعّل W بعد ضربة عادية على طول؛ تفعيلها بيصفّر مؤقت ضربتك لو الباف مش شغال، فبتكسب ضربة وارتداداتها بتبدأ فورًا على التجمع.',
+        'اتحرك لجنب بعد ما ترمي Q؛ البوميرانج بيرجع لمكانك الحالي، فخطوة صغيرة بتخلي الرجوع يعدي على خصم تفادى الذهاب.',
+        'احفظ E لأخطر مهارة ومتفتحهاش بدري؛ مدتها 1.5 ثانية وانتظارها 24 ثانية أول رتبة، ولو صدت بتتعالج وسرعتك بتشتغل.'
       ],
       tipsEn: [
-        'Use W immediately after an auto-attack as a reset to bounce crits through the backline.',
-        'Save E Spell Shield strictly for lethal hooks or burst CC to heal on block.',
-        'Pop R proactively to accelerate team engages or disengages.'
+        'Cast W right after a basic attack; it resets your attack timer if the buff is not active, so you gain an attack and the bounces start at once into the group.',
+        'Step sideways after throwing Q; the boomerang returns to your current position, so a small step puts the return through an enemy who dodged the first pass.',
+        'Save E for the deadliest ability and never open it early; it lasts 1.5 seconds with a 24-second cooldown at first rank, and a block heals you and triggers your speed.'
       ],
-      summaryAr: 'صد المهارات القاتلة بـ E والضرب الجماعي بالـ W-Reset يحمل أواخر الجيم.',
-      summaryEn: 'Clutch E spellshields and W-reset Ricochets shred grouped teams.'
+      summaryAr: 'ضربة مصفّرة، رجوع بوميرانج محسوب، ودرع محفوظ للحظة اللي تقتل.',
+      summaryEn: 'A reset attack, a planned boomerang return, and a shield saved for the lethal moment.'
+    },
+    wr: {
+      titleAr: 'تصفير المهارة 2 ورجوع المهارة 1 وحماس الـUlt',
+      titleEn: 'Skill 2 Reset, Skill 1 Return and Ult Morale',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'فعّل المهارة 2 بعد ضربة عادية على طول؛ تفعيلها بيصفّر مؤقت ضربتك، ولو الضربة الأولى عملت كريت الارتدادات بتعمل كريت زيها.',
+        'اتحرك لجنب بعد ما ترمي المهارة 1؛ النصل بيرجع لمكانك الحالي، فخطوة صغيرة بتخلي الرجوع يعدي على خصم تفادى الذهاب.',
+        'كمل ضرب أبطال أثناء الـUlt لحد 8 تكديسات حماس فمدته بتتجدد، والإطاحة بتديك تكديسين، واحفظ المهارة 3 لأخطر مهارة.'
+      ],
+      tipsEn: [
+        'Cast Skill 2 right after a basic attack; it resets your attack timer, and if the first attack crits the bounces crit too.',
+        'Step sideways after throwing Skill 1; the blade returns to your current position, so a small step puts the return through an enemy who dodged the first pass.',
+        'Keep hitting champions during Ult to 8 Morale stacks to refresh its duration, takedowns grant two stacks, and save Skill 3 for the deadliest ability.'
+      ],
+      summaryAr: 'ضربة مصفّرة بكريت مرتد، رجوع محسوب، وحماس بيجدد الـUlt.',
+      summaryEn: 'A reset attack with critting bounces, a planned return, and Morale refreshing the Ult.'
     }
   },
   Skarner: {

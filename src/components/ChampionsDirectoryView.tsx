@@ -2224,6 +2224,41 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             ]
         )
 
+        : activeChamp.id.toLowerCase() === 'sivir'
+        ? (
+      game === 'lol-pc'
+        ? lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" \u2022 "], ["Damaging a champion: "], ["55/60/65/70/75", C_MS], [" bonus move speed by level, decaying over "], ["1.5s", C_CD], [", refreshing on each hit"]], [["Attack and step between shots; standing still wastes the speed"]]], short: "Your kiting tool: every champion hit refreshes the speed burst." },
+              { stats: [[["Cooldown "], ["10/9.5/9/8.5/8s", C_CD], [" \u2022 "], ["Cost "], ["55/60/65/70/75 Mana", C_MANA], [" \u2022 "], ["Range "], ["1250", C_CD]], [["Physical damage "], ["60/85/110/135/160 +70% bonus AD +60% AP", C_PHYS], [" each way, up to "], ["+40%", C_PHYS], [" with crit chance"]], [["Damage falls with non-champion hits to "], ["40%", C_PHYS], [" minimum, resetting on the return"]]], short: "Max first. Aim from beside the wave and step sideways so the return connects." },
+              { stats: [[["Cooldown "], ["12s", C_CD], [" \u2022 "], ["Cost "], ["60 Mana", C_MANA], [" \u2022 "], ["Duration "], ["4s", C_CD]], [["Bonus attack speed "], ["20/25/30/35/40%", C_MS], [", bounces up to "], ["8 times", C_CD], [" within "], ["500", C_CD]], [["Bounce physical damage "], ["40/42.5/45/47.5/50% AD", C_PHYS], [", critting if the first attack crits; "], ["65%", C_PHYS], [" vs minions, executing below "], ["15 health", C_HP]], [["Casting resets your attack timer if the buff is not active"]]], short: "Max second. Cast right after an attack and hit the nearest target." },
+              { stats: [[["Cooldown "], ["24/22.5/21/19.5/18s", C_CD], [" \u2022 "], ["No cost"], [" \u2022 "], ["Shield "], ["1.5s", C_CD], [", blocks one hostile effect"]], [["On block: heal "], ["60/65/70/75/80% AD +50% AP", C_HP], [" after "], ["0.25s", C_CD], [" and passive speed triggers"]]], short: "Max last. Save it for the hook, stun or burst, never minor poke." },
+              { stats: [[["Cooldown "], ["120/100/80s", C_CD], [" \u2022 "], ["Cost "], ["100 Mana", C_MANA], [" \u2022 "], ["Radius "], ["1000", C_CD]], [["Move speed "], ["20/25/30%", C_MS], [" for you and nearby allies, "], ["8/10/12s", C_CD]], [["Your attacks cut basic cooldowns by "], ["0.5s", C_CD], [" each; takedowns refresh the duration"]]], short: "Press it with your team beside you to engage or disengage together." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" \u2022 "], ["ضرر بطل: سرعة حركة إضافية "], ["55/60/65/70/75", C_MS], [" حسب المستوى بتقل على "], ["1.5 ثانية", C_CD], [" وبتتجدد مع كل ضربة"]], [["اضرب واتحرك خطوة بين الضربات؛ الوقوف ثابت بيضيع السرعة"]]], short: "أداة الكايت بتاعتك: كل ضربة على بطل بتجدد دفعة السرعة." },
+              { stats: [[["الانتظار "], ["10/9.5/9/8.5/8", C_CD], [" ثواني"], [" \u2022 "], ["التكلفة "], ["55/60/65/70/75 مانا", C_MANA], [" \u2022 "], ["المدى "], ["1250", C_CD]], [["ضرر مادي "], ["60/85/110/135/160 +70% AD إضافي +60% AP", C_PHYS], [" في الذهاب والرجوع، وبيزيد لحد "], ["+40%", C_PHYS], [" مع فرصة الكريت"]], [["الضرر بيقل مع الوحدات غير الأبطال لحد "], ["40%", C_PHYS], [" وبيتصفر النقص في الرجوع"]]], short: "كبّرها الأول. صوّب من جنب الموجة واتحرك لجنب عشان الرجوع يصيب." },
+              { stats: [[["الانتظار "], ["12 ثانية", C_CD], [" \u2022 "], ["التكلفة "], ["60 مانا", C_MANA], [" \u2022 "], ["المدة "], ["4 ثواني", C_CD]], [["سرعة هجوم إضافية "], ["20/25/30/35/40%", C_MS], [" وارتداد لحد "], ["8 مرات", C_CD], [" في مدى "], ["500", C_CD]], [["ضرر ارتداد مادي "], ["40/42.5/45/47.5/50% AD", C_PHYS], [" وبيعمل كريت لو الضربة الأولى عملته؛ و"], ["65%", C_PHYS], [" على المينيونز وبيتنفذ اللي تحت "], ["15 صحة", C_HP]], [["التفعيل بيصفّر مؤقت ضربتك لو الباف مش شغال"]]], short: "كبّرها تانية. فعّلها بعد ضربة على طول واضرب أقرب هدف." },
+              { stats: [[["الانتظار "], ["24/22.5/21/19.5/18", C_CD], [" ثانية"], [" \u2022 "], ["من غير تكلفة"], [" \u2022 "], ["درع "], ["1.5 ثانية", C_CD], [" بيصد تأثير عدائي واحد"]], [["لو صد: علاج "], ["60/65/70/75/80% AD +50% AP", C_HP], [" بعد "], ["0.25 ثانية", C_CD], [" وسرعة الباسيف بتشتغل"]]], short: "كبّرها آخر حاجة. احفظها للخطاف أو الصعق أو البرست مش البوك." },
+              { stats: [[["الانتظار "], ["120/100/80", C_CD], [" ثانية"], [" \u2022 "], ["التكلفة "], ["100 مانا", C_MANA], [" \u2022 "], ["المدى "], ["1000", C_CD]], [["سرعة حركة "], ["20/25/30%", C_MS], [" ليك وللحلفاء القريبين لمدة "], ["8/10/12 ثانية", C_CD]], [["ضرباتك بتقلل انتظار مهاراتك الأساسية "], ["0.5 ثانية", C_CD], [" لكل ضربة؛ والإطاحات بتجدد المدة"]]], short: "اضغطها وفريقك جنبك عشان تدخلوا أو تنسحبوا مع بعض." }
+            ]
+        : lang === 'en'
+          ? [
+              { stats: [[["No cost"], [" \u2022 "], ["Damaging a champion: "], ["55-70", C_MS], [" bonus move speed by level, decaying over "], ["1.5s", C_CD], [", refreshing on each hit"]], [["Unlike PC it caps at 70, not 75; attack and step between shots"]]], short: "Your kiting tool: every champion hit refreshes the speed burst." },
+              { stats: [[["Cooldown "], ["9/9/8/8s", C_CD], [" \u2022 "], ["Cost "], ["55/60/65/70 Mana", C_MANA]], [["Physical damage "], ["70/100/130/160 +70% bonus AD +60% AP", C_PHYS], [" each way, scaling with crit chance and crit damage at "], ["40%", C_PHYS]], [["75%", C_PHYS], [" damage to non-champions; attack speed shortens the cast"]]], short: "Max first. Step sideways after throwing so the return connects." },
+              { stats: [[["Cooldown "], ["12s", C_CD], [" \u2022 "], ["Cost "], ["60 Mana", C_MANA], [" \u2022 "], ["Duration "], ["4s", C_CD]], [["Bonus attack speed "], ["25%", C_MS], [" flat, bounces to nearby enemies"]], [["Bounce physical damage "], ["37.5/40/42.5/45% AD", C_PHYS], [", critting if the first attack crits; "], ["70%", C_PHYS], [" vs minions"], ["Casting resets your attack timer"]]], short: "Max second. Cast right after an attack and hit the nearest target." },
+              { stats: [[["Cooldown "], ["22/20/18/16s", C_CD], [" \u2022 "], ["Shield "], ["2s", C_CD], [", blocks one enemy ability"]], [["On block: heal "], ["65/70/75/80% AD +50% AP", C_HP], [" and passive speed triggers"], ["Blocking nothing refunds "], ["50%", C_CD], [" of the cooldown, unlike PC"]]], short: "Max last. Save it for the hook, stun or burst, never minor poke." },
+              { stats: [[["Cooldown "], ["80/70/60s", C_CD], [" \u2022 "], ["Cost "], ["100 Mana", C_MANA], [" \u2022 "], ["Unlocks at "], ["5/9/13", C_CD]], [["Move speed "], ["15/20/25%", C_MS], [" for nearby allies, "], ["8/10/12s", C_CD], ["; basic cooldowns drop "], ["20/25/30%", C_CD]], [["Morale per champion hit, takedowns add "], ["2", C_CD], ["; each stack "], ["+2/2.5/3 AD", C_PHYS], [", at "], ["8 stacks", C_CD], [" duration refreshes"]]], short: "Unlocks at level 5. Keep hitting champions to refresh it with Morale." }
+            ]
+          : [
+              { stats: [[["من غير تكلفة"], [" \u2022 "], ["ضرر بطل: سرعة حركة إضافية "], ["55-70", C_MS], [" حسب المستوى بتقل على "], ["1.5 ثانية", C_CD], [" وبتتجدد مع كل ضربة"]], [["عكس PC آخرها 70 مش 75؛ اضرب واتحرك خطوة بين الضربات"]]], short: "أداة الكايت بتاعتك: كل ضربة على بطل بتجدد دفعة السرعة." },
+              { stats: [[["الانتظار "], ["9/9/8/8", C_CD], [" ثواني"], [" \u2022 "], ["التكلفة "], ["55/60/65/70 مانا", C_MANA]], [["ضرر مادي "], ["70/100/130/160 +70% AD إضافي +60% AP", C_PHYS], [" في الذهاب والرجوع، وبيزيد مع فرصة الكريت وضرر الكريت بنسبة "], ["40%", C_PHYS]], [["ضرر "], ["75%", C_PHYS], [" على غير الأبطال؛ وسرعة هجومك بتقصر وقت الرمي"]]], short: "كبّرها الأول. اتحرك لجنب بعد الرمي عشان الرجوع يصيب." },
+              { stats: [[["الانتظار "], ["12 ثانية", C_CD], [" \u2022 "], ["التكلفة "], ["60 مانا", C_MANA], [" \u2022 "], ["المدة "], ["4 ثواني", C_CD]], [["سرعة هجوم إضافية "], ["25%", C_MS], [" ثابتة وارتداد على أهداف قريبة"]], [["ضرر ارتداد مادي "], ["37.5/40/42.5/45% AD", C_PHYS], [" وبيعمل كريت لو الضربة الأولى عملته؛ و"], ["70%", C_PHYS], [" على المينيونز"], ["التفعيل بيصفّر مؤقت ضربتك"]]], short: "كبّرها تانية. فعّلها بعد ضربة على طول واضرب أقرب هدف." },
+              { stats: [[["الانتظار "], ["22/20/18/16", C_CD], [" ثانية"], [" \u2022 "], ["درع "], ["ثانيتين", C_CD], [" بيصد مهارة عدو واحدة"]], [["لو صد: علاج "], ["65/70/75/80% AD +50% AP", C_HP], [" وسرعة الباسيف بتشتغل"], ["لو مصدش بيرجع "], ["50%", C_CD], [" من الانتظار، عكس PC"]]], short: "كبّرها آخر حاجة. احفظها للخطاف أو الصعق أو البرست مش البوك." },
+              { stats: [[["الانتظار "], ["80/70/60", C_CD], [" ثانية"], [" \u2022 "], ["التكلفة "], ["100 مانا", C_MANA], [" \u2022 "], ["بيتفتح في "], ["5/9/13", C_CD]], [["سرعة حركة "], ["15/20/25%", C_MS], [" للحلفاء القريبين لمدة "], ["8/10/12 ثانية", C_CD], ["؛ وانتظار مهاراتك بيقل "], ["20/25/30%", C_CD]], [["حماس مع كل ضربة بطل والإطاحة بـ"], ["تكديسين", C_CD], ["؛ كل تكديس "], ["+2/2.5/3 AD", C_PHYS], [" وعند "], ["8 تكديسات", C_CD], [" المدة بتتجدد"]]], short: "بيتفتح مستوى 5. كمل ضرب أبطال عشان تجدده بالحماس." }
+            ]
+        )
+
         : activeChamp.id.toLowerCase() === 'shen'
         ? (
       game === 'lol-pc'
@@ -2883,13 +2918,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           // stays as the first stat line.
                           const statRows = selectedAbilityIdx === 0 && cdRow ? [cdRow, ...bodyRows] : bodyRows;
                           const renderRow = (row: PoppySeg[]) =>
-                            row.map(([txt, cls], i) =>
-                              cls ? (
-                                <bdi key={i} dir="ltr" className={cls}>{i > 0 ? ' ' : ''}{txt}</bdi>
-                              ) : (
-                                <span key={i}>{i > 0 ? ' ' : ''}{txt}</span>
-                              )
-                            );
+                            row.map(([txt, cls], i) => (
+                              <span key={i}>
+                                {i > 0 ? ' ' : ''}
+                                {cls ? (
+                                  <bdi dir="ltr" className={cls} style={{ unicodeBidi: 'isolate' }}>{txt}</bdi>
+                                ) : (
+                                  <span>{txt}</span>
+                                )}
+                              </span>
+                            ));
                           return (
                             <ul className="space-y-1.5">
                               {statRows.map((row, ri) => (
