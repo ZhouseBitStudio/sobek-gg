@@ -1545,22 +1545,40 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Shyvana: {
     lol: {
-      titleAr: 'تجميع Fury بالضربات السريعة وقصف Dragon E',
-      titleEn: 'Shyvana Fury Charging & Dragon-Form E Fireballs',
+      titleAr: 'AA بين كل كاست Q ودرع W وسط التجمع',
+      titleEn: 'AA Between Every Q Cast and W Shield Inside the Clump',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'كل كاست Q بيقوّي ضربة واحدة بس، فاعمل AA بين الكاستات عشان تفعّل ضرر الصحة القصوى وتقلل انتظار Q، والعضّة التالتة في التنين ضرر حقيقي.',
+        'العب W وانت محاط بأبطال أعداء عشان الدرع يكبر 30% مع كل واحد، ومتعيدش كاستها ودرعك مليان لأن الانفجار بيستهلكه.',
+        'E في التنين بتخترق وبتسيب نار، اضربها في خط أو تجمع ومتقفش تستنى، وكمل بضرباتك وهم مبطئين 30%.'
+      ],
+      tipsEn: [
+        'Each Q cast empowers only one attack, so AA between casts to proc max-health damage and cut Q cooldown; the third Dragon cast is a true-damage bite.',
+        'Cast W surrounded by enemy champions so the shield grows 30% per champion, and do not recast it at full shield because the explosion consumes it.',
+        'Dragon E pierces and leaves fire; fire it through a line or clump and keep attacking while they are slowed by 30%.'
+      ],
+      summaryAr: 'ضربة بين كل Q، درع أكبر وسطهم، وعضّة حقيقية تنهي الكاري.',
+      summaryEn: 'An attack between every Q, a bigger shield inside them, and a true-damage bite to finish the carry.'
+    },
+    wr: {
+      titleAr: 'العلامة الأول والتنانين قبل أي قتال',
+      titleEn: 'Mark First and Dragons Before Any Fight',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'بما إن الـ Fury بيشحن مع كل ضربة عادية، اضرب المينيونز أو الوحوش بسرعة بين القتالات لتجهيز R.',
-        'أول ما تتحول لتنين بـ R، ضربة E (Flame Breath) بتبقى قذيفة نارية تنفجر وتحرق مساحة ضخمة — اضربها على التجمع.',
-        'استعمل AA → Q (ضربتين مع بعض) كـ Reset لتفجير أقصى ضرر On-hit.'
+        'علّم بالمهارة 3 الأول وبعدين AA وصفّر بالمهارة 1، ضربتين على هدف معلّم بـ3% من صحته القصوى كل ضربة.',
+        'كل تنين 35 ستاك وتطوير دائم، فامشِ في الجانجل بحيث توصل قبل ظهوره واحفظ Fury كامل لقتاله.',
+        'متضيعش المهارة 2 وانت ماشي من بعيد، سرعتها بتقل مع الوقت فالعبها وانت قريب عشان تلزق وتحرق.'
       ],
       tipsEn: [
-        'Basic attack camps and minions between fights to recharge R Fury rapidly.',
-        'In Dragon form, aim E fireballs at clustered carries for huge AoE burst.',
-        'Use AA-Q as an instant auto-reset to proc E’s %HP mark twice.'
+        'Mark with Skill 3 first, then AA and reset with Skill 1 for two hits on a target marked for 3% of its maximum health per attack.',
+        'Every Dragon is 35 stacks and a permanent upgrade, so path to arrive before it spawns and save full Fury for its fight.',
+        'Do not waste Skill 2 from far away; its speed decays, so cast it up close to stick and burn.'
       ],
-      summaryAr: 'الحفاظ على شحن Fury وقصف التيم فايت بـ Dragon E يحسمان الأهداف.',
-      summaryEn: 'Fast Fury resets and Dragon-form E fireballs dominate objective fights.'
+      summaryAr: 'علامة، ضربتين، وتنين ورا تنين لحد ما التطويرات تكمل.',
+      summaryEn: 'Mark, double hit, and Dragon after Dragon until the upgrades complete.'
     }
   },
   Singed: {

@@ -4683,8 +4683,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Shyvana": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift هي لسه بالكيت القديم: المهارة 1 Twin Bite ضربتين، والمهارة 2 Burnout نار وسرعة، والمهارة 3 Flame Breath بتعلّم الهدف لضرر 3% من صحته القصوى، والستاكات بتطوّر مهارات التنين كل 100. بينما في PC بعد الريوورك Q Emberstrike بسلسلة كاستات وعضّة ضرر حقيقي، وW Inferno Aegis درع بينفجر وبيعالج في التنين، وE Molten Burst بتبطئ وبتخترق في التنين، والباسيف Scalemail بيصلبها. الـUlt في WR بيفتح مستوى 5 وصحته الإضافية 350/475/600، بينما R في PC مستوى 6 وصحته 150/250/350 وبيخوّف اللي تحته.",
+    "wrDiffEn": "In Wild Rift she keeps the old kit: Skill 1 Twin Bite strikes twice, Skill 2 Burnout is fire and speed, Skill 3 Flame Breath marks the target for 3% maximum-health damage, and stacks upgrade Dragon abilities every 100. On PC after the rework, Q Emberstrike is a cast chain ending in a true-damage bite, W Inferno Aegis is a shield that explodes and heals in Dragon form, E Molten Burst slows and pierces in Dragon form, and the Scalemail passive hardens her. WR Ult unlocks at level 5 with 350/475/600 bonus health, while PC R unlocks at level 6 with 150/250/350 bonus health and fears enemies underneath.",
     "skills": [
       {
         "slot": "Passive",
