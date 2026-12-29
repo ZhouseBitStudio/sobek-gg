@@ -623,22 +623,22 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Olaf: {
     lol: {
-      titleAr: 'إلغاء الـ CC بـ R والتقاط الفأس لتصفير Q',
+      titleAr: 'تنضيف الـ CC بـ R وحلقة التقاط الفأس',
       titleEn: 'Olaf Axe Pickup Loop & Unstoppable R Chase',
       level: 'أساسي',
       levelEn: 'Basic',
       tipsAr: [
-        'ارمِ Q لمسافة قصيرة قدام خصمك (مش أبعد مدى) عشان تلقط الفأس بسرعة وتصفر الـ Cooldown وتضربها تاني فوراً.',
-        'تقدر تضغط W عند نقص دمك لزيادة سرعة الهجوم والـ Shield، ثم E بالـ True Damage.',
-        'اضغط R (Ragnarok) لحظة ما خصمك يحاول يثبتك — طول ما بتضرب، الـ R بتتجدد!'
+        'ارمِ Q ورا خصمك بشوية في طريق جريك عشان تلقط الفأس وانت بتطارده، والالتقاط بيخلي انتظارها 2.5 ثانية أو أقل؛ الرمية القصيرة تبطيئها أقصر.',
+        'اضرب AA وبعدها W فورًا عشان الـ reset، وخلي W وانت ناقص صحة فعلًا عشان الدرع يكبر، وبعدين E بالضرر الحقيقي.',
+        'اضغط R لحظة وصول التحكم أو بعده لأنها بتنضفه، وكمل ضرب أبطال بـ AA أو E عشان مدتها تطول بدل ما تخلص وانت في النص.'
       ],
       tipsEn: [
-        'Throw Q short behind targets so you pick up the axe immediately and chain throws.',
-        'Use W at low HP for a clutch shield and attack speed.',
-        'Keep hitting champions to extend Ragnarok indefinitely.'
+        'Throw Q slightly past the target along your chase path so you collect the axe while running; pickup drops the remaining cooldown to 2.5 seconds or less, and short throws slow for less.',
+        'Basic attack, then W immediately for the reset, saving W for genuinely low health so the shield is bigger.',
+        'Cast R as crowd control lands or right after to cleanse it, then keep hitting champions to extend it.'
       ],
-      summaryAr: 'رمي Q القريب والتقاطه باستمرار يخلّي الهروب من Olaf مستحيلاً.',
-      summaryEn: 'Short-range axe chains and continuous autos keep R running forever.'
+      summaryAr: 'رمي Q في طريق المطاردة والتقاطه باستمرار هو اللي بيخلي Olaf يلزق في هدفه.',
+      summaryEn: 'Axe throws on the chase path, collected while running, are what keep Olaf attached.'
     }
   },
   TwistedFate: {

@@ -3763,31 +3763,31 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Olaf": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في Wild Rift المهارة 3 داش لعدو، والمهارة 2 سرعة هجومها 4 ثواني، وتبطيء المهارة 1 ثابت ثانيتين والتقاط الفأس بينقص انتظارها 4.5 ثانية، والـUlt بيبدأ 4 ثواني من مستوى 5.",
+    "wrDiffEn": "In Wild Rift, Skill 3 dashes to an enemy, Skill 2 attack speed lasts 4 seconds, Skill 1 slow is a fixed 2 seconds with pickup cutting 4.5 seconds, and Ult starts at 4 seconds from level 5.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "Berserker Rage",
         "nameAr": "غضب الهائج",
-        "descAr": "تزداد سرعة هجوم أولاف بنسبة 1% لكل 1% من صحته الناقصة.",
-        "descEn": "Olaf's Attack Speed is increased by 1% for each 1% of his Health he is missing.",
+        "descAr": "سرعة هجوم ومص دماء مادي يزيدان كلما نقصت صحة أولاف، ويصلان إلى أقصاهما عند 70% صحة ناقصة.",
+        "descEn": "Olaf gains attack speed and physical vamp as his health drops, maxing out at 70% missing health.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/23e1c590cbbcb6c0fb1be62a7df2d7bdcd7f39a6-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Undertow",
         "nameAr": "تيار سفلي",
-        "descAr": "يرمي أولاف فأسًا في الأرض نحو موقع معين، فيلحق الضرر بالأعداء الذين يمر عبرهم، ويبطئ سرعة حركتهم. وإن التقط أولاف الفأس، يتم تقليص فترة تبريد القدرة بمقدار 4.5 ثانية.",
-        "descEn": "Olaf throws an axe into the ground at a target location, dealing damage to enemies it passes through and slowing their Movement Speed. If Olaf picks up the axe, the ability's cooldown is reduced by 4.5 seconds.",
+        "descAr": "يرمي أولاف فأسًا يضر ويبطئ 20–35% لثانيتين ويقلل درع الأبطال المصابين 20% لأربع ثوانٍ؛ والتقاط الفأس يقلل فترة تبريد المهارة بمقدار 4.5 ثانية.",
+        "descEn": "Olaf throws an axe that damages and slows by 20–35% for 2 seconds and shreds hit champions' Armor by 20% for 4 seconds; picking it up cuts the cooldown by 4.5 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a642b89f20a9e61e863269adb55c6e94c25a4d87-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "Vicious Strikes",
         "nameAr": "الضربات العنيفة",
-        "descAr": "تزداد سرعة هجوم أولاف ويكتسب مص الدماء المادي وعلاج أكبر من كل المصادر حسب كمية الصحة الناقصة لديه.",
-        "descEn": "Olaf's Attack Speed is increased, he gains Physical Vamp and has increased healing from all sources based on how much Health he is missing.",
+        "descAr": "سرعة هجوم 35–80% لأربع ثوانٍ ودرع لثانيتين ونصف يكبر مع صحة أولاف الناقصة ويصل إلى أقصاه عند 70% صحة ناقصة.",
+        "descEn": "Olaf gains 35–80% attack speed for 4 seconds and a 2.5-second shield that grows with his missing health, largest at 70% missing.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/8ec5a3d616009a36c374832734175faa20f27108-96x96.jpg?accountingTag=WR"
       },
       {
@@ -3802,8 +3802,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "4",
         "nameEn": "Ragnarok",
         "nameAr": "راغناروك",
-        "descAr": "يصبح أولاف منيعًا أمام المعطلات بشكل مؤقت.",
-        "descEn": "Olaf temporarily becomes immune to disables.",
+        "descAr": "درع ومقاومة سحر إضافيان دائمًا؛ والتفعيل يتلعب أثناء التعطيل ويمنح حصانة من التعطيل 4 ثوانٍ وضرر هجوم وسرعة حركة ناحية الأعداء، وضرب الأبطال يطيل مدته.",
+        "descEn": "Passively grants Armor and magic resist; the active can be cast while disabled, grants 4 seconds of crowd-control immunity plus bonus AD and move speed toward enemies, and hitting champions extends it.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/e2a848d5535d17d34e3cd6bb894f613fcbf2eb3d-96x96.jpg?accountingTag=WR"
       }
     ]
