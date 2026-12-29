@@ -4315,8 +4315,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Riven": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت المهارة 1 انتظارها 12 ثانية وضررها 30/55/80/105، والمهارة 2 انتظارها 8.5/8/7.5/7 وضررها 55/95/135/175، والمهارة 3 انتظارها 9/8/7/6 ودرعها 85/120/155/190 لمدة ثانيتين، والـ Ult انتظارها 75/60/45 ومدتها 12 ثانية وبتدي 25% AD وبتتفتح مستوى 5، وأي إطاحة بتجدد تمزيق الرياح وبتمدد المدة 3 ثواني. دي أرقام وايلد ريفت بس ومش أرقام PC.",
+    "wrDiffEn": "In Wild Rift Skill 1 cools down in 12 seconds for 30/55/80/105 damage, Skill 2 cools down in 8.5/8/7.5/7 seconds for 55/95/135/175 damage, Skill 3 cools down in 9/8/7/6 seconds with an 85/120/155/190 shield for 2 seconds, and Ult cools down in 75/60/45 seconds for 12 seconds with 25% bonus AD from level 5, with takedowns resetting Wind Slash and extending it by 3 seconds. These are Wild Rift numbers only, not PC numbers.",
     "skills": [
       {
         "slot": "Passive",

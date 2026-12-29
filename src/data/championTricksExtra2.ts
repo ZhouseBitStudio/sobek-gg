@@ -1199,6 +1199,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Skill 1 before the leap, Skill 3 mid-air, empowerment by situation, and Skill 2 after the damage.'
     }
   },
+  Riven: {
+    lol: {
+      titleAr: 'Fast Q بنقرة حركة وDoublecast بعد E وإخفاء R',
+      titleEn: 'Riven Fast Q Move Cancel, E Doublecast and Hidden R',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'Fast Q: Q ثم نقرة حركة على الأرض جنبك ثم AA، وكرر مع الضربة التانية والتالتة؛ نقرة الحركة بتلغي استرداد Q فشحنات Passive بتطلع أسرع بكتير.',
+        'Doublecast: اندفع بـ E واستنى لحظة صغيرة جدًا وبعدين W وQ مع بعض، الصعق والضرر بيوصلوا في نفس اللحظة، واخفي R جوه E قبل Flash في الكومبو الكامل.',
+        'جهز Q ببطء قبل القتال عشان الرفعة التالتة تبقى جاهزة لحظة الدخول، وافتكر إن Q التالتة بس بتعدي الحوائط الرفيعة وE بتقف عند الحائط.'
+      ],
+      tipsEn: [
+        'Fast Q: Q, move-click the ground beside you, then basic attack, repeating for the second and third casts; the move click cancels Q recovery so Passive stacks land far faster.',
+        'Doublecast: dash with E, wait a tiny moment, then W and Q together so stun and damage land in the same instant, and hide R inside E before Flash in the full combo.',
+        'Space Q casts out before a fight so the third knockback is ready on entry, and remember only the third Q crosses thin walls while E stops at walls.'
+      ],
+      summaryAr: 'نقرة حركة بين كل Q، وW وQ مع بعض بعد E، وR مخفية قبل Flash.',
+      summaryEn: 'Move-click between every Q, W and Q together after E, and R hidden before Flash.'
+    },
+    wr: {
+      titleAr: 'ضربة بين كل مهارة وإخفاء الـ Ult في المهارة 3',
+      titleEn: 'Riven Attack Between Abilities and Ult Hidden in Skill 3',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'ضربة عادية بعد كل مهارة والغي أنيميشنها بالمهارة اللي بعدها، وجهز ضربات المهارة 1 ببطء قبل القتال عشان الرفعة التالتة تبقى جاهزة لحظة الدخول.',
+        'المهارة 3 بتلغي أنيميشن الـ Ult فادخل 3 ثم Ult وانت بتتحرك، وبعد المهارة 3 العب المهارة 2 والمهارة 1 بسرعة عشان الصعق يوصل من غير توقف.',
+        'كل إطاحة وانت في الـ Ult بتجدد تمزيق الرياح وبتمدد الوقت 3 ثواني، فمتضربهاش على صحة مليانة لو فيه قتلة قريبة، والضربة التالتة بس بتعدي الحوائط.'
+      ],
+      tipsEn: [
+        'Attack after every ability and cancel its animation with the next one, and space Skill 1 casts out before a fight so the third knockback is ready on entry.',
+        'Skill 3 cancels the Ult cast animation, so engage with Skill 3 then Ult while moving, and chain Skill 2 with Skill 1 after Skill 3 so the stun lands with no self-stop.',
+        'Every takedown during Ult resets Wind Slash and extends it by 3 seconds, so do not fire it into full health when a kill is near, and only the third cast crosses walls.'
+      ],
+      summaryAr: 'ضربة بين كل مهارة، وUlt مخفية في المهارة 3، وتمزيق الرياح بيتجدد بالإطاحة.',
+      summaryEn: 'Attack between abilities, Ult hidden in Skill 3, and Wind Slash resets on takedowns.'
+    }
+  },
   Rumble: {
     lol: {
       titleAr: 'اللعب في المنطقة الصفراء (50+ Heat) وخطوط R المثالية',
