@@ -2171,12 +2171,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               </p>
                     {champSkills && champSkills[selectedAbilityIdx] && (
                       <div className="mb-4 space-y-3">
-                        <p className="text-sm text-slate-200 leading-relaxed">
+                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                           {champSkills[selectedAbilityIdx].stats[0].map(([txt, cls], i) => (
                             <span key={i} className={cls}>{txt}</span>
                           ))}
                         </p>
-                        <p className="text-sm text-slate-300 leading-relaxed">{champSkills[selectedAbilityIdx].short}</p>
+                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{champSkills[selectedAbilityIdx].short}</p>
                         {skillDetail && (
                           <div>
                             <button
