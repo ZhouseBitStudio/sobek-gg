@@ -101,6 +101,44 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
     "summaryEn": "Leave the ring, land the empowered attack, and keep marked smoke to return to."
   }
 },
+  Akshan: {
+    "lol": {
+      "titleAr": "شحنتان بالقذيفة وضربة تفجر الدرع",
+      "titleEn": "Two Stacks With the Boomerang, One Attack for the Shield",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "مرر قذيفة الانتقام عبر التوابع ذهابا وعودة على البطل لتحصل على شحنتين من القتال القذر، ثم ضربة أساسية واحدة تفجر الضرر وتمنحك الدرع.",
+        "ألغ الطلقة الثانية بالحركة بعد ضربة واحدة لتكسب سرعة الحركة وتبتعد، أو أكملها حين تريد الشحنة الثانية.",
+        "اشحن الجزاء أثناء التأرجح البطولي لتصل إلى زاوية آمنة، ولا تطلقه خلف توابع أو برج يحجب الطلقات."
+      ],
+      "tipsEn": [
+        "Pass Avengerang through minions out and back onto the champion for two Dirty Fighting stacks, then one basic attack triggers the damage and shield.",
+        "Cancel the second shot by moving after one attack to gain movement speed and leave, or let it land when you want the second stack.",
+        "Charge Comeuppance during Heroic Swing to reach a safe angle, and never fire it behind minions or a turret that blocks the bullets."
+      ],
+      "summaryAr": "قذيفة عبر التوابع، وضربة تفجر الدرع، وتأرجح محفوظ للخروج.",
+      "summaryEn": "Boomerang through minions, one attack for the shield, and keep the swing to leave."
+    },
+    "wr": {
+      "titleAr": "شحنتان بالمهارة الأولى وضربة تفجر الدرع",
+      "titleEn": "Two Stacks With the First Ability, One Attack for the Shield",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "مرر المهارة الأولى عبر التوابع ذهابا وعودة على البطل لتحصل على شحنتين من القتال القذر، ثم ضربة أساسية واحدة تفجر الضرر وتمنحك الدرع.",
+        "أسقط بطلا فيعود انتظار المهارة الثالثة فورا، فتأرجح للهدف التالي أو اخرج بها.",
+        "اشحن المهارة الخارقة وأطلقها أثناء التأرجح بالمهارة الثالثة لتطلق من زاوية آمنة فوق جدار."
+      ],
+      "tipsEn": [
+        "Pass the first ability through minions out and back onto the champion for two Dirty Fighting stacks, then one basic attack triggers the damage and shield.",
+        "Score a takedown and the third ability resets at once, so swing to the next target or out.",
+        "Charge and fire the ultimate during Heroic Swing to shoot from a safe angle over a wall."
+      ],
+      "summaryAr": "مهارة أولى عبر التوابع، وضربة تفجر الدرع، وتأرجح يعود بالإسقاط.",
+      "summaryEn": "First ability through minions, one attack for the shield, and a swing reset by takedowns."
+    }
+  },
   Aatrox: {
     lol: {
       titleAr: 'اضرب الحافة واندفع أثناء الضربة',
