@@ -727,8 +727,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Caitlyn": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت أربع رتب للمهارات الأساسية والمهارة الخارقة في المستويات 5 و9 و13 ومداها أقصر وانتظارها 65 / 55 / 45 ثانية وضررها يزيد مع صحة الهدف الناقصة، والمهارة الأولى أرخص مانا وأقصر انتظارا وأقل ضررا أساسيا، وشحنات الفخ تتجدد أبطأ مبكرا، وضرر الشبكة السحري أقل، وإصابة في الرأس (Headshot) كل ست ضربات وحدها الأعلى أقل.",
+    "wrDiffEn": "In Wild Rift basic abilities have four ranks, the ultimate comes at levels 5, 9 and 13 with shorter range, a 65 / 55 / 45 second cooldown and damage that grows with the target's missing health, Skill 1 costs less mana with a shorter cooldown and lower base damage, trap charges recharge more slowly early, net magic damage is lower, and Headshot comes every six attacks with a lower top end.",
     "skills": [
       {
         "slot": "Passive",

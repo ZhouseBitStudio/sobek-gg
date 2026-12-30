@@ -1,1 +1,63 @@
-[{"t":"Core Combo - Caitlyn (E → Q → AA)","q":"E net → Q mid-recoil → AA Headshot","k":["E","Q","AA"],"s":["Land E, the net: it slows the target by 50% for 1 second, knocks you backward, and marks them for a Headshot. It is your only escape, so skip this if a diver or jungler can jump you right after.","Press Q immediately while recoiling: the dash hides most of Q's 1-second windup, and the slowed target struggles to dodge. Keep the line clean where you can, since targets past the first take only 60% damage.","Fire the AA at the netted target: a double-range Headshot that does not consume your normal Headshot stacks."],"w":"The net gives distance, a slow, and a Headshot in one motion, and Q mid-recoil makes the trade fast and hard to answer.","m":"From level 3 once E and Q are up, no Flash needed. Best when the target is close or walking into you and you want to push them off while hitting back.","f":"If the net misses there is no marked Headshot, so do not step up for a plain AA; fall back behind your wave and wait for E, your only escape."},{"t":"Full Combo - Caitlyn (W → Q → AA → E → AA → R)","q":"W trap stepped on → full Q → AA Headshot → E net → AA Headshot → R finish","k":["W","Q","AA","E","AA","R"],"s":["Place W under a target locked by ally crowd control or on their retreat path and let them spring it: it reveals and roots them for 1.5 seconds and grants an empowered Headshot. The trap needs 1 second to arm, so do not drop it randomly mid-fight and hope.","Fire Q at once while they are rooted: a trapped enemy takes full Q damage even if the shot passed through a minion first, which is why Q comes before the auto.","Take the empowered trap Headshot AA from safety; its range is doubled, so do not walk closer than needed.","If they survive and flee or chase, hit E, the net, for a slow, distance for you, and a second Headshot mark.","Fire the second Headshot AA at the netted target.","Finish with R only if they are low and no other enemy champion can step into the bullet's line and intercept it; minions do not block R, champions do."],"w":"One trap opens a full-damage Q and an empowered Headshot, the net adds a second Headshot plus distance, and R finishes from range on a clean line.","m":"The full version needs level 6 for R; before that run the same combo without R. It needs a target who actually steps on the trap, usually under ally crowd control or in a choke, and no Flash.","f":"If they never spring the trap, do not spend E offensively and leave yourself escapeless; ring yourself with traps, hit from max range, and wait for the next setup."},{"t":"Extra Combo - Caitlyn (E → W → AA → Q → AA)","q":"E net → W trap mid-recoil → AA Headshot → Q → AA Headshot","k":["E","W","AA","Q","AA"],"s":["Hit E, the net, on a close target: 50% slow, you recoil backward, and they are marked for a Headshot.","Drop W, the trap, immediately while recoiling, where the slowed target must walk or chase through. It takes 1 second to arm, so place it ahead of their step, not exactly under their feet.","Fire the net Headshot AA as soon as you land.","Cast Q while they are still in your line; if they spring the trap meanwhile they take its full damage while rooted.","Take the empowered trap Headshot AA from double range."],"w":"Two Headshots from one net and one trap in a single trade, with the mid-recoil trap closing the chase path behind you.","m":"From level 3, best against someone chasing you in a straight line or entering through a choke. It spends E offensively, so avoid it when another threat is waiting, and no Flash is needed.","f":"If the net misses or they avoid the trap, stop at one Headshot and back off; never chase with E down, it is your only escape."}]
+[
+ {
+  "t": "Net, shot during recoil — core combo",
+  "q": "90 Caliber Net, then Piltover Peacemaker during the recoil, then Headshot attack",
+  "k": [
+   "E",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Hit 90 Caliber Net on a close target, slowing them by 50% for 1 second, recoiling backward and gaining a double-range Headshot on them. This is your only escape, so do not start with it if a diver or jungler can jump you right after.",
+   "Fire Piltover Peacemaker at once during the recoil, so the shot comes out while you back away and the slowed target struggles to leave its line, keeping the line clean where you can because targets past the first take only 60% damage.",
+   "Basic attack the netted target for a double-range Headshot that does not consume your normal Headshot stacks."
+  ],
+  "w": "The net gives distance, a slow and a Headshot in one motion, and the shot during the recoil makes the trade fast and hard to answer while you stay safe.",
+  "m": "From level 3 once net and shot are available, with no Flash needed. Best when the target is close or walking into you and you want to push them off while hitting back.",
+  "f": "If the net misses there is no marked Headshot, so do not step up for a plain attack, and fall back behind your wave to wait for the net, your only escape."
+ },
+ {
+  "t": "Sprung trap, full shot, two Headshots — full combo",
+  "q": "Yordle Snap Trap under ally crowd control, full Piltover Peacemaker, trap Headshot, net, second Headshot, Ace in the Hole to finish",
+  "k": [
+   "W",
+   "Q",
+   "AA",
+   "E",
+   "AA",
+   "R"
+  ],
+  "s": [
+   "Place Yordle Snap Trap under a target your ally rooted or on their retreat path and let them spring it, rooting them for 1.5 seconds, revealing them for 3 seconds and granting an empowered Headshot. The trap needs 1 second to arm, so do not drop it randomly mid-fight and hope.",
+   "Fire Piltover Peacemaker at once while they are rooted, because a trap-revealed enemy takes full damage even if the shot passed through a minion first, which is why the shot comes before the basic attack.",
+   "Take the empowered trap Headshot with a basic attack from its doubled range, and do not walk closer than needed.",
+   "If they survive and flee or chase, hit 90 Caliber Net for a slow, distance for you and a second Headshot mark.",
+   "Fire the second Headshot basic attack at the netted target.",
+   "Finish with Ace in the Hole only if they are low and no other enemy champion can stand in the bullet line and intercept it, because minions do not block it and champions do."
+  ],
+  "w": "One trap opens a full-damage shot and an empowered Headshot, the net adds a second Headshot plus distance, and Ace in the Hole finishes from range on a clean line.",
+  "m": "The full version needs level 6 for Ace in the Hole, and before that the same combo without it. It needs a target who actually springs the trap, usually under ally crowd control or in a choke, with no Flash needed.",
+  "f": "If they never spring the trap, do not spend the net offensively and leave yourself escapeless, and ring yourself with traps, hit from maximum range and wait for the next setup."
+ },
+ {
+  "t": "Net and trap in the chase path — anti-chase combo",
+  "q": "90 Caliber Net, trap during recoil, net Headshot, Piltover Peacemaker, trap Headshot",
+  "k": [
+   "E",
+   "W",
+   "AA",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Hit 90 Caliber Net on a close chaser, slowing them by 50%, recoiling backward and gaining a Headshot on them.",
+   "Drop Yordle Snap Trap at once during the recoil where the slowed target must walk while chasing you, not exactly under their feet, because the trap needs 1 second to arm.",
+   "Take the net Headshot with a basic attack as soon as you land from the recoil.",
+   "Fire Piltover Peacemaker while they are still in your line, and if they spring the trap meanwhile they take its full damage while rooted.",
+   "Take the empowered trap Headshot with a basic attack from double range."
+  ],
+  "w": "Two Headshots from one net and one trap in a single trade, with the mid-recoil trap closing the chase path behind you so the chaser pays for entering.",
+  "m": "From level 3, best against someone chasing you in a straight line or entering through a choke. It spends your net offensively, so avoid it while another threat waits, with no Flash needed.",
+  "f": "If the net misses or they avoid the trap, stop at one Headshot and back off, and never chase with your net down because it is your only escape."
+ }
+]

@@ -313,22 +313,52 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   },
   Caitlyn: {
     lol: {
-      titleAr: 'وضع الـ Traps خلف الأبراج وتحت الـ CC',
-      titleEn: 'Hidden Turret Traps & Headshot Chaining',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
+      titleAr: "فخ تحت التثبيت وطلقة قبل الإصابة",
+      titleEn: "Trap Under Crowd Control, Shot Before Headshot",
+      level: "أساسي",
+      levelEn: "Basic",
       tipsAr: [
-        'ضع فخاخ W خلف الأبراج التي تهاجمها مباشرةً في الزاوية العمياء فلا يراها الخصم وهو يدافع.',
-        'لا تضع W عشوائياً في القتال — ضع الفخ تحت قدم أي خصم يضربه السبورت بـ CC لتكسب Headshot مجاني.',
-        'يمكنك إطلاق Q أو W أثناء حركة تراجع E (Net) لتضرب Headshot مزدوجة.'
+        "جهز شحنات إصابة في الرأس (Headshot) من العشب قبل تقدم الخصم لآخر ضربة، فالضرب من العشب يشحن بضعف السرعة وضربتك الأولى تكون الأقوى.",
+        "ضع مصيدة اليوردل (Yordle Snap Trap) تحت قدم هدف ثبته مساندك أولا، لا في وسط القتال، فالفخ يحتاج ثانية ليتفعل والتثبيت يضمن أن يطأه.",
+        "بعد أن يطأ الهدف الفخ أطلق صانعة سلام بيلتوفر (Piltover Peacemaker) قبل الضربة العادية، فالمكشوف بالفخ يأخذ ضرر الطلقة كاملا ولو مرت على تابع قبله، ثم خذ إصابة في الرأس (Headshot) المعززة.",
+        "أطلق شبكة عيار 90 (90 Caliber Net) إلى الخلف ثم صانعة سلام بيلتوفر (Piltover Peacemaker) أثناء الارتداد، فيخرج ضررك وأنت تبتعد والهدف مبطأ، لكن لا تفعلها إن كان غواص آخر ينتظر صرف شبكتك.",
+        "حين يطاردك عدو في خط مستقيم ضع مصيدة اليوردل (Yordle Snap Trap) أثناء ارتداد الشبكة في طريق مطاردته لا تحت قدميه، فتتفعل قبل وصوله إليها.",
+        "قبل حصار برج أو هدف كبير ازرع فخاخك عند المداخل وحول مكان وقوفك قبل بدء القتال، فالفخ المعد سلفا يثبت من يدخل ويمنحك إصابة بمدى مضاعف من أمانك.",
       ],
       tipsEn: [
-        'Hide W traps directly behind enemy turrets where camera angles obscure them.',
-        'Place traps under CC\'d targets to chain Headshots.',
-        'Cast Q or W mid-E backflip for instant double Headshot burst.'
+        "Charge Headshot stacks from brush before the enemy steps up to last-hit, because brush attacks stack twice as fast and your first hit becomes your strongest.",
+        "Place Yordle Snap Trap under a target your support already rooted, not into a moving fight, because the trap needs 1 second to arm and the root guarantees they spring it.",
+        "After a target springs the trap, fire Piltover Peacemaker before the basic attack, because a trap-revealed enemy takes full shot damage even through a minion, then take the empowered Headshot.",
+        "Fire 90 Caliber Net backward, then Piltover Peacemaker during the recoil, so your damage comes out while you back away from a slowed target, but never if another diver is waiting for your net to be spent.",
+        "When an enemy chases you in a straight line, drop Yordle Snap Trap during the net recoil in their chase path rather than under their feet, so it arms before they reach it.",
+        "Before a turret siege or a major objective, plant traps at the entrances and around your standing spot, because a pre-set trap roots whoever enters and grants a double-range Headshot from safety.",
       ],
-      summaryAr: 'استغل مدى هجومك الأطول (650) لمعاقبة رامي الخصم كلما اقترب لمينيون.',
-      summaryEn: 'Abuse your 650 base attack range to punish every enemy last-hit.'
+      summaryAr: "جهز إصابتك من العشب، وثبت بالفخ تحت تحكم حليفك، وأطلق الطلقة الكاملة قبل الإصابة المعززة.",
+      summaryEn: "Charge Headshot from brush, trap under ally crowd control, and fire the full-damage shot before the empowered Headshot."
+    },
+    wr: {
+      titleAr: "فخ عند المدخل وشبكة للخلف",
+      titleEn: "Trap the Entrance, Net Backward",
+      level: "أساسي",
+      levelEn: "Basic",
+      tipsAr: [
+        "جهز إصابة في الرأس (Headshot) من العشب قبل تقدم الخصم لآخر ضربة، فالضرب من العشب يشحن بضعف السرعة والعداد تحت المانا يخبرك بقربها.",
+        "ضع مصيدة اليوردل (Yordle Snap Trap) تحت هدف ثبته حليفك بالنقر على زرها، ثم خذ إصابة الفخ المعززة وأطلق صانعة سلام بيلتوفر (Piltover Peacemaker) كاملة الضرر عليه وهو مثبت.",
+        "أطلق شبكة عيار 90 (90 Caliber Net) إلى الخلف ثم صانعة سلام بيلتوفر (Piltover Peacemaker) أثناء الارتداد، فيخرج ضررك وأنت تنسحب والهدف مبطأ، ولا تفعلها وغواص آخر ينتظر صرف شبكتك.",
+        "قبل غوص متوقع ضع فخا عند قدميك وآخر عند مدخل النهر أو العشب، فشحناتك محدودة والفخ المعد سلفا يثبت من يصلك ويمنحك إصابة بمدى مضاعف.",
+        "حين يطاردك عدو وجّه الشبكة عكس اتجاه هروبك فوق جدار رقيق إن أمكن، فتكسب مسافة وجدارا بينك وبينه لا مسافة فقط.",
+        "عند التنين أو البارون ازرع فخاخك عند المداخل قبل بدء القتال وقف بأقصى مدى، واترك الطلقة الحاسمة (Ace in the Hole) لهارب قليل الصحة لا يعترض خطها مدافع.",
+      ],
+      tipsEn: [
+        "Charge Headshot from brush before the enemy steps up to last-hit, because brush attacks stack twice as fast and the counter under your mana bar tells you how close it is.",
+        "Tap Yordle Snap Trap under a target your ally rooted, then take the empowered trap Headshot and a full-damage Piltover Peacemaker while they are held.",
+        "Fire 90 Caliber Net backward, then Piltover Peacemaker during the recoil, so your damage comes out while you retreat from a slowed target, and never while another diver waits for your net.",
+        "Before an expected dive, place a trap at your feet and another at the river or brush entrance, because charges are limited and a pre-set trap roots whoever reaches you for a double-range Headshot.",
+        "When chased, aim the net opposite your escape over a thin wall when possible, gaining a wall between you and the chaser rather than distance alone.",
+        "Around Dragon or Baron, plant traps at the entrances before the fight and stand at maximum range, saving Ace in the Hole for a low fleeing target no tank can cover.",
+      ],
+      summaryAr: "ازرع فخاخك عند المداخل قبل القتال، وخذ إصابة الفخ من مداها المضاعف، واترك الشبكة لهروبك.",
+      summaryEn: "Plant traps at entrances before fights, take trap Headshots from doubled range, and save the net for your escape."
     }
   },
   Camille: {
