@@ -395,6 +395,44 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Playing around max-stack E resets makes Tristana deadly in skirmishes.'
     }
   },
+  AurelionSol: {
+    "lol": {
+      "titleAr": "غبار النجوم والثقب والطيران من جانب",
+      "titleEn": "Stardust, Singularity and Side Flight",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "ضع الثقب الأسود على الموجة قبل قتل توابعها واقتلهم داخله، فكل موتة داخله غبار نجوم دائم وكل ثانية بطل محبوس فيه غبار إضافي بعد انتهائه.",
+        "ثبت نفثة النور على الهدف نفسه ثانية كاملة حتى يحدث الانفجار وتجمع 2 من غبار النجوم، ولا تبدل الهدف قبل اكتمال الثانية.",
+        "ضع الثقب الأسود خلف الهارب على طريق رجوعه لا فوقه، فيسحبه عكس اتجاهه ويبقيه داخل شعاعك أطول."
+],
+      "tipsEn": [
+        "Place Singularity on the wave before killing its minions and kill them inside it; every death inside is permanent Stardust and every second a champion is trapped grants more when it ends.",
+        "Hold Breath of Light on the same target for a full second so the burst triggers and grants 2 Stardust; do not switch targets before the second completes.",
+        "Place Singularity behind a runner on their escape path, not on top of them, so the drag pulls against their movement and keeps them in your beam longer."
+],
+      "summaryAr": "جمع غبار النجوم بأمان وتثبيت النفثة ثانية كاملة والدخول بالطيران من جانب بعد ضياع التحكم هي ما يجعل أوريليون سول يكبر إلى آخر المباراة.",
+      "summaryEn": "Safe Stardust gathering, full-second breath bursts and side flight after control is down let Aurelion Sol scale into the late game."
+    },
+    "wr": {
+      "titleAr": "غبار النجوم والثقب والطيران من جانب",
+      "titleEn": "Stardust, Singularity and Side Flight",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "ضع الثقب الأسود على الموجة قبل قتل توابعها واقتلهم داخله، فموت الأعداء داخله وبقاء الأبطال فيه يجمعان غبار نجوم دائما.",
+        "ثبت نفثة النور على الهدف نفسه ثانية كاملة وأنت تتحرك معه حتى يحدث الانفجار وتجمع غبار النجوم، ولا تبدل الهدف قبل اكتمال الثانية.",
+        "ضع الثقب الأسود خلف الهارب على طريق رجوعه لا فوقه، فيسحبه عكس اتجاهه ويبقيه داخل شعاعك أطول."
+],
+      "tipsEn": [
+        "Place Singularity on the wave before killing its minions and kill them inside it; deaths inside and champions staying inside grant permanent Stardust.",
+        "Hold Breath of Light on the same target for a full second while moving with them so the burst triggers and grants Stardust; do not switch targets before the second completes.",
+        "Place Singularity behind a runner on their escape path, not on top of them, so the drag pulls against their movement and keeps them in your beam longer."
+],
+      "summaryAr": "جمع غبار النجوم بأمان وتثبيت النفثة ثانية كاملة وأنت تتحرك والدخول بالطيران من جانب بعد ضياع التحكم هي ما يجعل أوريليون سول يكبر إلى آخر المباراة.",
+      "summaryEn": "Safe Stardust gathering, full-second moving breath bursts and side flight after control is down let Aurelion Sol scale into the late game."
+    }
+  },
   Ashe: {
     "lol": {
       "titleAr": "شحنات التركيز وكشف الصقر وصعق السهم",
