@@ -139,6 +139,44 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       "summaryEn": "First ability through minions, one attack for the shield, and a swing reset by takedowns."
     }
   },
+  Alistar: {
+    "lol": {
+      "titleAr": "نطحة وسحق في المكان ودهس يثبت",
+      "titleEn": "Headbutt and Pulverize in Place, Trample to Stun",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "اضغط السحق أثناء طيران النطحة وقبل الوصول بقليل، فيتحول الدفع إلى رفع في المكان بدل إبعاد الهدف عن فريقك.",
+        "فعل الدهس قبل الدخول إن أمكن، فتبدأ الشحنات بالتجمع وأنت ترفع الهدف وتكملها بضربة مثبتة.",
+        "بالوميض ثم السحق ترفع مجموعة مجتمعة فجأة، ثم امش خلف أهم هدف وادفعه بالنطحة نحو فريقك."
+      ],
+      "tipsEn": [
+        "Press Pulverize during Headbutt flight just before arrival, so the knockback becomes a knockup in place instead of pushing the target away from your team.",
+        "Activate Trample before engaging when you can, so stacks build while you knock the target up and finish with the stunning attack.",
+        "Flash into Pulverize to knock up a grouped team by surprise, then walk behind the key target and Headbutt them into your team."
+      ],
+      "summaryAr": "نطحة وسحق في المكان، ودهس يكمل التثبيت، ووميض للرفع الجماعي.",
+      "summaryEn": "Headbutt and Pulverize in place, Trample to finish the lockdown, Flash for the multi knockup."
+    },
+    "wr": {
+      "titleAr": "مهارة ثانية وأولى في المكان وثالثة تثبت",
+      "titleEn": "Second and First in Place, Third to Stun",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "اضغط المهارة الأولى أثناء طيران الثانية وقبل الوصول بقليل، أو اضغط الثانية مرتين فيفعل الاختصار الأولى عند الوصول.",
+        "فعل المهارة الثالثة قبل الدخول إن أمكن، فتبدأ الشحنات بالتجمع وأنت ترفع الهدف وتكملها بضربة مثبتة.",
+        "بالوميض ثم المهارة الأولى ترفع مجموعة مجتمعة فجأة، ثم امش خلف أهم هدف وادفعه بالثانية نحو فريقك."
+      ],
+      "tipsEn": [
+        "Press the first ability during the second ability flight just before arrival, or double-tap the second ability so the shortcut casts the first on arrival.",
+        "Activate the third ability before engaging when you can, so stacks build while you knock the target up and finish with the stunning attack.",
+        "Flash into the first ability to knock up a grouped team by surprise, then walk behind the key target and knock them into your team with the second ability."
+      ],
+      "summaryAr": "مهارة ثانية وأولى في المكان، وثالثة تكمل التثبيت، ووميض للرفع الجماعي.",
+      "summaryEn": "Second and first in place, third to finish the lockdown, Flash for the multi knockup."
+    }
+  },
   Aatrox: {
     lol: {
       titleAr: 'اضرب الحافة واندفع أثناء الضربة',
