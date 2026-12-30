@@ -220,23 +220,23 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Belveth: {
-    lol: {
-      titleAr: 'توفير Q الأربعة للضربات وإلغاء أنيميشن E',
-      titleEn: 'Bel’Veth 4-Direction Q Weaving & Herald Swarm',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'اضرب ضربة عادية بعد كل اتجاه من اتجاهات Q الأربعة لتفجير ستاكات الـ Passive بسرعة.',
-        'استخدم E (Royal Maelstrom) لما خصمك دمه يقل تحت 35% أو لامتصاص أكبر ضربة بيرست بتقليل الضرر 42-70%.',
-        'ركز على Voidgrubs وRift Herald لأن مرجان الـ Void (R) بيطلع جيش Void Remoras يدمر الأبراج.'
+    "lol": {
+      "titleAr": "تناوب الاندفاع والضربة ومرجان معزز يضغط البرج",
+      "titleEn": "Dash and Attack Weaving with Enhanced Coral Turret Pressure",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "اضرب ضربة عادية بعد كل اندفاع فراغ (Void Surge)، فالاندفاع يعيد ضبط مؤقت ضربتك وكل إلقاء يمنحك سرعة هجوم إضافية قدرها 20% لمدة 3 ثوان، وفي أول اللعبة الانتظار بين الإلقاءات 4 ثوان فلا تصرف اتجاهين متتابعين بلا ضربة بينهما.",
+        "الدوامة الملكية (Royal Maelstrom) تضرب أقل عدو نسبة صحة داخل نصف قطرها وتصيب هدفا لا تراه، فافتحها على هدف قليل الصحة أو لامتصاص انفجار، وألغها بعد 0.75 ثانية باندفاع إن خرج الهدف من نطاقها.",
+        "استهلاك المرجان يستهلك كل المرجان الموجود دفعة واحدة ويمنحك طبقة خزامى وعلاجا عن كل استهلاك، والمرجان المعزز من يرقات الفراغ (Voidgrubs) أو رسول الوادي (Rift Herald) أو بارون ناشور (Baron Nashor) يخرج توابع فراغ من التوابع التي تموت قربك، فابق قرب الموجة عند الضغط على البرج."
       ],
-      tipsEn: [
-        'Weave basic attacks between each directional Q dash for max attack-speed stacks.',
-        'Hold E either to soak heavy enemy burst or execute low-HP targets.',
-        'Prioritize Void objectives to unlock True Form + Void Remora turret pushes.'
+      "tipsEn": [
+        "Attack after every Void Surge, because the dash resets your attack timer and every cast grants 20% bonus attack speed for 3 seconds, and early the lockout between casts is 4 seconds so never spend two directions back to back with no attack between.",
+        "Royal Maelstrom slashes the lowest health percentage enemy in its radius and can hit a target you cannot see, so open it on a low target or to absorb burst, and cancel it after 0.75 seconds with a dash if the target leaves the radius.",
+        "Consuming coral consumes every existing coral at once and grants a Lavender stack and a heal, and Enhanced Void Coral from Voidgrubs, Rift Herald or Baron Nashor spawns Void Remora from minions dying near you, so stay near the wave while pushing the turret."
       ],
-      summaryAr: 'السيطرة على Voidgrubs والـ Herald تحول Bel’Veth لآلة هدم أبراج.',
-      summaryEn: 'Securing Void Coral and weaving directional Qs snowballs Bel’Veth.'
+      "summaryAr": "ضربة بعد كل اندفاع، ودوامة ملكية على قليل الصحة أو لامتصاص الانفجار، ومرجان معزز مع الموجة يضغط البرج.",
+      "summaryEn": "An attack after every dash, Royal Maelstrom on a low target or to absorb burst, and enhanced coral with the wave pressures the turret."
     }
   },
   Brand: {
