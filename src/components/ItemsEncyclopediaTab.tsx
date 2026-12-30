@@ -1008,35 +1008,28 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
                   <div className="p-4 sm:p-5 space-y-5">
                     {selectedItem.stats.length > 0 && (
-                      <div className="space-y-2.5">
+                      <div className="space-y-2">
                         <div className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                           {lang !== 'en' ? 'الإحصاءات الرسمية' : 'Stats'}
                         </div>
-                        <div className="grid sm:grid-cols-2 gap-1.5 max-w-2xl">
+                        <ul className="space-y-1.5 max-w-md">
                           {selectedItem.stats.map((st, idx) => {
                             const { value, label } = splitStatChip(st, lang);
                             const c = statColor(label);
                             return (
-                              <div
-                                key={idx}
-                                className="flex items-center justify-between gap-3 px-3 py-1.5 rounded-lg border"
-                                style={{
-                                  backgroundColor: 'var(--bg-surface)',
-                                  borderColor: 'var(--border-subtle)',
-                                }}
-                              >
-                                <span className="text-xs font-bold leading-tight" style={{ color: c }}>
-                                  {label}
-                                </span>
+                              <li key={idx} className="flex items-baseline gap-2 text-sm leading-snug">
                                 {value && (
-                                  <span dir="ltr" className="text-xs sm:text-sm font-black tabular-nums shrink-0" style={{ color: c }}>
+                                  <span dir="ltr" className="font-black tabular-nums shrink-0" style={{ color: c }}>
                                     {value}
                                   </span>
                                 )}
-                              </div>
+                                <span className="font-semibold" style={{ color: c }}>
+                                  {label}
+                                </span>
+                              </li>
                             );
                           })}
-                        </div>
+                        </ul>
                       </div>
                     )}
 
@@ -1069,49 +1062,40 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   </div>
                 </div>
 
-                {/* 2. Simple Explanation directly underneath the Official Tooltip */}
+                {/* 2. Simple Explanation — clean open text with thin accent rule */}
                 <div
-                  className="rounded-xl border p-4 sm:p-5 space-y-2"
-                  style={{
-                    backgroundColor: `${accent}0d`,
-                    borderColor: `${accent}33`,
-                  }}
+                  className="border-s-2 ps-4 space-y-1.5 max-w-[70ch]"
+                  style={{ borderColor: accentText }}
                 >
-                  <div className="flex items-center gap-2 text-xs font-black" style={{ color: accentText }}>
-                    <span>{lang !== 'en' ? 'الشرح المبسط' : 'Simple Explanation'}</span>
+                  <div className="text-xs font-extrabold" style={{ color: accentText }}>
+                    {lang !== 'en' ? 'الشرح المبسط' : 'Simple Explanation'}
                   </div>
                   {lang !== 'en' && simpleGuide?.oneLine ? (
-                    <p className="text-[13px] sm:text-sm leading-7 font-medium" style={{ color: 'var(--text-primary)' }}>
+                    <p className="text-[13.5px] sm:text-sm leading-8 font-medium" style={{ color: 'var(--text-primary)' }}>
                       <ColoredGuideText text={simpleGuide.oneLine} />
                     </p>
                   ) : (
-                    <p className="text-[13px] sm:text-sm leading-7 font-medium" style={{ color: 'var(--text-primary)' }}>
+                    <p className="text-[13.5px] sm:text-sm leading-8 font-medium" style={{ color: 'var(--text-primary)' }}>
                       {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
                     </p>
                   )}
                   {lang !== 'en' && simpleGuide?.uncertain && (
-                    <div
-                      className="rounded-lg border px-3 py-2 text-[11px] font-bold leading-relaxed"
-                      style={{
-                        color: 'var(--amber-text)',
-                        borderColor: 'rgba(217,168,78,0.4)',
-                        backgroundColor: 'rgba(217,168,78,0.09)',
-                      }}
+                    <p
+                      className="pt-1 text-xs font-semibold leading-relaxed"
+                      style={{ color: 'var(--amber-text)' }}
                     >
                       {simpleGuide.uncertainNote || 'غير مؤكد: يوجد تفصيل غير محسوم لتعارض المصادر الحالية (معلّم دون تخمين).'}
-                    </div>
+                    </p>
                   )}
                 </div>
 
-                {/* 3. Always-open Detailed Guide */}
+                {/* 3. Always-open Detailed Guide — open editorial flow, no nested boxes */}
                 {(simpleGuide || (lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w))) && (
-                  <div className="pt-1 space-y-3">
-                    <div
-                      className="inline-flex items-center text-xs font-extrabold text-[#cdae6e] border-b border-[#cdae6e]/40 pb-1.5"
-                    >
-                      <span>{lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}</span>
-                    </div>
-                    <div className="space-y-5 pt-1">
+                  <div className="pt-5 border-t space-y-4 max-w-[70ch]" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="text-xs sm:text-[13px] font-black" style={{ color: 'var(--brand-gold)' }}>
+                      {lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}
+                    </h3>
+                    <div className="space-y-5">
                       {simpleGuide && (
                         <SimpleGuideCard
                           entry={simpleGuide}
@@ -1123,33 +1107,25 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         />
                       )}
                       {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
-                        <div className="space-y-3">
-                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
-                            When to buy it, and why
-                          </div>
-                          <div
-                            className="rounded-xl border p-4 space-y-2.5 text-[13px] leading-relaxed"
-                            style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-                          >
-                            {enItemDesc.s && (
-                              <p style={{ color: 'var(--text-secondary)' }}>
-                                <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
-                                {enItemDesc.s}
-                              </p>
-                            )}
-                            {enItemDesc.p && (
-                              <p style={{ color: 'var(--text-primary)' }}>
-                                <strong style={{ color: accentText }}>Effect: </strong>
-                                {enItemDesc.p}
-                              </p>
-                            )}
-                            {enItemDesc.w && (
-                              <p style={{ color: 'var(--text-secondary)' }}>
-                                <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
-                                {enItemDesc.w}
-                              </p>
-                            )}
-                          </div>
+                        <div className="space-y-3 text-[13.5px] leading-7">
+                          {enItemDesc.s && (
+                            <p style={{ color: 'var(--text-secondary)' }}>
+                              <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
+                              {enItemDesc.s}
+                            </p>
+                          )}
+                          {enItemDesc.p && (
+                            <p style={{ color: 'var(--text-primary)' }}>
+                              <strong style={{ color: accentText }}>Effect: </strong>
+                              {enItemDesc.p}
+                            </p>
+                          )}
+                          {enItemDesc.w && (
+                            <p style={{ color: 'var(--text-secondary)' }}>
+                              <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
+                              {enItemDesc.w}
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>
@@ -1598,28 +1574,21 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             );
           })()}
 
-          {/* Best With (Who uses it) */}
-          <div
-            className="p-4 rounded-xl space-y-2.5 border"
-            style={{
-              borderColor: 'var(--border-subtle)',
-              backgroundColor: 'color-mix(in srgb, var(--brand-gold) 8%, transparent)',
-              borderInlineStart: '3px solid var(--brand-gold)',
-            }}
-          >
+          {/* Best With (Who uses it) — clean open section */}
+          <div className="pt-5 border-t space-y-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
               <Users className="w-4 h-4" />
               <span>{lang !== 'en' ? 'الأبطال والأدوار المناسبة' : 'Best Used By'}</span>
             </div>
-            <div className="text-xs sm:text-sm font-bold">
+            <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
               {lang !== 'en' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
             </div>
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
               {rec.champs.map((ch) => (
                 <span
                   key={ch}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-bold"
-                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                  className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold"
+                  style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
                 >
                   {ch}
                 </span>

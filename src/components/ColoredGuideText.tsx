@@ -177,45 +177,43 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
 
   return (
     <div
-      className={compact ? 'space-y-2.5 text-[12.5px] leading-relaxed' : 'space-y-3.5 max-w-[70ch]'}
+      className={compact ? 'space-y-3.5 text-[12.5px] leading-relaxed' : 'space-y-5 max-w-[70ch]'}
     >
-      {/* Optional uncertainty notice */}
+      {/* Optional uncertainty notice — subtle start rule, no heavy box */}
       {entry.uncertain && !hideUncertain && (
-        <div
-          className="rounded-lg border px-3 py-2 text-[11px] font-bold leading-relaxed"
+        <p
+          className="border-s-2 ps-3 text-xs font-semibold leading-relaxed"
           style={{
             color: 'var(--amber-text)',
-            borderColor: 'rgba(217,168,78,0.4)',
-            backgroundColor: 'rgba(217,168,78,0.09)',
+            borderColor: 'var(--amber-text)',
           }}
         >
           {entry.uncertainNote || 'غير مؤكد: يوجد تفصيل غير محسوم لتعارض المصادر الحالية (معلّم دون تخمين).'}
-        </div>
+        </p>
       )}
 
       {/* One-liner summary (only when it adds something distinct from desc) */}
       {showOneLineBox && (
-        <div
-          className="px-3.5 py-2.5 rounded-lg border text-[13px] sm:text-sm font-bold leading-snug"
+        <p
+          className="border-s-2 ps-3.5 text-[13px] sm:text-sm font-semibold leading-7"
           style={{
-            borderColor: 'rgba(217,168,78,0.3)',
-            backgroundColor: 'rgba(217,168,78,0.07)',
+            borderColor: 'var(--brand-gold)',
             color: 'var(--text-primary)',
           }}
         >
-          <span className="text-[11px] font-extrabold me-1.5" style={{ color: 'var(--amber-text)' }}>
+          <span className="font-extrabold me-1.5" style={{ color: 'var(--amber-text)' }}>
             ببساطة:
           </span>
           <ColoredGuideText text={entry.oneLine} />
-        </div>
+        </p>
       )}
 
       {/* Main explanation or non-repeated extra details */}
       {detailHtml && (
         <div className="space-y-1">
-          <div className="text-[11px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
+          <h4 className="text-xs font-extrabold" style={{ color: 'var(--text-secondary)' }}>
             {hideOneLine ? 'تفاصيل إضافية' : 'الشرح الأساسي'}
-          </div>
+          </h4>
           <p
             className={compact ? 'text-[12.5px] leading-7' : 'text-[13.5px] sm:text-[14.5px] leading-8'}
             style={{ color: 'var(--text-primary)' }}
@@ -225,46 +223,45 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
         </div>
       )}
 
-      {/* When & who */}
+      {/* When & who — open editorial block, no nested card */}
       {entry.when && (
-        <div
-          className="p-3 rounded-lg border space-y-1"
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
-        >
-          <div className="text-[11px] font-extrabold" style={{ color: 'var(--amber-text)' }}>
+        <div className="space-y-1">
+          <h4 className="text-xs font-extrabold" style={{ color: 'var(--amber-text)' }}>
             {isRune ? 'متى تختارها ولمن تناسب؟' : 'متى تشتريها ولمن تناسب؟'}
-          </div>
-          <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+          </h4>
+          <p
+            className={compact ? 'text-[12.5px] leading-7' : 'text-[13.5px] sm:text-sm leading-8'}
+            style={{ color: 'var(--text-primary)' }}
+          >
             <ColoredGuideText text={entry.when} />
           </p>
         </div>
       )}
 
-      {/* How to play with / against */}
+      {/* How to play with / against — clean two-column text, no tinted boxes */}
       {(entry.howToPlay || entry.counter) && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-3.5 border-t"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           {entry.howToPlay && (
-            <div
-              className="p-3 rounded-lg border space-y-1"
-              style={{ borderColor: 'rgba(29,185,84,0.28)', backgroundColor: 'rgba(29,185,84,0.06)' }}
-            >
-              <div className="text-[11px] font-extrabold" style={{ color: '#3ddc84' }}>
-                كيف تلعب به؟
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: '#2ecc71' }}>
+                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#2ecc71' }} />
+                <span>كيف تلعب به؟</span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-[13px] leading-7" style={{ color: 'var(--text-secondary)' }}>
                 <ColoredGuideText text={entry.howToPlay} />
               </p>
             </div>
           )}
           {entry.counter && (
-            <div
-              className="p-3 rounded-lg border space-y-1"
-              style={{ borderColor: 'rgba(248,113,113,0.28)', backgroundColor: 'rgba(248,113,113,0.06)' }}
-            >
-              <div className="text-[11px] font-extrabold" style={{ color: '#f87171' }}>
-                كيف تلعب ضده؟
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: '#ff6b6b' }}>
+                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#ff6b6b' }} />
+                <span>كيف تلعب ضده؟</span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-[13px] leading-7" style={{ color: 'var(--text-secondary)' }}>
                 <ColoredGuideText text={entry.counter} />
               </p>
             </div>
@@ -284,15 +281,15 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
 
       {/* Glossary terms */}
       {entry.glossary && (
-        <div
-          className="pt-2.5 border-t text-[11.5px] sm:text-xs leading-relaxed"
+        <p
+          className="pt-3 border-t text-xs leading-7"
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
         >
           <span className="font-extrabold me-1.5" style={{ color: 'var(--text-primary)' }}>
             مصطلحات مهمة:
           </span>
           <ColoredGuideText text={entry.glossary} />
-        </div>
+        </p>
       )}
     </div>
   );
