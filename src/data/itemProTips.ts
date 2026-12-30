@@ -76,7 +76,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Energized shot slows enemies and bursts Move Speed for easy kiting.',
  },
  'essencereaver': {
- ar: 'ضربتك الأساسية التالية خلال 10 ثوانٍ بعد قدرة تضيف ضررًا جسديًا يساوي 125% من قوة ضربتك الأساسية مضافًا إليه من صفر إلى 50 حسب فرصة ضربتك الحرجة، وتعيد طاقة سحرية تساوي 62.5% من قوة ضربتك الأساسية مضافًا إليها من صفر إلى 25 حسب الفرصة نفسها.',
+ ar: 'ضربتك الأساسية التالية خلال 10 ثوانٍ بعد قدرة تضيف ضررًا جسديًا يساوي 125% من قوة ضربتك الأساسية مضافًا إليه من صفر إلى 50 حسب فرصة ضربتك الحرجة، وتعيد مانا تساوي 62.5% من قوة ضربتك الأساسية مضافًا إليها من صفر إلى 25 حسب الفرصة نفسها.',
  en: 'Solves Mana issues and amplifies Spellblade/Ability-weaving carries.',
  },
  'navoriquickblades': {
@@ -153,7 +153,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Amplifies basic ability damage and haste for spell-spamming bruisers.',
  },
  'guardianangel': {
- ar: 'إذا تلقيت ضررًا قاتلًا تجمدت 4 ثوانٍ لا يستطيع أحد إصابتك فيها، ثم عدت إلى الحياة بنسبة 50% من صحتك الأساسية، وهي صحة بطلك دون صحة الأدوات، وبطاقة سحرية كاملة.',
+ ar: 'إذا تلقيت ضررًا قاتلًا تجمدت 4 ثوانٍ لا يستطيع أحد إصابتك فيها، ثم عدت إلى الحياة بنسبة 50% من صحتك الأساسية، وهي صحة بطلك دون صحة الأدوات، وبمانا كاملة.',
  en: 'Revives you on death — essential 4th/5th slot before game-deciding objectives.',
  },
  'mawofmalmortius': {
@@ -250,11 +250,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Every ability slows enemies, locking them inside AoE zones.',
  },
  'rodofages': {
- ar: 'تمنح في البداية 45 قوة قدرة و350 صحة و500 طاقة سحرية، وكل 60 ثانية تزداد 3 قوة قدرة و10 صحة و30 طاقة سحرية، حتى عشر مرات، فتصل إلى 75 قوة قدرة و450 صحة و800 طاقة سحرية وتمنحك مستوى إضافيًا.',
+ ar: 'تمنح في البداية 45 قوة قدرة و350 صحة و500 مانا، وكل 60 ثانية تزداد 3 قوة قدرة و10 صحة و30 مانا، حتى عشر مرات، فتصل إلى 75 قوة قدرة و450 صحة و800 مانا وتمنحك مستوى إضافيًا.',
  en: 'Scales over time with free HP, Mana, and AP for scaling mages.',
  },
  'seraphsembrace': {
- ar: 'تمنح 60 قوة قدرة و1200 طاقة سحرية و25 تسارع القدرات، وقوة قدرة إضافية تساوي 2% من طاقتك السحرية القصوى، وتستعيد 25% من الطاقة السحرية التي تنفقها.',
+ ar: 'تمنح 60 قوة قدرة و1200 مانا و25 تسارع القدرات، وقوة قدرة إضافية تساوي 2% من ماناك القصوى، وتستعيد 25% من المانا التي تنفقها.',
  en: 'Massive Mana pool + Lifeline shield for Kassadin, Ryze, and Cassiopeia.',
  },
  'malignance': {
@@ -291,7 +291,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Reflects damage back at attackers and applies Grievous Wounds.',
  },
  'frozenheart': {
- ar: 'تمنحك 75 درعًا و400 طاقة سحرية و20 تسارع القدرات، والأبطال الأعداء ضمن مسافة 700 تنخفض سرعة هجومهم بنسبة 20% ما داموا قربك.',
+ ar: 'تمنحك 75 درعًا و400 مانا و20 تسارع القدرات، والأبطال الأعداء ضمن مسافة 700 تنخفض سرعة هجومهم بنسبة 20% ما داموا قربك.',
  en: 'Passive aura slows nearby enemy Attack Speed — hard counter to ADCs.',
  },
  'randuinsomen': {
@@ -380,7 +380,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Cheap Ability Haste + Summoner Spell Haste for spellcasters & supports.',
  },
  'bootsofmana': {
- ar: 'ضرباتك وقدراتك النشطة تلحق 18 ضررًا حقيقيًا إضافيًا بالجنود، ومن لا طاقة سحرية له يحصل على 50% تجدد صحة أساسي بدل تجدد الطاقة السحرية.',
+ ar: 'ضرباتك وقدراتك النشطة تلحق 18 ضررًا حقيقيًا إضافيًا بالجنود، ومن لا مانا له يحصل على 50% تجدد صحة أساسي بدل تجدد المانا.',
  en: 'Magic Pen + Mana Regen gives mages strong early lane pressure.',
  },
  'gluttonousgreaves': {
@@ -449,23 +449,23 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Not MR shred — nearby enemies take +12% magic damage from all sources while you stay close.',
  },
  'archangelsstaff': {
- ar: 'تتحول 1% من طاقتك السحرية الإضافية إلى قوة قدرة.',
+ ar: 'تتحول 1% من ماناك الإضافية إلى قوة قدرة.',
  en: 'Grants AP equal to 1% bonus Mana; stacks on spell hits up to 360 Mana to transform into Seraph’s Embrace.',
  },
  'manamune': {
- ar: 'كل ضربة أساسية أو قدرة تصيب تزيد طاقتك السحرية القصوى بمقدار 3، وتتضاعف الزيادة إلى 6 عند إصابة بطل عدو، بحد أربع شحنات كل 8 ثوانٍ.',
+ ar: 'كل ضربة أساسية أو قدرة تصيب تزيد ماناك القصوى بمقدار 3، وتتضاعف الزيادة إلى 6 عند إصابة بطل عدو، بحد أربع شحنات كل 8 ثوانٍ.',
  en: 'Stacks Mana and evolves into Muramana for huge spell & on-hit AD damage.',
  },
  'muramana': {
- ar: 'تحصل على قوة هجوم تساوي 2% من طاقتك السحرية القصوى وتسترد 15% من الطاقة السحرية المنفقة، وتسبب الضربات الأساسية ضررًا جسديًا إضافيًا يساوي 1.5% من طاقتك السحرية القصوى.',
+ ar: 'تحصل على قوة هجوم تساوي 2% من ماناك القصوى وتسترد 15% من المانا المنفقة، وتسبب الضربات الأساسية ضررًا جسديًا إضافيًا يساوي 1.5% من ماناك القصوى.',
  en: 'Adds heavy Shock bonus damage to attacks & abilities scaling off max Mana.',
  },
  'wintersapproach': {
- ar: 'إصابة الهجمات والقدرات تزيد الطاقة السحرية القصوى بمقدار 3، وتتضاعف إلى 6 ضد بطل.',
+ ar: 'إصابة الهجمات والقدرات تزيد المانا القصوى بمقدار 3، وتتضاعف إلى 6 ضد بطل.',
  en: 'Tank Tear item that evolves into Fimbulwinter for constant CC shields.',
  },
  'fimbulwinter': {
- ar: 'إبطاء بطل عدو أو تثبيته تمنحك حاجزًا مدة 3 ثوانٍ يمتص 120 و4.5% من طاقتك السحرية القصوى، ويزيد بنسبة 80% إذا كان أكثر من بطل عدو قريبًا.',
+ ar: 'إبطاء بطل عدو أو تثبيته تمنحك حاجزًا مدة 3 ثوانٍ يمتص 120 و4.5% من ماناك القصوى، ويزيد بنسبة 80% إذا كان أكثر من بطل عدو قريبًا.',
  en: 'Grants a shield whenever you slow or immobilize enemies — huge on tanky CC champs.',
  },
  'axiomarc': {
@@ -517,7 +517,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Chains every heal or shield onto a nearby ally for double teamfight sustain.',
  },
  'dawncore': {
- ar: 'كل 100% تجديد طاقة سحرية أساسي لديك، بما فيه تجديد هذه الأداة نفسها، يمنحك 2% قوة علاج وحواجز و15 قوة قدرة إضافية.',
+ ar: 'كل 100% تجديد مانا أساسي لديك، بما فيه تجديد هذه الأداة نفسها، يمنحك 2% قوة علاج وحواجز و15 قوة قدرة إضافية.',
  en: 'Capstone enchanter item converting Mana Regen into massive Heal/Shield Power and AP.',
  },
  'staffofflowingwater': {
@@ -601,7 +601,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Immobilizing enemies bursts magic damage around you and reveals nearby stealth.',
  },
  'diademofsongs': {
- ar: 'ما دمت أنت في قتال، أو كان حليف عالجته أو منحته حاجزًا في قتال خلال آخر 3 ثوانٍ، تعالج كل ثانية أقرب حليف، وهو صاحب أقل صحة ضمن 800 وحدة بمقدار 0.8% من طاقتك السحرية القصوى.',
+ ar: 'ما دمت أنت في قتال، أو كان حليف عالجته أو منحته حاجزًا في قتال خلال آخر 3 ثوانٍ، تعالج كل ثانية أقرب حليف، وهو صاحب أقل صحة ضمن 800 وحدة بمقدار 0.8% من ماناك القصوى.',
  en: 'Charges harmony stacks to automatically heal the lowest-HP nearby ally.',
  },
  'radiantvirtue': {
@@ -629,7 +629,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Amplifies siege pressure against structures and shielded frontliners.',
  },
  'actualizer': {
- ar: 'عند التفعيل لمدة 8 ثوانٍ تتضاعف تكلفة قدراتك، ويزيد ضررها وعلاجها وحواجزها بنسبة 15% وتزيد 0.5% عن كل 100 طاقة سحرية إضافية.',
+ ar: 'عند التفعيل لمدة 8 ثوانٍ تتضاعف تكلفة قدراتك، ويزيد ضررها وعلاجها وحواجزها بنسبة 15% وتزيد 0.5% عن كل 100 مانا إضافية.',
  en: 'Boosts ability cycling and spell scaling in extended engagements.',
  },
  'bandlepipes': {
@@ -637,7 +637,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Enhances teamfight utility and aura buffs around engage supports.',
  },
  'whisperingcirclet': {
- ar: 'إصابة القدرات تزيد الطاقة السحرية القصوى 4، وتتضاعف إلى 8 ضد بطل.',
+ ar: 'إصابة القدرات تزيد المانا القصوى 4، وتتضاعف إلى 8 ضد بطل.',
  en: 'Steady Mana and sustain component for lane stability.',
  },
  'guardiansblade': {
@@ -653,7 +653,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Best ARAM tank starter — flat damage block against poke and basic attacks.',
  },
  'guardiansorb': {
- ar: 'تمنح 50 من قوة القدرة و150 من الصحة، وتعيد إليك 10 من الطاقة السحرية كل 5 ثوانٍ، فإن كان بطلك لا يستعمل الطاقة السحرية أعادت إليك 15 من الصحة بدلًا منها.',
+ ar: 'تمنح 50 من قوة القدرة و150 من الصحة، وتعيد إليك 10 من المانا كل 5 ثوانٍ، فإن كان بطلك لا يستعمل المانا أعادت إليك 15 من الصحة بدلًا منها.',
  en: 'ARAM mage starter providing AP, Health, and constant Mana/HP regen.',
  },
  'trailblazer': {
@@ -714,7 +714,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Best AD lane starter for early trades, HP, and sustain.',
  },
  'doransring': {
- ar: 'أداة بداية تمنحك 18 قوة قدرة و90 صحة وتعيد إليك طاقة سحرية واحدة في الثانية، واثنتين من الطاقة السحرية في الثانية لمدة 5 ثوانٍ بعد إصابة بطل.',
+ ar: 'أداة بداية تمنحك 18 قوة قدرة و90 صحة وتعيد إليك مانا واحدة في الثانية، واثنتين من المانا في الثانية لمدة 5 ثوانٍ بعد إصابة بطل.',
  en: 'Core mage starter providing AP, HP, and lane Mana regen.',
  },
  'doransshield': {
@@ -806,7 +806,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Highest raw AP component for Rabadon’s Deathcap and burst cores.',
  },
  'lostchapter': {
- ar: 'كلما ارتفع مستواك استعدت 20% من طاقتك السحرية القصوى خلال 3 ثوانٍ، ولا تمنح تجديد طاقة سحرية دائمًا.',
+ ar: 'كلما ارتفع مستواك استعدت 20% من ماناك القصوى خلال 3 ثوانٍ، ولا تمنح تجديد مانا دائمًا.',
  en: 'Solves lane Mana issues and restores Mana on every level-up.',
  },
  'hextechalternator': {
@@ -842,7 +842,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Ramping combat damage component building into Liandry’s or Riftmaker.',
  },
  'tearofthegoddess': {
- ar: 'إصابة القدرات تزيد الطاقة السحرية القصوى بمقدار 3، وتتضاعف إلى 6 ضد بطل، حتى 360 طاقة سحرية إضافية، مع شحنة كل 8 ثوانٍ حتى 4 شحنات، وهجماتك تلحق بالجنود ضررًا إضافيًا قدره 5.',
+ ar: 'إصابة القدرات تزيد المانا القصوى بمقدار 3، وتتضاعف إلى 6 ضد بطل، حتى 360 مانا إضافية، مع شحنة كل 8 ثوانٍ حتى 4 شحنات، وهجماتك تلحق بالجنود ضررًا إضافيًا قدره 5.',
  en: 'Stacks bonus Mana on spellcasts into Seraph’s, Muramana, or Fimbulwinter.',
  },
  'rubycrystal': {
@@ -922,15 +922,15 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'AP + Armor component that builds directly into Zhonya’s Hourglass.',
  },
  'bandleglassmirror': {
- ar: 'قطعة للمساند تمنحك 20 قوة قدرة و100% تجديد طاقة سحرية أساسي و10 تسارع القدرات، وليس لها تأثير خاص.',
+ ar: 'قطعة للمساند تمنحك 20 قوة قدرة و100% تجديد مانا أساسي و10 تسارع القدرات، وليس لها تأثير خاص.',
  en: 'Mana Regen, Ability Haste, and AP component for enchanter supports.',
  },
  'forbiddenidol': {
- ar: 'قطعة للمساند تمنحك 50% تجديد طاقة سحرية أساسي و8% قوة علاج وحواجز، وليس لها تأثير إضافي.',
+ ar: 'قطعة للمساند تمنحك 50% تجديد مانا أساسي و8% قوة علاج وحواجز، وليس لها تأثير إضافي.',
  en: 'Boosts Heal & Shield Power and Mana Regen for enchanter items.',
  },
  'glacialbuckler': {
- ar: 'قطعة دفاعية تمنحك 25 درعًا و300 طاقة سحرية و10 تسارع القدرات، وليس لها تأثير إضافي.',
+ ar: 'قطعة دفاعية تمنحك 25 درعًا و300 مانا و10 تسارع القدرات، وليس لها تأثير إضافي.',
  en: 'Mana, Armor, and Ability Haste component against AD threats.',
  },
  'glowingmote': {
@@ -942,11 +942,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Attack Speed component that fires bonus magic damage on champion hits.',
  },
  'sapphirecrystal': {
- ar: 'تمنح 300 طاقة سحرية، وليس لها تأثير آخر، وهي مكوّن أساسي لأدوات الطاقة السحرية الأكبر.',
+ ar: 'تمنح 300 مانا، وليس لها تأثير آخر، وهي مكوّن أساسي لأدوات المانا الأكبر.',
  en: 'Early Mana boost for spell-heavy mages and Tear builds.',
  },
  'faeriecharm': {
- ar: 'قطعة صغيرة رخيصة تمنحك 50% تجديد طاقة سحرية أساسي فقط، وليس لها تأثير إضافي.',
+ ar: 'قطعة صغيرة رخيصة تمنحك 50% تجديد مانا أساسي فقط، وليس لها تأثير إضافي.',
  en: 'Cheap Mana Regen charm for early lane sustain.',
  },
  'rejuvenationbead': {
@@ -1026,7 +1026,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
  en: 'Cheap HP + Ability Haste component for tanks, bruisers, and supports.',
  },
  'catalystofaeons': {
- ar: 'تستعيد طاقة سحرية تساوي 10% من ضرر الأبطال عليك قبل التخفيف، وتشفى بنسبة 25% من الطاقة السحرية التي تصرفها بحد 20 صحة لكل استخدام، وللقدرات المستمرة حدٌّ قدره 20 في الثانية.',
+ ar: 'تستعيد مانا تساوي 10% من ضرر الأبطال عليك قبل التخفيف، وتشفى بنسبة 25% من المانا التي تصرفها بحد 20 صحة لكل استخدام، وللقدرات المستمرة حدٌّ قدره 20 في الثانية.',
  en: 'Converts damage taken to Mana and Mana spent into healing.',
  },
  'quicksilversash': {

@@ -5,6 +5,8 @@
 // feed has never retired the team page, so the site has to say it itself.
 const HISTORIC_LOL_TEAMS: Record<string, string> = {
   'los ratones': '2026-02-12',
+  '100 thieves': '2025-12-01',
+  'psg talon': '2025-11-01',
 };
 
 const key = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -17,6 +19,6 @@ export const historicLolTeam = (name?: string): { disbandedOn?: string } | null 
 
 // A team with no current side shows no roster at all, never its last known five.
 // The LoL feed still serves a stale two for Los Ratones, so the site decides.
-const NO_CURRENT_SIDE = new Set<string>(['los ratones']);
+const NO_CURRENT_SIDE = new Set<string>(['los ratones', '100 thieves', 'psg talon']);
 
 export const hasNoCurrentSide = (name?: string): boolean => (name ? NO_CURRENT_SIDE.has(key(name)) : false);

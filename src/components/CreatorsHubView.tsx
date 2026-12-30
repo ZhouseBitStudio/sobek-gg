@@ -13,6 +13,7 @@ import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type Va
 import { useTeamAccent } from '../data/crestAccent';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { historicLolTeam, hasNoCurrentSide } from '../data/historicTeams';
+import { findFamousTeam, findTournament2027Meta } from '../data/famousTeams2026';
 import {
   ArrowLeft,
   ArrowRight,
@@ -47,16 +48,22 @@ import {
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 import { matchesSearch } from '../utils/searchMatch';
 
-// Worlds is one tournament series: use a centered crop of its official event
-// emblem so the year-specific wordmark never becomes the tournament title.
-const WORLDS_EVENT_MARK_URL = 'https://cdn.sanity.io/images/dsfx7636/news_live/5acc6d8e824f7ca76b4b9cf1f4b5e3b064916d1f-1920x1080.jpg?w=640&fit=crop&auto=format&q=80';
-
+// Worlds is one tournament series: render a timeless dark-and-gold crest
+// instead of a year-locked WORLDS 25 white-box wordmark.
 const WorldsTournamentMark: React.FC<{ size: number }> = ({ size }) => (
   <span
-    className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg p-1"
-    style={{ width: size, height: size, backgroundColor: '#ffffff', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}
+    className="inline-flex shrink-0 items-center justify-center rounded-xl border"
+    style={{
+      width: size,
+      height: size,
+      background: 'linear-gradient(145deg, #1b2230 0%, #0d121a 100%)',
+      borderColor: 'rgba(205, 174, 110, 0.55)',
+      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
+      color: 'var(--brand-gold)',
+    }}
+    aria-hidden="true"
   >
-    <img src={WORLDS_EVENT_MARK_URL} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-contain object-center" />
+    <Trophy style={{ width: Math.round(size * 0.48), height: Math.round(size * 0.48) }} />
   </span>
 );
 
@@ -638,6 +645,112 @@ const TeamRosterPanel: React.FC<{
       alive = false;
     };
   }, [game, name]);
+
+  // Curated verified late-2026 / 2027 famous team roster, official local portraits, lineup photo, trophies & socials
+  const famous = findFamousTeam(game, name);
+  if (famous) {
+    const socialEntries: Array<[string, string | undefined, string]> = [
+      ['website', famous.socials.website, lang !== 'en' ? 'الموقع الرسمي' : 'Website'],
+      ['x', famous.socials.x, 'X'],
+      ['instagram', famous.socials.instagram, 'Instagram'],
+      ['facebook', famous.socials.facebook, 'Facebook'],
+      ['youtube', famous.socials.youtube, 'YouTube'],
+      ['tiktok', famous.socials.tiktok, 'TikTok'],
+      ['twitch', famous.socials.twitch, 'Twitch'],
+    ].filter((e): e is [string, string, string] => Boolean(e[1]));
+    return (
+      <section data-team-tab="players" className="space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-extrabold text-[var(--amber-text)] flex items-center gap-2">
+            <Users className="w-4 h-4" />
+            <span>{lang !== 'en' ? 'التشكيلة الحالية (نهاية 2026 / 2027)' : 'Current Roster (Late 2026 / 2027)'}</span>
+          </h2>
+          {famous.region && (
+            <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+              {famous.region}
+            </span>
+          )}
+        </div>
+        {famous.noteAr && (
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {famous.noteAr}
+          </p>
+        )}
+        {famous.lineupPhoto && (
+          <div className="rounded-xl overflow-hidden border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+            <img
+              src={famous.lineupPhoto}
+              alt={`${famous.name} official lineup`}
+              loading="lazy"
+              decoding="async"
+              className="w-full max-h-[420px] object-contain mx-auto block"
+            />
+          </div>
+        )}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {famous.roster.map((player, idx) => (
+            <PlayerCard
+              key={`${player.ign}-${idx}`}
+              name={player.ign}
+              role={player.role}
+              image={player.photo}
+              lang={lang}
+              accent={accent}
+              crest={crestUrlForTeam(name)}
+              href={playerHash(player.ign, name, game)}
+            />
+          ))}
+        </div>
+        {famous.trophies && (
+          <div className="rounded-xl border p-4 space-y-2.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+            <div className="text-xs font-extrabold flex items-center gap-1.5 text-[var(--brand-gold)]">
+              <Trophy className="w-3.5 h-3.5" />
+              <span>{lang !== 'en' ? 'الألقاب الكبرى حتى نهاية 2026' : 'Major Titles Through Late 2026'}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+              <div><strong style={{ color: 'var(--text-primary)' }}>Worlds: </strong><span style={{ color: 'var(--text-secondary)' }}>{famous.trophies.worlds}</span></div>
+              <div><strong style={{ color: 'var(--text-primary)' }}>MSI / First Stand: </strong><span style={{ color: 'var(--text-secondary)' }}>{famous.trophies.international}</span></div>
+              <div className="sm:col-span-2"><strong style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'الدوري المحلي: ' : 'Domestic: '}</strong><span style={{ color: 'var(--text-secondary)' }}>{famous.trophies.domestic}</span></div>
+              <div className="sm:col-span-2"><strong style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'أبرز إنجاز: ' : 'Highlight: '}</strong><span style={{ color: 'var(--text-secondary)' }}>{famous.trophies.highlight}</span></div>
+            </div>
+          </div>
+        )}
+        {famous.achievements && famous.achievements.length > 0 && (
+          <div className="rounded-xl border p-4 space-y-2" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+            <div className="text-xs font-extrabold flex items-center gap-1.5 text-[var(--brand-gold)]">
+              <Trophy className="w-3.5 h-3.5" />
+              <span>{lang !== 'en' ? 'الألقاب والإنجازات الموثّقة' : 'Verified Achievements'}</span>
+            </div>
+            <ul className="space-y-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {famous.achievements.map((a, i) => (
+                <li key={i}>• {a}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {socialEntries.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+              {lang !== 'en' ? 'الحسابات الرسمية:' : 'Official links:'}
+            </span>
+            {socialEntries.map(([k, url, label]) => (
+              <a
+                key={k}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-bold hover:opacity-85"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                <span>{label}</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  }
 
   // VALORANT rosters come from the pulled file: the only source that also carries
   // each player's region, stream platform and the page the name came from. A team
@@ -1829,7 +1942,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               : teamWins.length > 0
               ? [['tournaments', lang !== 'en' ? 'البطولات' : 'Tournaments']]
               : []),
-            ...(teamMeta.hasRoster || primaryRoster.length > 0 || Boolean(valorantRosterFor(activeProfile.name))
+            ...(teamMeta.hasRoster || primaryRoster.length > 0 || Boolean(valorantRosterFor(activeProfile.name)) || Boolean(findFamousTeam(gameFilter, activeProfile.name))
               ? [['players', lang !== 'en' ? 'اللاعبين' : 'Players']]
               : []),
           ] as Array<[typeof teamTab, string]>).map(([key, label]) => (
@@ -2645,6 +2758,63 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </button>
                     </div>
                   </div>
+
+                  {/* Key Tournament Summary Rule: Next Date, Last Champion, Participating Teams */}
+                  {(() => {
+                    const tMeta = findTournament2027Meta(
+                      activeTournament.game,
+                      `${activeTournament.nameEn} ${activeTournament.nameAr} ${activeTournament.id}`
+                    );
+                    const nextDateText = tMeta
+                      ? lang !== 'en' ? tMeta.nextDateAr : tMeta.nextDateEn
+                      : lang !== 'en' ? 'الموعد القادم غير معلن رسميًا بعد' : 'Next edition date not officially announced yet';
+                    const lastChampText = tMeta
+                      ? `${tMeta.lastChampion} (${tMeta.lastYear})${tMeta.lastScore ? ` — ${tMeta.lastScore}` : ''}`
+                      : `${activeTournament.winner} (${activeTournament.year})${activeTournament.score ? ` — ${activeTournament.score}` : ''}`;
+                    const teamsList =
+                      tMeta && tMeta.teams.length > 0
+                        ? tMeta.teamsKind === 'last' && activeTournament.participatingTeams.length > tMeta.teams.length
+                          ? activeTournament.participatingTeams
+                          : tMeta.teams
+                        : activeTournament.participatingTeams;
+                    const teamsHeading = tMeta
+                      ? tMeta.teamsKind === 'next'
+                        ? lang !== 'en' ? 'الفرق المشاركة (النسخة القادمة)' : 'Participating Teams (Next Edition)'
+                        : tMeta.teamsKind === 'last'
+                        ? lang !== 'en' ? 'الفرق المشاركة (آخر نسخة)' : 'Participating Teams (Last Edition)'
+                        : lang !== 'en' ? 'الفرق المشاركة' : 'Participating Teams'
+                      : lang !== 'en' ? 'الفرق المشاركة (النسخة المعروضة)' : 'Participating Teams';
+                    return (
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div className="rounded-xl border p-3.5 space-y-1" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                          <div className="text-[11px] font-extrabold" style={{ color: 'var(--amber-text)' }}>
+                            {lang !== 'en' ? 'الموعد القادم' : 'Next Edition'}
+                          </div>
+                          <div className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                            {nextDateText}
+                          </div>
+                        </div>
+                        <div className="rounded-xl border p-3.5 space-y-1" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                          <div className="text-[11px] font-extrabold text-[var(--brand-gold)]">
+                            {lang !== 'en' ? 'آخر بطل' : 'Last Champion'}
+                          </div>
+                          <div className="text-xs font-bold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                            {lastChampText}
+                          </div>
+                        </div>
+                        <div className="rounded-xl border p-3.5 space-y-1" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                          <div className="text-[11px] font-extrabold" style={{ color: gameColor }}>
+                            {teamsHeading}
+                          </div>
+                          <div className="text-xs font-semibold leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                            {teamsList.length > 0
+                              ? teamsList.slice(0, 8).join('، ') + (teamsList.length > 8 ? ` (+${teamsList.length - 8})` : '')
+                              : lang !== 'en' ? 'لم تُعلن الفرق بعد' : 'Not announced yet'}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* One competition page owns its edition archive. Year and champion
                       stay together; the winner crest opens that team's profile. */}

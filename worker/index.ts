@@ -3977,6 +3977,7 @@ export default {
       pathname.startsWith('/wr-items/') ||
       pathname.startsWith('/wr-spells/') ||
       pathname.startsWith('/augments/') ||
+      pathname.startsWith('/esports-players/') ||
       (pathname.startsWith('/lore/') && /\.[a-z0-9]{1,8}$/i.test(pathname)) ||
       (pathname.startsWith('/lore-stories/') && pathname.endsWith('.json')) ||
       (pathname.startsWith('/lore-sync/') && pathname.endsWith('.json')) ||

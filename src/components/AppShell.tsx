@@ -273,12 +273,14 @@ export const AppShell: React.FC<AppShellProps> = ({
     return () => window.removeEventListener('resize', onResize);
   }, []);
   useEffect(() => {
+    setShowHorusTip(false);
+    setHorusTipText('');
     if (fabHidden || (showCoachModal && coachFullPage)) return;
     const tipsAr = [
-      'تقدر تبعتلي سكرين شوت لأي ماتش وأحلل لك مين الغلطان وإيه البيلد الصح 📸',
-      'ضد فريق فيه هيل كتير؟ اشتري Anti-Heal بدري قبل ما الفايت يتصعب.',
-      'لو خسرت اللين، ركّز على الفارم تحت التاور وما تدخلش فايتات خسرانة.',
-      'تقدر تفتح سوبك AI وترفع سكرين شوت لأي ماتش نحلله بالكامل!',
+      'يمكنك إرسال صورة لأي مباراة في سوبك AI وسأحلل لك الأخطاء وأفضل التجهيزات',
+      'أمام فريق يعتمد على العلاج؟ اشترِ أداة تقليل العلاج مبكرًا قبل قتالات منتصف المباراة.',
+      'إذا خسرت المسار، ركّز على جمع الذهب تحت البرج ولا تدخل قتالات غير متكافئة.',
+      'افتح سوبك AI وألصق صورة المباراة مباشرة لتحليلها بالكامل.',
     ];
     const tipsEn = [
       'Upload a match screenshot in Sobek AI and I will break down mistakes & counter picks.',

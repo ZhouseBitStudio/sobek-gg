@@ -88,13 +88,13 @@ const STAT_COLORS: Array<[RegExp, string]> = [
   [/سرعة الهجوم|attack speed/i, 'var(--stat-as)'],
   [/فرصة الضربة الحرجة|الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
   [/الصحة|صحة|health|\bhp\b/i, 'var(--stat-hp)'],
-  [/استعادة الطاقة السحرية|استعادة المانا|استعادة مانا|mana regen/i, 'var(--stat-manaregen)'],
-  [/طاقة سحرية|المانا|مانا|mana/i, 'var(--stat-mana)'],
+  [/استعادة المانا|استعادة مانا|استعادة الطاقة السحرية|mana regen/i, 'var(--stat-manaregen)'],
+  [/المانا|مانا|طاقة سحرية|mana/i, 'var(--stat-mana)'],
   [/الدروع|دروع|armor/i, 'var(--stat-armor)'],
   [/تسريع المهارات|تسارع|ability haste/i, 'var(--stat-haste)'],
   [/سرعة الحركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
   [/سرقة حياة شاملة|سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
-  [/مقاومة التثبيت|الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--stat-tenacity)'],
+  [/مقاومة التثبيت|الصمود|الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--guide-tenacity, #c4b5fd)'],
   [/حاجز مؤقت|درع حماية|شيلد|حاجز|shield/i, 'var(--stat-shield)'],
   [/علاج|تجديد|يعالج|شفاء|قوة العلاج والحواجز|heal|regen/i, 'var(--stat-heal)'],
   [/ذهب|gold/i, 'var(--stat-gold)'],
@@ -124,9 +124,9 @@ function normalizeStatLabel(raw: string, lang: Lang): string {
   if (/health regen|استعادة الصحة/.test(low)) return 'استعادة الصحة';
   if (/max\s*health|أقصى\s*صحة/.test(low)) return 'الصحة القصوى';
   if (/health|\bhp\b|الصحة|صحة/.test(low)) return 'الصحة';
-  if (/base\s*mana\s*regen/.test(low)) return 'استعادة الطاقة السحرية الأساسية';
-  if (/mana regen|استعادة المانا|استعادة مانا/.test(low)) return 'استعادة الطاقة السحرية';
-  if (/mana|المانا|مانا|طاقة سحرية/.test(low)) return 'الطاقة السحرية';
+  if (/base\s*mana\s*regen/.test(low)) return 'استعادة المانا الأساسية';
+  if (/mana regen|استعادة المانا|استعادة مانا|استعادة الطاقة السحرية/.test(low)) return 'استعادة المانا';
+  if (/mana|المانا|مانا|طاقة سحرية/.test(low)) return 'المانا';
   if (/armor|الدروع|دروع|الدرع الجسدي/.test(low)) return 'الدروع';
   if (/ability haste|تسريع المهارات|تسارع/.test(low)) return 'تسريع القدرات';
   if (/move|سرعة الحركة/.test(low)) return 'سرعة الحركة';

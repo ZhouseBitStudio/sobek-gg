@@ -724,6 +724,7 @@ export const SKILL_STAT_CLASSES = {
   moveSpeed: 'skill-ms font-bold',
   speed: 'skill-ms font-bold',
   mana: 'skill-mana font-bold',
+  tenacity: 'skill-tenacity font-bold',
   cooldown: 'skill-cooldown font-bold',
   crit: 'skill-crit font-bold',
   haste: 'skill-haste font-bold',
@@ -744,8 +745,9 @@ const COLOR_KEYWORDS: Array<[RegExp, string]> = [
   [/اختراق الدروع|اختراق دروع|اختراق درع ثابت|اختراقًا ثابتًا|الفتك|فتك|armor pen|lethality/gi, SKILL_STAT_CLASSES.lethality],
   [/سرقة الحياة الشاملة|سرقة الحياة|سرقة حياة|الامتصاص الشامل|امتصاص|lifesteal|life steal|omnivamp/gi, SKILL_STAT_CLASSES.lifesteal],
   [/درع حماية|درعًا مؤقتًا|درع مؤقت|شيلد|حاجز مؤقت|حاجزًا مؤقتًا|حاجز|تدريع|shield/gi, SKILL_STAT_CLASSES.shield],
+  [/مقاومة التثبيت|مقاومة تثبيت|الصمود|صمود|tenacity/gi, SKILL_STAT_CLASSES.tenacity],
   [/استعادة المانا|استعادة مانا|تجديد المانا|mana regen/gi, SKILL_STAT_CLASSES.mana],
-  [/الطاقة السحرية|طاقة سحرية|مانا|mana/gi, SKILL_STAT_CLASSES.mana],
+  [/الطاقة السحرية|طاقة سحرية|المانا|مانا|mana/gi, SKILL_STAT_CLASSES.mana],
   [/تجديد الصحة|تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة|صحت|دمه|دمك|دمها|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
   [/قوة القدرات|قوة القدرة|قوة قدرة|قوة المهارات|قوة سحرية|القوى السحرية|ability power|\bAP\b/gi, SKILL_STAT_CLASSES.ap],
   [/ضرر سحري|ضررًا سحريًا|ضرر السحر|سحري|سحر|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
@@ -790,7 +792,7 @@ function numberClass(text: string, start: number, end: number): string {
         const unitAfter =
           mStart >= end &&
           distance <= 3 &&
-          /ثواني|ثوانٍ|ثانية|seconds?|صحة|صحت|مانا|mana|health|سرعة\s+ال?هجوم|سرعة\s+ال?حركة|نسبة\s+الضربة\s+الحرجة|ال?ضربة\s+ال?حرجة|attack\s+speed|move(?:ment)?\s+speed|crit/i.test(m[0]);
+          /ثواني|ثوانٍ|ثانية|seconds?|صحة|صحت|مانا|mana|مقاومة\s+ال?تثبيت|صمود|tenacity|health|سرعة\s+ال?هجوم|سرعة\s+ال?حركة|نسبة\s+الضربة\s+الحرجة|ال?ضربة\s+ال?حرجة|attack\s+speed|move(?:ment)?\s+speed|crit/i.test(m[0]);
         // Generic "ضرر/damage" is a fallback: a specific type in the same
         // clause (AD/AP scaling, فيزيائي, سحري…) paints the number even when
         // the generic word sits closer to it.
@@ -808,7 +810,7 @@ function numberClass(text: string, start: number, end: number): string {
 }
 
 const SKILL_TOKEN_RE =
-  /(نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|ضرر حرج|ضربة حرجة|فرصة ضربة حرجة|فرصة حرجة|ضرر سحري|ضررًا سحريًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر جسدي|ضررًا جسديًا|ضرر مادي|ضرر حقيقي|ضررًا حقيقيًا|مقاومة السحر|مقاومة سحر|قوة القدرات|قوة القدرة|قوة المهارات|القوى السحرية|قوة الهجوم|ضرر الهجوم|سرعة الهجوم|سرعة هجوم|سرعة الحركة|سرعة حركة|سرقة الحياة|الامتصاص الشامل|تسارع القدرات|تسريع المهارات|اختراق الدروع|اختراق السحر|درع حماية|حاجز مؤقت|درع مؤقت|تجديد الصحة|تجديد صحة|critical strike chance|critical strike|critical damage|crit chance|attack speed|move(?:ment)? speed|ability power|attack damage|ability haste|magic resist|magic damage|physical damage|true damage|life ?steal|omnivamp|lethality|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/gi;
+  /(نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|ضرر حرج|ضربة حرجة|فرصة ضربة حرجة|فرصة حرجة|ضرر سحري|ضررًا سحريًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر جسدي|ضررًا جسديًا|ضرر مادي|ضرر حقيقي|ضررًا حقيقيًا|مقاومة السحر|مقاومة سحر|مقاومة التثبيت|مقاومة تثبيت|الصمود|قوة القدرات|قوة القدرة|قوة المهارات|القوى السحرية|قوة الهجوم|ضرر الهجوم|سرعة الهجوم|سرعة هجوم|سرعة الحركة|سرعة حركة|سرقة الحياة|الامتصاص الشامل|تسارع القدرات|تسريع المهارات|اختراق الدروع|اختراق السحر|استعادة المانا|المانا|مانا|درع حماية|حاجز مؤقت|درع مؤقت|تجديد الصحة|تجديد صحة|critical strike chance|critical strike|critical damage|crit chance|attack speed|move(?:ment)? speed|ability power|attack damage|ability haste|magic resist|magic damage|physical damage|true damage|life ?steal|omnivamp|lethality|tenacity|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/gi;
 
 export function colorizeSkillText(text: string): SkillTextSegment[] {
   if (!text) return [];

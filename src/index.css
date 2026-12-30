@@ -77,6 +77,7 @@
   --guide-ms: #fffdc9;
   --guide-gold: #ffd700;
   --guide-heal: #2ecc71;
+  --guide-tenacity: #c4b5fd;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -180,6 +181,7 @@
   --guide-ms: #7a6a00;
   --guide-gold: #8f6a00;
   --guide-heal: #157a46;
+  --guide-tenacity: #5b21b6;
   --panel-shadow: none;
 }
 
@@ -1035,6 +1037,7 @@ html[data-theme="dark"] #root {
 .skill-armor { color: var(--stat-armor); }
 .skill-mr { color: var(--stat-mr); }
 .skill-mana { color: var(--stat-mana); }
+.skill-tenacity { color: var(--guide-tenacity); }
 .skill-haste { color: var(--stat-haste); }
 .skill-arpen { color: var(--stat-arpen); }
 .skill-gold { color: var(--stat-gold); }

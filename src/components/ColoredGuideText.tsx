@@ -21,6 +21,7 @@ const COLOR_TOKEN_MAP: Record<string, string> = {
   '#8be04e': 'var(--guide-ms, #8be04e)',
   '#ffd700': 'var(--guide-gold, #ffd700)',
   '#3ddc84': 'var(--guide-heal, #3ddc84)',
+  '#c4b5fd': 'var(--guide-tenacity, #c4b5fd)',
 };
 
 const SPAN_RE = /<span\s+style="color:(#[0-9a-fA-F]{6})">([\s\S]*?)<\/span>/g;
@@ -167,6 +168,14 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
   const detailHtml = hideOneLine
     ? getNonRepeatedDetail(entry.desc, entry.oneLine, entry.stats, true, hideStats)
     : entry.desc;
+  const combinedText = `${entry.desc || ''} ${entry.oneLine || ''} ${entry.stats || ''} ${entry.when || ''} ${entry.howToPlay || ''}`;
+  const mentionsTenacity = /مقاومة التثبيت|مقاومة تثبيت|الصمود|صمود|\btenacity\b/i.test(combinedText);
+  const glossaryAlreadyHasTenacity = /الصمود|tenacity|مقاومة التثبيت/i.test(entry.glossary || '');
+  const tenacityLine =
+    '<span style="color:#c4b5fd">الصمود (مقاومة التثبيت)</span> Tenacity: يقلّل مدة التأثيرات التي تعيق حركتك مثل الإبطاء والصعق والتثبيت والتفزيع والاستفزاز (ولا يؤثر على القذف في الهواء أو الكبت).';
+  const effectiveGlossary = mentionsTenacity && !glossaryAlreadyHasTenacity
+    ? (entry.glossary ? `${entry.glossary} • ${tenacityLine}` : tenacityLine)
+    : entry.glossary;
 
   return (
     <div
@@ -263,7 +272,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
       )}
 
       {/* Glossary terms */}
-      {entry.glossary && (
+      {effectiveGlossary && (
         <p
           className="pt-3 border-t text-xs leading-7"
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
@@ -271,7 +280,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
           <span className="font-extrabold me-1.5" style={{ color: 'var(--text-primary)' }}>
             مصطلحات مهمة:
           </span>
-          <ColoredGuideText text={entry.glossary} />
+          <ColoredGuideText text={effectiveGlossary} />
         </p>
       )}
     </div>
