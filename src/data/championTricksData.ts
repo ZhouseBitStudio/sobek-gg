@@ -215,6 +215,26 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       "summaryEn": "Save the second charge, start your second ability before arrival, and touch the carry for the Curse."
     }
   },
+  Anivia: {
+    "lol": {
+      "titleAr": "عضة أثناء طيران الكرة وجدار يقطع القناة",
+      "titleEn": "Frostbite Mid-Flight and Wall Channel Cuts",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "أطلق عضة الصقيع (Frostbite) أثناء طيران الصقيع الوامض (Flash Frost) بعد مروره على الهدف، فالوسم وصل إليه والعضة أسرع من الكرة، وبذلك تبدأ عودة انتظارها مبكرا بدل انتظار الانفجار.",
+        "ضع التبلور (Crystallize) فوق خصم يجهز انتقالا أو عودة إلى القاعدة فتزيحه وتقطع قناته، وتذكر أن الإزاحة تجذب انتباه البرج إليك إن كنت في مداه.",
+        "شغّل ساعة زونيا الرملية (Zhonya's Hourglass) وأنت واقف داخل عاصفتك عند الغوص عليك، فالعاصفة لا تنطفئ في الجمود وتستمر في ضرب من حولك وإبطائهم."
+      ],
+      "tipsEn": [
+        "Cast Frostbite (E) while Flash Frost (Q) is still flying after passing through the target; the mark is already on them and Frostbite travels faster, so its cooldown starts sooner than waiting for the explosion.",
+        "Place Crystallize (W) on top of an enemy channeling Teleport or recall to displace and interrupt them, remembering the displacement draws turret aggro if you are in range.",
+        "Use Zhonya's Hourglass while standing inside your storm when dived; Glacial Storm (R) does not end in stasis and keeps damaging and slowing everyone around you."
+      ],
+      "summaryAr": "وسم الكرة يبدأ قبل انفجارها، والجدار إزاحة تقطع القناة، والعاصفة تعمل وأنت في جمود الساعة.",
+      "summaryEn": "The sphere marks before it explodes, the wall displaces to cut channels, and the storm keeps working through Hourglass stasis."
+    }
+  },
   Alistar: {
     "lol": {
       "titleAr": "نطحة وسحق في المكان ودهس يثبت",

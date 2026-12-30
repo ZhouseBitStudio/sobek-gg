@@ -82,25 +82,25 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Anivia: {
-    lol: {
-      titleAr: 'حجز الخصم بـ W جوه عاصفة R وضمان Q',
-      titleEn: 'Anivia W Wall Pin & R-E Instant Chill Burst',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'حط جدار W ورا الخصم عشان يجبر يلف من ناحية واحدة، وبعدين ارمِ Q في الممر الضيق اللي سبته له.',
-        'ضربة E بتضرب ضعف الضرر أول ما الـ R تكبر تماماً أو بعد ما Q تصيب الخصم.',
-        'استخدم W لقطع اندفاعات خصوم زي Zac E أو Tristana W في الهوا.'
-      ],
-      tipsEn: [
-        'Place W behind enemies to funnel them into a narrow path for a guaranteed Q stun.',
-        'Wait for R to reach full size (or land Q) before firing E for double Frostbite damage.',
-        'Use W to interrupt dashes or trap immobile carries inside your R.'
-      ],
-      summaryAr: 'التحكم في الممرات بالجدار والـ R يخنق أي فريق بدون Dash.',
-      summaryEn: 'Wall funneling into fully-formed R storms controls every choke point.'
-    }
-  },
+  "lol": {
+    "titleAr": "عضة أثناء طيران الكرة وجدار يقطع القناة",
+    "titleEn": "Frostbite Mid-Flight and Wall Channel Cuts",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "أطلق عضة الصقيع (Frostbite) أثناء طيران الصقيع الوامض (Flash Frost) بعد مروره على الهدف، فالوسم وصل إليه والعضة أسرع من الكرة، وبذلك تبدأ عودة انتظارها مبكرا بدل انتظار الانفجار.",
+      "ضع التبلور (Crystallize) فوق خصم يجهز انتقالا أو عودة إلى القاعدة فتزيحه وتقطع قناته، وتذكر أن الإزاحة تجذب انتباه البرج إليك إن كنت في مداه.",
+      "شغّل ساعة زونيا الرملية (Zhonya's Hourglass) وأنت واقف داخل عاصفتك عند الغوص عليك، فالعاصفة لا تنطفئ في الجمود وتستمر في ضرب من حولك وإبطائهم."
+    ],
+    "tipsEn": [
+      "Cast Frostbite (E) while Flash Frost (Q) is still flying after passing through the target; the mark is already on them and Frostbite travels faster, so its cooldown starts sooner than waiting for the explosion.",
+      "Place Crystallize (W) on top of an enemy channeling Teleport or recall to displace and interrupt them, remembering the displacement draws turret aggro if you are in range.",
+      "Use Zhonya's Hourglass while standing inside your storm when dived; Glacial Storm (R) does not end in stasis and keeps damaging and slowing everyone around you."
+    ],
+    "summaryAr": "وسم الكرة يبدأ قبل انفجارها، والجدار إزاحة تقطع القناة، والعاصفة تعمل وأنت في جمود الساعة.",
+    "summaryEn": "The sphere marks before it explodes, the wall displaces to cut channels, and the storm keeps working through Hourglass stasis."
+  }
+},
   Annie: {
     lol: {
       titleAr: 'إخفاء شحنة الـ Passive بـ E أثناء Q-R-Flash',
