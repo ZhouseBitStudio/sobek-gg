@@ -1011,22 +1011,22 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
   },
   Zac: {
     lol: {
-      titleAr: 'تخبيئة ظل الـ E وربط Q بمينيون ثم بالبطل',
-      titleEn: 'Zac Q-Minion Slap & Fog-of-War E Slingshot',
+      titleAr: 'إخفاء القفزة الطويلة وصدم البطل بجندي قريب',
+      titleEn: 'Hidden Long Leap and Slamming a Champion into a Minion',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'اضرب Q1 على البطل، ثم اضرب Q2 على مينيون أو Ward أو برج عشان تصدمهم ببعض وتثبته!',
-        'اشحن E من جوه الضباب أو ورا الجدار بحيث الخصم ما يشوفش ظل الهبوط غير متأخر جداً.',
-        'اجمع كتل الجيل (Blobs) أثناء الـ W والـ R عشان تفضل تسترجع دمك وسط القتال.'
+        'امسك البطل بالمهارة الأولى، ثم اضرب ضربة عادية على جندي أو وحش أو بطل آخر مختلف لتصدمهما ببعضهما. وردة الرؤية والبرج لا يصلحان هدفًا ثانيًا.',
+        'اشحن القفزة الطويلة من خلف جدار أو من مكان مخفي، فيرى العدو ظل الهبوط متأخرًا ولا يجد وقتًا للهرب.',
+        'امشِ على القطع الساقطة أثناء القتال والقفزات الأخيرة، فكل قطعة علاج ونقص في انتظار مهارة الانفجار.'
       ],
       tipsEn: [
-        'Hit Q1 on a champion, then auto-attack any nearby minion/ward/turret to slam them together.',
-        'Charge E from behind walls/Fog of War so enemies react too late.',
-        'Pick up blobs mid-R to sustain through heavy focus.'
+        'Grab the champion with Q, then basic attack a minion, a monster, or a different champion to slam them together. A ward or a turret does not work as the second target.',
+        'Charge the long leap from behind a wall or from hiding, so enemies see the landing shadow too late to escape.',
+        'Walk over the fallen chunks during the fight and the ultimate bounces: every chunk is healing and a shorter W cooldown.'
       ],
-      summaryAr: 'سحب الخصم بمينيون عبر Q والقفز من ورا الجدران بـ E هما سر Zac.',
-      summaryEn: 'Q-slaps into minions and wall-hop E engages make Zac unstoppable.'
+      summaryAr: 'صدم البطل بجندي قريب والقفز من خلف الجدران هما قلب لعب زاك.',
+      summaryEn: 'Slamming a champion into a nearby minion and leaping from behind walls are the heart of Zac.'
     }
   },
   Nilah: {
