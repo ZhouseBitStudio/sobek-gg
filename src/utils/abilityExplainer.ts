@@ -709,46 +709,52 @@ export interface SkillTextSegment {
 }
 
 export const SKILL_STAT_CLASSES = {
-  physical: 'text-orange-400 font-bold',
-  magic: 'text-purple-400 font-bold',
-  // True damage is white (near-black in light mode via .skill-true in index.css).
-  trueDamage: 'skill-true font-black',
-  damage: 'text-red-400 font-bold',
-  heal: 'text-green-400 font-bold',
-  shield: 'text-amber-300 font-bold',
-  armor: 'text-yellow-500 font-bold',
-  magicResist: 'text-pink-400 font-bold',
-  speed: 'text-cyan-300 font-bold',
-  mana: 'text-blue-400 font-bold',
-  cooldown: 'text-slate-300 font-bold',
-  crit: 'skill-crit font-black underline underline-offset-2',
-  haste: 'text-violet-300 font-bold',
-  gold: 'text-yellow-400 font-bold',
-  cc: 'text-amber-400 font-bold',
-  neutral: 'text-slate-200 font-bold',
+  physical: 'skill-phys font-bold',
+  ad: 'skill-ad font-bold',
+  magic: 'skill-magic font-bold',
+  ap: 'skill-ap font-bold',
+  trueDamage: 'skill-true font-bold',
+  damage: 'skill-damage font-bold',
+  heal: 'skill-heal font-bold',
+  lifesteal: 'skill-vamp font-bold',
+  shield: 'skill-shield font-bold',
+  armor: 'skill-armor font-bold',
+  magicResist: 'skill-mr font-bold',
+  attackSpeed: 'skill-as font-bold',
+  moveSpeed: 'skill-ms font-bold',
+  speed: 'skill-ms font-bold',
+  mana: 'skill-mana font-bold',
+  cooldown: 'skill-cooldown font-bold',
+  crit: 'skill-crit font-bold',
+  haste: 'skill-haste font-bold',
+  lethality: 'skill-arpen font-bold',
+  gold: 'skill-gold font-bold',
+  cc: 'skill-arpen font-bold',
+  neutral: 'skill-neutral font-bold',
 } as const;
 
-// One colour per stat type, everywhere. Order matters only for ties: specific
-// phrases (true damage, magic resist, shield) come before the generic words
-// they contain (damage, magic, armor) so a tie keeps the specific colour.
-// Health covers every spelling the guides use: صحة / صحتك / تجديد / يستعيد /
-// دم, health / heal / regenerate / restore — missing تجديد/صحتك was why
-// Wukong's passive regeneration number took the cooldown colour.
+// Official League of Legends stat/damage color rules. More specific multi-word
+// phrases appear before generic words so ties keep the exact stat colour.
 const COLOR_KEYWORDS: Array<[RegExp, string]> = [
-  [/ضرر حقيقي|true damage/gi, SKILL_STAT_CLASSES.trueDamage],
-  [/مقاومة سحر|مقاومة السحر|magic resist|\bMR\b/gi, SKILL_STAT_CLASSES.magicResist],
-  [/ضرر حرج|ضربة حرجة|فرصة حرجة|حرجة|حرج|كريت|كريتيكال|critical strike|critical damage|crit chance|critical|crit/gi, SKILL_STAT_CLASSES.crit],
-  [/درع حماية|شيلد|حاجز|تدريع|shield/gi, SKILL_STAT_CLASSES.shield],
+  [/ضرر حقيقي|ضررًا حقيقيًا|true damage/gi, SKILL_STAT_CLASSES.trueDamage],
+  [/مقاومة السحر|مقاومة سحر|magic resist|\bMR\b/gi, SKILL_STAT_CLASSES.magicResist],
+  [/نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|ضرر حرج|ضربة حرجة|فرصة ضربة حرجة|فرصة حرجة|حرجة|حرج|كريت|كريتيكال|critical strike chance|critical strike|critical damage|crit chance|critical|crit/gi, SKILL_STAT_CLASSES.crit],
+  [/سرعة الهجوم|سرعة هجوم|attack speed/gi, SKILL_STAT_CLASSES.attackSpeed],
+  [/سرعة الحركة|سرعة حركة|move(?:ment)? speed/gi, SKILL_STAT_CLASSES.moveSpeed],
+  [/اختراق الدروع|اختراق دروع|اختراق درع ثابت|اختراقًا ثابتًا|الفتك|فتك|armor pen|lethality/gi, SKILL_STAT_CLASSES.lethality],
+  [/سرقة الحياة الشاملة|سرقة الحياة|سرقة حياة|الامتصاص الشامل|امتصاص|lifesteal|life steal|omnivamp/gi, SKILL_STAT_CLASSES.lifesteal],
+  [/درع حماية|درعًا مؤقتًا|درع مؤقت|شيلد|حاجز مؤقت|حاجزًا مؤقتًا|حاجز|تدريع|shield/gi, SKILL_STAT_CLASSES.shield],
   [/استعادة المانا|استعادة مانا|تجديد المانا|mana regen/gi, SKILL_STAT_CLASSES.mana],
-  [/مانا|mana/gi, SKILL_STAT_CLASSES.mana],
-  [/تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة|صحت|دمه|دمك|دمها|سرقة حياة|سرقة الحياة|امتصاص|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|lifesteal|omnivamp|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
-  [/\bAP\b|قوة المهارات|قوة سحرية|القوى السحرية|ability power|ضرر سحري|سحري|سحر|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
-  [/\bAD\b|ضرر الهجوم|attack damage|ضرر فيزيائي|ضرر فيزيكال|ضرر جسدي|ضرر مادي|فيزيائي|فيزيكال|جسدي|جسدية|مادي|physical/gi, SKILL_STAT_CLASSES.physical],
+  [/الطاقة السحرية|طاقة سحرية|مانا|mana/gi, SKILL_STAT_CLASSES.mana],
+  [/تجديد الصحة|تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة|صحت|دمه|دمك|دمها|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
+  [/قوة القدرات|قوة القدرة|قوة قدرة|قوة المهارات|قوة سحرية|القوى السحرية|ability power|\bAP\b/gi, SKILL_STAT_CLASSES.ap],
+  [/ضرر سحري|ضررًا سحريًا|ضرر السحر|سحري|سحر|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
+  [/قوة الهجوم|قوة هجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bAD\b/gi, SKILL_STAT_CLASSES.ad],
+  [/ضرر جسدي|ضررًا جسديًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر مادي|فيزيائي|فيزيكال|جسدي|جسدية|مادي|physical damage|physical/gi, SKILL_STAT_CLASSES.physical],
+  [/درع جسدي|درعًا جسديًا|دروع|الدرع الجسدي|armor/gi, SKILL_STAT_CLASSES.armor],
   [/درع(?!و)|shield/gi, SKILL_STAT_CLASSES.shield],
-  [/دروع|armor/gi, SKILL_STAT_CLASSES.armor],
-  [/بطء|تباطؤ|يبطئ|أبطأ|أسرع|سلو|slow/gi, SKILL_STAT_CLASSES.speed],
-  [/سرعة حركة|سرعة هجوم|سرعة|move(?:ment)? speed|attack speed/gi, SKILL_STAT_CLASSES.speed],
-  [/تسريع المهارات|تسارع قدرة|تسارع|ability haste/gi, SKILL_STAT_CLASSES.haste],
+  [/بطء|تباطؤ|يبطئ|أبطأ|أسرع|سلو|slow|سرعة/gi, SKILL_STAT_CLASSES.speed],
+  [/تسارع القدرات|تسارع القدرة|تسريع المهارات|تسارع قدرة|تسارع|ability haste/gi, SKILL_STAT_CLASSES.haste],
   [/دهب|ذهب|gold/gi, SKILL_STAT_CLASSES.gold],
   [/انتظار|تبريد|كولداون|cooldown|مدى|range|مدة|ثواني|ثوانٍ|ثانية|seconds?/gi, SKILL_STAT_CLASSES.cooldown],
   [/ضرر|damage/gi, SKILL_STAT_CLASSES.damage],
@@ -782,7 +788,9 @@ function numberClass(text: string, start: number, end: number): string {
         // and a unit right after it ("5 ثواني", "350 صحة") is decisive: that
         // number is a duration/health amount whatever came before it.
         const unitAfter =
-          mStart >= end && distance <= 3 && /ثواني|ثوانٍ|ثانية|seconds?|صحة|صحت|مانا|mana|health/i.test(m[0]);
+          mStart >= end &&
+          distance <= 3 &&
+          /ثواني|ثوانٍ|ثانية|seconds?|صحة|صحت|مانا|mana|health|سرعة\s+ال?هجوم|سرعة\s+ال?حركة|نسبة\s+الضربة\s+الحرجة|ال?ضربة\s+ال?حرجة|attack\s+speed|move(?:ment)?\s+speed|crit/i.test(m[0]);
         // Generic "ضرر/damage" is a fallback: a specific type in the same
         // clause (AD/AP scaling, فيزيائي, سحري…) paints the number even when
         // the generic word sits closer to it.
@@ -800,7 +808,7 @@ function numberClass(text: string, start: number, end: number): string {
 }
 
 const SKILL_TOKEN_RE =
-  /(ضرر حرج|ضربة حرجة|فرصة حرجة|ضرر سحري|ضرر فيزيائي|ضرر فيزيكال|ضرر مادي|ضرر حقيقي|مقاومة سحر|مقاومة السحر|سرعة حركة|سرعة هجوم|درع حماية|تجديد صحة|تجديد الصحة|critical strike|critical damage|crit chance|true damage|magic resist|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/g;
+  /(نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|ضرر حرج|ضربة حرجة|فرصة ضربة حرجة|فرصة حرجة|ضرر سحري|ضررًا سحريًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر جسدي|ضررًا جسديًا|ضرر مادي|ضرر حقيقي|ضررًا حقيقيًا|مقاومة السحر|مقاومة سحر|قوة القدرات|قوة القدرة|قوة المهارات|القوى السحرية|قوة الهجوم|ضرر الهجوم|سرعة الهجوم|سرعة هجوم|سرعة الحركة|سرعة حركة|سرقة الحياة|الامتصاص الشامل|تسارع القدرات|تسريع المهارات|اختراق الدروع|اختراق السحر|درع حماية|حاجز مؤقت|درع مؤقت|تجديد الصحة|تجديد صحة|critical strike chance|critical strike|critical damage|crit chance|attack speed|move(?:ment)? speed|ability power|attack damage|ability haste|magic resist|magic damage|physical damage|true damage|life ?steal|omnivamp|lethality|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/gi;
 
 export function colorizeSkillText(text: string): SkillTextSegment[] {
   if (!text) return [];

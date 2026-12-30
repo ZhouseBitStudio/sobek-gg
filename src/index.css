@@ -37,44 +37,46 @@
   --emerald-text: #34d399;
   --green-text: #4ade80;
   --red-text: #f87171;
-  /* Item tooltip stat/damage colors. */
-  --stat-ap: #c084fc;
-  --stat-mpen: #a78bfa;
-  --stat-mr: #f472b6;
-  --stat-ad: #fb923c;
-  --stat-arpen: #f97316;
-  --stat-as: #67e8f9;
-  --stat-crit: #fef08a;
-  --stat-hp: #4ade80;
-  --stat-manaregen: #7dd3fc;
-  --stat-mana: #60a5fa;
-  --stat-armor: #facc15;
-  --stat-haste: #2dd4bf;
-  --stat-ms: #67e8f9;
-  --stat-lifesteal: #4ade80;
-  --stat-tenacity: #94a3b8;
-  --stat-heal: #34d399;
-  --stat-gold: #fcd34d;
-  --stat-true: #f8fafc;
-  --stat-default: #e2e8f0;
-  --stat-shield: #fcd34d;
-  /* Simple item/rune guide palette (exact requested hexes in Dark Mode) */
-  --guide-hp: #1db954;
+  /* Item tooltip stat/damage colors (official League of Legends palette). */
+  --stat-ap: #7a6dff;
+  --stat-mpen: #8c7cff;
+  --stat-mr: #00ffff;
+  --stat-ad: #ffa500;
+  --stat-phys: #ff8c34;
+  --stat-magic: #00b0f0;
+  --stat-arpen: #ff6347;
+  --stat-as: #f5ee99;
+  --stat-crit: #ff5722;
+  --stat-hp: #1f995c;
+  --stat-manaregen: #4dc3ff;
+  --stat-mana: #1ba8e0;
+  --stat-armor: #f2d04e;
+  --stat-haste: #7adecd;
+  --stat-ms: #fffdc9;
+  --stat-lifesteal: #e03a68;
+  --stat-tenacity: #b8c4d4;
+  --stat-heal: #2ecc71;
+  --stat-gold: #ffd700;
+  --stat-true: #ffffff;
+  --stat-default: #f0e6d2;
+  --stat-shield: #d1dce5;
+  /* Simple item/rune guide palette matched to official League of Legends colors */
+  --guide-hp: #1f995c;
   --guide-true: #ffffff;
-  --guide-phys: #ff7a3c;
-  --guide-magic: #b45cff;
-  --guide-ap: #b45cff;
-  --guide-armor: #f2c14e;
-  --guide-mr: #f472b6;
-  --guide-mana: #3b8bff;
-  --guide-haste: #7fd4ff;
-  --guide-as: #67e8f9;
-  --guide-crit: #fef08a;
-  --guide-vamp: #3ddc84;
-  --guide-shield: #fcd34d;
-  --guide-ms: #67e8f9;
+  --guide-phys: #ff8c34;
+  --guide-magic: #00b0f0;
+  --guide-ap: #7a6dff;
+  --guide-armor: #f2d04e;
+  --guide-mr: #00ffff;
+  --guide-mana: #1ba8e0;
+  --guide-haste: #7adecd;
+  --guide-as: #f5ee99;
+  --guide-crit: #ff5722;
+  --guide-vamp: #e03a68;
+  --guide-shield: #d1dce5;
+  --guide-ms: #fffdc9;
   --guide-gold: #ffd700;
-  --guide-heal: #3ddc84;
+  --guide-heal: #2ecc71;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -139,43 +141,45 @@
   --emerald-text: #047857;
   --green-text: #15803d;
   --red-text: #b91c1c;
-  --stat-ap: #7e22ce;
-  --stat-mpen: #6d28d9;
-  --stat-mr: #be185d;
+  --stat-ap: #5243d6;
+  --stat-mpen: #5243d6;
+  --stat-mr: #007b83;
   --stat-ad: #b45309;
-  --stat-arpen: #c2410c;
-  --stat-as: #0369a1;
-  --stat-crit: #854d0e;
-  --stat-hp: #15803d;
-  --stat-manaregen: #0369a1;
-  --stat-mana: #1d4ed8;
-  --stat-armor: #854d0e;
+  --stat-phys: #c2410c;
+  --stat-magic: #0277b5;
+  --stat-arpen: #c2311a;
+  --stat-as: #8a6d00;
+  --stat-crit: #c23100;
+  --stat-hp: #157a46;
+  --stat-manaregen: #006b94;
+  --stat-mana: #006b94;
+  --stat-armor: #856404;
   --stat-haste: #0f766e;
-  --stat-ms: #0369a1;
-  --stat-lifesteal: #15803d;
+  --stat-ms: #7a6a00;
+  --stat-lifesteal: #a81842;
   --stat-tenacity: #475569;
-  --stat-heal: #047857;
-  --stat-gold: #854d0e;
+  --stat-heal: #157a46;
+  --stat-gold: #8f6a00;
   --stat-true: #0f172a;
   --stat-default: #334155;
-  --stat-shield: #92400e;
-  /* High-contrast light-mode equivalents for simple item/rune guides */
-  --guide-hp: #15803d;
+  --stat-shield: #475569;
+  /* High-contrast light-mode equivalents matching League of Legends hues */
+  --guide-hp: #157a46;
   --guide-true: #0f172a;
   --guide-phys: #c2410c;
-  --guide-magic: #7e22ce;
-  --guide-ap: #7e22ce;
-  --guide-armor: #92400e;
-  --guide-mr: #be185d;
-  --guide-mana: #1d4ed8;
-  --guide-haste: #0369a1;
-  --guide-as: #0369a1;
-  --guide-crit: #854d0e;
-  --guide-vamp: #047857;
-  --guide-shield: #92400e;
-  --guide-ms: #0369a1;
-  --guide-gold: #a16207;
-  --guide-heal: #047857;
+  --guide-magic: #0277b5;
+  --guide-ap: #5243d6;
+  --guide-armor: #856404;
+  --guide-mr: #007b83;
+  --guide-mana: #006b94;
+  --guide-haste: #0f766e;
+  --guide-as: #8a6d00;
+  --guide-crit: #c23100;
+  --guide-vamp: #a81842;
+  --guide-shield: #475569;
+  --guide-ms: #7a6a00;
+  --guide-gold: #8f6a00;
+  --guide-heal: #157a46;
   --panel-shadow: none;
 }
 
@@ -689,14 +693,14 @@ button:focus-visible,
   font-weight: 600;
   line-height: 1.5;
 }
-.dmg-magic { color: #7c3aed; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
+.dmg-magic { color: #0277b5; background: rgba(0, 176, 240, 0.12); border-color: rgba(2, 119, 181, 0.35); }
 .dmg-true { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
-.dmg-phys { color: #c2410c; background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.35); }
-.dmg-crit { color: #dc2626; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
-[data-theme='dark'] .dmg-magic { color: #c4b5fd; background: rgba(196, 181, 253, 0.14); border-color: rgba(196, 181, 253, 0.32); }
-[data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
-[data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
-[data-theme='dark'] .dmg-crit { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
+.dmg-phys { color: #c2410c; background: rgba(255, 140, 52, 0.14); border-color: rgba(194, 65, 12, 0.35); }
+.dmg-crit { color: #c23100; background: rgba(255, 87, 34, 0.14); border-color: rgba(194, 49, 0, 0.35); }
+[data-theme='dark'] .dmg-magic { color: #00b0f0; background: rgba(0, 176, 240, 0.14); border-color: rgba(0, 176, 240, 0.35); }
+[data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+[data-theme='dark'] .dmg-phys { color: #ff8c34; background: rgba(255, 140, 52, 0.14); border-color: rgba(255, 140, 52, 0.35); }
+[data-theme='dark'] .dmg-crit { color: #ff5722; background: rgba(255, 87, 34, 0.16); border-color: rgba(255, 87, 34, 0.38); }
 
 /* Typography, Arabic first.
    Arabic is a joined script: negative tracking pulls the joins apart and
@@ -1016,9 +1020,25 @@ html[data-theme="dark"] #root {
   color: revert-layer;
 }
 
-/* Stat colours that must flip with the theme: true damage is white on dark
-   (near-black on light), crit is pale yellow underlined on dark. */
-.skill-true { color: #ffffff; }
-.skill-crit { color: #fef08a; text-decoration-color: rgba(250, 204, 21, 0.65); }
-[data-theme='light'] .skill-true { color: #0f172a; }
-[data-theme='light'] .skill-crit { color: #854d0e; text-decoration-color: rgba(133, 77, 14, 0.6); }
+/* Official League of Legends stat colours backed by theme-aware CSS vars */
+.skill-phys { color: var(--stat-phys); }
+.skill-ad { color: var(--stat-ad); }
+.skill-magic { color: var(--stat-magic); }
+.skill-ap { color: var(--stat-ap); }
+.skill-true { color: var(--stat-true); }
+.skill-crit { color: var(--stat-crit); }
+.skill-as { color: var(--stat-as); }
+.skill-ms { color: var(--stat-ms); }
+.skill-heal { color: var(--stat-hp); }
+.skill-vamp { color: var(--stat-lifesteal); }
+.skill-shield { color: var(--stat-shield); }
+.skill-armor { color: var(--stat-armor); }
+.skill-mr { color: var(--stat-mr); }
+.skill-mana { color: var(--stat-mana); }
+.skill-haste { color: var(--stat-haste); }
+.skill-arpen { color: var(--stat-arpen); }
+.skill-gold { color: var(--stat-gold); }
+.skill-cooldown { color: var(--stat-tenacity); }
+.skill-damage { color: #ff6b6b; }
+[data-theme='light'] .skill-damage { color: #b91c1c; }
+.skill-neutral { color: var(--stat-default); }

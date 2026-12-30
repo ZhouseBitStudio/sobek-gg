@@ -36,7 +36,7 @@ export const ColoredGuideText: React.FC<{ text: string; className?: string }> = 
   // Plain text between coloured labels still carries numbers ("350 صحة"):
   // colour them too — a trailing number takes the following label's colour,
   // any other number takes its stat colour from its own clause.
-  const pushPlain = (plain: string, nextColor: string | null, nextIsCrit: boolean) => {
+  const pushPlain = (plain: string, nextColor: string | null) => {
     if (!plain) return;
     const trailing = nextColor ? plain.match(/([+\-]?\d+(?:\.\d+)?%?)\s*$/) : null;
     const head = trailing ? plain.slice(0, trailing.index) : plain;
@@ -56,7 +56,7 @@ export const ColoredGuideText: React.FC<{ text: string; className?: string }> = 
         <bdi
           key={key++}
           dir="auto"
-          className={nextIsCrit ? 'font-black underline underline-offset-2' : 'font-bold'}
+          className="font-bold"
           style={{ color: nextColor, unicodeBidi: 'isolate' }}
         >
           {trailing[1]}
@@ -71,20 +71,15 @@ export const ColoredGuideText: React.FC<{ text: string; className?: string }> = 
   while ((m = re.exec(text)) !== null) {
     const hex = m[1].toLowerCase();
     const cssColor = COLOR_TOKEN_MAP[hex] || hex;
-    const isCrit = hex === '#ff9f1c';
-    if (m.index > last) pushPlain(text.slice(last, m.index), cssColor, isCrit);
+    if (m.index > last) pushPlain(text.slice(last, m.index), cssColor);
     nodes.push(
-      <span
-        key={key++}
-        className={isCrit ? 'font-black underline underline-offset-2' : 'font-bold'}
-        style={{ color: cssColor }}
-      >
+      <span key={key++} className="font-bold" style={{ color: cssColor }}>
         {m[2]}
       </span>
     );
     last = re.lastIndex;
   }
-  if (last < text.length) pushPlain(text.slice(last), null, false);
+  if (last < text.length) pushPlain(text.slice(last), null);
   return <span className={className}>{nodes}</span>;
 };
 
