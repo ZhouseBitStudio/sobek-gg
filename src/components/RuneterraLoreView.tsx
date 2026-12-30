@@ -906,10 +906,12 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                       <LoreImage src={getChampIcon(c.id)} alt={c.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={c.name.slice(0, 1)} />
                     </span>
                     <span className="text-[11px] font-extrabold leading-tight text-center line-clamp-1 w-full" style={{ color: 'var(--text-primary)' }}>
-                      {c.name}
+                      {ar ? c.name : (c.nameEn || c.name)}
                     </span>
                     <span className="text-[9px] leading-snug line-clamp-2 text-center" style={{ color: 'var(--text-secondary)' }}>
-                      {story ? story.titleAr : ar ? getChampionLoreProfile(c.id, c.tags || [], c.name).summaryAr : getChampionLoreProfile(c.id, c.tags || [], c.name).summaryEn}
+                      {ar
+                        ? (story?.titleAr || getChampionLoreProfile(c.id, c.tags || [], c.name).summaryAr)
+                        : getChampionLoreProfile(c.id, c.tags || [], c.name).summaryEn}
                     </span>
                   </button>
                   );
@@ -941,7 +943,9 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {getArchiveChampionStories('runeterrans').map((story) => {
               const champ = allChampions.find((item) => loreNamesMatch(story.id, item.id, item.name));
               if (!champ) return null;
-              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer hover:-translate-y-0.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampIcon(champ.id)} alt={champ.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={champ.name.slice(0, 1)} /></span><span className="text-[11px] font-black text-center">{story.nameAr}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{story.titleAr}</span></button>;
+              const profile = getChampionLoreProfile(champ.id, champ.tags || [], champ.name);
+              const displayName = ar ? story.nameAr : (champ.nameEn || champ.name);
+              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer hover:-translate-y-0.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampIcon(champ.id)} alt={displayName} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={displayName.slice(0, 1)} /></span><span className="text-[11px] font-black text-center">{displayName}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{ar ? story.titleAr : profile.summaryEn}</span></button>;
             })}
           </div>
         </section>

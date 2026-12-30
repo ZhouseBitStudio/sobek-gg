@@ -558,6 +558,8 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "gold": 700,
     "iconUrl": "/wr-items/forbidden-idol.png",
     "stats": [
+      "+100 Health",
+      "+5 Ability Haste",
       "+6% Heal and Shield Power",
       "+25% Base Mana Regeneration"
     ],
@@ -632,8 +634,7 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "iconUrl": "/wr-items/haunting-guise.png",
     "stats": [
       "+200 Health",
-      "+30 Ability Power",
-      "+15 Magic Penetration"
+      "+30 Ability Power"
     ],
     "passive": "+200 Health • +15 Magic Penetration • UNIQUE Passive - Madness: While in combat with enemy champions, gain 2% increased damage every second, up to 6%.",
     "shortDescription": "AP and health",
@@ -1225,7 +1226,7 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "stats": [
       "+30 Ability Power"
     ],
-    "passive": "UNIQUE Passive - Kindle: Damaging abilities deal an additional 5 magic damage over 3 seconds (+3 bonus magic damage against monsters).",
+    "passive": "UNIQUE Passive - Kindle: Damaging abilities deal an additional 5 magic damage over 3 seconds (bonus damage against monsters is unverified between +3 and +15).",
     "shortDescription": "Burn-damage AP component",
     "bestFor": "Damage-over-time mages, frequent spellcasters, and AP junglers that value faster clears.",
     "from": [
@@ -1996,7 +1997,7 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
       "+25 Attack Damage",
       "+25 Ability Haste"
     ],
-    "passive": "UNIQUE PASSIVE - SPELLBLADE: After using an ability, your next attack within 10 seconds will deal 10% of target's maximum health as bonus physical damage (7% if the attack is ranged). If the target is a champion, heal for 6% of the target's maximum health (2.5% if the attack is ranged). (1.5 second Cooldown) Damage is reduced vs structures.",
+    "passive": "UNIQUE PASSIVE - SPELLBLADE: After using an ability, your next attack within 10 seconds will deal 10% of target's maximum health as bonus physical damage (7% if the attack is ranged). If the target is a champion, heal for 6% of your maximum health (2.5% if the attack is ranged). (1.5 second Cooldown) Damage is reduced vs structures.",
     "shortDescription": "Fighter and spellblade",
     "bestFor": "Bruisers with low-cooldown abilities that reliably weave a basic attack after each cast.",
     "from": [

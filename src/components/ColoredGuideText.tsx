@@ -93,84 +93,199 @@ interface SimpleGuideCardProps {
   game: 'lol-pc' | 'wild-rift';
   accentColor: string;
   compact?: boolean;
+  hideOneLine?: boolean;
+  hideStats?: boolean;
+  hideUncertain?: boolean;
 }
+
+const stripGuideText = (s?: string): string =>
+  (s || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[.،؛:!?()[\]]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const splitSentencesSafe = (html: string): string[] => {
+  const sentinel = html.replace(/(\d)\.(\d)/g, '$1\u0001$2');
+  return sentinel
+    .split(/(?<=\.)\s+/)
+    .map((s) => s.replace(/\u0001/g, '.').trim())
+    .filter(Boolean);
+};
+
+const getNonRepeatedDetail = (
+  desc: string,
+  oneLine: string,
+  stats: string,
+  dropShownOneLine: boolean,
+  dropShownStats: boolean
+): string => {
+  if (!desc) return '';
+  if (!dropShownOneLine && !dropShownStats) return desc;
+
+  const normOne = stripGuideText(oneLine);
+  const normStats = stripGuideText(stats);
+  const sents = splitSentencesSafe(desc);
+
+  const kept = sents.filter((sent) => {
+    const ns = stripGuideText(sent);
+    if (!ns) return false;
+    if (dropShownOneLine && normOne) {
+      if (ns === normOne || ns.includes(normOne) || normOne.includes(ns)) return false;
+    }
+    if (dropShownStats && normStats) {
+      if (ns === normStats || (normStats.length > 12 && ns.length <= normStats.length + 12 && normStats.includes(ns))) {
+        return false;
+      }
+      if (/^(?:تمنح|يمنح|تمنحك|يمنحك|قطعة|حذاء|ترقية)/.test(ns) && !/(إذا|عند|كل|يضيف|تضيف|يقلل|تقلل|يزيد|تزيد|يحرق|تحرق|تؤجل|يؤجل|تبطئ|يبطئ|يعيد|تعيد|يتجاهل|تتجاهل|حاجز|درعًا مؤقتًا|يكشف|تكشف|تصد|يصد|يعالج|تعالج)/.test(ns)) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  if (kept.length === 0) return '';
+  const joined = kept.join(' ').trim();
+  const normJoined = stripGuideText(joined);
+  if (normJoined.length < 14 || /^(?:ليس لها تأثير آخر|ليس له تأثير آخر|ولا تأثير إضافي لها|وليس لها تأثير خاص)$/.test(normJoined)) {
+    return '';
+  }
+  return joined;
+};
 
 /**
  * Renders a simplified, color-coded Arabic explanation block for LoL PC items,
- * Wild Rift items, or Wild Rift runes.
+ * Wild Rift items, or Wild Rift runes without repeating stats or summaries.
  */
 export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
   entry,
   compact = false,
+  hideOneLine = false,
+  hideStats = false,
+  hideUncertain = false,
 }) => {
+  const isRune = Boolean(entry.stats?.includes('رون'));
+  const normDesc = stripGuideText(entry.desc);
+  const normOne = stripGuideText(entry.oneLine);
+  const showOneLineBox =
+    !hideOneLine && Boolean(normOne) && !normDesc.includes(normOne) && normOne !== normDesc;
+  const detailHtml = hideOneLine
+    ? getNonRepeatedDetail(entry.desc, entry.oneLine, entry.stats, true, hideStats)
+    : entry.desc;
+  const showStatsRow =
+    !isRune &&
+    !hideStats &&
+    Boolean(entry.stats) &&
+    stripGuideText(entry.stats) !== normDesc &&
+    stripGuideText(entry.stats) !== normOne &&
+    !normDesc.includes(stripGuideText(entry.stats));
+
   return (
     <div
       className={compact ? 'space-y-2.5 text-[12.5px] leading-relaxed' : 'space-y-3.5 max-w-[70ch]'}
     >
       {/* Optional uncertainty notice */}
-      {entry.uncertain && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span
-            className="px-2 py-0.5 rounded text-[10px] font-bold border"
-            style={{
-              color: 'var(--amber-text)',
-              borderColor: 'rgba(217,168,78,0.35)',
-              backgroundColor: 'rgba(217,168,78,0.08)',
-            }}
-          >
-            تنبيه: جزء من الأرقام غير مؤكد
-          </span>
+      {entry.uncertain && !hideUncertain && (
+        <div
+          className="rounded-lg border px-3 py-2 text-[11px] font-bold leading-relaxed"
+          style={{
+            color: 'var(--amber-text)',
+            borderColor: 'rgba(217,168,78,0.4)',
+            backgroundColor: 'rgba(217,168,78,0.09)',
+          }}
+        >
+          {entry.uncertainNote || 'غير مؤكد: يوجد تفصيل غير محسوم لتعارض المصادر الحالية (معلّم دون تخمين).'}
         </div>
       )}
 
-      {/* One-liner summary */}
-      <div
-        className="px-3.5 py-2.5 rounded-lg border text-[13px] sm:text-sm font-bold leading-snug"
-        style={{
-          borderColor: 'rgba(217,168,78,0.3)',
-          backgroundColor: 'rgba(217,168,78,0.07)',
-          color: 'var(--text-primary)',
-        }}
-      >
-        <span className="text-[11px] font-extrabold me-1.5" style={{ color: 'var(--amber-text)' }}>
-          ببساطة:
-        </span>
-        <ColoredGuideText text={entry.oneLine} />
-      </div>
-
-      {/* Main explanation */}
-      <div className="space-y-1">
-        <div className="text-[11px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
-          الشرح الأساسي
-        </div>
-        <p
-          className={compact ? 'text-[12.5px] leading-7' : 'text-[13.5px] sm:text-[14.5px] leading-8'}
-          style={{ color: 'var(--text-primary)' }}
+      {/* One-liner summary (only when it adds something distinct from desc) */}
+      {showOneLineBox && (
+        <div
+          className="px-3.5 py-2.5 rounded-lg border text-[13px] sm:text-sm font-bold leading-snug"
+          style={{
+            borderColor: 'rgba(217,168,78,0.3)',
+            backgroundColor: 'rgba(217,168,78,0.07)',
+            color: 'var(--text-primary)',
+          }}
         >
-          <ColoredGuideText text={entry.desc} />
-        </p>
-      </div>
+          <span className="text-[11px] font-extrabold me-1.5" style={{ color: 'var(--amber-text)' }}>
+            ببساطة:
+          </span>
+          <ColoredGuideText text={entry.oneLine} />
+        </div>
+      )}
+
+      {/* Main explanation or non-repeated extra details */}
+      {detailHtml && (
+        <div className="space-y-1">
+          <div className="text-[11px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
+            {hideOneLine ? 'تفاصيل إضافية' : 'الشرح الأساسي'}
+          </div>
+          <p
+            className={compact ? 'text-[12.5px] leading-7' : 'text-[13.5px] sm:text-[14.5px] leading-8'}
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <ColoredGuideText text={detailHtml} />
+          </p>
+        </div>
+      )}
 
       {/* When & who */}
-      <div
-        className="p-3 rounded-lg border space-y-1"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
-      >
-        <div className="text-[11px] font-extrabold" style={{ color: 'var(--amber-text)' }}>
-          تشتريها إمتى ولمين؟
+      {entry.when && (
+        <div
+          className="p-3 rounded-lg border space-y-1"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+        >
+          <div className="text-[11px] font-extrabold" style={{ color: 'var(--amber-text)' }}>
+            {isRune ? 'متى تختارها ولمن تناسب؟' : 'متى تشتريها ولمن تناسب؟'}
+          </div>
+          <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+            <ColoredGuideText text={entry.when} />
+          </p>
         </div>
-        <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-          <ColoredGuideText text={entry.when} />
-        </p>
-      </div>
+      )}
 
-      {/* Short stats */}
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs sm:text-[13px] leading-relaxed">
-        <span className="font-extrabold shrink-0" style={{ color: 'var(--text-secondary)' }}>
-          الستاتس باختصار:
-        </span>
-        <ColoredGuideText text={entry.stats} />
-      </div>
+      {/* How to play with / against */}
+      {(entry.howToPlay || entry.counter) && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {entry.howToPlay && (
+            <div
+              className="p-3 rounded-lg border space-y-1"
+              style={{ borderColor: 'rgba(29,185,84,0.28)', backgroundColor: 'rgba(29,185,84,0.06)' }}
+            >
+              <div className="text-[11px] font-extrabold" style={{ color: '#3ddc84' }}>
+                كيف تلعب به؟
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                <ColoredGuideText text={entry.howToPlay} />
+              </p>
+            </div>
+          )}
+          {entry.counter && (
+            <div
+              className="p-3 rounded-lg border space-y-1"
+              style={{ borderColor: 'rgba(248,113,113,0.28)', backgroundColor: 'rgba(248,113,113,0.06)' }}
+            >
+              <div className="text-[11px] font-extrabold" style={{ color: '#f87171' }}>
+                كيف تلعب ضده؟
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                <ColoredGuideText text={entry.counter} />
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Short stats (only when not already shown by parent tooltip or desc) */}
+      {showStatsRow && (
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs sm:text-[13px] leading-relaxed">
+          <span className="font-extrabold shrink-0" style={{ color: 'var(--text-secondary)' }}>
+            الإحصاءات باختصار:
+          </span>
+          <ColoredGuideText text={entry.stats} />
+        </div>
+      )}
 
       {/* Glossary terms */}
       {entry.glossary && (
@@ -179,7 +294,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
         >
           <span className="font-extrabold me-1.5" style={{ color: 'var(--text-primary)' }}>
-            كلمات لازم تعرفها:
+            مصطلحات مهمة:
           </span>
           <ColoredGuideText text={entry.glossary} />
         </div>

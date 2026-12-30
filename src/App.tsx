@@ -1852,19 +1852,19 @@ export function App() {
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <div>
+                <div className="min-w-0">
                   <h1 className="text-2xl sm:text-3xl font-black">
                     {lang !== 'en' ? 'الأدوات' : 'Items'}
                   </h1>
                   <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en'
-                      ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها بالتفصيل.'
+                      ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها وتأثيرها وطريقة اللعب بها ومكوناتها بالتفصيل.'
                       : 'Choose a game and click any item to open its dedicated page with stats, passives, best champions, and components.'}
                   </p>
                 </div>
                 <div
-                  className="flex items-center gap-1.5 p-1 rounded-full self-start"
-                  style={{ backgroundColor: 'var(--bg-surface)' }}
+                  className="inline-flex items-center gap-1.5 p-1 rounded-lg border self-start sm:self-center shrink-0"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
                   <button
                     onClick={() => {

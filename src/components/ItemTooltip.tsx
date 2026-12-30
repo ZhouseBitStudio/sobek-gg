@@ -186,7 +186,20 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
         : wrItemData!.passiveEn
       : parsedDDragon.body || itemData?.plaintext || '';
 
-  const note = lang !== 'en' ? customNoteAr : customNoteEn;
+  const rawNote = lang !== 'en' ? customNoteAr : customNoteEn;
+  const normCmp = (s?: string) =>
+    (s || '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[.،؛:!?()[\]+]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  const noteNorm = normCmp(rawNote);
+  const passiveNorm = normCmp(passiveText);
+  const note =
+    rawNote && (!passiveNorm || (!passiveNorm.includes(noteNorm) && noteNorm !== passiveNorm))
+      ? rawNote
+      : undefined;
   const iconSrc = customIconSrc || getItemIcon(itemId);
 
   const displayTitle =
@@ -199,13 +212,13 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   return (
     <div
       ref={containerRef}
-      className={className ? `relative flex ${className}` : 'relative inline-flex'}
+      className={className ? `relative block ${className}` : 'relative inline-flex'}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <div
         onClick={() => setPinned((p) => !p)}
-        className={className ? 'flex w-full' : 'inline-flex'}
+        className={className ? 'block w-full' : 'inline-flex'}
       >
         {children}
       </div>
@@ -229,24 +242,29 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
             }}
           >
           {/* Header */}
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex items-start justify-between gap-2 pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               {iconSrc && (
-                <img src={iconSrc} alt={name} className="w-9 h-9 rounded-lg shrink-0 object-cover" />
+                <img
+                  src={iconSrc}
+                  alt={name}
+                  className="w-10 h-10 rounded-lg shrink-0 object-cover border"
+                  style={{ borderColor: 'rgba(205,174,110,0.45)' }}
+                />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-extrabold leading-snug break-words">{displayTitle}</div>
+                <div className="text-xs font-black leading-snug break-words">{displayTitle}</div>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                   <span
                     className="text-[10px] font-bold uppercase truncate"
-                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#0284c7' }}
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : 'var(--brand-gold)' }}
                   >
                     {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
-                    <span dir="ltr" className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 tabular-nums shrink-0">
+                    <span dir="ltr" className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-400 tabular-nums shrink-0">
                       <Coins className="w-3 h-3" />
-                      {gold}g
+                      {gold}
                     </span>
                   ) : null}
                 </div>
@@ -267,24 +285,18 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
             )}
           </div>
 
-          {/* Role Note */}
-          {note && (
-            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/12 text-[11px] font-semibold text-emerald-400 leading-relaxed">
-              {note}
-            </div>
-          )}
-
-          {/* Structured Stats Chips */}
+          {/* Structured Stats like LoL in-game Tooltip */}
           {statsList.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="space-y-1">
               {statsList.map((st, idx) => (
-                <span
+                <div
                   key={idx}
-                  className="px-2 py-0.5 rounded-md text-[10px] font-bold"
-                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                  className="text-[11px] font-bold leading-snug flex items-center gap-1.5"
+                  style={{ color: 'var(--text-primary)' }}
                 >
-                  {st}
-                </span>
+                  <span className="w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: 'var(--brand-gold)' }} />
+                  <span>{st}</span>
+                </div>
               ))}
             </div>
           )}
@@ -292,11 +304,28 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           {/* Passive / Effect */}
           {passiveText && (
             <p
-              className="text-[11px] leading-relaxed pt-1 border-t"
+              className="text-[11px] leading-relaxed pt-2 border-t"
               style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)' }}
             >
               <DamageText text={passiveText} />
             </p>
+          )}
+
+          {/* Simple Role/Play Tip underneath official stats & effect */}
+          {note && (
+            <div
+              className="px-2.5 py-2 rounded-lg border text-[11px] font-semibold leading-relaxed"
+              style={{
+                borderColor: 'rgba(205,174,110,0.28)',
+                backgroundColor: 'rgba(205,174,110,0.08)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <span className="font-extrabold me-1" style={{ color: 'var(--brand-gold)' }}>
+                {lang !== 'en' ? 'ببساطة:' : 'Summary:'}
+              </span>
+              <span>{note}</span>
+            </div>
           )}
           </div>,
           document.body

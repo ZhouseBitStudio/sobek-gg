@@ -8,7 +8,7 @@ import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import { getItemProTip } from '../data/itemProTips';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
 import { loadEnItemDesc, type EnItemDesc } from '../utils/verifiedBuildsLoader';
-import { SimpleGuideCard } from './ColoredGuideText';
+import { ColoredGuideText, SimpleGuideCard } from './ColoredGuideText';
 import { colorizeSkillText } from '../utils/abilityExplainer';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
@@ -21,11 +21,62 @@ import { lolItemUrlSegment, resolveLolItemId } from '../data/lolItemSlugs';
 // --- Item description rendering -------------------------------------------
 // Values are coloured the way the game's own tooltips colour them: one colour
 // per stat or damage type, so a stat block reads at a glance.
-// Arena-only 6-digit Prismatics (66xxxx), ARAM Guardian starters, Swarm items, and champion-locked trinkets
-const NON_RIFT_LOL_IDS = new Set([
-  '1086', '1120', '2051', '2141', '3112', '3177', '3184', '3330', '3599', '3600', '323070',
+// Canonical LoL PC game-mode item classification (excludes duplicates: 77xxxx Brawl,
+// 32xxxx Ornn masterworks, legacy Arena 66xxxx copies, and Arena 22xxxx/44xxxx clones)
+type LolModeKind = 'aram' | 'arena' | 'aram-arena' | 'rift-aram' | 'special';
+
+const ARAM_ONLY_LOL_IDS = new Set(['2051', '3112', '3177', '3184', '4003', '4004']);
+const ARAM_AND_ARENA_LOL_IDS = new Set(['2141', '3039', '123430', '124011']);
+const ARENA_ONLY_LOL_IDS = new Set([
+  '2142', '2143', '2144', '4015', '4016', '4017',
+  '223005', '223172', '223185', '224403', '443060',
 ]);
-const isNonRiftLolItem = (id: string) => /^66\d{4}$/.test(id) || NON_RIFT_LOL_IDS.has(id);
+const RIFT_AND_ARAM_LOL_IDS = new Set(['1086', '1120']);
+const SPECIAL_MODE_LOL_IDS = new Set(['3330', '3599', '663064']);
+
+const SKIPPED_LOL_DUPLICATE_IDS = new Set([
+  '2049', '2050', '2161', '2162', '2163', '3131', '3430', '3600',
+  '4011', '6032', '126697', '223039', '443083', '447111',
+  '663039', '663060', '663172', '664011',
+]);
+
+const getLolModeMeta = (id: string): { kind: LolModeKind; ar: string; en: string; color: string } | null => {
+  if (ARAM_ONLY_LOL_IDS.has(id)) {
+    return { kind: 'aram', ar: 'ARAM فقط', en: 'ARAM Only', color: '#38bdf8' };
+  }
+  if (ARAM_AND_ARENA_LOL_IDS.has(id)) {
+    return { kind: 'aram-arena', ar: 'ARAM و Arena', en: 'ARAM & Arena', color: '#a855f7' };
+  }
+  if (ARENA_ONLY_LOL_IDS.has(id)) {
+    return { kind: 'arena', ar: 'Arena فقط', en: 'Arena Only', color: '#f59e0b' };
+  }
+  if (RIFT_AND_ARAM_LOL_IDS.has(id)) {
+    return { kind: 'rift-aram', ar: 'وادي الاستدعاء وARAM', en: "Summoner's Rift & ARAM", color: '#22c55e' };
+  }
+  if (SPECIAL_MODE_LOL_IDS.has(id)) {
+    return { kind: 'special', ar: 'نمط خاص / بطل محدد', en: 'Special / Champion', color: '#ec4899' };
+  }
+  return null;
+};
+
+const isModeOnlyLolItem = (id: string) => {
+  const m = getLolModeMeta(id);
+  return Boolean(m && m.kind !== 'rift-aram');
+};
+
+const isSkippedLolItem = (id: string, name: string, allItemsMap: Record<string, DDragonItemInfo>): boolean => {
+  if (SKIPPED_LOL_DUPLICATE_IDS.has(id)) return true;
+  if (/^77\d{4}$/.test(id)) return true;
+  if (/^22\d{4}$/.test(id) && !ARENA_ONLY_LOL_IDS.has(id)) return true;
+  if (/^66\d{4}$/.test(id) && !SPECIAL_MODE_LOL_IDS.has(id)) return true;
+  if (/^44\d{4}$/.test(id) && !ARENA_ONLY_LOL_IDS.has(id)) return true;
+  if (/^32\d{4}$/.test(id)) {
+    const base = allItemsMap[id.slice(2)];
+    if (base && base.name === name) return true;
+    return id === '323070';
+  }
+  return false;
+};
 
 const STAT_COLORS: Array<[RegExp, string]> = [
   [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
@@ -230,7 +281,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('locket')
   ) {
     return {
-      rolesAr: 'سبورت (داعم / معالج) ومساعدي الفريق',
+      rolesAr: 'الداعمون ومساعدو الفريق بالعلاج والدروع',
       rolesEn: 'Enchanter & Utility Supports',
       champs: ['Lulu', 'Janna', 'Nami', 'Soraka', 'Milio', 'Karma'],
     };
@@ -261,7 +312,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('lich bane')
   ) {
     return {
-      rolesAr: 'ميج (ساحر) + أساسين سحر (AP)',
+      rolesAr: 'السحرة ومغتالو ضرر السحر',
       rolesEn: 'Mages & AP Assassins',
       champs: ['Ahri', 'Lux', 'Syndra', 'Viktor', 'Aurora', 'Akali'],
     };
@@ -298,7 +349,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('dagger')
   ) {
     return {
-      rolesAr: 'أبطال سرعة الهجوم و On-Hit (رامي / مقاتل)',
+      rolesAr: 'أبطال سرعة الهجوم والضربات المتلاحقة (رماة ومقاتلون)',
       rolesEn: 'Attack Speed & On-Hit Carries / Fighters',
       champs: ["Kai'Sa", 'Vayne', 'Irelia', 'Master Yi', 'Viego', 'Jax'],
     };
@@ -324,7 +375,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('null-magic')
   ) {
     return {
-      rolesAr: 'تانك (مدافع) + فرونت لاين + سبورت تانك',
+      rolesAr: 'الأبطال المدرّعون (التانك) وخط المواجهة والداعمون الصلبون',
       rolesEn: 'Tanks, Frontline Fighters & Tank Supports',
       champs: ['Ornn', 'Leona', 'Thresh', 'Mordekaiser', 'Darius', "K'Sante"],
     };
@@ -342,7 +393,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('last whisper')
   ) {
     return {
-      rolesAr: 'أساسين هجوم جسدي (AD Assassin / Lethality)',
+      rolesAr: 'مغتالو الهجوم الجسدي والفتك بالدروع',
       rolesEn: 'AD Assassins & Lethality Carries',
       champs: ['Zed', 'Talon', 'Kayn', "Kha'Zix", 'Pyke', 'Qiyana'],
     };
@@ -364,13 +415,13 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('phage')
   ) {
     return {
-      rolesAr: 'فايتر (مقاتل / Bruiser) + جانجل هجوم جسدي',
+      rolesAr: 'المقاتلون وأبطال الأدغال بهجوم جسدي',
       rolesEn: 'AD Fighters, Bruisers & Junglers',
       champs: ['Lee Sin', 'Aatrox', 'Darius', 'Vi', 'Jax', 'Riven'],
     };
   }
   return {
-    rolesAr: 'متعدد الاستخدامات حسب الموقف وبيلد البطل',
+    rolesAr: 'متعدد الاستخدامات حسب الموقف وبناء البطل',
     rolesEn: 'Situational / Utility across multiple roles',
     champs: ['All Champions'],
   };
@@ -605,10 +656,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       const displayIds = new Set<string>();
       const seenName = new Set<string>();
       Object.entries(allItems).forEach(([id, it]) => {
-        if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return;
-        if (it.maps && it.maps['11'] === false) return;
-        if (isNonRiftLolItem(id) || isVariantDuplicate(id, it.name)) return;
-        const key = it.name.trim().toLowerCase();
+        const modeMeta = getLolModeMeta(id);
+        if (!it.gold?.purchasable && !it.tags?.includes('Trinket') && !modeMeta) return;
+        if (it.maps && it.maps['11'] === false && !modeMeta) return;
+        if (isSkippedLolItem(id, it.name, allItems) || isVariantDuplicate(id, it.name)) return;
+        const key = (it.nameEn || it.name).trim().toLowerCase();
         if (seenName.has(key)) return;
         seenName.add(key);
         displayIds.add(id);
@@ -616,12 +668,18 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       Object.entries(allItems).forEach(([id, it]) => {
         const parsed = parseDDragonStats(it.description || '');
         const ar = lang !== 'en' ? LOL_ITEMS_AR[id] : undefined;
+        const canonicalName = it.nameEn || it.name;
+        const guideFallback = lang !== 'en' ? getSimpleItemGuide('lol-pc', canonicalName, id)?.nameAr : undefined;
+        const localizedName =
+          lang !== 'en'
+            ? (it.name && it.name !== canonicalName ? it.name : guideFallback || it.name)
+            : undefined;
         map.set(id, {
           id,
           // Keep the English name as the canonical key (for pro tips, icons and
           // search) and the Riot Arabic name as the localized subtitle.
-          name: lang !== 'en' ? it.nameEn || it.name : it.name,
-          nameAr: lang !== 'en' ? it.name : undefined,
+          name: lang !== 'en' ? canonicalName : it.name,
+          nameAr: localizedName,
           gold: it.gold?.total || 0,
           tags: it.tags || [],
           stats: ar ? ar.statsAr : parsed.stats,
@@ -743,15 +801,21 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     const seenNames = new Set<string>();
     return Object.entries(allItems)
       .filter(([id, it]) => {
-        if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return false;
-        if (it.maps && it.maps['11'] === false) return false;
-        if (isNonRiftLolItem(id)) return false;
-        if (itemCatFilter === 'Basic') {
-          if (it.gold.total > 1300 || it.tags?.includes('Consumable') || it.tags?.includes('Trinket')) return false;
-        } else if (itemCatFilter === 'Consumable') {
-          if (!it.tags?.includes('Consumable') && !it.tags?.includes('Trinket') && !it.tags?.includes('Vision')) return false;
-        } else if (itemCatFilter !== 'all' && !it.tags?.includes(itemCatFilter)) {
-          return false;
+        const modeMeta = getLolModeMeta(id);
+        if (!it.gold?.purchasable && !it.tags?.includes('Trinket') && !modeMeta) return false;
+        if (it.maps && it.maps['11'] === false && !modeMeta) return false;
+        if (isSkippedLolItem(id, it.name, allItems)) return false;
+        if (itemCatFilter === 'Modes') {
+          if (!modeMeta) return false;
+        } else {
+          if (itemCatFilter !== 'all' && isModeOnlyLolItem(id)) return false;
+          if (itemCatFilter === 'Basic') {
+            if (it.gold.total > 1300 || it.tags?.includes('Consumable') || it.tags?.includes('Trinket')) return false;
+          } else if (itemCatFilter === 'Consumable') {
+            if (!it.tags?.includes('Consumable') && !it.tags?.includes('Trinket') && !it.tags?.includes('Vision')) return false;
+          } else if (itemCatFilter !== 'all' && !it.tags?.includes(itemCatFilter)) {
+            return false;
+          }
         }
         if (
           q &&
@@ -762,7 +826,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         ) {
           return false;
         }
-        const key = it.name.trim().toLowerCase();
+        const key = (it.nameEn || it.name).trim().toLowerCase();
         if (seenNames.has(key)) return false;
         seenNames.add(key);
         return true;
@@ -845,184 +909,224 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           className="riot-card p-5 sm:p-7 space-y-8"
           style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
-          <div className="flex items-start gap-4 sm:gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-            {(selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)) && (
-              <div
-                className="shrink-0 rounded-2xl p-1 border"
-                style={{
-                  borderColor: 'var(--brand-gold)',
-                  backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
-                }}
-              >
-                <img loading="lazy" decoding="async"
-                  src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
-                  alt={selectedItem.name}
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
-                />
-              </div>
-            )}
-            <div className="min-w-0 flex-1 space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"
-                  style={{ backgroundColor: `${accent}1f`, color: accentText }}
-                >
-                  {lang !== 'en'
-                    ? game === 'wild-rift' ? 'أداة Wild Rift' : 'أداة LoL PC'
-                    : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
-                </span>
-                <span
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold"
-                  style={{
-                    backgroundColor: 'color-mix(in srgb, var(--brand-gold) 14%, transparent)',
-                    color: 'var(--brand-gold)',
-                  }}
-                >
-                  <Coins className="w-3 h-3" />
-                  <span>{selectedItem.gold}</span>
-                </span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-black leading-snug">
-                {lang !== 'en' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
-              </h1>
-              {lang !== 'en' && selectedItem.nameAr && (
-                <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
-                  {selectedItem.name}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Stats: one row per stat, the value coloured like the in-game tooltip */}
-          {selectedItem.stats.length > 0 && (
-            <div className="space-y-3">
-              <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'الخصائص' : 'Stats'}
-              </div>
-              <div className="ui-card overflow-hidden max-w-md">
-                {selectedItem.stats.map((st, idx) => {
-                  const { value, label } = splitStatChip(st, lang);
-                  const c = statColor(label);
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between gap-4 px-3 py-2 border-b last:border-b-0"
-                      style={{ borderColor: 'var(--border-subtle)' }}
-                    >
-                      <span
-                        className="text-[11px] sm:text-xs font-bold leading-tight"
-                        style={{ color: c }}
-                      >
-                        {label}
-                      </span>
-                      {value && (
-                        <span
-                          dir="ltr"
-                          className="text-sm font-black tabular-nums shrink-0"
-                          style={{ color: c }}
-                        >
-                          {value}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Official details FIRST, followed cleanly by the simple color-coded Arabic guide */}
           {(() => {
             const simpleGuide = lang !== 'en' ? getSimpleItemGuide(game, selectedItem.name, selectedItem.id) : null;
+            const modeMeta = game === 'lol-pc' ? getLolModeMeta(selectedItem.id) : null;
+            const officialSections = selectedItem.passive
+              ? splitPassiveSections(selectedItem.passive)
+              : [
+                  {
+                    name: '',
+                    text: selectedItem.stats.length > 0
+                      ? lang !== 'en'
+                        ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
+                        : `Component item granting: ${selectedItem.stats.join(' • ')}`
+                      : lang !== 'en'
+                      ? 'أداة أساسية لرفع القوة القتالية.'
+                      : 'Core combat item.',
+                  },
+                ];
+
             return (
               <div className="space-y-6">
-                {/* 1. Official Effect & Passive (always visible first!) */}
-                <div className="space-y-3">
-                  <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'الأساس والأرقام' : 'Basics & Numbers'}
-                  </div>
-                  <div className="space-y-4 max-w-[68ch]">
-                    {(selectedItem.passive
-                      ? splitPassiveSections(selectedItem.passive)
-                      : [
-                          {
-                            name: '',
-                            text: selectedItem.stats.length > 0
-                              ? lang !== 'en'
-                                ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
-                                : `Component item granting: ${selectedItem.stats.join(' • ')}`
-                              : lang !== 'en'
-                              ? 'أداة أساسية لرفع القوة القتالية.'
-                              : 'Core combat item.',
-                          },
-                        ]
-                    ).map((section, idx) => (
-                      <div
-                        key={idx}
-                        className={idx > 0 ? 'pt-4 border-t' : ''}
-                        style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
-                      >
-                        {section.name && (
-                          <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
-                            {section.name}
-                          </div>
-                        )}
-                        <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
-                          <RichText text={section.text.split(/(?<=[.!؟])\s+/)[0]} />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 2. Simple explanation, short, right under the item's own text */}
-                <div className="pt-5 border-t space-y-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'شرح بسيط' : 'Simple explanation'}
-                  </div>
-                  <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
-                    {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
-                  </p>
-                </div>
-
-                {/* 3. Rich detailed explanation under its own button */}
-                <div className="pt-5 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <button
-                    onClick={() => setOpenItemDetail(!openItemDetail)}
-                    className="text-xs font-bold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3 py-1.5 hover:bg-[#cdae6e]/10 transition-colors"
+                {/* 1. Official LoL In-Game Tooltip Frame */}
+                <div
+                  className="rounded-2xl border overflow-hidden"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'color-mix(in srgb, var(--brand-gold) 36%, var(--border-subtle))',
+                    boxShadow: 'inset 0 1px 0 rgba(205, 174, 110, 0.14)',
+                  }}
+                >
+                  <div
+                    className="p-4 sm:p-5 flex items-start gap-4 border-b"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      backgroundColor: 'color-mix(in srgb, var(--brand-gold) 5%, transparent)',
+                    }}
                   >
-                    {lang !== 'en' ? 'شرح مفصل' : 'Detailed guide'} {openItemDetail ? '▲' : '▼'}
-                  </button>
-                  {openItemDetail && (
-                    <div className="space-y-5">
-                      {selectedItem.passive && (
-                        <div className="space-y-3">
-                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
-                            {lang !== 'en' ? 'إزاي بتشتغل بالتفصيل' : 'How it works in detail'}
-                          </div>
-                          <div className="space-y-4 max-w-[68ch]">
-                            {splitPassiveSections(selectedItem.passive).map((section, idx) => (
-                              <div key={idx}>
-                                {section.name && (
-                                  <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
-                                    {section.name}
-                                  </div>
-                                )}
-                                <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-secondary)' }}>
-                                  <RichText text={section.text} />
-                                </p>
-                              </div>
-                            ))}
-                          </div>
+                    {(selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)) && (
+                      <div
+                        className="shrink-0 rounded-2xl p-1 border"
+                        style={{
+                          borderColor: 'var(--brand-gold)',
+                          backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
+                        }}
+                      >
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
+                          alt={selectedItem.name}
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"
+                          style={{ backgroundColor: `${accent}1f`, color: accentText }}
+                        >
+                          {lang !== 'en'
+                            ? game === 'wild-rift' ? 'أداة Wild Rift' : 'أداة LoL PC'
+                            : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
+                        </span>
+                        {modeMeta && (
+                          <span
+                            className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold border"
+                            style={{
+                              backgroundColor: `${modeMeta.color}1a`,
+                              borderColor: `${modeMeta.color}55`,
+                              color: modeMeta.color,
+                            }}
+                          >
+                            {lang !== 'en' ? modeMeta.ar : modeMeta.en}
+                          </span>
+                        )}
+                        <span
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold"
+                          style={{
+                            backgroundColor: 'color-mix(in srgb, var(--brand-gold) 14%, transparent)',
+                            color: 'var(--brand-gold)',
+                          }}
+                        >
+                          <Coins className="w-3 h-3" />
+                          <span>{selectedItem.gold}</span>
+                        </span>
+                      </div>
+                      <h1 className="text-xl sm:text-2xl font-black leading-snug">
+                        {lang !== 'en' && (selectedItem.nameAr || simpleGuide?.nameAr)
+                          ? selectedItem.nameAr || simpleGuide?.nameAr
+                          : selectedItem.name}
+                      </h1>
+                      {lang !== 'en' && (selectedItem.nameAr || simpleGuide?.nameAr) && (
+                        <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                          {selectedItem.name}
                         </div>
                       )}
-                      {simpleGuide && (
-                        <div className="space-y-3">
-                          <div className="text-xs font-extrabold" style={{ color: accentText }}>
-                            {lang !== 'en' ? 'إمتى تشتريها وليه' : 'When to buy it, and why'}
-                          </div>
-                          <SimpleGuideCard entry={simpleGuide} game={game} accentColor={accentText} />
+                    </div>
+                  </div>
+
+                  <div className="p-4 sm:p-5 space-y-5">
+                    {selectedItem.stats.length > 0 && (
+                      <div className="space-y-2.5">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+                          {lang !== 'en' ? 'الإحصاءات الرسمية' : 'Stats'}
                         </div>
+                        <div className="grid sm:grid-cols-2 gap-1.5 max-w-2xl">
+                          {selectedItem.stats.map((st, idx) => {
+                            const { value, label } = splitStatChip(st, lang);
+                            const c = statColor(label);
+                            return (
+                              <div
+                                key={idx}
+                                className="flex items-center justify-between gap-3 px-3 py-1.5 rounded-lg border"
+                                style={{
+                                  backgroundColor: 'var(--bg-surface)',
+                                  borderColor: 'var(--border-subtle)',
+                                }}
+                              >
+                                <span className="text-xs font-bold leading-tight" style={{ color: c }}>
+                                  {label}
+                                </span>
+                                {value && (
+                                  <span dir="ltr" className="text-xs sm:text-sm font-black tabular-nums shrink-0" style={{ color: c }}>
+                                    {value}
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    <div
+                      className={selectedItem.stats.length > 0 ? 'pt-4 border-t space-y-3' : 'space-y-3'}
+                      style={selectedItem.stats.length > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
+                    >
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+                        {lang !== 'en' ? 'التأثير الرسمي للّعبة' : 'Official Item Effect'}
+                      </div>
+                      <div className="space-y-3.5 max-w-[70ch]">
+                        {officialSections.map((section, idx) => (
+                          <div
+                            key={idx}
+                            className={idx > 0 ? 'pt-3 border-t' : ''}
+                            style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
+                          >
+                            {section.name && (
+                              <div className="text-[13px] font-black mb-1" style={{ color: accentText }}>
+                                {section.name}
+                              </div>
+                            )}
+                            <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
+                              <RichText text={section.text} />
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Simple Explanation directly underneath the Official Tooltip */}
+                <div
+                  className="rounded-xl border p-4 sm:p-5 space-y-2"
+                  style={{
+                    backgroundColor: `${accent}0d`,
+                    borderColor: `${accent}33`,
+                  }}
+                >
+                  <div className="flex items-center gap-2 text-xs font-black" style={{ color: accentText }}>
+                    <span>{lang !== 'en' ? 'الشرح المبسط' : 'Simple Explanation'}</span>
+                  </div>
+                  {lang !== 'en' && simpleGuide?.oneLine ? (
+                    <p className="text-[13px] sm:text-sm leading-7 font-medium" style={{ color: 'var(--text-primary)' }}>
+                      <ColoredGuideText text={simpleGuide.oneLine} />
+                    </p>
+                  ) : (
+                    <p className="text-[13px] sm:text-sm leading-7 font-medium" style={{ color: 'var(--text-primary)' }}>
+                      {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
+                    </p>
+                  )}
+                  {lang !== 'en' && simpleGuide?.uncertain && (
+                    <div
+                      className="rounded-lg border px-3 py-2 text-[11px] font-bold leading-relaxed"
+                      style={{
+                        color: 'var(--amber-text)',
+                        borderColor: 'rgba(217,168,78,0.4)',
+                        backgroundColor: 'rgba(217,168,78,0.09)',
+                      }}
+                    >
+                      {simpleGuide.uncertainNote || 'غير مؤكد: يوجد تفصيل غير محسوم لتعارض المصادر الحالية (معلّم دون تخمين).'}
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Collapsible Detailed Guide */}
+                <div className="pt-1 space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setOpenItemDetail(!openItemDetail)}
+                    aria-expanded={openItemDetail}
+                    className="text-xs font-extrabold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3.5 py-2 hover:bg-[#cdae6e]/10 transition-colors cursor-pointer inline-flex items-center gap-2"
+                  >
+                    <span>{lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}</span>
+                    <span>{openItemDetail ? '▲' : '▼'}</span>
+                  </button>
+                  {openItemDetail && (
+                    <div className="space-y-5 pt-2">
+                      {simpleGuide && (
+                        <SimpleGuideCard
+                          entry={simpleGuide}
+                          game={game}
+                          accentColor={accentText}
+                          hideOneLine
+                          hideStats
+                          hideUncertain
+                        />
                       )}
                       {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
                         <div className="space-y-3">
@@ -1054,15 +1158,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           </div>
                         </div>
                       )}
-                      <div className="space-y-2">
-                        <div className="text-xs font-extrabold" style={{ color: accentText }}>
-                          {lang !== 'en' ? 'مين يشتريها' : 'Who buys it'}
-                        </div>
-                        <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          {lang !== 'en' ? rec.rolesAr : rec.rolesEn}
-                          {rec.champs.length > 0 && <> — {rec.champs.join('، ')}</>}
-                        </p>
-                      </div>
                     </div>
                   )}
                 </div>
@@ -1515,7 +1610,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           >
             <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
               <Users className="w-4 h-4" />
-              <span>{lang !== 'en' ? 'تنفع مع مين؟' : 'Best Used By'}</span>
+              <span>{lang !== 'en' ? 'الأبطال والأدوار المناسبة' : 'Best Used By'}</span>
             </div>
             <div className="text-xs sm:text-sm font-bold">
               {lang !== 'en' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
@@ -1550,7 +1645,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     <div className="page-stack">
       {/* Toolbar: search, sort and view mode read as one instrument bar */}
       <div className="ui-panel flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 sm:max-w-sm">
+        <div className="relative w-full sm:flex-1 sm:max-w-md">
           <Search
             className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
             style={{ color: 'var(--text-secondary)' }}
@@ -1561,12 +1656,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             onChange={(e) => setLocalItemSearch(e.target.value)}
             aria-label={lang !== 'en' ? 'ابحث عن أداة بالاسم' : 'Search items by name'}
             placeholder={lang !== 'en' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
-            className="w-full h-10 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
+            className="w-full h-9 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0">
           <SortDropdown
             value={itemSort}
             onChange={setItemSort}
@@ -1581,7 +1676,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           />
 
           <div
-            className="flex items-center gap-0.5 p-0.5 rounded-lg border h-10"
+            className="flex items-center gap-0.5 p-0.5 rounded-md border h-8 shrink-0"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
           >
             <button
@@ -1589,7 +1684,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               onClick={() => setViewMode('grid')}
               title={lang !== 'en' ? 'عرض شبكة' : 'Grid View'}
               aria-pressed={viewMode === 'grid'}
-              className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
+              className="h-7 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'grid' ? 'var(--bg-elevated)' : 'transparent',
                 color: viewMode === 'grid' ? accentText : 'var(--text-secondary)',
@@ -1602,7 +1697,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               onClick={() => setViewMode('list')}
               title={lang !== 'en' ? 'عرض قائمة' : 'List View'}
               aria-pressed={viewMode === 'list'}
-              className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
+              className="h-7 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'list' ? 'var(--bg-elevated)' : 'transparent',
                 color: viewMode === 'list' ? accentText : 'var(--text-secondary)',
@@ -1616,45 +1711,48 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
       {/* Esports Underline Category Tabs + meta line */}
       <div className="space-y-3">
-        <DragScrollRow
-          className="flex items-center gap-4 sm:gap-5 border-b"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          {[
-            { id: 'all', ar: 'الكل', en: 'All' },
-            ...(game === 'wild-rift' ? [{ id: 'Completed', ar: 'أدوات كاملة', en: 'Completed' }] : []),
-            { id: 'Damage', ar: 'هجوم جسدي', en: 'AD' },
-            { id: 'SpellDamage', ar: 'قوة السحر', en: 'AP' },
-            { id: 'Armor', ar: 'دروع وصحة', en: 'Tank' },
-            { id: 'AttackSpeed', ar: 'سرعة هجوم وحرجة', en: 'AS / Crit' },
-            ...(game === 'wild-rift'
-              ? [
-                  { id: 'Boots', ar: 'أحذية وتطويرات', en: 'Boots & Enchants' },
-                  { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
-                ]
-              : [
-                  { id: 'Boots', ar: 'أحذية', en: 'Boots' },
-                  { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
-                  { id: 'Consumable', ar: 'الجرعات والكاشفات', en: 'Potions & Wards' },
-                ]),
-          ].map((cat) => {
-            const active = itemCatFilter === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setItemCatFilter(cat.id)}
-                aria-pressed={active}
-                className="pb-2 text-xs font-extrabold cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                style={{
-                  borderColor: active ? accent : 'transparent',
-                  color: active ? accentText : 'var(--text-secondary)',
-                }}
-              >
-                {lang !== 'en' ? cat.ar : cat.en}
-              </button>
-            );
-          })}
+        <DragScrollRow className="w-full">
+          <div
+            className="flex items-center gap-4 sm:gap-5 w-max min-w-full border-b"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            {[
+              { id: 'all', ar: 'الكل', en: 'All' },
+              ...(game === 'wild-rift' ? [{ id: 'Completed', ar: 'أدوات كاملة', en: 'Completed' }] : []),
+              { id: 'Damage', ar: 'هجوم جسدي', en: 'AD' },
+              { id: 'SpellDamage', ar: 'قوة السحر', en: 'AP' },
+              { id: 'Armor', ar: 'دروع وصحة', en: 'Tank' },
+              { id: 'AttackSpeed', ar: 'سرعة هجوم وحرجة', en: 'AS / Crit' },
+              ...(game === 'wild-rift'
+                ? [
+                    { id: 'Boots', ar: 'أحذية وتطويرات', en: 'Boots & Enchants' },
+                    { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
+                  ]
+                : [
+                    { id: 'Boots', ar: 'أحذية', en: 'Boots' },
+                    { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
+                    { id: 'Consumable', ar: 'الجرعات والكاشفات', en: 'Potions & Wards' },
+                    { id: 'Modes', ar: 'ARAM و Arena', en: 'ARAM & Arena' },
+                  ]),
+            ].map((cat) => {
+              const active = itemCatFilter === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setItemCatFilter(cat.id)}
+                  aria-pressed={active}
+                  className="py-2 sm:pt-0 sm:pb-2 text-xs font-extrabold cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[var(--text-primary)]"
+                  style={{
+                    borderColor: active ? accent : 'transparent',
+                    color: active ? accentText : 'var(--text-secondary)',
+                  }}
+                >
+                  {lang !== 'en' ? cat.ar : cat.en}
+                </button>
+              );
+            })}
+          </div>
         </DragScrollRow>
 
         <div
@@ -1718,13 +1816,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           return it.into.length === 0 && it.gold >= 1400;
         };
 
-        type ItemSectionKey = 'physical' | 'magic' | 'defense' | 'support' | 'boots' | 'jungle' | 'wards' | 'scanners' | 'consumables';
+        type ItemSectionKey = 'physical' | 'magic' | 'defense' | 'support' | 'boots' | 'jungle' | 'wards' | 'scanners' | 'consumables' | 'modes';
         const classifyItemSection = (it: UnifiedItem): ItemSectionKey => {
           const tags = game === 'lol-pc' ? allItems[it.id]?.tags || [] : [];
           const stats = it.tags.join(' ').toLowerCase();
           const wrCat = game === 'wild-rift' ? wrCatById.get(it.id) : undefined;
 
           if (game === 'lol-pc') {
+            if (isModeOnlyLolItem(it.id)) return 'modes';
             if (LOL_JUNGLE_IDS.has(it.id) || tags.includes('Jungle')) {
               if (!tags.includes('Consumable') && !tags.includes('Trinket')) return 'jungle';
             }
@@ -1787,6 +1886,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
           const completed = isCompletedItem(it);
           const bootUpgrade = isBootUpgradeItem(it);
+          const modeMeta = game === 'lol-pc' ? getLolModeMeta(it.id) : null;
+          const guideOneLine = lang !== 'en' ? getSimpleItemGuide(game, it.name, it.id)?.oneLine : undefined;
+          const plainGuideTip = guideOneLine ? guideOneLine.replace(/<[^>]+>/g, '').trim() : tip;
+          const catLabel =
+            modeMeta
+              ? `${lang !== 'en' ? modeMeta.ar : modeMeta.en} • ${lang !== 'en' ? badge.labelAr : badge.labelEn}`
+              : lang !== 'en'
+              ? badge.labelAr
+              : badge.labelEn;
           return (
             <ItemTooltip
               key={it.id}
@@ -1796,9 +1904,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               nameAr={arName}
               itemData={game === 'lol-pc' ? allItems[it.id] : undefined}
               wrItemData={game === 'wild-rift' ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
-              customNoteAr={tip}
+              customNoteAr={plainGuideTip}
               customNoteEn={tip}
-              categoryLabel={lang !== 'en' ? badge.labelAr : badge.labelEn}
+              categoryLabel={catLabel}
               lang={lang}
               className="w-full"
             >
@@ -1849,11 +1957,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         const renderListRow = (it: UnifiedItem) => {
           const completed = isCompletedItem(it);
           const bootUpgrade = isBootUpgradeItem(it);
+          const modeMeta = game === 'lol-pc' ? getLolModeMeta(it.id) : null;
           return (
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto ui-card w-full p-2.5 sm:p-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
+              className="cv-auto ui-card w-full h-full p-2.5 sm:p-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
               style={{
                 borderWidth: bootUpgrade ? '2px' : undefined,
                 borderColor: bootUpgrade
@@ -1884,6 +1993,18 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="font-bold text-[13px] leading-tight truncate flex items-center gap-1.5">
                     <span className="truncate">{lang !== 'en' && it.nameAr ? it.nameAr : it.name}</span>
+                    {modeMeta && (
+                      <span
+                        className="px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0 border"
+                        style={{
+                          backgroundColor: `${modeMeta.color}1a`,
+                          borderColor: `${modeMeta.color}55`,
+                          color: modeMeta.color,
+                        }}
+                      >
+                        {lang !== 'en' ? modeMeta.ar : modeMeta.en}
+                      </span>
+                    )}
                     {completed && (
                       <span
                         className="px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0"
@@ -1924,11 +2045,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
         const renderCollection = (items: UnifiedItem[]) =>
           viewMode === 'grid' ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(46px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(54px,1fr))] gap-2">
               {items.map(renderGridCard)}
             </div>
           ) : (
-            <div className="space-y-2">{items.map(renderListRow)}</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">{items.map(renderListRow)}</div>
           );
 
         const orderCompletedThenBasic = (items: UnifiedItem[]) => {
@@ -1940,6 +2061,59 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           }
           return { full, basic };
         };
+
+        if (itemCatFilter === 'Modes' && game === 'lol-pc') {
+          const modeGroups: Array<{ kind: LolModeKind; ar: string; en: string; color: string }> = [
+            { kind: 'aram-arena', ar: 'أدوات ARAM و Arena المشتركة', en: 'ARAM & Arena Shared Items', color: '#a855f7' },
+            { kind: 'arena', ar: 'أدوات Arena فقط', en: 'Arena Exclusive Items', color: '#f59e0b' },
+            { kind: 'aram', ar: 'أدوات ARAM فقط', en: 'ARAM Exclusive Items', color: '#38bdf8' },
+            { kind: 'rift-aram', ar: 'مشتركة: وادي الاستدعاء وARAM', en: "Shared: Summoner's Rift & ARAM", color: '#22c55e' },
+            { kind: 'special', ar: 'أدوات خاصة بالأبطال والأنماط', en: 'Champion & Special Mode Items', color: '#ec4899' },
+          ];
+          return (
+            <div className="space-y-6">
+              <div
+                className="rounded-xl border px-4 py-3 text-xs font-semibold leading-relaxed"
+                style={{
+                  backgroundColor: 'rgba(168, 85, 247, 0.08)',
+                  borderColor: 'rgba(168, 85, 247, 0.3)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                {lang !== 'en'
+                  ? 'أدوات مخصصة لأنماط ARAM و Arena والأنماط الخاصة، مفصولة عن أدوات وادي الاستدعاء المعتادة لعدم الخلط بينها أثناء البناء.'
+                  : 'Items dedicated to ARAM, Arena, and special game modes — kept separate from standard Summoner’s Rift items.'}
+              </div>
+              {modeGroups.map((grp) => {
+                const items = visibleItems.filter((it) => getLolModeMeta(it.id)?.kind === grp.kind);
+                if (items.length === 0) return null;
+                return (
+                  <section key={grp.kind} className="space-y-3">
+                    <div
+                      className="flex items-center justify-between gap-2 pb-1.5 border-b"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: grp.color }} />
+                        <h3 className="text-xs sm:text-sm font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                          {lang !== 'en' ? grp.ar : grp.en}
+                        </h3>
+                      </div>
+                      <span
+                        dir="ltr"
+                        className="text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums"
+                        style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                      >
+                        {items.length}
+                      </span>
+                    </div>
+                    {renderCollection(items)}
+                  </section>
+                );
+              })}
+            </div>
+          );
+        }
 
         const shouldGroup = itemCatFilter === 'all' || itemCatFilter === 'Completed';
         if (!shouldGroup) {
@@ -1962,6 +2136,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           { key: 'wards', ar: 'الووردز', en: 'Wards', color: '#eab308' },
           { key: 'scanners', ar: 'الكاشفات', en: 'Scanners & Trinkets', color: '#38bdf8' },
           { key: 'consumables', ar: 'المستهلكات والجرعات', en: 'Consumables & Potions', color: '#f472b6' },
+          { key: 'modes', ar: 'أدوات ARAM و Arena والأنماط الخاصة', en: 'ARAM, Arena & Special Mode Items', color: '#a855f7' },
         ];
 
         const buckets: Record<ItemSectionKey, UnifiedItem[]> = {
@@ -1974,6 +2149,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           wards: [],
           scanners: [],
           consumables: [],
+          modes: [],
         };
         for (const it of visibleItems) {
           buckets[classifyItemSection(it)].push(it);

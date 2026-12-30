@@ -7,6 +7,7 @@ import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgen
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import { matchesSearch, normalizeSearchQuery, scoreSearchMatch } from '../utils/searchMatch';
 import { lolItemUrlSegment } from '../data/lolItemSlugs';
+import { getItemIcon } from '../data/cdn';
 
 export interface SearchSuggestion {
   id: string;
@@ -191,6 +192,7 @@ export function buildGlobalSearchMatches(
       title: lang !== 'en' ? bilingualTitle(it.nameAr, it.name) : it.name,
       subtitle: lang !== 'en' ? 'أداة وايلد ريفت' : 'Wild Rift Item',
       href: `/items/wild-rift/${encodeURIComponent(it.name)}`,
+      image: getItemIcon(it.id) || undefined,
     });
   }
 
@@ -213,6 +215,7 @@ export function buildGlobalSearchMatches(
       title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
       subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
       href: `/items/lol-pc/${encodeURIComponent(lolItemUrlSegment(id))}`,
+      image: getItemIcon(id) || undefined,
     });
   }
 
@@ -466,11 +469,11 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             {[
-              { q: 'Ahri', label: 'آهري' },
-              { q: 'Yasuo', label: 'ياسو' },
-              { q: 'Lux', label: 'لوكس' },
-              { q: 'Jinx', label: 'جينكس' },
-              { q: 'Lee Sin', label: 'لي سين' },
+              { q: 'Ahri', label: lang !== 'en' ? 'آهري' : 'Ahri' },
+              { q: 'Yasuo', label: lang !== 'en' ? 'ياسو' : 'Yasuo' },
+              { q: 'Lux', label: lang !== 'en' ? 'لوكس' : 'Lux' },
+              { q: 'Jinx', label: lang !== 'en' ? 'جينكس' : 'Jinx' },
+              { q: 'Lee Sin', label: lang !== 'en' ? 'لي سين' : 'Lee Sin' },
             ].map((s) => (
               <button
                 key={s.q}
@@ -489,8 +492,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {[
               { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال لول PC' : 'LoL PC champions' },
-              { id: 'wild-rift' as NavSection, label: 'وايلد ريفت' },
-              { id: 'valorant' as NavSection, label: 'فالورانت' },
+              { id: 'wild-rift' as NavSection, label: lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift' },
+              { id: 'valorant' as NavSection, label: lang !== 'en' ? 'فالورانت' : 'VALORANT' },
               { id: 'items' as NavSection, label: lang !== 'en' ? 'الأدوات' : 'Items' },
               { id: 'esports' as NavSection, label: lang !== 'en' ? 'البطولات' : 'Esports' },
               { id: 'streamers' as NavSection, label: lang !== 'en' ? 'صنّاع المحتوى' : 'Creators' },

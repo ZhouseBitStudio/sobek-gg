@@ -12,7 +12,7 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
     "stats": [
       "+400 Health",
       "+60 Magic Resistance",
-      "+5% Movement Speed"
+      "+4% Movement Speed"
     ],
     "passive": "Absorb: Taking magic damage from enemy champions grants a Steadfast stack for 7 seconds, up to 4 stacks. Damaging champions refreshes the duration. At full stacks, gain 6% Movement Speed and 70 Magic Resistance.",
     "shortDescription": "Stacking magic resistance and movement speed",
@@ -207,7 +207,7 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+500 Mana",
       "+10 Ability Haste"
     ],
-    "passive": "Echo: Your next damaging ability or empowered attack deals 80 (+9% AP) magic damage to its main target and up to 5 nearby enemies. Each unused secondary target adds 22.5 (+1.4% AP) damage to the main target. (9 second cooldown)",
+    "passive": "Echo: Your next damaging ability or empowered attack deals 80 (+9% AP) magic damage to its main target and up to 4 nearby enemies. Each unused secondary target adds 22.5 (+1.4% AP) damage to the main target. (9 second cooldown)",
     "shortDescription": "AP and magic damage",
     "bestFor": "Burst mages, roaming mid laners, and poke casters that trigger the Echo proc reliably.",
     "from": [
