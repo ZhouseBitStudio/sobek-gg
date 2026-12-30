@@ -182,23 +182,41 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Bard: {
-    lol: {
-      titleAr: 'تجارة Q-Meep في اللين وتوقيت R للإنقاذ أو الـ Tower Dive',
-      titleEn: 'Bard Double-Stun Q Angles & Objective/Turret R',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'ارمِ Q (Cosmic Binding) على مينيون قدام الخصم أو على الخصم قدام جدار عشان تثبته فوراً.',
-        'تحرك لجمع الـ Chimes لما الموجة تكون مدفوعة وراميك في أمان، عشان تكسب XP ومانا وسرعة للـ Roam في الميد.',
-        'استخدم R (Tempered Fate) لتجميد برج الخصم وقت الـ Dive أو لتجميد نصف فريق العدو وعزل النصف التاني.'
+    "lol": {
+      "titleAr": "صعق التكبيل الكوني نحو الجدران وتجميد البرج والهدف",
+      "titleEn": "Wall-Angle Cosmic Binding Stuns and Turret or Objective Freezes",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "ارم التكبيل الكوني (Cosmic Binding) عبر تابع أمام الخصم أو على الخصم أمام جدار، فالمقذوف يكمل 300 وحدة خلف الهدف الأول ولا يصعق إلا إن وجد جدارا أو هدفا ثانيا.",
+        "ضربة الميب والتكبيل الكوني (Cosmic Binding) إصابتان منفصلتان تفعلان الصعق الكهربائي (Electrocute) معا، فابدأ بضربة الميب من المستوى الأول ولا تحتاج ضربة ثالثة.",
+        "جمد برج العدو بالقدر المخفف (Tempered Fate) لحظة الغوص تحته أو جمد وحشا ملحميا لتأخير إنهائه، واجمع الأجراس حين تكون الموجة مدفوعة وحامل ضررك آمنا."
       ],
-      tipsEn: [
-        'Line up Q through minions or against walls for reliable stuns.',
-        'Collect Chimes during wave crash windows to roam Mid with bonus Move Speed.',
-        'Use R to freeze enemy turrets during dives or split enemy teams in half.'
+      "tipsEn": [
+        "Fire Cosmic Binding through a minion in front of the enemy or at an enemy before a wall, because the bolt continues 300 units behind the first target and only stuns if it finds terrain or a second target.",
+        "A Meep attack and Cosmic Binding are separate hits that trigger Electrocute together, so start with the Meep attack from level 1 and you need no third hit.",
+        "Freeze the enemy turret with Tempered Fate the moment you dive under it or freeze an epic monster to stall its finish, and collect chimes while the wave is pushed and your carry is safe."
       ],
-      summaryAr: 'زوايا Q مع الـ Roam الذكي بـ E والـ R يصنعون فارق الخريطة.',
-      summaryEn: 'Smart roam timers, wall Q stuns, and clutch R freezes carry as Bard.'
+      "summaryAr": "زوايا صعق نحو الجدران، وتبادل ميب يفعل الصعق الكهربائي، وتجميد برج أو وحش ملحمي يصنع فارق الخريطة.",
+      "summaryEn": "Wall-angle stuns, a Meep trade that triggers Electrocute, and turret or epic monster freezes make the map difference."
+    },
+    "wr": {
+      "titleAr": "صعق المهارة 1 نحو الجدران وتجميد البرج والهدف",
+      "titleEn": "Wall-Angle Skill 1 Stuns and Turret or Objective Freezes",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "عند 3 أجراس تبدأ ضربة الميب في الإبطاء وعند 9 أجراس تصيب منطقة، فاجمع الأجراس الآمنة مبكرا لتصل إلى المستوى الثاني أولا ثم تتجول دون ترك حامل ضررك أمام دخول.",
+        "المهارة 1 بلا جدار أو هدف ثان إبطاء فقط، فصوب بزاوية نحو جدار أو تابع خلف الخصم، وضربة الميب تعد إصابتين نحو الصعق الكهربائي (Electrocute) والمهارة 1 تكمله.",
+        "المهارة الخارقة تجمد البرج والوحش الملحمي نفسه، فاستخدمها لتأخير إنهاء تنين أو بارون أو إيقاف ضرر برج أثناء غوص، وانتظر عند مخرج بوابة المهارة 3 بالمهارة 1 نحو جدار لمن يتبعك."
+      ],
+      "tipsEn": [
+        "At 3 chimes Meep attacks start slowing and at 9 chimes they hit an area, so collect safe chimes early to hit level 2 first and roam without leaving your carry against hard engage.",
+        "Skill 1 without a wall or second target only slows, so angle it toward terrain or a minion behind the enemy, and a Meep attack counts as two hits toward Electrocute with Skill 1 completing it.",
+        "The ultimate freezes turrets and epic monsters themselves, so use it to stall a Dragon or Baron finish or stop turret damage during a dive, and wait at the Skill 3 portal exit with Skill 1 aimed at a wall for whoever follows."
+      ],
+      "summaryAr": "أجراس آمنة مبكرة، وصعق نحو الجدران يكمل الصعق الكهربائي، وتجميد برج أو وحش ملحمي يصنع فارق الخريطة.",
+      "summaryEn": "Safe early chimes, wall-angle stuns completing Electrocute, and turret or epic monster freezes make the map difference."
     }
   },
   Belveth: {
