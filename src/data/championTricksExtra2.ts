@@ -124,23 +124,41 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Aurora: {
-    lol: {
-      titleAr: 'تفعيل 3 ضربات بـ Q-E-Q2 والخروج بـ W من التيم فايت',
-      titleEn: 'Aurora Q-E-Q2 Passive Burst & R Border Hopping',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'اضرب Q1 ثم E (The Weirding) للخلف وبنفس اللحظة فجّر Q2 لتفعل الـ 3 شحنات Passive بضرر نسبة صحة.',
-        'جوه دايرة R (Between Worlds) تقدر تنط من حافة الدايرة للحافة المقابلة فوراً لمراوغة أي هجوم.',
-        'استخدم W (Across the Veil) للاختفاء والقفز فوق الجدران الرفيعة أثناء المطاردة أو الهروب.'
+    "lol": {
+      "titleAr": "ثلاث إصابات باللعنة والغرابة والخروج بالحجاب المتصفر",
+      "titleEn": "Three-Hit Curse Trades and Reset Veil Exits",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "اللعنة المزدوجة ثم الغرابة ثم سحب اللعنة على الهدف نفسه ثلاث إصابات تكمل طرد الأرواح، فتأخذ ضرر نسبة الصحة والعلاج وأنت راجعة إلى الخلف بعيدا عن رده.",
+        "تحرك بالعرض بعد رمي اللعنة المزدوجة قبل سحبها، فخط العودة يتبع مكانك الجديد ويمر على الهدف وهو يحاول الهرب من الخط الأول.",
+        "انتظر نقص صحة الهدف قبل سحب اللعنة ما دامت قائمة، فضرر العودة يكبر مع الصحة الناقصة حتى 50% زيادة، والسحب يعمل مهما ابتعدت عن الهدف."
       ],
-      tipsEn: [
-        'Cast Q1 → E → Q2 in one fluid burst to proc your 3-hit Passive %HP damage.',
-        'Use R’s perimeter portals to blink across the arena and dodge skillshots.',
-        'Pair W invisibility with thin-wall hops to flank or escape cleanly.'
+      "tipsEn": [
+        "Twofold Hex, The Weirding, then the curse recall on the same target is three hits that complete Spirit Abjuration, giving percent health damage and healing while you hop backward away from the reply.",
+        "Sidestep after throwing Twofold Hex before recalling it; the return line follows your new position and crosses the target as they dodge the first line.",
+        "Wait for the target health to drop before recalling the curse while it lasts, because return damage grows with missing health up to 50% more and the recall works however far away you are."
       ],
-      summaryAr: 'كمبو Q-E-Q2 مع التنقل على حواف R يجعل Aurora مستحيلة الإمساك.',
-      summaryEn: 'Q-E-Q2 passive procs and R edge-blinks make Aurora impossible to pin down.'
+      "summaryAr": "تبادل قصير من ثلاث إصابات يكمل طرد الأرواح، وخط عودة يتبع مكانك، وخروج بعبر الحجاب المتصفرة بعد أول قتلة.",
+      "summaryEn": "Short three-hit trades complete Spirit Abjuration, the return line follows your position, and the reset Across the Veil gets you out after the first kill."
+    },
+    "wr": {
+      "titleAr": "ثلاث إصابات باللعنة والغرابة والخروج بالحجاب المتصفر",
+      "titleEn": "Three-Hit Curse Trades and Reset Veil Exits",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "اللعنة المزدوجة ثم الغرابة ثم استدعاء اللعنة على الهدف نفسه ثلاث إصابات تكمل طرد الأرواح، فتأخذ ضرر نسبة الصحة والعلاج وأنت راجعة إلى الخلف.",
+        "استدعاء اللعنة مداه غير محدود وضرره يكبر مع الصحة الناقصة، فاصب أولا وأنقص الصحة ثم استدع وأنت خارج مدى الرد تماما.",
+        "تحرك بالعرض أو اقفز بعبر الحجاب بعد رمي اللعنة قبل استدعائها، فخط العودة يتبع مكانك الجديد ويمر على الهدف من زاوية لا يتوقعها."
+      ],
+      "tipsEn": [
+        "Twofold Hex, The Weirding, then the curse recall on the same target is three hits that complete Spirit Abjuration, giving percent health damage and healing while you hop backward.",
+        "The curse recall has unlimited range and grows with missing health, so land the first cast, chunk them, then recall from completely outside reply range.",
+        "Sidestep or hop with Across the Veil after throwing the curse and before recalling it; the return line follows your new position and crosses the target from an unexpected angle."
+      ],
+      "summaryAr": "تبادل قصير من ثلاث إصابات يكمل طرد الأرواح، واستدعاء لعنة بلا حد للمدى، وخروج بعبر الحجاب المتصفرة بعد أول قتلة.",
+      "summaryEn": "Short three-hit trades complete Spirit Abjuration, the curse recall has unlimited range, and the reset Across the Veil gets you out after the first kill."
     }
   },
   Azir: {
