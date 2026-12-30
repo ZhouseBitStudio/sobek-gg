@@ -101,26 +101,7 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     "summaryEn": "The sphere marks before it explodes, the wall displaces to cut channels, and the storm keeps working through Hourglass stasis."
   }
 },
-  Annie: {
-    lol: {
-      titleAr: 'إخفاء شحنة الـ Passive بـ E أثناء Q-R-Flash',
-      titleEn: 'Annie 3-Stack E Surprise Stun & Tibbers-Flash',
-      level: 'أساسي',
-      levelEn: 'Basic',
-      tipsAr: [
-        'خلي عداد الـ Passive على 3 شحنات (مش 4) عشان الخصم ما ياخدش باله، واضغط E أثناء طيران Q أو قبل R عشان تنزل الـ Stun فجأة!',
-        'كومبو القتل: Flash → R (Tibbers بالـ Stun) → W → Q → Ignite في ثانية واحدة.',
-        'حرّك Tibbers بـ Alt+Click على الخصم اللي بيهرب أو لضرب التاور بعد القتل.'
-      ],
-      tipsEn: [
-        'Hold 3 passive stacks instead of 4, then press E right as you Q or R for a hidden stun.',
-        'Burst combo: Flash → R (Stun) → W → Q → Ignite.',
-        'Micro-control Tibbers with R/Alt-click to tank turrets and chase fleeing enemies.'
-      ],
-      summaryAr: 'إخفاء الشحنة الرابعة بالـ E ومفاجأة Tibbers-Flash يقتل أي Carry.',
-      summaryEn: '3-stack E stun baits and Tibbers-Flash catches enemies off guard.'
-    }
-  },
+  Annie: {"lol":{"titleAr":"صعق مفاجئ بالدرع أثناء طيران الانهيار","titleEn":"Hidden Stun: Shield Mid-Flight","level":"متوسط","levelEn":"Intermediate","tipsAr":["قف عند 3 شحنات من هوس الحرائق (Pyromania)، وارم الانهيار (Disintegrate) ثم ألق الدرع المنصهر (Molten Shield) وهي طائرة فيكتمل الصعق قبل وصولها من دون إنذار.","إن شككت أن منطقة استدعاء تيبرز (Summon: Tibbers) ستصيب، اصعق بالانهيار (Disintegrate) المضمون أولا ثم أنزل تيبرز على الهدف الثابت.","وجّه تيبرز بإعادة إلقاء استدعاء تيبرز (Summon: Tibbers) على الهارب أو حامل الضرر، واصعق بطلا وهو قائم فيهيج من جديد."],"tipsEn":["Sit at 3 Pyromania stacks, throw Disintegrate, then cast Molten Shield mid-flight so the stun completes before it lands with no warning.","If the Summon: Tibbers area might miss, stun first with guaranteed Disintegrate, then drop Tibbers on the stationary target.","Direct Tibbers by recasting Summon: Tibbers onto the fleeing carry, and stun a champion while he is out to enrage him again."],"summaryAr":"شحنة رابعة مخفية أثناء الطيران، وصعق مضمون قبل تيبرز، وتوجيه دائم للدب.","summaryEn":"A hidden fourth stack mid-flight, a guaranteed stun before Tibbers, and constant bear direction."},"wr":{"titleAr":"انقضاض تيبرز بعد انتهاء الصعق لا فوقه","titleEn":"Pounce After the Stun, Not Over It","level":"متوسط","levelEn":"Intermediate","tipsAr":["لا تتداخل بإعادة إلقاء استدعاء تيبرز (Summon: Tibbers) مع صعق هوس الحرائق (Pyromania)، وانتظر انتهاءه أو هروب الهدف ثم انقض عليه فترفعه ثانية إضافية.","قف عند 3 شحنات ثم ألق الدرع المنصهر (Molten Shield) وأنت تتقدم، فيكتمل الصعق مع سرعة ودرع لك ولتيبرز فقط.","انقضاض تيبرز لا يتوقف، فاحفظه لمن صرف الوميض (Flash) أو اندفاعه بدل صرفه على هدف ما زال مصعقا."],"tipsEn":["Do not overlap the Summon: Tibbers recast with the Pyromania stun; wait for it to end or the target to flee, then pounce for an extra second of knockup.","Sit at 3 stacks and cast Molten Shield while advancing; the stun completes with speed and a shield for you and Tibbers only.","The Tibbers pounce is unstoppable, so save it for targets that already spent Flash or their dash."],"summaryAr":"صعق ثم انفجار ثم انقضاض محفوظ للهارب، بلا تداخل يضيع التحكم.","summaryEn":"Stun, burst, then a saved pounce for the fleeing target with no wasted overlap."}},
   Aphelios: {
     lol: {
       titleAr: 'ترتيب الأسلحة المثالي (Red-White / Green-White) وكومبو R',

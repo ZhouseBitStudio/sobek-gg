@@ -359,8 +359,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Annie": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت: الانهيار (Disintegrate) ينفجر في منطقة صغيرة، والدرع المنصهر (Molten Shield) لك ولتيبرز فقط بلا رد ضرر، ولا هالة حرق حول تيبرز، وإعادة إلقاء استدعاء تيبرز (Summon: Tibbers) انقضاض يرفع الهدف في الهواء.",
+    "wrDiffEn": "Wild Rift difference: Disintegrate explodes in a small area, Molten Shield covers only Annie and Tibbers with no damage reflected, Tibbers has no burn aura, and recasting Summon: Tibbers makes him pounce and knock the target up.",
     "skills": [
       {
         "slot": "Passive",
