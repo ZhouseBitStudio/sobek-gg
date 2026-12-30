@@ -13,7 +13,7 @@ import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type Va
 import { useTeamAccent } from '../data/crestAccent';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { historicLolTeam, hasNoCurrentSide } from '../data/historicTeams';
-import { findFamousTeam, findTournament2027Meta } from '../data/famousTeams2026';
+import { FAMOUS_TEAMS_2026, findFamousTeam, findTournament2027Meta } from '../data/famousTeams2026';
 import {
   ArrowLeft,
   ArrowRight,
@@ -778,7 +778,7 @@ const TeamRosterPanel: React.FC<{
         {pulled.incomplete && (
           <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en'
-              ? 'المصدر بيسرد الأسماء دي بس، ومش بيفصل الأساسيين عن الجهاز الفني.'
+              ? 'يسرد المصدر هذه الأسماء فقط، ولا يفصل بين اللاعبين الأساسيين والجهاز الفني.'
               : 'The source lists these names only; it does not separate starters from staff.'}
           </p>
         )}
@@ -805,7 +805,7 @@ const TeamRosterPanel: React.FC<{
       {list.length === 0 ? (
         <div className="riot-panel p-5">
           <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en' ? 'مفيش تشكيلة مسجلة للفريق ده لحد دلوقتي.' : 'No roster recorded for this team yet.'}
+            {lang !== 'en' ? 'لا توجد تشكيلة مسجّلة لهذا الفريق حتى الآن.' : 'No roster recorded for this team yet.'}
           </p>
         </div>
       ) : (
@@ -1536,9 +1536,71 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     });
   }, [creators, gameFilter, streamersShowAll, mode, q, streamerSort, liveTwitchMap, liveKickMap, liveYoutubeMap, savedIds]);
 
+  const allMergedTeams = useMemo(() => {
+    const base = creators.filter((c) => c.kind === 'team');
+    const seenByGame = new Map<string, Set<string>>();
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    for (const c of base) {
+      for (const g of c.games) {
+        if (!seenByGame.has(g)) seenByGame.set(g, new Set());
+        const set = seenByGame.get(g)!;
+        const cNameNorm = norm(c.name);
+        set.add(cNameNorm);
+        set.add(norm(c.id.replace(/^creator-/, '')));
+        // Match only exact name/slug/alias in FAMOUS_TEAMS_2026 so e.g.
+        // "Twisted Minds" does NOT swallow "Twisted Minds Orchid".
+        const fm = FAMOUS_TEAMS_2026.find(
+          (t) =>
+            t.game === g &&
+            [t.slug, t.name, ...(t.aliases || [])].some((a) => norm(a) === cNameNorm)
+        );
+        if (fm) {
+          set.add(norm(fm.slug));
+          set.add(norm(fm.name));
+          for (const al of fm.aliases || []) set.add(norm(al));
+        }
+      }
+    }
+    const extras: CreatorProfile[] = [];
+    for (const ft of FAMOUS_TEAMS_2026) {
+      const set = seenByGame.get(ft.game) || new Set<string>();
+      const keys = [ft.slug, ft.name, ...(ft.aliases || [])].map(norm).filter(Boolean);
+      if (keys.some((k) => set.has(k))) continue;
+      if (!seenByGame.has(ft.game)) seenByGame.set(ft.game, set);
+      keys.forEach((k) => set.add(k));
+      const shortRegion = ft.region.split('/')[0].split('(')[0].split('—')[0].trim();
+      const platforms: CreatorProfile['platforms'] = [];
+      if (ft.socials.website) platforms.push({ platform: 'Website', url: ft.socials.website, label: 'Website' });
+      if (ft.socials.x) platforms.push({ platform: 'X', url: ft.socials.x, label: 'X' });
+      if (ft.socials.instagram) platforms.push({ platform: 'Instagram', url: ft.socials.instagram, label: 'Instagram' });
+      if (ft.socials.facebook) platforms.push({ platform: 'Facebook', url: ft.socials.facebook, label: 'Facebook' });
+      if (ft.socials.youtube) platforms.push({ platform: 'YouTube', url: ft.socials.youtube, label: 'YouTube' });
+      if (ft.socials.tiktok) platforms.push({ platform: 'TikTok', url: ft.socials.tiktok, label: 'TikTok' });
+      if (ft.socials.twitch) platforms.push({ platform: 'Twitch', url: ft.socials.twitch, label: 'Twitch' });
+      const gameLabel = ft.game === 'lol-pc' ? 'LoL PC' : ft.game === 'valorant' ? 'VALORANT' : 'Wild Rift';
+      extras.push({
+        id: `famous-${ft.game}-${ft.slug}`,
+        kind: 'team',
+        name: ft.name,
+        nameAr: ft.name,
+        handle: `@${ft.slug}`,
+        country: shortRegion.slice(0, 28) || 'Esports',
+        avatarUrl: crestUrlForTeam(ft.name) || '',
+        games: [ft.game],
+        roleBadgeAr: `فريق ${gameLabel}`,
+        roleBadgeEn: `${gameLabel} Team`,
+        specialtyAr: ft.region,
+        specialtyEn: ft.region,
+        featured: false,
+        verified: true,
+        platforms,
+      });
+    }
+    return [...base, ...extras];
+  }, [creators]);
+
   const filteredTeams = useMemo(() => {
-    const list = creators.filter((c) => {
-      if (c.kind !== 'team') return false;
+    const list = allMergedTeams.filter((c) => {
       if (!c.games.includes(gameFilter)) return false;
       if (!q) return true;
       return (
@@ -1559,12 +1621,22 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       if (rA !== rB) return rA - rB;
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
-  }, [creators, gameFilter, q, savedIds]);
+  }, [allMergedTeams, gameFilter, q, savedIds]);
 
   const openTeamOrCreator = (teamName: string, fallbackLogo?: string) => {
     const clean = teamName.toLowerCase().trim();
     const matchedCreator =
+      allMergedTeams.find(
+        (c) =>
+          c.games.includes(gameFilter) &&
+          (c.name.toLowerCase() === clean || c.nameAr.toLowerCase() === clean)
+      ) ??
       creators.find(
+        (c) =>
+          c.name.toLowerCase() === clean ||
+          c.nameAr.toLowerCase() === clean
+      ) ??
+      allMergedTeams.find(
         (c) =>
           c.name.toLowerCase() === clean ||
           c.nameAr.toLowerCase() === clean
@@ -1641,7 +1713,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         firstT?.notesEn ||
         `Professional esports team ${teamName} competing in global and regional tournaments.`,
       verified: true,
-      games: firstT ? [firstT.game] : ['lol-pc'],
+      games: firstT ? [firstT.game] : [gameFilter],
       platforms: [
         {
           platform: 'YouTube',
@@ -3137,157 +3209,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </div>
             ) : (
               <div className="riot-panel p-8 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'مفيش فرق مطابقة للبحث.' : 'No teams match your filter.'}
+                {lang !== 'en' ? 'لا توجد فرق مطابقة للبحث.' : 'No teams match your filter.'}
               </div>
             )}
-
-            {(() => {
-              const isPlaceholderTeam = (name?: string) => {
-                const s = (name || '').trim().toLowerCase();
-                return !s || s === 'tbd' || s === 'tba' || s === 'upcoming' || s === 'غير محدد' || s.includes('qualif');
-              };
-              const splitTeamNames = (raw: string) =>
-                raw
-                  .split(/\s*(?:\/|&)\s*/)
-                  .map((s) => s.trim())
-                  .filter((s) => !isPlaceholderTeam(s));
-
-              type TeamAchievementEntry = {
-                name: string;
-                logo?: string;
-                titles: TournamentRecord[];
-                runnerUps: number;
-              };
-              const board = new Map<string, TeamAchievementEntry>();
-              const ensure = (name: string, logo?: string) => {
-                const k = name.toLowerCase();
-                let entry = board.get(k);
-                if (!entry) {
-                  entry = { name, logo: crestUrlForTeam(name) || logo, titles: [], runnerUps: 0 };
-                  board.set(k, entry);
-                } else if (!entry.logo) {
-                  entry.logo = crestUrlForTeam(name) || logo;
-                }
-                return entry;
-              };
-
-              for (const ed of TOURNAMENTS_DATA) {
-                if (!streamersShowAll && ed.game !== gameFilter) continue;
-                if (!isPlaceholderTeam(ed.winner)) {
-                  for (const wName of splitTeamNames(ed.winner)) {
-                    ensure(wName, ed.winnerLogo).titles.push(ed);
-                  }
-                }
-                if (ed.runnerUp && !isPlaceholderTeam(ed.runnerUp)) {
-                  for (const rName of splitTeamNames(ed.runnerUp)) {
-                    ensure(rName).runnerUps += 1;
-                  }
-                }
-              }
-
-              const ranked = [...board.values()]
-                .filter((e) => e.titles.length > 0 && (!q || e.name.toLowerCase().includes(q)))
-                .sort((a, b) => b.titles.length - a.titles.length || b.runnerUps - a.runnerUps || a.name.localeCompare(b.name));
-
-              if (ranked.length === 0) return null;
-              const gameColor = streamersShowAll
-                ? 'var(--brand-gold)'
-                : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7';
-
-              return (
-                <div className="riot-panel overflow-hidden mt-6">
-                  <div
-                    className="px-4 py-3 border-b text-xs font-extrabold flex items-center justify-between gap-2"
-                    style={{ borderColor: 'var(--border-subtle)', color: gameColor }}
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Trophy className="w-4 h-4" />
-                      <span>{lang !== 'en' ? 'إنجازات الفرق وأكثر المتوجين' : 'Team Achievements & Champions Roll'}</span>
-                    </span>
-                    <span>{lang !== 'en' ? `${ranked.length} فريق` : `${ranked.length} teams`}</span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 p-3 sm:gap-4 sm:p-5">
-                    {ranked.map((team, idx) => {
-                      const rankColor = idx === 0 ? 'var(--amber-text)' : idx < 3 ? 'var(--text-primary)' : 'var(--text-secondary)';
-                      const sortedTitles = [...team.titles].sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
-                      return (
-                        <div
-                          key={team.name}
-                          className="riot-card p-4 flex flex-col gap-3 transition-transform duration-150 hover:-translate-y-0.5"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span
-                              className="inline-flex h-6 min-w-[28px] shrink-0 items-center justify-center rounded-md px-1.5 text-[11px] font-black tabular-nums border"
-                              style={{
-                                color: rankColor,
-                                borderColor: idx === 0 ? 'rgba(245,196,81,0.45)' : 'rgba(255,255,255,0.1)',
-                                backgroundColor: idx === 0 ? 'rgba(245,196,81,0.12)' : 'rgba(255,255,255,0.04)',
-                              }}
-                            >
-                              #{idx + 1}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => openTeamOrCreator(team.name, team.logo)}
-                              className="shrink-0 rounded-lg cursor-pointer ring-1 ring-white/10 hover:ring-[var(--brand-gold)] transition-all"
-                              title={team.name}
-                            >
-                              <TeamMark logo={team.logo} name={team.name} size={44} />
-                            </button>
-                            <div className="min-w-0 flex-1">
-                              <button
-                                type="button"
-                                onClick={() => openTeamOrCreator(team.name, team.logo)}
-                                className="block w-full text-start truncate text-[15px] font-black hover:text-[var(--amber-text)] transition-colors cursor-pointer"
-                                style={{ color: 'var(--text-primary)' }}
-                              >
-                                <bdi dir="ltr">{team.name}</bdi>
-                              </button>
-                              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-[11px] font-bold">
-                                <span className="inline-flex items-center gap-1" style={{ color: 'var(--amber-text)' }}>
-                                  🏆 {team.titles.length} {lang !== 'en' ? (team.titles.length === 1 ? 'بطولة' : 'بطولات') : (team.titles.length === 1 ? 'Title' : 'Titles')}
-                                </span>
-                                {team.runnerUps > 0 && (
-                                  <span className="inline-flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
-                                    🥈 {team.runnerUps} {lang !== 'en' ? 'وصيف' : '2nd'}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap gap-1.5 pt-2.5 border-t border-white/[0.08]">
-                            {sortedTitles.slice(0, 6).map((ed) => (
-                              <button
-                                key={ed.id}
-                                type="button"
-                                onClick={() => {
-                                  setMainTab('tournaments');
-                                  selectTournament(ed.id);
-                                }}
-                                className="px-2 py-1 rounded-md text-[10.5px] font-semibold border transition-colors hover:border-[var(--brand-gold)]/60 hover:text-[#f3cf7a] cursor-pointer"
-                                style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)', color: 'var(--text-secondary)' }}
-                              >
-                                {(() => {
-                                  const title = lang !== 'en' ? ed.nameAr : ed.nameEn;
-                                  return ed.year && !title.includes(ed.year) ? `${title} (${ed.year})` : title;
-                                })()}
-                              </button>
-                            ))}
-                            {sortedTitles.length > 6 && (
-                              <span className="px-2 py-1 text-[10.5px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                                +{sortedTitles.length - 6}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })()}
           </div>
         );
       })()}
@@ -3377,7 +3301,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </span>
                 ) : m.status === 'completed' ? (
                   <span className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'النتيجة مش مسجلة' : 'No score recorded'}
+                    {lang !== 'en' ? 'النتيجة غير مسجّلة' : 'No score recorded'}
                   </span>
                 ) : m.status === 'live' ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">0 <span style={{ color: 'var(--text-secondary)' }}>–</span> 0</span>
@@ -3468,11 +3392,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         ? t3(
                             lang,
                             `لا توجد مباريات مباشرة في ${GAME_TITLE[gameFilter]} — يوجد ${liveElsewhere.length} في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
-                            `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
+                            `لا توجد مباريات جارية حاليًا في ${GAME_TITLE[gameFilter]} — يوجد ${liveElsewhere.length} بث مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
                             `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}`
                           )
-                        : t3(lang, 'لا توجد مباريات مباشرة حالياً.', 'مفيش ماتشات شغالة دلوقتي.', 'No matches are live right now.')
-                      : t3(lang, 'لا توجد مباريات في هذا القسم.', 'مفيش ماتشات هنا.', 'No matches here.')}
+                        : t3(lang, 'لا توجد مباريات مباشرة حاليًا.', 'لا توجد مباريات مباشرة حاليًا.', 'No matches are live right now.')
+                      : t3(lang, 'لا توجد مباريات في هذا القسم.', 'لا توجد مباريات هنا.', 'No matches here.')}
                   </div>
                   {(() => {
                     const alternatives = [
@@ -3909,7 +3833,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {mode === 'streamers' && streamersShowAll && creatorSections.length > 0 && (
               <p className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en'
-                  ? `${new Set(creatorSections.flatMap((s) => s.items.map((c) => c.id))).size} ستريمر — اللي بيلعب لعبتين بيظهر في صفحة كل لعبة.`
+                  ? `${new Set(creatorSections.flatMap((s) => s.items.map((c) => c.id))).size} صانع محتوى — من يبثّ لعبتين يظهر في صفحة كل لعبة.`
                   : `${new Set(creatorSections.flatMap((s) => s.items.map((c) => c.id))).size} unique creators — multi-game creators appear under each game page.`}
               </p>
             )}
@@ -3941,10 +3865,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span>
                     {liveOnly
                       ? lang !== 'en'
-                        ? 'مفيش حد لايف دلوقتي في اللعبة دي.'
+                        ? 'لا يوجد بث مباشر حاليًا في هذه اللعبة.'
                         : 'Nobody is live in this game right now.'
                       : lang !== 'en'
-                        ? 'مفيش صناع محتوى مطابقين للبحث الحالي.'
+                        ? 'لا يوجد صنّاع محتوى مطابقون للبحث الحالي.'
                         : 'No creators match your current filter.'}
                   </span>
                 </div>
@@ -4059,7 +3983,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </div>
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en'
-                      ? 'المتصفح عندك حافظ إن الإشعارات مقفولة للموقع ده، افتحها بالخطوات دي:'
+                      ? 'متصفحك يمنع الإشعارات لهذا الموقع، يمكنك تفعيلها باتباع هذه الخطوات:'
                       : 'Your browser saved Notifications as Blocked for this site. Unlock with these steps:'}
                   </p>
                   <ol className="text-xs space-y-2 ps-4 list-decimal font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>

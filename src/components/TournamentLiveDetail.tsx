@@ -230,7 +230,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
     return (
       <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
         {lang !== 'en'
-          ? 'المصدر الحي مش راجع بيانات للنسخة دي دلوقتي، فالمعروض تحت من الداتا الموثقة.'
+          ? 'المصدر المباشر لا يعيد بيانات لهذه النسخة حاليًا، لذا المعروض أدناه من البيانات الموثّقة.'
           : 'The live source returned nothing for this edition right now, so the curated data below stands.'}
       </div>
     );

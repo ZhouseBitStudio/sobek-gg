@@ -534,7 +534,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
               <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[var(--amber-text)]'}`} />
               {spotlightMode === 'live'
-                ? t3(lang, 'مباريات مباشرة الآن', 'ماتشات شغالة دلوقتي', 'Live right now')
+                ? t3(lang, 'مباريات مباشرة الآن', 'مباريات مباشرة الآن', 'Live right now')
                 : spotlightMode === 'results'
                   ? t3(lang, 'نتائج النهارده', 'نتايج النهارده', "Today's results")
                   : t3(lang, 'المباريات القادمة', 'الماتشات الجاية', 'Upcoming matches')}

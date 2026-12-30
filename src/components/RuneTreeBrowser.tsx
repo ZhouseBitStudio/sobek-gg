@@ -431,6 +431,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                       game={game}
                                       accentColor={tree.color}
                                       compact
+                                      isRune
                                     />
                                   );
                                 }
@@ -439,7 +440,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                     className="text-[13px] leading-relaxed w-full"
                                     style={{ color: 'var(--text-secondary)' }}
                                   >
-                                    {desc || (ar ? 'مفيش شرح متاح للرونة دي حالياً.' : 'No description available yet.')}
+                                    {desc || (ar ? 'لا يوجد شرح متاح لهذا الرون حاليًا.' : 'No description available yet.')}
                                   </p>
                                 );
                               })()}
@@ -472,7 +473,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
 
         {visibleGroups.length === 0 && (
           <p className="py-10 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {ar ? 'مفيش رونز مطابقة للبحث.' : 'No runes match your search.'}
+            {ar ? 'لا توجد رونز مطابقة للبحث.' : 'No runes match your search.'}
           </p>
         )}
       </div>

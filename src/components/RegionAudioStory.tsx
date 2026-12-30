@@ -548,7 +548,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                   {vocabList.length === 0 ? (
                     <p className="text-xs text-zinc-400">
                       {ar
-                        ? 'مفيش كلمات محفوظة لسه. حوّل القصة لـ EN أو DE ودوس على أي كلمة عشان تترجمها وتحفظها!'
+                        ? 'لا توجد كلمات محفوظة بعد. حوّل القصة إلى الإنجليزية أو الألمانية واضغط على أي كلمة لترجمتها وحفظها!'
                         : 'No saved words yet. Switch to EN or DE and click any word to translate & save it!'}
                     </p>
                   ) : (
@@ -633,7 +633,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
               {!activeIsAr && (
                 <p className="mb-4 text-xs text-zinc-400">
                   {ar
-                    ? '💡 دوس على أي كلمة عشان تترجمها للعربي وتحفظها في "كلماتي"، أو دوس أيقونة الترجمة جنب السطر لترجمة الجملة كاملة.'
+                    ? '💡 اضغط على أي كلمة لترجمتها إلى العربية وحفظها في "كلماتي"، أو اضغط أيقونة الترجمة بجانب السطر لترجمة الجملة كاملة.'
                     : 'Click any word to translate & save to Saved Words, or click the translate icon to translate the full sentence.'}
                 </p>
               )}

@@ -78,10 +78,10 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
           type: 'ok',
           text: accountId
             ? isAr
-              ? 'مفتاحك محفوظ في حسابك (مشفّر) ✅ — شغّال تلقائي على أي جهاز تسجل دخول عليه.'
+              ? 'مفتاحك محفوظ في حسابك (مشفّر) ✅ — يعمل تلقائيًا على أي جهاز تسجّل الدخول منه.'
               : 'Your key is encrypted & saved to your account ✅ — active automatically on every device you sign into.'
             : isAr
-            ? 'مفتاحك محفوظ في متصفحك فقط ✅ — سجّل دخول عشان يتحفظ في حسابك ويتزامن بين أجهزتك.'
+            ? 'مفتاحك محفوظ في متصفحك فقط ✅ — سجّل الدخول لحفظه في حسابك ومزامنته بين أجهزتك.'
             : 'Your key is saved in this browser only ✅ — sign in to save it to your account across devices.',
         });
       } else {
@@ -112,10 +112,10 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
           type: 'ok',
           text: accountId
             ? isAr
-              ? 'مفتاحك محفوظ بالفعل في حسابك ✅ — لو عايز تبدله الصق مفتاح جديد.'
+              ? 'مفتاحك محفوظ بالفعل في حسابك ✅ — إذا أردت استبداله الصق مفتاحًا جديدًا.'
               : 'Your key is already saved to your account ✅ — paste a new one to replace it.'
             : isAr
-            ? 'مفتاحك محفوظ بالفعل في متصفحك ✅ — لو عايز تبدله الصق مفتاح جديد.'
+            ? 'مفتاحك محفوظ بالفعل في متصفحك ✅ — إذا أردت استبداله الصق مفتاحًا جديدًا.'
             : 'Your key is already saved in this browser ✅ — paste a new one to replace it.',
         });
         return true;
@@ -139,7 +139,7 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
           setNotice({
             type: 'warn',
             text: isAr
-              ? 'اتحفظ في متصفحك ✅ لكن تعذّر حفظه في حسابك حالياً — جرب تضغط حفظ تاني بعد شوية.'
+              ? 'حُفظ في متصفحك ✅ لكن تعذّر حفظه في حسابك حاليًا — حاول الضغط على حفظ مجددًا بعد قليل.'
               : 'Saved in this browser ✅ but cloud sync failed — try clicking Save again shortly.',
           });
           return true;
@@ -163,7 +163,7 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
         setNotice({
           type: 'warn',
           text: isAr
-            ? 'المتصفح مانع الحفظ المحلي — المفتاح شغّال للجلسة دي بس (أو سجّل دخول عشان يتحفظ في حسابك).'
+            ? 'المتصفح يمنع الحفظ المحلي — يعمل المفتاح لهذه الجلسة فقط (أو سجّل الدخول لحفظه في حسابك).'
             : 'Browser blocked localStorage — key is active for this session only (sign in to save to your account).',
         });
         return true;
@@ -171,7 +171,7 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
       setNotice({
         type: 'ok',
         text: isAr
-          ? 'تم الحفظ في متصفحك ✅ — سجّل دخول بحسابك لو عايز يتحفظ تلقائي على كل أجهزتك.'
+          ? 'تم الحفظ في متصفحك ✅ — سجّل الدخول بحسابك إذا أردت حفظه تلقائيًا على جميع أجهزتك.'
           : 'Saved in this browser ✅ — sign in to sync it automatically across all your devices.',
       });
       return true;
@@ -190,7 +190,7 @@ export const CoachSettingsModal: React.FC<CoachSettingsModalProps> = ({
     if (!candidate) {
       setNotice({
         type: 'warn',
-        text: isAr ? 'ضيف مفتاح أو الصقه في الخانة الأول عشان نجربه.' : 'Add or paste a key first to test it.',
+        text: isAr ? 'أضف مفتاحًا أو الصقه في الحقل أولًا لاختباره.' : 'Add or paste a key first to test it.',
       });
       return;
     }

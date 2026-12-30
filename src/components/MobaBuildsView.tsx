@@ -132,7 +132,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
               <div className="divide-y divide-white/5 max-h-[680px] overflow-y-auto">
                 {filteredBuilds.length === 0 ? (
                   <div className="p-8 text-center text-sm text-slate-400">
-                    {lang !== 'en' ? 'مفيش بيلدات مطابقة للبحث في الدور ده.' : 'No builds found for this filter.'}
+                    {lang !== 'en' ? 'لا توجد بناءات مطابقة للبحث في هذا الدور.' : 'No builds found for this filter.'}
                   </div>
                 ) : (
                   filteredBuilds.map((b) => {

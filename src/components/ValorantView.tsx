@@ -509,7 +509,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             >
               <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
               <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                {lang !== 'en' ? 'العميل مش موجود' : 'Agent not found'}
+                {lang !== 'en' ? 'العميل غير موجود' : 'Agent not found'}
               </div>
               <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en' ? 'الرابط قد يكون قديم أو الاسم غلط.' : 'The link may be old or the name is wrong.'}
@@ -581,7 +581,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
                 {allAgents.length === 0
                   ? lang !== 'en' ? 'تعذر تحميل قائمة العملاء حالياً' : 'Could not load the agents list right now'
-                  : lang !== 'en' ? 'مفيش عملاء مطابقين لبحثك' : 'No agents match your search'}
+                  : lang !== 'en' ? 'لا يوجد عملاء مطابقون لبحثك' : 'No agents match your search'}
               </div>
               <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
                 {allAgents.length === 0

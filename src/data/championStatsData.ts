@@ -1029,13 +1029,13 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Zed: {
     strongAgainst: ['Lux', 'Jhin', 'Syndra', 'Viktor'],
     counteredBy: ['Lissandra', 'Malphite', 'Kayle', 'Lulu'],
-    reasonAr: 'ينهي السحرة والرماة بسرعة عالية، لكن دروع الحماية و R ليساندرا ولولو توقف انفجاره.',
+    reasonAr: 'ينهي السحرة والرماة بسرعة عالية، لكن دروع الحماية وقدرة R لدى ليساندرا ولولو توقف انفجاره.',
     reasonEn: 'Deletes squishy mages and ADCs, but stasis, armor stacking, and Lulu/Lissandra peel shut down his ult.',
   },
   Ahri: {
     strongAgainst: ['Lux', 'Veigar', 'Viktor', 'TwistedFate'],
     counteredBy: ['Yasuo', 'Zed', 'Kassadin', 'Syndra'],
-    reasonAr: 'تسيطر على الخط بحركتها السريعة و Charm، لكنها تتأثر بجدار ياسو وضغط كاسادين في الليت جيم.',
+    reasonAr: 'تسيطر على المسار بحركتها السريعة وCharm، لكنها تتأثر بجدار ياسو وضغط كاسادين في أواخر المباراة.',
     reasonEn: 'Controls waves and picks off immobile mages with Charm, but struggles into Yasuo Wind Wall and Kassadin scaling.',
   },
   Lux: {
@@ -1053,7 +1053,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   LeeSin: {
     strongAgainst: ['MasterYi', 'Evelynn', 'Amumu', 'Khazix'],
     counteredBy: ['Rammus', 'Warwick', 'Graves', 'Poppy'],
-    reasonAr: 'يفرض سيطرة مبكرة في الأدغال والغزوات، لكن الدروع العالية و W بوبي تمنع اندفاعه.',
+    reasonAr: 'يفرض سيطرة مبكرة في الغابة والغزوات، لكن الدروع العالية وقدرة W لدى بوبي تمنع اندفاعه.',
     reasonEn: 'Dominates early skirmishes and invades, but armor stackers and anti-dash kits shut him down.',
   },
   Jinx: {
@@ -1065,7 +1065,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Kaisa: {
     strongAgainst: ['Ezreal', 'Vayne', 'Sivir', 'Jhin'],
     counteredBy: ['Caitlyn', 'Draven', 'MissFortune', 'Leona'],
-    reasonAr: 'تتفوق في القتال القصير وانفجار الباسيف، لكنها تعاني في الخط أمام الرماة طويلي المدى.',
+    reasonAr: 'تتفوق في القتال القصير وانفجار القدرة الكامنة، لكنها تعاني في المسار أمام الرماة طويلي المدى.',
     reasonEn: 'Excels in burst skirmishes and dive follow-up, but gets bullied early by long-range lane ADCs.',
   },
   Viego: {
@@ -1077,25 +1077,25 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Aatrox: {
     strongAgainst: ['Sion', 'Mordekaiser', 'Garen', 'Nasus'],
     counteredBy: ['Irelia', 'Fiora', 'Vayne', 'Kled'],
-    reasonAr: 'يتفوق على التانكات الثقيلة بشفائه العالي، لكن الأبطال أصحاب الاندفاع المتكرر يتفادون ضرباته.',
+    reasonAr: 'يتفوق على المدافعين الثقيلين بعلاجه العالي، لكن الأبطال أصحاب الاندفاع المتكرر يتفادون ضرباته.',
     reasonEn: 'Sustains through heavy tanks with sweetspot Qs, but mobile duelists dodge his Q edges easily.',
   },
   Akali: {
     strongAgainst: ['Yasuo', 'Yone', 'Irelia', 'Viktor'],
     counteredBy: ['Galio', 'LeeSin', 'Lissandra', 'TwistedFate'],
-    reasonAr: 'تستغل القناع والاندفاعات لهزيمة المقاتلين، لكن الكشف عن الاختفاء و R جاليو يوقفانها.',
+    reasonAr: 'تستغل سحابة الإخفاء والاندفاعات لهزيمة المقاتلين، لكن كشف التخفي وقدرة R لدى جاليو يوقفانها.',
     reasonEn: 'Outplays melee carries inside Shroud, but true-sight reveals and AoE magic CC shut her down.',
   },
   Irelia: {
     strongAgainst: ['Aatrox', 'Yasuo', 'Lux', 'Gnar'],
     counteredBy: ['Jax', 'Warwick', 'Sett', 'Malphite'],
-    reasonAr: 'تتفوق على الرماة والسحرة بالاندفاع على المينيونز، لكنها تخسر المواجهة المباشرة أمام جاكس وسيت.',
+    reasonAr: 'تتفوق على الرماة والسحرة بالاندفاع عبر الأتباع، لكنها تخسر المواجهة المباشرة أمام جاكس وسيت.',
     reasonEn: 'Dashes through waves to punish ranged champions, but loses straight melee duels to Jax and Sett.',
   },
   Garen: {
     strongAgainst: ['Riven', 'Nasus', 'Jax', 'Yasuo'],
     counteredBy: ['Darius', 'Vayne', 'Camille', 'Mordekaiser'],
-    reasonAr: 'صامت (Silence) وصموده يربكان القتلة، لكنه يتضرر بشدة من الضرر الحقيقي (True Damage) وداريوس.',
+    reasonAr: 'تأثير الصمت (Silence) وصموده يربكان القتلة، لكنه يتضرر بشدة من الضرر الحقيقي (True Damage) وداريوس.',
     reasonEn: 'Silences combo-reliant fighters and sustains well, but struggles into true damage and extended duels.',
   },
   Thresh: {
@@ -1107,13 +1107,13 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Caitlyn: {
     strongAgainst: ['Vayne', 'Kaisa', 'Sivir', 'Lucian'],
     counteredBy: ['Jhin', 'Ashe', 'MissFortune', 'Blitzcrank'],
-    reasonAr: 'أطول مدى في بداية الجيم للضغط تحت البرج، لكنها حساسة جداً للخطافات والالتحام المفاجئ.',
+    reasonAr: 'أطول مدى في بداية المباراة للضغط تحت البرج، لكنها حساسة جدًا للخطافات والالتحام المفاجئ.',
     reasonEn: 'Abuses massive attack range to bully short-range ADCs, but is fragile against hard hook engages.',
   },
   Ezreal: {
     strongAgainst: ['Ashe', 'Jhin', 'MissFortune', 'Varus'],
     counteredBy: ['Kaisa', 'Draven', 'Vayne', 'Sivir'],
-    reasonAr: 'آمن جداً بفضل E والرمي من بعيد، لكنه يفتقر للضرر المستمر مقارنة برماة الكريت في الليت جيم.',
+    reasonAr: 'آمن جدًا بفضل E والرمي من بعيد، لكنه يفتقر للضرر المستمر مقارنة برماة الضربات الحرجة في أواخر المباراة.',
     reasonEn: 'Plays safely with Arcane Shift and poke, but gets out-DPSed by hypercarries in late-game fights.',
   },
   Varus: {
@@ -1137,19 +1137,19 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Viktor: {
     strongAgainst: ['Azir', 'Orianna', 'Syndra', 'Veigar'],
     counteredBy: ['Zed', 'Fizz', 'Yone', 'Akali'],
-    reasonAr: 'يسيطر على المينيونز والقتال الجماعي بـ E، لكنه ضعيف أمام القتلة أصحاب الحركة العالية.',
+    reasonAr: 'يسيطر على الأتباع والقتال الجماعي بقدرة E، لكنه ضعيف أمام القتلة أصحاب الحركة العالية.',
     reasonEn: 'Controls waves and teamfight zones with laser poke, but struggles against mobile gap-closing assassins.',
   },
   Mordekaiser: {
     strongAgainst: ['Garen', 'Malphite', 'Sion', 'Yasuo'],
     counteredBy: ['Fiora', 'Vayne', 'Olaf', 'Aatrox'],
-    reasonAr: 'يعزل الأهداف بـ R ويسحق التانكات، لكن أولاف يكسر الـ R وفيورا تتفوق عليه في المبارزة.',
+    reasonAr: 'يعزل الأهداف بقدرة R ويسحق المدافعين، لكن أولاف يكسر قدرته القصوى وفيورا تتفوق عليه في المبارزة.',
     reasonEn: 'Stat-checks tanks inside Death Realm, while Olaf R and percent-health duelists beat him.',
   },
   MasterYi: {
     strongAgainst: ['Amumu', 'Karthus', 'Evelynn', 'Kayn'],
     counteredBy: ['Rammus', 'Jax', 'LeeSin', 'Leona'],
-    reasonAr: 'يدمر الفرق قليلة الـ CC في الليت جيم، لكن راموس وليونا يوقفانه بسهولة.',
+    reasonAr: 'يدمر الفرق قليلة التقييد في أواخر المباراة، لكن راموس وليونا يوقفانه بسهولة.',
     reasonEn: 'Shreds low-CC teams once scaled, but hard point-click CC and Rammus taunt shut him down.',
   },
   Malphite: {
@@ -1161,7 +1161,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Syndra: {
     strongAgainst: ['Ahri', 'Aurora', 'Orianna', 'Lux'],
     counteredBy: ['Fizz', 'Zed', 'Yasuo', 'Ekko'],
-    reasonAr: 'تقطع اندفاعات الخط بـ E وتنفجر على هدف واحد، لكن فيز وزيد يتفادون الكرة بسهولة.',
+    reasonAr: 'تقطع اندفاعات المسار بقدرة E وتنفجر على هدف واحد، لكن فيز وزيد يتفادون الكرة بسهولة.',
     reasonEn: 'Disrupts mid lanes with Scatter the Weak and burst, but untargetable assassins dodge her combo.',
   },
   Riven: {
@@ -1185,19 +1185,19 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Fiora: {
     strongAgainst: ['Mordekaiser', 'Aatrox', 'Sion', 'Garen'],
     counteredBy: ['Malphite', 'Jax', 'Kennen', 'Renekton'],
-    reasonAr: 'تصد الـ CC بـ W وتذيب التانكات بالضرر الحقيقي، لكنها تواجه صعوبة أمام هجمات مالفايت السريعة.',
+    reasonAr: 'تصد التقييد بقدرة W وتذيب المدافعين بالضرر الحقيقي، لكنها تواجه صعوبة أمام تقليل سرعة الهجوم لدى مالفايت.',
     reasonEn: 'Parries predictable CC and melts tanks with true damage, but struggles into Malphite attack-speed slow.',
   },
   Jax: {
     strongAgainst: ['Irelia', 'MasterYi', 'Camille', 'Yasuo'],
     counteredBy: ['Malphite', 'Garen', 'Kennen', 'Gragas'],
-    reasonAr: 'E تمنع الضربات الأساسية وتجعله ملك المبارزات، لكنه يتأثر بالضرر السحري والـ Poke.',
+    reasonAr: 'قدرة E تمنع الضربات الأساسية وتجعله ملك المبارزات، لكنه يتأثر بالضرر السحري والهجوم من بعيد.',
     reasonEn: 'Counter Strike nullifies auto-attackers in duels, while ranged magic poke punishes his lane.',
   },
   Morgana: {
     strongAgainst: ['Thresh', 'Blitzcrank', 'Leona', 'Nautilus'],
     counteredBy: ['Karma', 'Lulu', 'Zyra', 'Sivir'],
-    reasonAr: 'الدرع الأسود (E) يحمي الرامي من أي خطاف أو تثبيت، لكنها تخسر أمام الدعم أصحاب الـ Poke المستمر.',
+    reasonAr: 'الدرع الأسود (E) يحمي الرامي من أي خطاف أو تثبيت، لكنها تخسر أمام الداعمين أصحاب الهجوم البعيد المستمر.',
     reasonEn: 'Black Shield completely negates hook and engage supports, but enchanter/mage poke outtrades her.',
   },
   Leona: {
@@ -1209,7 +1209,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Vayne: {
     strongAgainst: ['Darius', 'Garen', 'Mordekaiser', 'Sion'],
     counteredBy: ['Caitlyn', 'Draven', 'Jinx', 'MissFortune'],
-    reasonAr: 'تذيب التانكات بضرر W الحقيقي، لكنها تعاني في البداية أمام الرماة طويلي المدى.',
+    reasonAr: 'تذيب المدافعين بضرر W الحقيقي، لكنها تعاني في البداية أمام الرماة طويلي المدى.',
     reasonEn: 'Shreds high-HP tanks with Silver Bolts true damage, but suffers early against long-range ADCs.',
   },
   Ziggs: {
@@ -1221,13 +1221,13 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Katarina: {
     strongAgainst: ['Veigar', 'Lux', 'Ziggs', 'Velkoz'],
     counteredBy: ['Galio', 'Lissandra', 'Yasuo', 'Diana'],
-    reasonAr: 'تتنقل بين الخناجر وتنهي القتال بسرعة، لكن أي CC فوري يوقف الـ R الخاص بها.',
+    reasonAr: 'تتنقل بين الخناجر وتنهي القتال بسرعة، لكن أي تقييد فوري يوقف قدرتها القصوى (R).',
     reasonEn: 'Resets rapidly in messy fights, while instant point-click CC cancels Death Lotus immediately.',
   },
   Samira: {
     strongAgainst: ['Ezreal', 'Ashe', 'Lux', 'Jhin'],
     counteredBy: ['Leona', 'Nautilus', 'Alistar', 'Caitlyn'],
-    reasonAr: 'توقف المقذوفات بـ W وتدخل بقوة في القتال، لكنها تنكسر فوراً أمام الـ CC الثقيل.',
+    reasonAr: 'توقف المقذوفات بقدرة W وتدخل بقوة في القتال، لكنها تنهار فورًا أمام التقييد الثقيل.',
     reasonEn: 'Blocks projectiles with Blade Whirl, but heavy stun chains stop her Inferno Trigger.',
   },
   Teemo: {
@@ -1239,7 +1239,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Kayle: {
     strongAgainst: ['Garen', 'Darius', 'Singed', 'Sion'],
     counteredBy: ['Irelia', 'Jax', 'Kennen', 'Tryndamere'],
-    reasonAr: 'تتسيد الليت جيم بالمدى والضرر المختلط و R الحماية، لكنها هشة جداً في المراحل المبكرة.',
+    reasonAr: 'تتسيد أواخر المباراة بالمدى والضرر المختلط وحماية R، لكنها هشة جدًا في المراحل المبكرة.',
     reasonEn: 'Outscales slow bruisers in late game, but gets punished early by gap-closing divers.',
   },
   Sett: {
@@ -1251,7 +1251,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Renekton: {
     strongAgainst: ['Yasuo', 'Yone', 'Riven', 'Irelia'],
     counteredBy: ['Garen', 'Darius', 'Vayne', 'Kennen'],
-    reasonAr: 'W يكسر الدروع ويثبت الأهداف الرشيقة فوراً، لكنه يضعف في الليت جيم أمام التانكات.',
+    reasonAr: 'قدرة W تكسر الدروع وتثبت الأهداف الرشيقة فورًا، لكنه يضعف في أواخر المباراة أمام المدافعين.',
     reasonEn: 'Breaks shields and locks down mobile carries early, but gets outscaled by tanky juggernauts.',
   },
   Nasus: {
@@ -1263,13 +1263,13 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Lucian: {
     strongAgainst: ['Vayne', 'Kaisa', 'Ezreal', 'Ashe'],
     counteredBy: ['Caitlyn', 'Draven', 'Leona', 'Nautilus'],
-    reasonAr: 'أقوى تريدات مبكرة في مسار الدراجون مع Nami أو Braum، لكن مداه القصير يعرضه للخطر.',
+    reasonAr: 'أقوى اشتباكات مبكرة في مسار التنين مع Nami أو Braum، لكن مداه القصير يعرضه للخطر.',
     reasonEn: 'Dominates early short trades with double-shot passive, but has short range.',
   },
   Ashe: {
     strongAgainst: ['Caitlyn', 'Ezreal', 'Kalista', 'Jhin'],
     counteredBy: ['Draven', 'Samira', 'Nautilus', 'Blitzcrank'],
-    reasonAr: 'تبطئ الخصوم بكل ضربة وتفتح الفايت بـ R، لكنها بلا مهارات هروب أمام الالتحام المباشر.',
+    reasonAr: 'تبطئ الخصوم بكل ضربة وتبدأ القتال بقدرة R، لكنها بلا مهارات هروب أمام الالتحام المباشر.',
     reasonEn: 'Kites with passive slows and global R stun, but lacks mobility against hard engage.',
   },
   Sivir: {
@@ -1281,19 +1281,19 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Lulu: {
     strongAgainst: ['Zed', 'Katarina', 'Talon', 'Rengar'],
     counteredBy: ['Zyra', 'Brand', 'Lux', 'Blitzcrank'],
-    reasonAr: 'تحول القتلة بسحر التحويل (Polymorph) وتنقذ الـ Carry بـ R، لكنها تضعف أمام الـ Poke البعيد.',
+    reasonAr: 'تحوّل القتلة بمهارة التحويل وتنقذ حامل الضرر بقدرة R، لكنها تضعف أمام الهجوم البعيد.',
     reasonEn: 'Polymorph shuts down dive assassins, while long-range mage supports out-poke her.',
   },
   Blitzcrank: {
     strongAgainst: ['Lux', 'Jinx', 'Caitlyn', 'Sona'],
     counteredBy: ['Morgana', 'Alistar', 'Leona', 'Sivir'],
-    reasonAr: 'خطاف واحد يقلب الجيم على الأهداف الهشة، لكنه يعاني لو سحب تانكاً أو قابل درع مورجانا.',
+    reasonAr: 'خطاف واحد يقلب مجرى المباراة على الأهداف الهشة، لكنه يعاني إذا سحب مدافعًا أو قابل درع مورجانا.',
     reasonEn: 'One Rocket Grab deletes squishies, but Black Shield and tank supports punish his hooks.',
   },
   Nautilus: {
     strongAgainst: ['Jinx', 'Varus', 'Lux', 'Lucian'],
     counteredBy: ['Morgana', 'Braum', 'Thresh', 'Lulu'],
-    reasonAr: 'أكثر بطل يمتلك CC مضمون بالـ R والخطاف، لكن مورجانا تبطل دخوله بسهولة.',
+    reasonAr: 'أكثر بطل يمتلك تقييدًا مضمونًا بقدرة R والخطاف، لكن مورجانا تبطل دخوله بسهولة.',
     reasonEn: 'Point-click R and anchor hooks lock down carries, while Black Shield blocks his CC.',
   },
   Veigar: {
@@ -1317,7 +1317,7 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Khazix: {
     strongAgainst: ['Evelynn', 'MasterYi', 'Kindred', 'Lux'],
     counteredBy: ['LeeSin', 'Rammus', 'Warwick', 'Vi'],
-    reasonAr: 'يدمر الأهداف المعزولة في الأدغال بضرر Q الهائل، لكنه يضعف عند تجمع الفريق.',
+    reasonAr: 'يدمر الأهداف المعزولة في الغابة بضرر Q الهائل، لكنه يضعف عند تجمع الفريق.',
     reasonEn: 'Deletes isolated targets in jungle skirmishes, but loses damage when enemies group.',
   },
   Rammus: {
@@ -1341,24 +1341,24 @@ export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   AurelionSol: {
     strongAgainst: ['Veigar', 'Orianna', 'Viktor', 'Lux'],
     counteredBy: ['Fizz', 'Zed', 'Yone', 'Kassadin'],
-    reasonAr: 'يمسح الموجات ويتحول لوحش في الليت جيم، لكن أي CC أو قاتل يقطع طيرانه.',
+    reasonAr: 'يمسح الموجات ويتحول إلى وحش في أواخر المباراة، لكن أي تقييد أو قاتل يقطع طيرانه.',
     reasonEn: 'Scales infinitely for late-game teamfights, but mobile assassins interrupt his Q/W.',
   },
   Braum: {
     strongAgainst: ['Jinx', 'MissFortune', 'Lucian', 'Leona'],
     counteredBy: ['Morgana', 'Zyra', 'Brand', 'Lulu'],
-    reasonAr: 'درعه (E) يصد مقذوفات الرماة وR توقف الاندفاع، لكنه يعاني أمام سبورتات السحر البعيدة والدرع الأسود.',
+    reasonAr: 'درعه (E) يصد مقذوفات الرماة وقدرة R توقف الاندفاع، لكنه يعاني أمام داعمي السحر بعيدي المدى والدرع الأسود.',
     reasonEn: 'Unbreakable blocks projectile ultimates and peels divers, while mage poke and Black Shield punish him.',
   },
 };
 
 const ROLE_MATCHUP_REASONS: Record<string, { ar: string; en: string }> = {
   Marksman: {
-    ar: 'يتفوق بالضرر المستمر من مسافة آمنة ضد التانكات، لكنه يحتاج حماية من القتلة وداعمي الاشتباك المباشر.',
+    ar: 'يتفوق بالضرر المستمر من مسافة آمنة ضد المدافعين، لكنه يحتاج حماية من القتلة وداعمي الاشتباك المباشر.',
     en: 'Out-DPSes tanks from range, but needs peel against burst assassins and hard-engage supports.',
   },
   Mage: {
-    ar: 'يسيطر على القتال الجماعي بالضرر السحري والـ CC، لكنه يضعف أمام القتلة أصحاب الاندفاع السريع.',
+    ar: 'يسيطر على القتال الجماعي بالضرر السحري والتقييد، لكنه يضعف أمام القتلة أصحاب الاندفاع السريع.',
     en: 'Controls teamfights with AoE magic damage and CC, while struggling into mobile assassins.',
   },
   Assassin: {
@@ -1366,11 +1366,11 @@ const ROLE_MATCHUP_REASONS: Record<string, { ar: string; en: string }> = {
     en: 'Deletes squishy backline carries, but loses value against armor stackers and point-click CC.',
   },
   Tank: {
-    ar: 'يصمد أمام الانفجار ويحمي فريقه بالـ CC، لكنه يتأثر بالضرر الحقيقي والنسبة المئوية للصحة.',
+    ar: 'يصمد أمام الضرر الانفجاري ويحمي فريقه بالتقييد، لكنه يتأثر بالضرر الحقيقي والنسبة المئوية للصحة.',
     en: 'Absorbs burst and locks down divers, but gets melted by true damage and percent-HP carries.',
   },
   Support: {
-    ar: 'يحمي الرامي ويعطل اندفاعات الخصوم، لكنه يحتاج حذراً أمام الخطافات المباشرة في الخط.',
+    ar: 'يحمي الرامي ويعطل اندفاعات الخصوم، لكنه يحتاج حذرًا أمام الخطافات المباشرة في المسار.',
     en: 'Enables carries and peels threats, but must respect hook and all-in engage lanes.',
   },
   Fighter: {

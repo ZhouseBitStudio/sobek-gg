@@ -43,7 +43,7 @@
   --stat-mr: #00ffff;
   --stat-ad: #ffa500;
   --stat-phys: #ff8c34;
-  --stat-magic: #00b0f0;
+  --stat-magic: #b45cff;
   --stat-arpen: #ff6347;
   --stat-as: #f5ee99;
   --stat-crit: #ff5722;
@@ -64,7 +64,7 @@
   --guide-hp: #1f995c;
   --guide-true: #ffffff;
   --guide-phys: #ff8c34;
-  --guide-magic: #00b0f0;
+  --guide-magic: #b45cff;
   --guide-ap: #7a6dff;
   --guide-armor: #f2d04e;
   --guide-mr: #00ffff;
@@ -147,7 +147,7 @@
   --stat-mr: #007b83;
   --stat-ad: #b45309;
   --stat-phys: #c2410c;
-  --stat-magic: #0277b5;
+  --stat-magic: #7c3aed;
   --stat-arpen: #c2311a;
   --stat-as: #8a6d00;
   --stat-crit: #c23100;
@@ -168,7 +168,7 @@
   --guide-hp: #157a46;
   --guide-true: #0f172a;
   --guide-phys: #c2410c;
-  --guide-magic: #0277b5;
+  --guide-magic: #7c3aed;
   --guide-ap: #5243d6;
   --guide-armor: #856404;
   --guide-mr: #007b83;
@@ -695,11 +695,11 @@ button:focus-visible,
   font-weight: 600;
   line-height: 1.5;
 }
-.dmg-magic { color: #0277b5; background: rgba(0, 176, 240, 0.12); border-color: rgba(2, 119, 181, 0.35); }
+.dmg-magic { color: #7c3aed; background: rgba(124, 58, 237, 0.12); border-color: rgba(124, 58, 237, 0.35); }
 .dmg-true { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
 .dmg-phys { color: #c2410c; background: rgba(255, 140, 52, 0.14); border-color: rgba(194, 65, 12, 0.35); }
 .dmg-crit { color: #c23100; background: rgba(255, 87, 34, 0.14); border-color: rgba(194, 49, 0, 0.35); }
-[data-theme='dark'] .dmg-magic { color: #00b0f0; background: rgba(0, 176, 240, 0.14); border-color: rgba(0, 176, 240, 0.35); }
+[data-theme='dark'] .dmg-magic { color: #b45cff; background: rgba(180, 92, 255, 0.14); border-color: rgba(180, 92, 255, 0.35); }
 [data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
 [data-theme='dark'] .dmg-phys { color: #ff8c34; background: rgba(255, 140, 52, 0.14); border-color: rgba(255, 140, 52, 0.35); }
 [data-theme='dark'] .dmg-crit { color: #ff5722; background: rgba(255, 87, 34, 0.16); border-color: rgba(255, 87, 34, 0.38); }

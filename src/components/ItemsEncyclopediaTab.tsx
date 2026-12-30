@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { navigateRoute } from '../utils/navigation';
-import { ArrowLeft, ArrowRight, ChevronDown, Coins, GitBranch, LayoutGrid, List, Search, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Coins, GitBranch, LayoutGrid, List, Search, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import { WILD_RIFT_ITEMS_DB, WR_ITEM_AR_NAMES, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
@@ -9,7 +9,7 @@ import { getItemProTip } from '../data/itemProTips';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
 import { getRealBuyersForItem } from '../data/itemRealBuyers';
 import { loadEnItemDesc, type EnItemDesc } from '../utils/verifiedBuildsLoader';
-import { ColoredGuideText, SimpleGuideCard } from './ColoredGuideText';
+import { ColoredGuideText, SimpleGuideCard, GlossaryExamplesRow, getEffectiveGlossary } from './ColoredGuideText';
 import { colorizeSkillText } from '../utils/abilityExplainer';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
@@ -80,21 +80,21 @@ const isSkippedLolItem = (id: string, name: string, allItemsMap: Record<string, 
 };
 
 const STAT_COLORS: Array<[RegExp, string]> = [
-  [/قوة قدرة|القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
+  [/قوة القدرات|قوة القدرة|قوة قدرة|قوة قدرات|القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
   [/اختراق السحر|magic pen/i, 'var(--stat-mpen)'],
   [/مقاومة السحر|مقاومة سحر|magic resist/i, 'var(--stat-mr)'],
-  [/قوة الهجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, 'var(--stat-ad)'],
+  [/قوة الهجوم|قوة هجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, 'var(--stat-ad)'],
   [/اختراق الدرع الثابت|اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, 'var(--stat-arpen)'],
-  [/سرعة الهجوم|attack speed/i, 'var(--stat-as)'],
-  [/فرصة الضربة الحرجة|الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
+  [/سرعة الهجوم|سرعة هجوم|attack speed/i, 'var(--stat-as)'],
+  [/فرصة الضربة الحرجة|فرصة ضربة حرجة|ضرر الضربة الحرجة|الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
   [/الصحة|صحة|health|\bhp\b/i, 'var(--stat-hp)'],
   [/استعادة المانا|استعادة مانا|استعادة الطاقة السحرية|mana regen/i, 'var(--stat-manaregen)'],
   [/المانا|مانا|طاقة سحرية|mana/i, 'var(--stat-mana)'],
-  [/الدروع|دروع|armor/i, 'var(--stat-armor)'],
-  [/تسريع المهارات|تسارع|ability haste/i, 'var(--stat-haste)'],
-  [/سرعة الحركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
-  [/سرقة حياة شاملة|سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
-  [/مقاومة التثبيت|الصمود|الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--guide-tenacity, #c4b5fd)'],
+  [/الدروع|درع|دروع|armor/i, 'var(--stat-armor)'],
+  [/تقليل مدة انتظار تعاويذ الاستدعاء|تقليل مدة انتظار القدرات|تقليل مدة انتظار|تسارع القدرات|تسريع القدرات|تسريع المهارات|تسارع|ability haste/i, 'var(--stat-haste)'],
+  [/سرعة الحركة|سرعة حركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
+  [/سرقة حياة شاملة|سرقة الحياة|سرقة حياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
+  [/تقليلًا لمدة التثبيت|تقليل مدة التثبيت|مقاومة التثبيت|مقاومة تثبيت|الصمود|صمود|الصلابة|صلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--guide-tenacity, #c4b5fd)'],
   [/حاجز مؤقت|درع حماية|شيلد|حاجز|shield/i, 'var(--stat-shield)'],
   [/علاج|تجديد|يعالج|شفاء|قوة العلاج والحواجز|heal|regen/i, 'var(--stat-heal)'],
   [/ذهب|gold/i, 'var(--stat-gold)'],
@@ -888,38 +888,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
     const rec = getBestForMeta(selectedItem.tags, selectedItem.name, selectedItem.stats);
     const realBuyers = getRealBuyersForItem(game, selectedItem.id, selectedItem.into, 16);
-    const slotCategoryLabel = (() => {
-      if (game === 'lol-pc' && isModeOnlyLolItem(selectedItem.id)) return lang !== 'en' ? 'أدوات الأنماط الخاصة' : 'Special Modes';
-      const rawTags = game === 'lol-pc' ? allItems[selectedItem.id]?.tags || [] : [];
-      const joined = `${selectedItem.tags.join(' ')} ${selectedItem.stats.join(' ')}`.toLowerCase();
-      if (game === 'lol-pc') {
-        if (['1101', '1102', '1103'].includes(selectedItem.id) || (rawTags.includes('Jungle') && !rawTags.includes('Consumable') && !rawTags.includes('Trinket'))) return lang !== 'en' ? 'أدوات الغابة' : 'Jungle';
-        if (['2055', '3340'].includes(selectedItem.id)) return lang !== 'en' ? 'علامات الرؤية' : 'Wards';
-        if (['3363', '3364'].includes(selectedItem.id) || rawTags.includes('Trinket')) return lang !== 'en' ? 'عدسات الكشف' : 'Trinkets';
-        if (rawTags.includes('Consumable')) return lang !== 'en' ? 'المستهلكات والجرعات' : 'Consumables';
-      }
-      if (rawTags.includes('Boots') || /\b(boots|greaves|steelcaps|treads|lucidity|shoes|crushers|advance)\b/i.test(selectedItem.name)) return lang !== 'en' ? 'الأحذية' : 'Boots';
-      if (rawTags.includes('GoldPer') || /قوة العلاج|heal and shield|ardent|flowing water|mikael|redemption|moonstone|shurelya|locket|mandate|dawncore/i.test(joined)) return lang !== 'en' ? 'أدوات الدعم' : 'Support';
-      if (rawTags.includes('SpellDamage') || /قوة قدرة|القوى السحرية|ability power|magic pen/i.test(joined)) return lang !== 'en' ? 'السحر والقدرات' : 'Magic (AP)';
-      if (rawTags.some((t) => ['Damage', 'CriticalStrike', 'AttackSpeed', 'ArmorPenetration', 'LifeSteal'].includes(t)) || /قوة الهجوم|ضرر الهجوم|attack damage|attack speed|critical|ضربة حرجة|lethality|اختراق الدرع/i.test(joined)) return lang !== 'en' ? 'الهجوم الجسدي' : 'Physical (AD)';
-      if (rawTags.some((t) => ['Armor', 'SpellBlock', 'Health', 'HealthRegen', 'Tenacity'].includes(t)) || /دروع|armor|مقاومة السحر|magic resist|صحة|health/i.test(joined)) return lang !== 'en' ? 'الدفاع والصحة' : 'Defense';
-      return lang !== 'en' ? 'أداة متنوعة' : 'Utility';
-    })();
-    const slotModeLabel = (() => {
-      if (game === 'wild-rift') return lang !== 'en' ? 'Wild Rift' : 'Wild Rift';
-      const mm = getLolModeMeta(selectedItem.id);
-      if (mm) return lang !== 'en' ? mm.ar : mm.en;
-      return lang !== 'en' ? 'وادي الاستدعاء' : "Summoner's Rift";
-    })();
-    const slotFromNames = selectedItem.from
-      .filter((id) => id !== selectedItem.id)
-      .map((id) => allItemsLookup.get(id))
-      .filter((x): x is UnifiedItem => Boolean(x))
-      .map((x) => (lang !== 'en' ? x.nameAr || x.name : x.name));
-    const slotIntoNames = selectedItem.into
-      .map((id) => allItemsLookup.get(id))
-      .filter((x): x is UnifiedItem => Boolean(x))
-      .map((x) => (lang !== 'en' ? x.nameAr || x.name : x.name));
 
     return (
       <div className="w-full space-y-6">
@@ -1049,35 +1017,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           {selectedItem.name}
                         </div>
                       )}
-                      <div
-                        className="pt-1.5 text-[11.5px] sm:text-xs leading-relaxed flex flex-wrap gap-x-2 gap-y-1"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        <span className="font-extrabold" style={{ color: 'var(--brand-gold)' }}>
-                          {lang !== 'en' ? 'الخانة:' : 'Slot:'}
-                        </span>
-                        <span>{slotModeLabel}</span>
-                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
-                        <span>{slotCategoryLabel}</span>
-                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
-                        <span>
-                          {lang !== 'en' ? 'تتكوّن من: ' : 'From: '}
-                          <span style={{ color: 'var(--text-primary)' }}>
-                            {slotFromNames.length > 0
-                              ? slotFromNames.join('، ')
-                              : lang !== 'en' ? 'مكوّن أساسي / مستقلة' : 'Base item'}
-                          </span>
-                        </span>
-                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
-                        <span>
-                          {lang !== 'en' ? 'تتطور إلى: ' : 'Into: '}
-                          <span style={{ color: 'var(--text-primary)' }}>
-                            {slotIntoNames.length > 0
-                              ? slotIntoNames.slice(0, 4).join('، ') + (slotIntoNames.length > 4 ? ` (+${slotIntoNames.length - 4})` : '')
-                              : lang !== 'en' ? 'أداة نهائية' : 'Final tier'}
-                          </span>
-                        </span>
-                      </div>
                     </div>
                   </div>
 
@@ -1164,46 +1103,72 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   )}
                 </div>
 
-                {/* 3. Always-open Detailed Guide — open editorial flow, no nested boxes */}
-                {(simpleGuide || (lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w))) && (
-                  <div className="pt-5 border-t space-y-4 w-full" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="text-xs sm:text-[13px] font-black" style={{ color: 'var(--brand-gold)' }}>
-                      {lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}
-                    </h3>
-                    <div className="space-y-5">
-                      {simpleGuide && (
-                        <SimpleGuideCard
-                          entry={simpleGuide}
-                          game={game}
-                          accentColor={accentText}
-                          hideOneLine
-                          hideStats
-                          hideUncertain
-                        />
-                      )}
-                      {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
-                        <div className="space-y-3 text-[13.5px] leading-7">
-                          {enItemDesc.s && (
-                            <p style={{ color: 'var(--text-secondary)' }}>
-                              <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
-                              {enItemDesc.s}
-                            </p>
-                          )}
-                          {enItemDesc.p && (
-                            <p style={{ color: 'var(--text-primary)' }}>
-                              <strong style={{ color: accentText }}>Effect: </strong>
-                              {enItemDesc.p}
-                            </p>
-                          )}
-                          {enItemDesc.w && (
-                            <p style={{ color: 'var(--text-secondary)' }}>
-                              <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
-                              {enItemDesc.w}
-                            </p>
-                          )}
-                        </div>
-                      )}
+                {/* مصطلحات مهمة — separate block directly below الشرح المبسط */}
+                {lang !== 'en' && simpleGuide && (() => {
+                  const gl = getEffectiveGlossary(simpleGuide);
+                  return gl ? (
+                    <div
+                      className="pt-4 border-t w-full space-y-1"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      <p className="text-xs leading-7" style={{ color: 'var(--text-secondary)' }}>
+                        <span className="font-extrabold me-1.5" style={{ color: 'var(--text-primary)' }}>
+                          مصطلحات مهمة:
+                        </span>
+                        <ColoredGuideText text={gl} />
+                      </p>
+                      <GlossaryExamplesRow glossaryText={gl} game={game} />
                     </div>
+                  ) : null;
+                })()}
+
+                {/* 3. Always-open Guide & When to Buy (with clickable verified champions) */}
+                {(simpleGuide || (lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w))) && (
+                  <div className="pt-5 border-t space-y-5 w-full" style={{ borderColor: 'var(--border-subtle)' }}>
+                    {simpleGuide && (
+                      <SimpleGuideCard
+                        entry={simpleGuide}
+                        game={game}
+                        accentColor={accentText}
+                        hideOneLine
+                        hideStats
+                        hideUncertain
+                        hideGlossary
+                        itemId={selectedItem.id}
+                        bestForText={simpleGuide.bestForText || rec.rolesAr}
+                        bestChamps={
+                          simpleGuide.bestChamps && simpleGuide.bestChamps.length > 0
+                            ? simpleGuide.bestChamps
+                            : realBuyers.champs
+                        }
+                        champsFromUpgrades={
+                          !(simpleGuide.bestChamps && simpleGuide.bestChamps.length > 0) &&
+                          realBuyers.fromUpgrades
+                        }
+                      />
+                    )}
+                    {lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w) && (
+                      <div className="space-y-3 text-[13.5px] leading-7">
+                        {enItemDesc.s && (
+                          <p style={{ color: 'var(--text-secondary)' }}>
+                            <strong style={{ color: 'var(--text-primary)' }}>Stats: </strong>
+                            {enItemDesc.s}
+                          </p>
+                        )}
+                        {enItemDesc.p && (
+                          <p style={{ color: 'var(--text-primary)' }}>
+                            <strong style={{ color: accentText }}>Effect: </strong>
+                            {enItemDesc.p}
+                          </p>
+                        )}
+                        {enItemDesc.w && (
+                          <p style={{ color: 'var(--text-secondary)' }}>
+                            <strong style={{ color: 'var(--gold-text)' }}>When to build: </strong>
+                            {enItemDesc.w}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -1660,45 +1625,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               </div>
             );
           })()}
-
-          {/* Best With (Verified real buyers from current patch data) */}
-          <div className="pt-5 border-t space-y-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
-              <Users className="w-4 h-4" />
-              <span>{lang !== 'en' ? 'تنفع مع مين؟ (مشترون فعليون)' : 'Best Used By (Verified Buyers)'}</span>
-            </div>
-            <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-              {lang !== 'en' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
-            </div>
-            {realBuyers.champs.length > 0 ? (
-              <div className="space-y-1.5">
-                {realBuyers.fromUpgrades && (
-                  <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en'
-                      ? 'أبطال يشترون الأدوات التي تُرقَّى إليها هذه القطعة فعلًا:'
-                      : 'Champions who build upgrades made from this component:'}
-                  </div>
-                )}
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {realBuyers.champs.map((ch) => (
-                    <span
-                      key={ch}
-                      className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold"
-                      style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
-                    >
-                      {ch}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en'
-                  ? 'لا توجد بيانات شراء ثابتة لها ضمن التجهيزات الأساسية للأبطال (تُشترى حسب الموقف أو النمط).'
-                  : 'No core-build champion buyers recorded (situational or mode-specific item).'}
-              </p>
-            )}
-          </div>
 
         </div>
       </div>

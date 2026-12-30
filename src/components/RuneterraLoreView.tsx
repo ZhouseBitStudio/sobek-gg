@@ -539,7 +539,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           {ar ? 'رونتيرا عالم تتقاطع فيه الممالك والسحر وأسرار لم تُحل.' : 'Runeterra is a world of kingdoms, magic and mysteries still unsolved.'}
         </h1>
         <p className="text-sm sm:text-base leading-relaxed max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'اختار مكان على الخريطة، واكتشف حكايته وأبطاله، وبعدها كمّل للمنطقة اللي بعدها.' : 'Choose a place on the map to meet its people, discover its story and follow the path onward.'}
+          {ar ? 'اختر مكانًا على الخريطة، واكتشف حكايته وأبطاله، ثم انتقل إلى المنطقة التالية.' : 'Choose a place on the map to meet its people, discover its story and follow the path onward.'}
         </p>
         <div className="relative w-full max-w-2xl pt-1">
           <label className="relative block">
@@ -602,7 +602,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 {ar ? 'خريطة رونتيرا' : 'Map of Runeterra'}
               </h2>
               <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                {ar ? 'اختار المنطقة من العلامات، وكبّر الخريطة واسحبها عند الحاجة.' : 'Choose a region from its marker. Zoom and drag the map as needed.'}
+                {ar ? 'اختر المنطقة من العلامات، وكبّر الخريطة واسحبها عند الحاجة.' : 'Choose a region from its marker. Zoom and drag the map as needed.'}
               </p>
             </div>
             <span
@@ -888,7 +888,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>({regionChamps.length})</span>
                 </h3>
                 <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                  {ar ? 'اختار أي بطل عشان تفتح حكايته كاملة هنا.' : 'Choose a champion to open their full story here.'}
+                  {ar ? 'اختر أي بطل لفتح حكايته كاملة هنا.' : 'Choose a champion to open their full story here.'}
                 </span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-2.5">
@@ -1025,7 +1025,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         <p className="text-[11px] leading-relaxed inline-flex items-start gap-1.5" style={{ color: 'var(--text-secondary)' }}>
           <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--brand-gold)' }} />
           {ar
-            ? 'اختار بطلًا لفتح حكايته هنا مباشرة، من غير ما تخرج لصفحة المهارات.'
+            ? 'اختر بطلًا لفتح حكايته هنا مباشرة، دون الخروج إلى صفحة المهارات.'
             : 'Choose a champion to read their story here, without leaving for the abilities page.'}
         </p>
       </section>

@@ -23,9 +23,9 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         map: 'Ascent',
         site: 'A Site',
         side: 'Attack',
-        titleAr: 'دخول A Main بالـ Smoke + Dash جوه Generator',
+        titleAr: 'دخول A Main بـ Smoke وDash داخل Generator',
         titleEn: 'A Main Entry Smoke + Dash into Dice/Gen',
-        descriptionAr: 'ارمي Cloudburst عند نص A Site قدام Generator، فعل Dash (E)، واضرب Updraft لو عايز تفتح زاوية فوق، وادخل جوه السموك عشان تخلق مساحة لتيمك.',
+        descriptionAr: 'ألقِ Cloudburst عند منتصف A Site أمام Generator، وفعّل Dash (E)، واستخدم Updraft إذا أردت فتح زاوية مرتفعة، ثم ادخل إلى داخل الدخان لخلق مساحة لفريقك.',
         descriptionEn: 'Throw Cloudburst onto Generator/Dice, activate Tailwind, and dash inside to break crosshairs.'
       },
       {
@@ -34,14 +34,14 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         side: 'Defense',
         titleAr: 'زاوية Operator على C Long + Dash هروب',
         titleEn: 'C Long Aggressive OP Angle + Dash Out',
-        descriptionAr: 'افتح أول Round بـ E شغالة، خد لقطة على C Long واهرب فوراً بالـ Dash ورا الحيطة من غير ما تتبدل.',
+        descriptionAr: 'افتح بداية الجولة مع تفعيل E، والتقط إصابة على C Long ثم اهرب فورًا باستخدام Dash خلف الجدار دون أن يتم استبدالك.',
         descriptionEn: 'Hold C Long off-angle with Tailwind active, take one shot, and dash to safety.'
       }
     ],
     tipsAr: [
-      'دايماً شغّل الـ Dash (E) قبل ما تفتح زاوية بالـ Operator عشان تضمن خروج آمن.',
-      'استغل الـ Passive (تثبيت المسطرة Space في الهوا) عشان تقع من غير صوت في المابات المرتفعة.',
-      'في جولات الـ Eco، الـ Blade Storm (X) بتوفرلك ثمن سلاح كامل وتقدر تشتري لأصحابك.'
+      'فعّل Dash (E) دائمًا قبل فتح زاوية بـ Operator لضمان خروج آمن.',
+      'استفد من القدرة الكامنة (الضغط المستمر على Space في الهواء) للهبوط بصمت في الخرائط المرتفعة.',
+      'في جولات التوفير، توفر لك Blade Storm (X) ثمن سلاح كامل وتتيح لك الشراء لزملائك.'
     ],
     tipsEn: [
       'Pre-activate Tailwind before taking aggressive Operator peeks.',
@@ -71,25 +71,25 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         map: 'Ascent',
         site: 'B Site',
         side: 'Attack',
-        titleAr: 'سهم Recon يكشف B Main من غير ما تطلع (God Arrow)',
+        titleAr: 'سهم Recon يكشف B Main دون الخروج (God Arrow)',
         titleEn: 'Ascent B Main God Recon from Tiles',
-        descriptionAr: 'اقف عند ركن B Lobby، وجه المؤشر فوق اللمبة اللي عند السقف مع 1 Bounce و 2 Bar Charge — السهم هينزل يكشف كل اللي في B Site و Boathouse.',
+        descriptionAr: 'قف عند ركن B Lobby، ووجّه المؤشر فوق المصباح القريب من السقف مع ارتداد واحد وشحنتين (1 Bounce و2 Bar Charge) — سيسقط السهم ليكشف كل من في B Site وBoathouse.',
         descriptionEn: 'Stand in B Lobby corner, 1 bounce, 2 bars over the market roof to scan entire B Site.'
       },
       {
         map: 'Ascent',
         site: 'B Site',
         side: 'Defense',
-        titleAr: 'Odin Wallbang في B Main مع Recon',
+        titleAr: 'اختراق جدار B Main بـ Odin مع Recon',
         titleEn: 'B Main Wallbang Setup with Odin',
-        descriptionAr: 'ارمي Recon على حيطة B Main أول الجيم واضرب بالـ Odin في الخشب — كلهم هيتدمجوا أو يموتوا قبل ما يدخلوا.',
+        descriptionAr: 'أطلق Recon على جدار B Main في بداية الجولة وأطلق النار بـ Odin عبر الخشب — سيتعرض الجميع لضرر كبير أو يُقتلون قبل الدخول.',
         descriptionEn: 'Tag B Main early with Recon and spam through the paper-thin wall using Odin.'
       }
     ],
     tipsAr: [
-      'متستهلكش الـ Owl Drone من غير ما يمشي وراك Duelist يستفيد بالـ Tag.',
-      'احفظ على الأقل 2 Shock Dart Lineup على الـ Spike عشان تأخر الـ Defuse وتكسب جولات مضمونة.',
-      'استخدم Recon Bolt بـ 1 Bounce عشان ينزل في أماكن عالية يصعب على الخصم يكسرها بسرعة.'
+      'لا تهدر Owl Drone دون أن يتبعك Duelist للاستفادة من الوسم.',
+      'تعلّم مسارين على الأقل لـ Shock Dart على الـ Spike لتأخير إبطاله وحسم الجولات المضمونة.',
+      'استخدم Recon Bolt بارتداد واحد ليسقط في مواقع مرتفعة يصعب على الخصم تدميرها بسرعة.'
     ],
     tipsEn: [
       'Always drone ahead for your entry duelist rather than solo.',
@@ -110,7 +110,7 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
     difficultyEn: 'Hard',
     weaponLoadout: {
       pistol: 'Ghost + Poison Cloud + Snake Bite',
-      eco: 'Shorty (جوه الألت) + Classic',
+      eco: 'Shorty (داخل القدرة القصوى) + Classic',
       fullBuy: 'Phantom + Heavy Shield + Full Utility',
     },
     abilityPriority: ['Toxic Screen (E)', 'Poison Cloud (Q)', 'Snake Bite (C)'],
@@ -119,9 +119,9 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         map: 'Icebox',
         site: 'A Site',
         side: 'Attack',
-        titleAr: 'ستارة A Site تقطع Rafters و Screens مع بعض',
+        titleAr: 'ستارة A Site تفصل Rafters وScreens معًا',
         titleEn: 'Icebox A Site Diagonal Wall',
-        descriptionAr: 'ارمي الـ Toxic Screen بالورب من A Belt بحيث تغطي Rafters و Maze و Screens، عشان تقسم السايت نصين وتزرع بأمان.',
+        descriptionAr: 'ألقِ Toxic Screen بشكل مائل من A Belt لتغطي Rafters وMaze وScreens، وبذلك تقسم الموقع إلى نصفين وتزرع بأمان.',
         descriptionEn: 'Throw Toxic Screen diagonally across A Site to block Rafters and Screens simultaneously.'
       },
       {
@@ -130,14 +130,14 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         side: 'Attack',
         titleAr: 'Post-Plant Snake Bite على Default من A Short',
         titleEn: 'Bind A Default Post-Plant Molly',
-        descriptionAr: 'بعد ما تزرع Default، ارجع A Short عند الصناديق وارمي Poison Orb + Snake Bite على نفس النقطة عشان الـ Vulnerable يضاعف الدمج.',
+        descriptionAr: 'بعد الزرع في Default، تراجع إلى A Short عند الصناديق وألقِ Poison Orb مع Snake Bite على النقطة نفسها كي يضاعف تأثير الضعف الضرر.',
         descriptionEn: 'Combine Poison Cloud decay with Snake Bite vulnerable status for instant post-plant denial.'
       }
     ],
     tipsAr: [
-      'دايماً استخدم الـ Phantom مع Viper عشان رصاصك ميبانش من جوه السموك والألت.',
-      'لما تفعّل Viper\'s Pit (X)، متقفش في نفس المكان؛ اتحرك في الأطراف واصطاد اللي بيدخل بـ Shorty أو Phantom.',
-      'راقب عداد الـ Toxin كويس وقول لتيمك قبل ما السموك ينزل بـ 3 ثواني.'
+      'استخدم Phantom دائمًا مع Viper حتى لا تظهر آثار رصاصك من داخل الدخان والقدرة القصوى.',
+      'عند تفعيل Viper\'s Pit (X)، لا تقف في مكان ثابت؛ تحرك عند الأطراف واصطد من يدخل بـ Shorty أو Phantom.',
+      'راقب مؤشر السموم جيدًا وأبلغ فريقك قبل اختفاء الدخان بثلاث ثوانٍ.'
     ],
     tipsEn: [
       'Pair Viper with Phantom to avoid bullet tracers through smokes and Pit.',
@@ -158,7 +158,7 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
     difficultyEn: 'Easy',
     weaponLoadout: {
       pistol: 'Ghost / Classic + Alarmbot + Nanoswarm',
-      eco: 'Bucky / Spectre (لعب جوه السايت)',
+      eco: 'Bucky / Spectre (اللعب داخل الموقع)',
       fullBuy: 'Phantom / Vandal + Heavy Shield',
     },
     abilityPriority: ['Turret (E)', 'Nanoswarm (C)', 'Alarmbot (Q)'],
@@ -167,16 +167,16 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         map: 'Ascent',
         site: 'B Site',
         side: 'Defense',
-        titleAr: 'سيت أب B Lane + Market Trap القاتل',
+        titleAr: 'إعداد B Lane وفخ Market القاتل',
         titleEn: 'Ascent B Lane + Boathouse Kill Setup',
-        descriptionAr: 'حط الـ Turret فوق صناديق B Back بحيث يكشف B Main و Lane، وحط Alarmbot + 2 Nanoswarm عند نزلة B Lane — أول ما يضرب، فجّرهم فوراً.',
+        descriptionAr: 'ضع الـ Turret فوق صناديق B Back بحيث يكشف B Main وLane، وضع Alarmbot مع قنبلتي Nanoswarm عند نزلة B Lane — وبمجرد تفعيله فجّرهما فورًا.',
         descriptionEn: 'Place Turret on B Back boxes and stack Alarmbot + Nanoswarms at the B Lane drop.'
       }
     ],
     tipsAr: [
-      'متفضلش في مكان واحد كل راوند؛ غير مكان الـ Nanoswarm والـ Turret عشان الخصم ميتوقعكش.',
-      'الـ Lockdown (X) بيتكسر بـ Sova Ult أو Brimstone Ult — حطه في مكان آمن وخليه يجبرهم يسيبوا السايت.',
-      'خليك دايماً في مدى الـ Turret (40m) عشان يفضل شغال ويديك Info.'
+      'لا تبقَ في مكان واحد كل جولة؛ بدّل مواقع Nanoswarm وTurret كي لا يتوقعك الخصم.',
+      'يمكن تدمير Lockdown (X) بقدرة Sova القصوى أو Brimstone القصوى — ضعه في مكان آمن ليجبر الخصوم على إخلاء الموقع.',
+      'ابقَ دائمًا ضمن مدى الـ Turret (40 مترًا) ليظل نشطًا ويمدك بالمعلومات.'
     ],
     tipsEn: [
       'Rotate your Swarm placements every 2 rounds so attackers cannot pre-clear them.',
@@ -196,7 +196,7 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
     difficultyEn: 'Medium',
     weaponLoadout: {
       pistol: 'Ghost + Paranoia (Blind) + Smoke',
-      eco: 'Sheriff / Judge (مع TP جوه السموك)',
+      eco: 'Sheriff / Judge (مع انتقال داخل الدخان)',
       fullBuy: 'Vandal / Phantom + Heavy Shield',
     },
     abilityPriority: ['Dark Cover (E)', 'Paranoia (Q)', 'Shrouded Step (C)'],
@@ -207,14 +207,14 @@ export const VALORANT_SETUPS: ValorantSetup[] = [
         side: 'Defense',
         titleAr: 'One-Way Smoke على A Main',
         titleEn: 'Ascent A Main One-Way Smoke',
-        descriptionAr: 'حط الـ Smoke فوق القوس الحجري بتاع A Main بحيث رجليهم تبانلك من تحت السموك وهم مش شايفينك خالص.',
+        descriptionAr: 'ضع الدخان فوق القوس الحجري الخاص بـ A Main بحيث ترى أقدام الخصوم من أسفله بينما لا يرونك إطلاقًا.',
         descriptionEn: 'Place Dark Cover on the A Main archway lip so you see enemy feet before they see you.'
       }
     ],
     tipsAr: [
-      'الـ Paranoia (Q) بتعدي من الحيطان — اضربها لتيمك قبل ما يدخلوا السايت.',
-      'استخدم From the Shadows (X) مش بس للـ Teleport؛ تقدر تاخد بيها الـ Spike من آخر الخريطة لو تكنسلها في اللحظة الصح!',
-      'اعمل TP (C) على صناديق عالية أو جوه سموك عشان تاخد Off-Angles تفاجئ الخصم.'
+      'تخترق Paranoia (Q) الجدران — أطلقها لصالح فريقك قبل دخولهم إلى الموقع.',
+      'لا تقتصر فائدة From the Shadows (X) على الانتقال فقط؛ بل يمكنك التقاط الـ Spike من طرف الخريطة البعيد إذا ألغيتها في اللحظة الصحيحة!',
+      'استخدم الانتقال (C) للصعود إلى صناديق مرتفعة أو دخول الدخان لاتخاذ زوايا غير متوقعة تفاجئ الخصم.'
     ],
     tipsEn: [
       'Paranoia goes through walls—use it to initiate site executes.',
@@ -229,47 +229,47 @@ export const VALORANT_TRICKS: TrickEntry[] = [
   {
     id: 'val-trick-jump-peek',
     game: 'valorant',
-    titleAr: 'تريكة Jump Peeking عشان تكشف الـ Operator من غير ما تموت',
+    titleAr: 'تقنية القفز للاستطلاع (Jump Peeking) لكشف الـ Operator دون أن تموت',
     titleEn: 'Jump Peeking (Baiting Operator Shots)',
-    categoryAr: 'حركة وميكانيكس',
+    categoryAr: 'حركة ومهارات',
     categoryEn: 'Movement & Info',
     subject: 'All Agents',
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'امشي ناحية الزاوية بـ A أو D، وأول ما تقرب من الحافة نطّ (Jump) واضغط فوراً الاتجاه العكسي في الهوا (Air Strafe).',
-      'كتفك ورأسك هيظهروا لأقل من ثانية — لو فيه Operator هيضرب في الهوا وهيفضح مكانه.',
-      'بعدها تيمك يقدر يضرب عليه Flash أو Utility وياخد السايت.'
+      'تحرّك نحو الزاوية بزر A أو D، وبمجرد اقترابك من الحافة اقفز واضغط فورًا الاتجاه العكسي في الهواء (Air Strafe).',
+      'سيظهر كتفك ورأسك لأقل من ثانية — إذا كان هناك Operator فسيطلق في الهواء ويكشف مكانه.',
+      'بعد ذلك يستطيع فريقك استخدام Flash أو قدرات أخرى والاستيلاء على الموقع.'
     ],
     stepsEn: [
       'Strafe toward the corner, jump right at the edge, and immediately airstrafe back to cover.',
       'Only your shoulder/edge peeks out for a split second—baits out Operator shots safely.'
     ],
-    proNoteAr: 'متعملش Jump Peek مرتين من نفس الزاوية ورا بعض عشان القناص ممكن يتوقع توقيت نطتك.',
+    proNoteAr: 'لا تكرر القفز للاستطلاع مرتين متتاليتين من الزاوية نفسها حتى لا يتوقع القناص توقيت قفزتك.',
     proNoteEn: 'Never repeat jump peeks at the exact same timing twice.',
     creatorCredit: 'Megooii'
   },
   {
     id: 'val-trick-economy',
     game: 'valorant',
-    titleAr: 'قاعدة الـ Economy الصح (إمتى تعمل Save وإمتى تشتري Force)',
+    titleAr: 'قاعدة الاقتصاد الصحيحة (متى توفر ومتى تشتري بقوة)',
     titleEn: 'The 2900 / 3900 Economy Rule',
-    categoryAr: 'إدارة الفلوس',
+    categoryAr: 'إدارة الموارد',
     categoryEn: 'Economy & Macro',
     subject: 'Team Strategy',
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'دايماً بص على خانة "Next Round Min" في شاشة الشراء — لازم تسيب فلوس تكفي 3900 (Vandal + Heavy Shield) للراوند الجاي.',
-      'لو كسبت Pistol Round (الراوند الأولى)، اشتري Spectre/Bulldog + Heavy Shield عشان تستغل ضعف أسلحة الخصم (Anti-Eco).',
-      'لو خسرت Pistol، اعمل Eco في الراوند التانية عشان تشتري Full Buy في الراوند التالتة مع التيم كله.'
+      'تحقّق دائمًا من خانة "Next Round Min" في شاشة الشراء — يجب أن تحتفظ بمبلغ يكفي لـ 3900 (Vandal + Heavy Shield) للجولة القادمة.',
+      'إذا فزت بجولة المسدسات (الجولة الأولى)، فاشترِ Spectre أو Bulldog مع Heavy Shield لاستغلال ضعف أسلحة الخصم.',
+      'إذا خسرت جولة المسدسات، وفّر مواردك في الجولة الثانية لتشتري شراءً كاملًا في الجولة الثالثة مع الفريق بأكمله.'
     ],
     stepsEn: [
       'Always check "Next Round Min" to guarantee 3900+ credits on buy rounds.',
       'Force buy after winning Pistol Round to secure the 2nd round anti-eco.',
       'Save together as a team—never solo-buy while 4 teammates are on Eco.'
     ],
-    proNoteAr: 'أكبر غلطة في الرانك المصري إن واحد يشتري Vandal لوحده والباقي معاهم Classic — اشتروا وخسروا سوا كفريق.',
+    proNoteAr: 'أكبر خطأ في اللعب التنافسي أن يشتري لاعب واحد Vandal بينما يحمل البقية Classic — اشتروا ووفّروا معًا كفريق.',
     proNoteEn: 'Buy as a 5-man unit; broken buys lose half-after-half.',
     creatorCredit: 'VALORANT Arabia'
   },
@@ -284,20 +284,20 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'لما تنزل من صندوق متوسط الارتفاع (زي Ascent A Boxes أو Haven C)، المس طرف الصندوق في النزول أو اعمل Shift-Walk.',
-      'لو هتنط على سطح تاني، اضغط Ctrl (Crouch) قبل ما تلمس الأرض عشان تقلل المسافة الرأسية وتتجنب صوت الوقعة.'
+      'عند النزول من صندوق متوسط الارتفاع (مثل Ascent A Boxes أو Haven C)، المس طرف الصندوق أثناء النزول أو امشِ ببطء باستخدام Shift.',
+      'إذا كنت ستقفز إلى سطح آخر، فاضغط Ctrl للانحناء قبل ملامسة الأرض لتقليل المسافة الرأسية وتجنب صوت السقوط.'
     ],
     stepsEn: [
       'Walk off ledges slowly or clip a lower edge to avoid fall audio.',
       'Crouch just before landing on elevated props to eliminate sound cues.'
     ],
-    proNoteAr: 'في الـ Clutch 1v1، صوت وقعة واحدة ممكن يكشف مكانك ويضيع الراوند.',
+    proNoteAr: 'في مواجهات 1v1 الحاسمة، قد يكشف صوت سقوط واحد مكانك ويكلفك الجولة.',
     proNoteEn: 'A single fall-audio cue gives away your position in 1v1 clutches.'
   },
   {
     id: 'val-trick-deadzone',
     game: 'valorant',
-    titleAr: 'تريكة الـ Deadzoning (الضرب الدقيق أثناء تغيير الاتجاه)',
+    titleAr: 'تقنية الـ Deadzoning (الضرب الدقيق أثناء تغيير الاتجاه)',
     titleEn: 'Deadzone Counter-Strafing & Timing',
     categoryAr: 'حركة وتصويب',
     categoryEn: 'Aim & Movement',
@@ -312,7 +312,7 @@ export const VALORANT_TRICKS: TrickEntry[] = [
       'Strafe left or right and fire a 1–2 bullet burst at the exact zero-velocity moment when reversing direction.',
       'You remain an elusive moving target while maintaining 100% first-shot accuracy.'
     ],
-    proNoteAr: 'تدرّب عليها في الـ Range على البوتات مع تشغيل Shooting Error Graph لتضبط التوقيت.',
+    proNoteAr: 'تدرّب عليها في ميدان التدريب (Range) على الأهداف الآلية مع تشغيل Shooting Error Graph لضبط التوقيت.',
     proNoteEn: 'Practice in the Range with the Shooting Error Graph enabled to master zero-velocity timing.'
   },
   {
@@ -326,8 +326,8 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'بدل ما تخرج بـ W أمام 3 زوايا في نفس الوقت، تحرك بـ A أو D ببطء وافحص كل زاوية لوحدها (1v1).',
-      'احرص على أن تكون بعيداً عن الحائط الذي تنظر منه؛ اللاعب الأبعد عن الزاوية يرى الخصم أولاً (Angle Advantage).'
+      'بدلًا من الخروج بزر W أمام ثلاث زوايا في الوقت نفسه، تحرّك بزر A أو D ببطء وافحص كل زاوية على حدة (1v1).',
+      'احرص على أن تكون بعيدًا عن الحائط الذي تنظر منه؛ اللاعب الأبعد عن الزاوية يرى الخصم أولًا (ميزة الزاوية).'
     ],
     stepsEn: [
       'Clear sites angle-by-angle using A/D strafes so you only ever expose yourself to one 1v1 at a time.',
@@ -339,28 +339,28 @@ export const VALORANT_TRICKS: TrickEntry[] = [
   {
     id: 'val-trick-spike-timing',
     game: 'valorant',
-    titleAr: 'قراءة وقت الـ Spike (الـ 7 ثوانٍ والـ 4 ثوانٍ الذهبية)',
+    titleAr: 'قراءة وقت الـ Spike (السبع ثوانٍ والثلاث ثوانٍ ونصف الذهبية)',
     titleEn: 'Spike Defuse Timing & Half-Tap Mindgames',
-    categoryAr: 'كلتش ووعي خريطة',
+    categoryAr: 'حسم الجولات ووعي الخريطة',
     categoryEn: 'Clutch & Macro',
     subject: 'All Agents',
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'الـ Spike يأخذ 45 ثانية للانفجار، و7 ثوانٍ للـ Defuse الكامل (3.5 ثانية للنصف).',
-      'عند سماع تسارع صوت النبض للمرة الثانية (آخر 10 ثوانٍ) ومعك أقل من 7 ثوانٍ، ابدأ بـ Tap سريع لإجبار المهاجم على الظهور أو اخطف النصف فوراً.'
+      'يستغرق الـ Spike مدة 45 ثانية للانفجار، و7 ثوانٍ للإبطال الكامل (3.5 ثانية للنصف).',
+      'عند سماع تسارع صوت النبض للمرة الثانية (آخر 10 ثوانٍ) وتبقّي أقل من 7 ثوانٍ، ابدأ بلمسة سريعة لإجبار المهاجم على الظهور أو أثبت على النصف فورًا.'
     ],
     stepsEn: [
       'The Spike takes 45s to detonate and 7s to full-defuse (3.5s to stick half).',
       'Use the 10-second and 5-second beep speed-ups to decide whether to fake-tap or commit to half.'
     ],
-    proNoteAr: 'لا تجعل خطوة واحدة تفصلك عن الـ Defuse؛ إذا ثبتت على النصف ثم قتلت الخصم، يكفيك 3.5 ثانية فقط.',
+    proNoteAr: 'لا تجعل خطوة واحدة تفصلك عن الإبطال؛ إذا ثبّتَ النصف ثم قضيت على الخصم، فستحتاج إلى 3.5 ثانية فقط.',
     proNoteEn: 'Sticking half before taking the duel means you only need 3.5s left on the clock afterward.'
   },
   {
     id: 'val-trick-shoulder-peek',
     game: 'valorant',
-    titleAr: 'البصّة من الكتف (Shoulder Peek) لجمع المعلومات بدون موت',
+    titleAr: 'الإطلالة بالكتف (Shoulder Peek) لجمع المعلومات دون موت',
     titleEn: 'Shoulder Peek & Jiggle Peek for Free Info',
     categoryAr: 'حركة ومعلومات',
     categoryEn: 'Movement & Info',
@@ -368,39 +368,39 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'قف على مسافة خطوة من الزاوية، واطلع بجزء صغير من كتفك لمدة قصيرة جداً من غير ما تطلق، وبعدين ارجع ورا الحيطة.',
-      'لو الخصم ضرب، عرفت مكانه ونوع سلاحه؛ ولو ما ضربش، يا إما الزاوية فاضية يا إما هو مستني.',
-      'استخدم نفس البصّة بحركة Jiggle سريعة قبل الـ Wide Swing عشان تشتت تصويبه وتعرف مين واقف فين.'
+      'قف على مسافة خطوة من الزاوية، وأظهر جزءًا صغيرًا من كتفك للحظة قصيرة جدًا دون أن تطلق النار، ثم عد خلف الجدار.',
+      'إذا أطلق الخصم النار، فستعرف مكانه ونوع سلاحه؛ وإذا لم يطلق، فإما أن الزاوية خالية وإما أنه ينتظر.',
+      'استخدم الإطلالة نفسها بحركة سريعة متكررة (Jiggle) قبل الالتفاف الواسع لتشتيت تصويبه ومعرفة مواقع الخصوم.'
     ],
     stepsEn: [
       'Stand one step from the corner, expose only a sliver of your shoulder for a moment without shooting, then reset behind cover.',
       'A shot tells you the enemy position and weapon; silence tells you the angle is empty or they are holding.',
       'Jiggle the same angle with a changing rhythm before a wide swing to break their crosshair placement.'
     ],
-    proNoteAr: 'البصّة دي معلومات مجانية؛ ما تكررهاش بنفس التوقيت مرتين ورا بعض.',
+    proNoteAr: 'هذه الإطلالة معلومة مجانية؛ لا تكررها بالتوقيت نفسه مرتين متتاليتين.',
     proNoteEn: 'Vary the rhythm every time. A repeated jiggle timing gets you pre-fired.'
   },
   {
     id: 'val-trick-trade',
     game: 'valorant',
-    titleAr: 'التبادل (Trade) والمسافة الصح بينك وبين زميلك',
+    titleAr: 'التبادل (Trade) والمسافة الصحيحة بينك وبين زميلك',
     titleEn: 'Trade / Refrag Spacing',
-    categoryAr: 'تيم بلاي',
+    categoryAr: 'اللعب الجماعي',
     categoryEn: 'Teamplay',
     subject: 'All Agents',
     difficulty: 'احترافي',
     difficultyEn: 'Pro',
     stepsAr: [
-      'امشي مع زميلك بمسافة قصيرة (خطوتين لثلاث) عشان لو مات تقدر تاخد اللي قتله في أقل من ثانية.',
-      'ما تدخلوش الاتنين من نفس المكان؛ واحد يفتح الزاوية والتاني يجي من زاوية مختلفة عشان يضمن الـ Refrag.',
-      'بعد التبادل ارجع لموقع آمن وأعد التموضع، مش تجري على القتلة اللي بعده.'
+      'امشِ مع زميلك بمسافة قصيرة (خطوتين إلى ثلاث) حتى تتمكن من القضاء على من يقتله في أقل من ثانية إذا سقط.',
+      'لا تدخلا معًا من الموضع نفسه؛ يفتح أحدكما الزاوية بينما يغطي الآخر زاوية مختلفة لضمان التبادل.',
+      'بعد التبادل تراجع إلى موقع آمن وأعد التموضع بدلًا من مطاردة الإقصاء التالي.'
     ],
     stepsEn: [
       'Move with a teammate two or three steps behind you so his killer is instantly tradeable.',
       'Do not both enter from the same spot: one clears the angle while the other holds a different angle for the refrag.',
       'After the trade, reset to a safe position instead of chasing the next kill.'
     ],
-    proNoteAr: 'التبادل بيحوّل خسارة 1v1 لكسب 1v1، واللي بيعرف يتبادل بيكسب المابات.',
+    proNoteAr: 'يحوّل التبادل خسارة مواجهة 1v1 إلى فوز، ومن يتقنه يحسم الخرائط.',
     proNoteEn: 'Trading turns a lost duel into a won duel. It is the cheapest advantage in Valorant.'
   },
   {
@@ -414,91 +414,91 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     difficulty: 'احترافي',
     difficultyEn: 'Pro',
     stepsAr: [
-      'اقف في مكان مش الزاوية المعتادة اللي كل الناس بتبص عليها، لكن بشرط يكون ليك مسار هروب أو تغطية.',
-      'اضرب طلقة أو طلقتين وبعدين اتحرك فوراً؛ الخصم غالباً هيبص على مكانك القديم.',
-      'ما تعيدش نفس الـ Off-Angle مرتين؛ بعد أول قتلة الخصم هيحفظها.'
+      'قف في زاوية غير معتادة لا يتوقعها معظم اللاعبين، بشرط أن يتوفر لك مسار هروب أو تغطية.',
+      'أطلق طلقة أو طلقتين ثم تحرّك فورًا؛ لأن الخصم سيصوّب غالبًا نحو موقعك السابق.',
+      'لا تكرر الزاوية غير المتوقعة نفسها مرتين؛ فبعد أول إقصاء سيحفظها الخصم.'
     ],
     stepsEn: [
       'Hold an unusual angle that still gives you cover or an escape path.',
       'Take one or two shots, then reposition immediately: the enemy will pre-aim your old spot.',
       'Never reuse the same off-angle twice: it is a one-time card.'
     ],
-    proNoteAr: 'الـ Off-Angle مش مكان غريب وخلاص؛ لازم يكون عنده تغطية ومسار هروب.',
+    proNoteAr: 'الزاوية غير المتوقعة ليست مجرد مكان غريب؛ لا بد أن توفر تغطية ومسار هروب.',
     proNoteEn: 'An off-angle without cover is just a free kill for the enemy team.'
   },
   {
     id: 'val-trick-post-plant',
     game: 'valorant',
-    titleAr: 'الكراسباير بعد الزرع (Post-Plant) واللعب على الوقت',
+    titleAr: 'النيران المتقاطعة بعد الزرع (Post-Plant) واللعب على الوقت',
     titleEn: 'Post-Plant Crossfire & Time Play',
-    categoryAr: 'ماكرو وكلتش',
+    categoryAr: 'استراتيجية وحسم الجولات',
     categoryEn: 'Macro & Clutch',
     subject: 'All Agents',
     difficulty: 'احترافي',
     difficultyEn: 'Pro',
     stepsAr: [
-      'بعد الزرع مش لازم تقتل؛ انت كسبت الوقت. العب زوايا متقاطعة بحيث أي Defuse يتعرض لنار من اتنين اتجاهات.',
-      'راقب صوت الـ Defuse: النصف بياخد 3.5 ثانية، فاستخدم الصوت عشان توقّت البصّة بدل ما تبص عشوائي.',
-      'لو الخصم عنده وقت كتير، ابعد عن السبايك وخليك في زاوية أمان؛ القرب الزيادة بيخسرك الكلاتش.'
+      'بعد الزرع ليس من الضروري القتل؛ فقد أصبح الوقت لصالحك. تمركز في زوايا متقاطعة بحيث تتعرض أي محاولة إبطال لنيران من اتجاهين.',
+      'راقب صوت الإبطال: يستغرق النصف 3.5 ثانية، فاعتمد على الصوت لتحديد توقيت خروجك بدلًا من المراقبة العشوائية.',
+      'إذا تبقّى وقت طويل لدى الخصم، ابتعد عن الـ Spike وابقَ في زاوية آمنة؛ فالاقتراب الزائد قد يكلّفك الجولة.'
     ],
     stepsEn: [
       'After the plant, killing is optional: you already own the clock. Hold crossfires so any defuse takes fire from two directions.',
       'Listen to the defuse sound instead of peeking on a guess: half-defuse takes 3.5s.',
       'With plenty of time left, hold a safe angle away from the spike instead of hugging it.'
     ],
-    proNoteAr: 'احسب الوقت: لو فاضل 7 ثواني والخصم مش ظاهر، الـ Tap ممكن يخلّص بدل ما تتفاجئ.',
+    proNoteAr: 'احسب الوقت جيدًا: إذا تبقّت 7 ثوانٍ ولم يظهر الخصم، قد تكفي لمسة سريعة لإرباكه بدلًا من أن تُفاجأ.',
     proNoteEn: 'Do the math: with 7s left and no enemy shown, a tap can finish it before you get surprised.'
   },
   {
     id: 'val-trick-flash-protocol',
     game: 'valorant',
-    titleAr: 'بروتوكول الفلاش: فلاش لزميلك مش لنفسك',
+    titleAr: 'بروتوكول الوميض (Flash): وميض لزميلك لا لنفسك',
     titleEn: 'Flash Protocol: Pop-Flash for Your Entry',
-    categoryAr: 'أدوات وتيم بلاي',
+    categoryAr: 'أدوات ولعب جماعي',
     categoryEn: 'Utility & Teamplay',
     subject: 'All Agents',
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'لو معاك Initiator، الفلاش بيتعمل قبل ما الـ Duelist يدخل، ويتفجر فوق الحيطة أو فوق راس الخصم عشان ما يبقاش عنده وقت يغمض عينه.',
-      'الـ Duelist يقول "فلاش" قبلها ويدخل بعد الانفجار مباشرة، مش قبلها.',
-      'ما تعملش Dry Peek بعد الفلاش؛ الخصم اللي اتنحى ممكن يكون رجع لمكانه تاني.'
+      'إذا كان معك Initiator، يُلقى الوميض قبل دخول الـ Duelist وينفجر فوق الجدار أو فوق رأس الخصم حتى لا يجد وقتًا للالتفات وتفاديه.',
+      'يعلن عن الوميض قبل إلقائه ويدخل فور انفجاره مباشرةً لا قبله.',
+      'لا تخرج مكشوفًا بعد الوميض دون تنسيق؛ فقد يكون الخصم الذي أُعمي قد غيّر موقعه بالفعل.'
     ],
     stepsEn: [
       'Pop-flash over a wall or above the enemy head so they have no time to turn away, then the duelist enters on the pop.',
       'Call the flash before throwing it and enter right after it pops, not before.',
       'Do not dry-peek after the flash: a blinded enemy may already have repositioned.'
     ],
-    proNoteAr: 'فلاش واحد متوقت صح أنفع من 3 فلاشات عشوائية.',
+    proNoteAr: 'وميض واحد بتوقيت دقيق أنفع من ثلاث ومضات عشوائية.',
     proNoteEn: 'One well-timed pop-flash beats three random flashes.'
   },
   {
     id: 'val-trick-retake',
     game: 'valorant',
-    titleAr: 'الرتيك المنظم: جمّع الأدوات وادخلوا مع بعض',
+    titleAr: 'استعادة الموقع المنظمة: جمّع الأدوات وادخلوا معًا',
     titleEn: 'Organized Retake: Utility First, Enter Together',
-    categoryAr: 'تكتيك فريقي',
+    categoryAr: 'تكتيك جماعي',
     categoryEn: 'Team Strategy',
     subject: 'All Agents',
     difficulty: 'احترافي',
     difficultyEn: 'Pro',
     stepsAr: [
-      'قبل الرتيك حدد مواقع الخصم من المعلومات والأصوات، ومتحاولش تدخل لوحدك.',
-      'استخدم الأدوات (سموك، مولوتوف، فلاش) مرة واحدة وفي نفس التوقيت؛ والدخول يكون من أكتر من اتجاه بعد الانفجار.',
-      'بعد ما تكسب السايت ثبّت الزوايا قبل الـ Defuse؛ مفيش حد يفكّ وانت لسه بتبص على الزوايا.'
+      'قبل استعادة الموقع حدد مواقع الخصم عبر المعلومات والأصوات، ولا تحاول الدخول بمفردك.',
+      'استخدم الأدوات (دخان، قنبلة حارقة، وميض) معًا وفي التوقيت نفسه؛ ثم ادخلوا من أكثر من اتجاه فور الانفجار.',
+      'بعد السيطرة على الموقع أمّن الزوايا المتبقية قبل بدء الإبطال؛ فلا ينبغي لأحد أن يبطل الـ Spike بينما لا تزال تراقب الزوايا.'
     ],
     stepsEn: [
       'Locate the defenders from info and sound before the retake, and never enter alone.',
       'Layer smokes, molly and flashes together, then enter from multiple directions right after the pop.',
       'After winning the site, clear the remaining angles before defusing: someone must cover the defuse.'
     ],
-    proNoteAr: 'الرتيك اللي بيدخل واحد ورا التاني غالباً بيخسر؛ 3 مع بعض أحسن من 5 على أجزاء.',
+    proNoteAr: 'الدخول فرادى يخسر محاولات الاستعادة غالبًا؛ دخول ثلاثة معًا أفضل من خمسة متفرقين.',
     proNoteEn: 'Trickling in loses retakes. Three together beats five one by one.'
   },
   {
     id: 'val-trick-wallbang',
     game: 'valorant',
-    titleAr: 'الولبانج المضبوط بدل الرصاص العشوائي',
+    titleAr: 'اختراق الجدران المدروس بدلًا من الرصاص العشوائي',
     titleEn: 'Wallbang Fundamentals: Only With Info',
     categoryAr: 'أساسيات الخريطة',
     categoryEn: 'Map Fundamentals',
@@ -506,16 +506,16 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'اضرب في الحيطة بس لما يكون عندك معلومة (صوت، رايكون، أو ضربة سابقة) وانت متأكد إن الخصم قريب من وش الحيطة.',
-      'اختبر الحيطة في الرينج أو في الخريطة اللي بتلعبها؛ مش كل حيطة بتعدي رصاص.',
-      'اطلق Bursts قصيرة وانت بتحرك بين النقط عشان تقلل استهلاك المخزن وتعرف تصيب.'
+      'أطلق النار عبر الجدار فقط عندما تمتلك معلومة (صوت، أو كشف، أو إصابة سابقة) وتكون متأكدًا من قرب الخصم من الجانب المقابل.',
+      'اختبر الجدار في ميدان التدريب (Range) أو في المباريات المخصصة؛ فليست كل الجدران قابلة للاختراق.',
+      'أطلق دفعات قصيرة أثناء التحرك بين المواقع للحفاظ على المخزن ودقة التصويب.'
     ],
     stepsEn: [
       'Only wallbang when you have info (sound, recon, or a previous hit) and the enemy is close to the thin side.',
       'Test walls in the Range or custom games: not every wall is penetrable.',
       'Fire short bursts while moving between spots to keep your magazine and your accuracy.'
     ],
-    proNoteAr: 'ما تصرفش المخزن كله على وولبانج بدون معلومة؛ الرصاص اللي ضاع ممكن يكون هو اللي كان هيكسبك الجولة.',
+    proNoteAr: 'لا تستنزف المخزن كاملًا في اختراق الجدار دون معلومة؛ فقد تكون تلك الطلقات هي ما تحتاج إليه لحسم القتال الحقيقي.',
     proNoteEn: 'Do not dump a full magazine through a wall without info: those are the bullets you need for the real fight.'
   },
   {
@@ -523,22 +523,22 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     game: 'valorant',
     titleAr: 'الزرع السريع والوهمي (Fast / Fake Plant)',
     titleEn: 'Fast Plant vs Fake Plant',
-    categoryAr: 'ماكرو',
+    categoryAr: 'استراتيجية اللعب',
     categoryEn: 'Macro',
     subject: 'All Agents',
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'الزرع السريع في مكان مكشوف بيحوّل الـ 45 ثانية لضغط فوري، لكنه خطر لو الخصم قريب.',
-      'لو الوقت معاك، اعمل صوت الزرع ثم اخرج (Fake Plant) عشان تجبر الخصم على رتيك متسرع.',
-      'اختار مكان الزرع بحيث يكون مرئي بالعافية من موقعك الآمن، مش مكشوف للخصم من غير ما تتحرك.'
+      'يحوّل الزرع السريع في موقع مكشوف مؤقّت الـ 45 ثانية إلى ضغط فوري، لكنه ينطوي على مخاطرة إذا كان الخصم قريبًا.',
+      'إذا كان الوقت لصالحك، أحدث صوت بدء الزرع ثم انسحب (زرع وهمي) لإجبار الخصم على محاولة استعادة متسرعة.',
+      'اختر موضع زرع بالكاد تستطيع رؤيته من موقعك الآمن، لا موضعًا يكشفك للخصم دون أن يتحرك.'
     ],
     stepsEn: [
       'A fast plant turns the clock into instant pressure, but it is dangerous when an enemy is close.',
       'When you have time, start the plant sound then leave (fake plant) to force an early, rushed retake.',
       'Pick a plant spot you can barely see from your safe angle, not one that exposes you.'
     ],
-    proNoteAr: 'سبايك مزروع في مكان وحش أحسن من زرعة سريعة في مكان ميت.',
+    proNoteAr: 'زرع الـ Spike في موضع سيئ أسوأ من تأخر الزرع؛ ازرع حيث يمكنك الدفاع بعده.',
     proNoteEn: 'A bad plant spot is worse than a slow plant. Plant where you can still play the post-plant.'
   }
 ];
@@ -555,7 +555,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 4,
     innerThickness: 2,
     innerOffset: 2,
-    notesAr: 'أشهر كروس هير للمبارزين وللتصويب الدقيق على الرأس.',
+    notesAr: 'أشهر مؤشر تصويب للمبارزين وللتصويب الدقيق على الرأس.',
     notesEn: 'Crisp cyan cross ideal for crisp headshots and Jett/Reyna entries.'
   },
   {
@@ -583,7 +583,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 2,
     innerThickness: 2,
     innerOffset: 0,
-    notesAr: 'نقطة صافية بتجبر عينك تركز على الرأس فقط من مسافات بعيدة.',
+    notesAr: 'نقطة صافية تجبر عينك على التركيز على الرأس فقط من مسافات بعيدة.',
     notesEn: 'Pure center dot that forces disciplined micro-adjustments.'
   },
   {
@@ -597,7 +597,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 3,
     innerThickness: 2,
     innerOffset: 2,
-    notesAr: 'أخضر فاقع مبيختفيش في السموك ولا خريطة Breeze وSunset.',
+    notesAr: 'أخضر ساطع لا يختفي وسط الدخان أو في خريطتي Breeze وSunset.',
     notesEn: 'High-contrast neon green visible across bright maps like Breeze.'
   }
 ];

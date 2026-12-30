@@ -214,7 +214,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
           ) : (
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {isAr ? 'سجل دخول عشان تحفظ بياناتك بين أجهزتك' : 'Sign in to keep your data across devices'}
+                {isAr ? 'سجّل الدخول لحفظ بياناتك بين أجهزتك' : 'Sign in to keep your data across devices'}
               </p>
               <button
                 type="button"
@@ -485,7 +485,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   <div className="max-h-56 overflow-y-auto space-y-1.5">
                     {(adminData?.banned || []).length === 0 ? (
                       <div className="text-xs py-4 text-center" style={{ color: 'var(--text-secondary)' }}>
-                        {isAr ? 'مفيش إيميلات محظورة' : 'No banned emails'}
+                        {isAr ? 'لا توجد عناوين بريد محظورة' : 'No banned emails'}
                       </div>
                     ) : (
                       (adminData?.banned || []).map((b) => (
@@ -661,7 +661,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               <div className="space-y-2.5">
                 {aiProviders.length === 0 ? (
                   <div className="text-xs text-center py-4 rounded-xl border" style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}>
-                    {isAr ? 'مفيش APIs خارجية مضافة لسه — سوبك شغال حالياً بالمفاتيح الأساسية.' : 'No external APIs added yet.'}
+                    {isAr ? 'لا توجد واجهات برمجية خارجية مضافة بعد — يعمل سوبك حاليًا بالمفاتيح الأساسية.' : 'No external APIs added yet.'}
                   </div>
                 ) : (
                   aiProviders.map((p) => {
@@ -670,7 +670,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                     const statusBadge = quotaDone
                       ? { text: isAr ? 'الباقة خلصت (429)' : 'Quota exhausted', color: 'var(--amber-text)' }
                       : p.lastStatus === 'ok'
-                      ? { text: isAr ? 'شغال' : 'Working', color: 'var(--emerald-text)' }
+                      ? { text: isAr ? 'يعمل' : 'Working', color: 'var(--emerald-text)' }
                       : p.lastStatus === 'error'
                       ? { text: isAr ? 'خطأ' : 'Error', color: 'var(--red-text)' }
                       : { text: isAr ? 'لم يُختبر بعد' : 'Not tested', color: 'var(--text-secondary)' };
@@ -715,7 +715,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                                   const data = (await res.json()) as { ok?: boolean; reply?: string; error?: string };
                                   setAdminMsg(
                                     data.ok
-                                      ? isAr ? `✅ ${p.label} شغال! الرد: ${data.reply || 'OK'}` : `✅ ${p.label} OK`
+                                      ? isAr ? `✅ ${p.label} يعمل! الرد: ${data.reply || 'OK'}` : `✅ ${p.label} OK`
                                       : `❌ ${p.label}: ${data.error || 'Error'}`
                                   );
                                   await loadAiProviders();

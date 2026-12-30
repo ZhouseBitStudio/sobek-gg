@@ -157,9 +157,9 @@ export const AugmentCard: React.FC<AugmentCardProps> = ({
       : 'ARAM · Wild Rift';
 
   const cardTitle = lang !== 'en' ? card.ar || card.en : card.en;
-  const subTitle = lang !== 'en' && card.ar && card.ar !== card.en ? card.en : undefined;
-  const groupLabel = lang !== 'en' ? card.groupAr || card.groupEn : card.groupEn || card.groupAr;
-  const iconTip = lang !== 'en' ? `${card.ar || card.en} — ${footerLabel}` : `${card.en} — ${footerLabel}`;
+  const subTitle = undefined;
+  const groupLabel = lang !== 'en' ? card.groupAr || card.groupEn : card.groupEn;
+  const iconTip = lang !== 'en' ? `${card.ar || card.en}` : `${card.en}`;
 
   const Container: React.ElementType = onClick ? 'button' : 'article';
   const containerProps = onClick
@@ -282,7 +282,9 @@ export const AugmentCard: React.FC<AugmentCardProps> = ({
                   : 'text-[11.5px] leading-6 text-[#cfd9ec] line-clamp-4'
               } w-full`}
             >
-              {renderColoredDesc(card.desc)}
+              {lang !== 'en'
+                ? renderColoredDesc(card.desc)
+                : 'Arabic card description — switch language to Arabic to read full details.'}
             </p>
 
             {/* Footer */}
@@ -383,14 +385,9 @@ export const AugmentCard: React.FC<AugmentCardProps> = ({
               }}
             >
               <span>{lang !== 'en' ? styleMeta.arLabel : styleMeta.enLabel}</span>
-              {lang !== 'en' && styleMeta.enSub && (
-                <span dir="ltr" className="text-[9px] font-bold opacity-85">
-                  {styleMeta.enSub}
-                </span>
-              )}
             </span>
 
-            {card.tags && (
+            {lang !== 'en' && card.tags && (
               <span
                 className="px-2 py-0.5 rounded-md text-[10px] font-bold border"
                 style={{
@@ -433,7 +430,9 @@ export const AugmentCard: React.FC<AugmentCardProps> = ({
                 : 'text-[11.5px] leading-6 text-[#cbd5e1] line-clamp-4'
             } w-full`}
           >
-            {renderColoredDesc(card.desc)}
+            {lang !== 'en'
+              ? renderColoredDesc(card.desc)
+              : 'Arabic card description — switch language to Arabic to read full details.'}
           </p>
 
           {/* Footer */}

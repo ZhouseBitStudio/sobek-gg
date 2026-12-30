@@ -118,7 +118,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               <Flame className="w-5 h-5" style={{ color: accent }} />
               <h2 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>
-                {ar ? 'أحسن أبطال دلوقتي' : 'Best Champions Right Now'}
+                {ar ? 'أفضل الأبطال حاليًا' : 'Best Champions Right Now'}
               </h2>
               <span
                 className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold border"
@@ -174,7 +174,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                     style={{ backgroundColor: 'rgba(245, 196, 81, 0.2)', color: '#d97706' }}
                   >
                     <Trophy className="w-3 h-3" />
-                    {ar ? 'الأقوى دلوقتي' : '#1 Pick'}
+                    {ar ? 'الأقوى حاليًا' : '#1 Pick'}
                   </span>
                 )}
 
@@ -284,7 +284,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
             </div>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
               {ar
-                ? 'اضغط على أي بطل جوه التشكيلة عشان تفتح صفحة البيلد والرونز بتاعته.'
+                ? 'اضغط على أي بطل داخل التشكيلة لفتح صفحة البناء والرونز الخاصة به.'
                 : 'Click any champion in a composition to open their build and runes page.'}
             </p>
           </div>
@@ -428,7 +428,7 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
                     <div className="rounded-xl p-3.5 border space-y-1" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                       <div className="text-xs font-black flex items-center gap-1.5" style={{ color: '#059669' }}>
                         <Trophy className="w-3.5 h-3.5" />
-                        {ar ? 'تكسب إزاي؟' : 'Win Condition'}
+                        {ar ? 'شرط الفوز' : 'Win Condition'}
                       </div>
                       <p className="text-xs leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                         {displayWinCond}
@@ -442,9 +442,9 @@ export const MetaAndCompsSection: React.FC<MetaAndCompsSectionProps> = ({
               {displayPlan && (displayPlan.early || displayPlan.mid || displayPlan.late) && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                   {[
-                    { label: ar ? 'بدري (Early)' : 'Early Game', text: displayPlan.early },
-                    { label: ar ? 'نص الجيم (Mid)' : 'Mid Game', text: displayPlan.mid },
-                    { label: ar ? 'آخر الجيم (Late)' : 'Late Game', text: displayPlan.late },
+                    { label: ar ? 'البداية (Early)' : 'Early Game', text: displayPlan.early },
+                    { label: ar ? 'منتصف المباراة (Mid)' : 'Mid Game', text: displayPlan.mid },
+                    { label: ar ? 'نهاية المباراة (Late)' : 'Late Game', text: displayPlan.late },
                   ].map((phase) =>
                     phase.text ? (
                       <div

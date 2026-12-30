@@ -247,7 +247,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Career",
-        "role": "Support"
+        "role": "Support",
+        "photo": "/esports-players/lol-pc/hanwha-life-esports/career.webp"
       }
     ],
     "trophies": {
@@ -298,7 +299,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "ON",
-        "role": "Support"
+        "role": "Support",
+        "photo": "/esports-players/lol-pc/bilibili-gaming/on.webp"
       }
     ],
     "trophies": {
@@ -389,7 +391,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "About",
-        "role": "Bot (ADC)"
+        "role": "Bot (ADC)",
+        "photo": "/esports-players/lol-pc/jd-gaming/about.webp"
       },
       {
         "ign": "Vampire",
@@ -433,8 +436,7 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Lyncas",
-        "role": "Jungle",
-        "photo": "/esports-players/lol-pc/g2-esports/lyncas.webp"
+        "role": "Jungle"
       },
       {
         "ign": "Caps",
@@ -486,8 +488,7 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Yike",
-        "role": "Jungle",
-        "photo": "/esports-players/lol-pc/fnatic/yike.webp"
+        "role": "Jungle"
       },
       {
         "ign": "Vladi",
@@ -496,13 +497,11 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Doggo",
-        "role": "Bot (ADC)",
-        "photo": "/esports-players/lol-pc/fnatic/doggo.webp"
+        "role": "Bot (ADC)"
       },
       {
         "ign": "Labrov",
-        "role": "Support",
-        "photo": "/esports-players/lol-pc/fnatic/labrov.webp"
+        "role": "Support"
       }
     ],
     "trophies": {
@@ -552,8 +551,7 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Carzzy",
-        "role": "Bot (ADC)",
-        "photo": "/esports-players/lol-pc/movistar-koi/carzzy.webp"
+        "role": "Bot (ADC)"
       },
       {
         "ign": "Alvaro",
@@ -590,17 +588,16 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "Zamudo",
-        "role": "Top"
+        "role": "Top",
+        "photo": "/esports-players/lol-pc/flyquest/zamudo.webp"
       },
       {
         "ign": "Yukino",
-        "role": "Jungle",
-        "photo": "/esports-players/lol-pc/flyquest/yukino.webp"
+        "role": "Jungle"
       },
       {
         "ign": "Hwichan",
-        "role": "Mid",
-        "photo": "/esports-players/lol-pc/flyquest/hwichan.webp"
+        "role": "Mid"
       },
       {
         "ign": "Tactical",
@@ -608,7 +605,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Cryogen",
-        "role": "Support"
+        "role": "Support",
+        "photo": "/esports-players/lol-pc/flyquest/cryogen.webp"
       }
     ],
     "trophies": {
@@ -655,13 +653,11 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "FBI",
-        "role": "Bot (ADC)",
-        "photo": "/esports-players/lol-pc/team-liquid/fbi.webp"
+        "role": "Bot (ADC)"
       },
       {
         "ign": "Ackerman",
-        "role": "Support",
-        "photo": "/esports-players/lol-pc/team-liquid/ackerman.webp"
+        "role": "Support"
       }
     ],
     "trophies": {
@@ -703,7 +699,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Loki",
-        "role": "Mid"
+        "role": "Mid",
+        "photo": "/esports-players/lol-pc/cloud9/loki.webp"
       },
       {
         "ign": "Yeon",
@@ -804,13 +801,11 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Theocacs",
-        "role": "Jungle",
-        "photo": "/esports-players/lol-pc/anubis-gaming/theocacs.webp"
+        "role": "Jungle"
       },
       {
         "ign": "Giyuu",
-        "role": "Mid",
-        "photo": "/esports-players/lol-pc/anubis-gaming/giyuu.webp"
+        "role": "Mid"
       },
       {
         "ign": "Shy Carry",
@@ -850,7 +845,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "Xin",
-        "role": "Baron"
+        "role": "Baron",
+        "photo": "/esports-players/wild-rift/thundertalk-gaming/xin.webp"
       },
       {
         "ign": "XiaoBai",
@@ -866,7 +862,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "KK",
-        "role": "Dragon"
+        "role": "Dragon",
+        "photo": "/esports-players/wild-rift/thundertalk-gaming/kk.webp"
       },
       {
         "ign": "Geqian",
@@ -896,7 +893,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "Y1ze",
-        "role": "Baron"
+        "role": "Baron",
+        "photo": "/esports-players/wild-rift/fivepower/y1ze.webp"
       },
       {
         "ign": "Xiaomai",
@@ -912,7 +910,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "Soldier",
-        "role": "Mid"
+        "role": "Mid",
+        "photo": "/esports-players/wild-rift/fivepower/soldier.webp"
       },
       {
         "ign": "JT.lin11",
@@ -960,7 +959,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "ziyu",
-        "role": "Mid"
+        "role": "Mid",
+        "photo": "/esports-players/wild-rift/radiant-virtue/ziyu.webp"
       },
       {
         "ign": "Berry",
@@ -1081,23 +1081,28 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "Chenfeng",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/pursuit-of-primacy/chenfeng.webp"
       },
       {
         "ign": "Remake",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/pursuit-of-primacy/remake.webp"
       },
       {
         "ign": "Chenyi",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/pursuit-of-primacy/chenyi.webp"
       },
       {
         "ign": "Changsheng",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/pursuit-of-primacy/changsheng.webp"
       },
       {
         "ign": "xiaodu",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/pursuit-of-primacy/xiaodu.webp"
       }
     ],
     "achievements": [
@@ -1122,27 +1127,33 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "Black Sun",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/black-sun.webp"
       },
       {
         "ign": "Koozy",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/koozy.webp"
       },
       {
         "ign": "XB04",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/xb04.webp"
       },
       {
         "ign": "Akeno",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/akeno.webp"
       },
       {
         "ign": "D2C",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/d2c.webp"
       },
       {
         "ign": "TG Scor",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/king-esports/tg-scor.webp"
       }
     ],
     "achievements": [
@@ -1162,15 +1173,17 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       "Peakaboo"
     ],
     "region": "الفلبين / SMASH 2026 — نصف النهائي",
-    "noteAr": "",
+    "noteAr": "تم ربط صورتي Speltz (Jay Tabarangao) وTaymlaps (Gerald Bermundo) بشكل مؤكد؛ باقي صور التشكيلة (Arisen وKuro وMavis وMirai) محفوظة لحين تأكيد ربطها بالأسماء الحقيقية.",
     "roster": [
       {
         "ign": "Jay Tabarangao",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/peekaboo/speltz.webp"
       },
       {
         "ign": "Gerald Bermundo",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/peekaboo/taymlaps.webp"
       },
       {
         "ign": "Jave Conwi",
@@ -1208,27 +1221,33 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
     "roster": [
       {
         "ign": "YKRAD",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/ykrad.webp"
       },
       {
         "ign": "Gun",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/gun.webp"
       },
       {
         "ign": "Shumas",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/shumas.webp"
       },
       {
         "ign": "Vitinrlq",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/vitinrlq.webp"
       },
       {
         "ign": "Leite",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/leite.webp"
       },
       {
         "ign": "Pedro",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/wild-capivaras-blue/pedro.webp"
       }
     ],
     "achievements": [
@@ -1371,15 +1390,17 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       "NEKO"
     ],
     "region": "كوريا الجنوبية / SMASH 2026 — البطل (فاز 2-1 على Pursuit Of Primacy)",
-    "noteAr": "",
+    "noteAr": "في صور التشكيلة الرسمية وجائزة FMVP لبطولة Wild Rounds: SMASH 2026 ظهر اللاعب Rius بدل NEKO_DK.",
     "roster": [
       {
         "ign": "NEKO_GhonTube",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/neko-gaming/ghontube.webp"
       },
       {
         "ign": "NEKO_Xeno",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/neko-gaming/xeno.webp"
       },
       {
         "ign": "NEKO_DK",
@@ -1387,11 +1408,18 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       },
       {
         "ign": "NEKO_Luna",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/neko-gaming/luna.webp"
       },
       {
         "ign": "NEKO_Dal",
-        "role": "وتظهر RIUS في صورة التشكيلة الرسمية"
+        "role": "Player",
+        "photo": "/esports-players/wild-rift/neko-gaming/dal.webp"
+      },
+      {
+        "ign": "NEKO_Rius",
+        "role": "SMASH 2026 FMVP",
+        "photo": "/esports-players/wild-rift/neko-gaming/rius.webp"
       }
     ],
     "achievements": [
@@ -1535,27 +1563,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "johnqt",
         "realName": "Mohamed Amine Ouarid، المغرب",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/sentinels/johnqt.webp"
       },
       {
         "ign": "OXY",
         "realName": "Francis Hoang",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/sentinels/oxy.webp"
       },
       {
         "ign": "brawk",
         "realName": "Brock Somerhalder",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/sentinels/brawk.webp"
       },
       {
         "ign": "canezerra",
         "realName": "Alex Banyasz",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/sentinels/canezerra.webp"
       },
       {
         "ign": "keiko",
         "realName": "Georgio Sanassy",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/sentinels/keiko.webp"
       }
     ],
     "lineupPhoto": "/esports-players/valorant/sentinels/lineup.webp",
@@ -1589,27 +1622,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "kaajak",
         "realName": "Kajetan Haremski",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/fnatic/kaajak.webp"
       },
       {
         "ign": "Cloud",
         "realName": "Kirill Nehozhin",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/fnatic/cloud.webp"
       },
       {
         "ign": "marteen",
         "realName": "Martin Pátek",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/fnatic/marteen.webp"
       },
       {
         "ign": "valyn",
         "realName": "Jacob Batio",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/fnatic/valyn.webp"
       },
       {
         "ign": "Minny",
         "realName": "Patrik Hušek",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/fnatic/minny.webp"
       }
     ],
     "lineupPhoto": "/esports-players/valorant/fnatic/lineup.webp",
@@ -1645,17 +1683,20 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "f0rsakeN",
         "realName": "Jason Susanto",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/paper-rex/f0rsaken.webp"
       },
       {
         "ign": "something",
         "realName": "Ilya Petrov",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/paper-rex/something.webp"
       },
       {
         "ign": "invy",
         "realName": "Adrian Jiggs Reyes",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/paper-rex/invy.webp"
       },
       {
         "ign": "primmie",
@@ -1665,7 +1706,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "PatMen",
         "realName": "Patrick Mendoza",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/paper-rex/patmen.webp"
       }
     ],
     "achievements": [
@@ -1700,27 +1742,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "Rossy",
         "realName": "Daniel Abedrabbo، IGL",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/edward-gaming/rossy.webp"
       },
       {
         "ign": "iamgrq",
         "realName": "Gao Ruiqi",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/edward-gaming/iamgrq.webp"
       },
       {
         "ign": "yosemite",
         "realName": "Wang Lei",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/edward-gaming/yosemite.webp"
       },
       {
         "ign": "Jieni7",
         "realName": "Zhang Juntai",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/edward-gaming/jieni7.webp"
       },
       {
         "ign": "stew",
         "realName": "Park Young-chan",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/edward-gaming/stew.webp"
       }
     ],
     "socials": {
@@ -1750,22 +1797,26 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "BeYN",
         "realName": "Kang Ha-bin",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/kiwoom-drx/beyn.webp"
       },
       {
         "ign": "winter",
         "realName": "Jeon Hyeon-wu",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/kiwoom-drx/winter.webp"
       },
       {
         "ign": "Yong",
         "realName": "Kim Ho-yong",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/kiwoom-drx/yong.webp"
       },
       {
         "ign": "Flashback",
         "realName": "Cho Min-hyuk، عودة من الاعتزال",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/kiwoom-drx/flashback.webp"
       }
     ],
     "achievements": [
@@ -1796,27 +1847,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "t3xture",
         "realName": "Kim Na-ra",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/gen-g/t3xture.webp"
       },
       {
         "ign": "Karon",
         "realName": "Kim Won-tae",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/gen-g/karon.webp"
       },
       {
         "ign": "MaKo",
         "realName": "Kim Myeong-kwan، من DRX",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/gen-g/mako.webp"
       },
       {
         "ign": "Dambi",
         "realName": "Lee Hyuk-kyu",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/gen-g/dambi.webp"
       },
       {
         "ign": "Ray",
         "realName": "Oh Eun-hyuk",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/gen-g/ray.webp"
       }
     ],
     "achievements": [
@@ -1849,12 +1905,14 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "benjyfishy",
         "realName": "Benjamin David Fish",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/team-heretics/benjyfishy.webp"
       },
       {
         "ign": "RieNs",
         "realName": "Enes Ecirli",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/team-heretics/riens.webp"
       },
       {
         "ign": "chloric",
@@ -1900,27 +1958,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "tkzin",
         "realName": "Enzo Zimiani",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/loud/tkzin.webp"
       },
       {
         "ign": "DaviH",
         "realName": "David Cruz",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/loud/davih.webp"
       },
       {
         "ign": "cortezia",
         "realName": "Gabriel Cortez",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/loud/cortezia.webp"
       },
       {
         "ign": "artzin",
         "realName": "Arthur Araujo، IGL",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/loud/artzin.webp"
       },
       {
         "ign": "basic",
         "realName": "Luis Henrique Ferlin Tessaro",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/loud/basic.webp"
       }
     ],
     "achievements": [
@@ -1952,17 +2015,20 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "Ethan",
         "realName": "Ethan Arnold، IGL",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/nrg/ethan.webp"
       },
       {
         "ign": "mada",
         "realName": "Adam Pampuch",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/nrg/mada.webp"
       },
       {
         "ign": "skuba",
         "realName": "Logan Jenkins",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/nrg/skuba.webp"
       },
       {
         "ign": "eeiu",
@@ -1972,7 +2038,8 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "zekken",
         "realName": "Zachary Patrone، اكتملت به التشكيلة 4 ديسمبر 2026",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/nrg/zekken.webp"
       }
     ],
     "achievements": [
@@ -2003,27 +2070,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "trent",
         "realName": "Trent Cairns",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/g2-esports/trent.webp"
       },
       {
         "ign": "leaf",
         "realName": "Nathan Orf",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/g2-esports/leaf.webp"
       },
       {
         "ign": "kiNgg",
         "realName": "Francisco Aravena، IGL",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/g2-esports/kingg.webp"
       },
       {
         "ign": "Sato",
         "realName": "Eduardo Nagahama",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/g2-esports/sato.webp"
       },
       {
         "ign": "HYUNMIN",
         "realName": "Song Hyun-min، من DRX",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/g2-esports/hyunmin.webp"
       }
     ],
     "achievements": [
@@ -2056,27 +2128,32 @@ export const FAMOUS_TEAMS_2026: FamousTeamEntry[] = [
       {
         "ign": "TenZ",
         "realName": "Tyson Ngo، عودة من اعتزال سنتين",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/t1/tenz.webp"
       },
       {
         "ign": "crashies",
         "realName": "Austin Roberts، من Fnatic",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/t1/crashies.webp"
       },
       {
         "ign": "stax",
         "realName": "Kim Gu-taek، IGL",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/t1/stax.webp"
       },
       {
         "ign": "BuZz",
         "realName": "Yu Byeong-cheol",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/t1/buzz.webp"
       },
       {
         "ign": "iZu",
         "realName": "Ham Woo-ju",
-        "role": "Player"
+        "role": "Player",
+        "photo": "/esports-players/valorant/t1/izu.webp"
       }
     ],
     "lineupPhoto": "/esports-players/valorant/t1/lineup.webp",

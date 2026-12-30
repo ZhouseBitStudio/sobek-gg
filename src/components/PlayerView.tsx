@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ExternalLink, Trophy } from 'lucide-react';
 import { valorantRosterFor } from '../data/valorantData';
+import { findFamousTeam } from '../data/famousTeams2026';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { teamAccent } from '../data/teamAccents';
 import { stripYearFromTitle } from './CreatorsHubView';
@@ -69,6 +70,28 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
         setLoading(false);
         return;
       }
+      // First check the curated late-2026 / 2027 famous team rosters so every
+      // LoL PC, Wild Rift, and VALORANT player card (incl. Neko Gaming, EDG,
+      // T1, Sentinels) resolves immediately with its local portrait.
+      const famousTeam = findFamousTeam(game, team);
+      const famousPlayer = famousTeam?.roster.find(
+        (p) => norm(p.ign) === norm(name)
+      );
+      if (famousTeam && famousPlayer) {
+        if (!active) return;
+        setFacts({
+          name: famousPlayer.ign,
+          team: famousTeam.name,
+          game,
+          photo: famousPlayer.photo || null,
+          teammates: famousTeam.roster
+            .map((p) => p.ign)
+            .filter((ign) => norm(ign) !== norm(famousPlayer.ign)),
+        });
+        setLoading(false);
+        return;
+      }
+
       if (game === 'valorant') {
         const roster = valorantRosterFor(team);
         const found = roster?.players.find((p) => norm(p.player) === norm(name));
@@ -161,10 +184,10 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
   if (!facts) {
     return (
       <div className="page-wrap py-10 space-y-3">
-        <h1 className="text-2xl font-black">{ar ? 'اللاعب مش موجود' : 'Player not found'}</h1>
+        <h1 className="text-2xl font-black">{ar ? 'اللاعب غير موجود' : 'Player not found'}</h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
           {ar
-            ? 'الصفحة دي بتفتح من صفحة الفريق، واللاعب اللي طلبته مش في التشكيلة الحالية.'
+            ? 'تُفتح هذه الصفحة من صفحة الفريق، واللاعب المطلوب ليس ضمن التشكيلة الحالية.'
             : 'This page opens from a team page, and that player is not in the current roster.'}
         </p>
         <a href="/esports/teams" className="text-sm font-bold" style={{ color: 'var(--accent-blue)' }}>
@@ -238,7 +261,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
       {facts.teammates.length > 0 && (
         <section className="space-y-3">
-          <h2 className="section-head__title">{ar ? 'زمايله في التشكيلة' : 'In the roster with him'}</h2>
+          <h2 className="section-head__title">{ar ? 'زملاؤه في التشكيلة' : 'In the roster with him'}</h2>
           <div className="flex flex-wrap gap-2">
             {facts.teammates.map((mate) => (
               <a
@@ -256,7 +279,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
       {fixtures.length > 0 && (
         <section className="space-y-3">
-          <h2 className="section-head__title">{ar ? 'مباريات الفريق الجاية' : "The team's next matches"}</h2>
+          <h2 className="section-head__title">{ar ? 'مباريات الفريق القادمة' : "The team's next matches"}</h2>
           <div className="divide-y rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
             {fixtures.map((m) => (
               <div key={m.id} className="px-4 py-3 flex items-center justify-between gap-3 text-[13px]">

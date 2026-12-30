@@ -64,25 +64,25 @@ interface CoachModalProps {
 
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
   all: [
-    { ar: 'إزاي أعمل Carry في الرانك؟', en: 'How do I carry solo queue?' },
+    { ar: 'كيف أقود فريقي للفوز في المباريات المصنّفة؟', en: 'How do I carry solo queue?' },
     { ar: 'تريكة وبيلد Yasuo', en: 'Yasuo pro tricks & build' },
-    { ar: 'إزاي أكسر التانكات؟', en: 'How do I counter tanks?' },
+    { ar: 'كيف أتغلب على الأبطال الصلبين؟', en: 'How do I counter tanks?' },
     { ar: 'تريكة Jump Peeking في VALORANT', en: 'VALORANT Jump Peeking trick' },
   ],
   'wild-rift': [
     { ar: 'تريكة وبيلد Lee Sin في Wild Rift', en: 'Wild Rift Lee Sin tricks & build' },
-    { ar: 'أحسن أدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
-    { ar: 'إزاي أتحكم في الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
+    { ar: 'أفضل الأدوات ضد الأبطال الصلبين', en: 'Best anti-tank items in Wild Rift' },
+    { ar: 'كيف أتحكم في التنين والبارون؟', en: 'Playing around Dragon & Baron?' },
   ],
   'lol-pc': [
     { ar: 'تريكة وبيلد Zed في LoL PC', en: 'LoL PC Zed tricks & build' },
-    { ar: 'إزاي أعمل Wave Management صح؟', en: 'Wave management guide?' },
+    { ar: 'كيف أدير موجات الجنود بشكل صحيح؟', en: 'Wave management guide?' },
     { ar: 'تريكة Thresh و Lux', en: 'Thresh & Lux botlane tricks' },
   ],
   valorant: [
     { ar: 'قاعدة الـ Economy في VALORANT', en: 'VALORANT economy rules' },
     { ar: 'تريكة Deadzoning و Slicing the Pie', en: 'Deadzoning & Slicing the Pie' },
-    { ar: 'أحسن Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
+    { ar: 'أفضل إعدادات التصويب للمحترفين', en: 'Best pro VALORANT crosshairs' },
   ],
 };
 
@@ -1295,14 +1295,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         const limitMsg =
           lang === 'ar'
             ? [
-                'خلصت الـ 15 سؤال المجانيين بتوعك النهارده يا بطل!',
+                'انتهت الأسئلة الـ 15 المجانية لهذا اليوم!',
                 '',
-                'أفضل طريقة عشان تكمّل براحتك من غير ما تستنى لبكرة (مجانية 100% ومفتاحك محفوظ في جهازك بس):',
+                'أفضل طريقة لمتابعة الاستخدام دون انتظار الغد (مجانية 100% ومفتاحك محفوظ في جهازك فقط):',
                 '1. افتح Google AI Studio: https://aistudio.google.com/apikey',
-                '2. سجّل دخول بحساب جوجل بتاعك ودوس Create API key.',
-                '3. انسخ الـ API key، وادخل على خانة الإعدادات (Settings) في أعلى الشات وحطه هناك ودوس حفظ.',
+                '2. سجّل الدخول بحساب Google الخاص بك واضغط على Create API key.',
+                '3. انسخ مفتاح الـ API، وافتح قائمة الإعدادات (Settings) أعلى المحادثة، ثم الصقه واضغط حفظ.',
                 '',
-                'أول ما تحفظه، سوبك هيكمّل معاك فوراً بنفس الروح والسرعة على حصتك المجانية من جوجل!',
+                'بمجرد حفظه، سيتابع SOBEK العمل معك فورًا بنفس السرعة عبر حصتك المجانية من Google!',
               ].join('\n')
             : [
                 "You've used your 15 free questions for today!",
@@ -1527,7 +1527,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             title={
               userGeminiKey
                 ? lang === 'ar'
-                  ? 'إعدادات AI — شغال بمفتاحك المجاني من جوجل'
+                  ? 'إعدادات AI — يعمل بمفتاحك المجاني من جوجل'
                   : 'AI settings — using your free Google key'
                 : lang === 'ar'
                 ? 'إعدادات AI — أضف مفتاح Gemini المجاني'
@@ -1635,7 +1635,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                 role: 'user',
                 content:
                   noteText.trim() ||
-                  (lang === 'ar' ? 'حلّل صورة الماتش دي' : 'Analyze this match screenshot'),
+                  (lang === 'ar' ? 'حلّل صورة هذه المباراة' : 'Analyze this match screenshot'),
               },
               {
                 id: `a-match-${Date.now() + 1}`,
@@ -1703,7 +1703,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             <div className="flex-1 overflow-y-auto p-2.5 space-y-1">
               {threads.length === 0 ? (
                 <div className="text-xs p-4 text-center" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'مفيش محادثات محفوظة لسه.' : 'No saved chats yet.'}
+                  {lang === 'ar' ? 'لا توجد محادثات محفوظة بعد.' : 'No saved chats yet.'}
                 </div>
               ) : (
                 threads.map((t) => {

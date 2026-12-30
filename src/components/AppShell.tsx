@@ -464,7 +464,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'tips', labelAr: 'النصائح والتريكات', labelEn: 'TIPS & TRICKS', icon: <Lightbulb className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'matches', labelAr: 'المباريات', labelEn: 'MATCHES', icon: <HorusMatchesIcon className="w-4 h-4" />, group: 'esports' },
-    { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <HorusTeamsIcon className="w-4 h-4" />, group: 'esports' },
+    { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <HorusTeamsIcon className="w-4 h-4" /> },
   ];
   const primaryNavItems = navItems.filter((i) => !i.group);
   const toolsNavItems = navItems.filter((i) => i.group === 'tools');
@@ -781,7 +781,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </div>
                 <p className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'المنصة مرفوعة على سيرفرات مدفوعة — دعمكم البسيط بيفرق معانا جدًا عشان نكمّل ونطوّر أكتر.'
+                    ? 'المنصة مستضافة على خوادم مدفوعة — دعمكم البسيط يصنع فارقًا كبيرًا للاستمرار والتطوير.'
                     : 'We run on paid servers — your support helps us keep building and improving.'}
                 </p>
               </div>
@@ -1245,7 +1245,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان سوبك AI يجاوبك في أي وقت!'
+                ? 'كيف يمكنني مساعدتك؟ ستجد لدينا دليل الأبطال والأدوات، والبناءات، وصنّاع المحتوى، والبطولات والمباريات المباشرة، إضافةً إلى سوبك AI للإجابة عن أسئلتك في أي وقت.'
                 : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Sobek AI anytime!'}
             </p>
           </div>
@@ -1346,7 +1346,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'المنصة مجانية 100% ومستمرة بدعمكم. تقدر تدعمنا عبر فودافون كاش (داخل مصر) أو PayPal (من أي دولة)، أو تتواصل معنا على واتساب:'
+                ? 'المنصة مجانية 100% ومستمرة بدعمكم. يمكنك دعمنا عبر فودافون كاش (داخل مصر) أو PayPal (من أي دولة)، أو التواصل معنا عبر واتساب:'
                 : '100% free esports platform. Support us via Vodafone Cash (Egypt) or PayPal (worldwide), or reach out directly on WhatsApp:'}
             </p>
 
@@ -1894,7 +1894,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
                 <p className="text-[11px] text-center leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات سوبك تلقائياً.'
+                    ? 'الحساب اختياري 100% — يمكنك متابعة تصفح الموقع بدون تسجيل، وعند التسجيل تُحفظ مفضلتك ومحادثات سوبك تلقائيًا.'
                     : '100% optional — browse freely without an account, or sign in to sync your favorites & Sobek chats across devices.'}
                 </p>
               </form>

@@ -747,16 +747,16 @@ const COLOR_KEYWORDS: Array<[RegExp, string]> = [
   [/درع حماية|درعًا مؤقتًا|درع مؤقت|شيلد|حاجز مؤقت|حاجزًا مؤقتًا|حاجز|تدريع|shield/gi, SKILL_STAT_CLASSES.shield],
   [/مقاومة التثبيت|مقاومة تثبيت|الصمود|صمود|tenacity/gi, SKILL_STAT_CLASSES.tenacity],
   [/استعادة المانا|استعادة مانا|تجديد المانا|mana regen/gi, SKILL_STAT_CLASSES.mana],
-  [/الطاقة السحرية|طاقة سحرية|المانا|مانا|mana/gi, SKILL_STAT_CLASSES.mana],
-  [/تجديد الصحة|تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة|صحت|دمه|دمك|دمها|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
-  [/قوة القدرات|قوة القدرة|قوة قدرة|قوة المهارات|قوة سحرية|القوى السحرية|ability power|\bAP\b/gi, SKILL_STAT_CLASSES.ap],
+  [/المانا القصوى|ماناك القصوى|مانا قصوى|المانا|ماناك|مانا|mana/gi, SKILL_STAT_CLASSES.mana],
+  [/تجديد الصحة|تجديد|يتجدد|تتجدد|بيتجدد|علاج|يتعالج|تعالج|يعالج|بيعالج|شفاء|بيهيل|يهيل|هيل|يستعيد|استعادة|صحة الهدف القصوى|صحة|صحت|دمه|دمك|دمها|heal(?:ing|s|ed)?|health|regen(?:eration|erates|erating)?|restore[sd]?|restoring|\bHP\b/gi, SKILL_STAT_CLASSES.heal],
+  [/قوة القدرات|قوة القدرة|قوة قدرتك|قوة قدرة|قوة قدرات|قوة المهارات|قوة سحرية|القوى السحرية|ability power|\bAP\b/gi, SKILL_STAT_CLASSES.ap],
   [/ضرر سحري|ضررًا سحريًا|ضرر السحر|سحري|سحر|magic damage|magic/gi, SKILL_STAT_CLASSES.magic],
-  [/قوة الهجوم|قوة هجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bAD\b/gi, SKILL_STAT_CLASSES.ad],
+  [/قوة الهجوم|قوة هجومك الأساسية|قوة هجومك الإضافية|قوة هجومك|قوة هجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bAD\b/gi, SKILL_STAT_CLASSES.ad],
   [/ضرر جسدي|ضررًا جسديًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر مادي|فيزيائي|فيزيكال|جسدي|جسدية|مادي|physical damage|physical/gi, SKILL_STAT_CLASSES.physical],
   [/درع جسدي|درعًا جسديًا|دروع|الدرع الجسدي|armor/gi, SKILL_STAT_CLASSES.armor],
   [/درع(?!و)|shield/gi, SKILL_STAT_CLASSES.shield],
   [/بطء|تباطؤ|يبطئ|أبطأ|أسرع|سلو|slow|سرعة/gi, SKILL_STAT_CLASSES.speed],
-  [/تسارع القدرات|تسارع القدرة|تسريع المهارات|تسارع قدرة|تسارع|ability haste/gi, SKILL_STAT_CLASSES.haste],
+  [/تقليل مدة انتظار تعاويذ الاستدعاء|تقليل مدة انتظار القدرات|تقليل مدة انتظار قدراتك|تسارع القدرات|تسارع القدرة|تسريع المهارات|تسارع قدرة|تسارع|ability haste/gi, SKILL_STAT_CLASSES.haste],
   [/دهب|ذهب|gold/gi, SKILL_STAT_CLASSES.gold],
   [/انتظار|تبريد|كولداون|cooldown|مدى|range|مدة|ثواني|ثوانٍ|ثانية|seconds?/gi, SKILL_STAT_CLASSES.cooldown],
   [/ضرر|damage/gi, SKILL_STAT_CLASSES.damage],
@@ -775,6 +775,13 @@ function numberClass(text: string, start: number, end: number): string {
   for (const ch of ['•', '|', '.', '،', ';', '؛', '\n']) {
     const i = text.indexOf(ch, end);
     if (i >= 0 && i < hi) hi = i;
+  }
+  const tokenStr = text.slice(start, end);
+  const clause = text.slice(lo, hi);
+  // A percentage describing Tenacity reduction (e.g. "تقلل مدة التثبيت والإبطاء بنسبة 30%")
+  // belongs to Tenacity (#c4b5fd), NOT cooldown slate gray because of "مدة".
+  if (/%/.test(tokenStr) && /(?:تقليلًا لمدة|تقليل مدة|تقلل مدة أغلب|مقاومتي?)\s+(?:ال)?تثبيت|مقاومة\s+التثبيت|صمود|tenacity/i.test(clause)) {
+    return SKILL_STAT_CLASSES.tenacity;
   }
   let best: string = SKILL_STAT_CLASSES.neutral;
   let bestDistance = Infinity;
@@ -810,7 +817,7 @@ function numberClass(text: string, start: number, end: number): string {
 }
 
 const SKILL_TOKEN_RE =
-  /(نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|ضرر حرج|ضربة حرجة|فرصة ضربة حرجة|فرصة حرجة|ضرر سحري|ضررًا سحريًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر جسدي|ضررًا جسديًا|ضرر مادي|ضرر حقيقي|ضررًا حقيقيًا|مقاومة السحر|مقاومة سحر|مقاومة التثبيت|مقاومة تثبيت|الصمود|قوة القدرات|قوة القدرة|قوة المهارات|القوى السحرية|قوة الهجوم|ضرر الهجوم|سرعة الهجوم|سرعة هجوم|سرعة الحركة|سرعة حركة|سرقة الحياة|الامتصاص الشامل|تسارع القدرات|تسريع المهارات|اختراق الدروع|اختراق السحر|استعادة المانا|المانا|مانا|درع حماية|حاجز مؤقت|درع مؤقت|تجديد الصحة|تجديد صحة|critical strike chance|critical strike|critical damage|crit chance|attack speed|move(?:ment)? speed|ability power|attack damage|ability haste|magic resist|magic damage|physical damage|true damage|life ?steal|omnivamp|lethality|tenacity|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/gi;
+  /(نسبة الضربة الحرجة|الضربة الحرجة|ضرر الضربة الحرجة|فرصة الضربة الحرجة|فرصة ضربة حرجة|ضرر حرج|ضربة حرجة|فرصة حرجة|ضرر سحري|ضررًا سحريًا|ضرر فيزيائي|ضررًا فيزيائيًا|ضرر فيزيكال|ضرر جسدي|ضررًا جسديًا|ضرر مادي|ضرر حقيقي|ضررًا حقيقيًا|مقاومة السحر|مقاومة سحر|مقاومة التثبيت|مقاومة تثبيت|الصمود|صمود|قوة القدرات|قوة القدرة|قوة قدرتك|قوة قدرة|قوة المهارات|القوى السحرية|قوة الهجوم|قوة هجومك الأساسي|قوة هجومك الإضافي|قوة هجومك|قوة هجوم|ضرر الهجوم|سرعة الهجوم|سرعة هجوم|سرعة الحركة|سرعة حركة|سرقة الحياة الشاملة|سرقة حياة شاملة|سرقة الحياة|سرقة حياة|الامتصاص الشامل|تقليل مدة انتظار تعاويذ الاستدعاء|تقليل مدة انتظار القدرات|تسارع القدرات|تسريع المهارات|اختراق الدروع|اختراق السحر|استعادة المانا|المانا القصوى|ماناك|المانا|مانا|درع حماية|حاجز مؤقت|درع مؤقت|تجديد الصحة|تجديد صحة|صحة الهدف القصوى|صحتك القصوى|صحته القصوى|صحتهم|صحتك|صحة|علاج|critical strike chance|critical strike|critical damage|crit chance|attack speed|move(?:ment)? speed|ability power|attack damage|ability haste|magic resist|magic damage|physical damage|true damage|life ?steal|omnivamp|lethality|tenacity|\bAD\b|\bAP\b|\bHP\b|\bMR\b|\bArmor\b|\bMana\b)|([+\-]?\d+(?:\.\d+)?(?:\s*[/–—-]\s*[+\-]?\d+(?:\.\d+)?)*(?:\s*%)?)/gi;
 
 export function colorizeSkillText(text: string): SkillTextSegment[] {
   if (!text) return [];

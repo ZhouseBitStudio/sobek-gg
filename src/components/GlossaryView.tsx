@@ -36,7 +36,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
         </h1>
         <p className="mt-2 text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
           {ar
-            ? 'كل مصطلح هتشوفه في البطولات وفي الشات، مشروح بالعربي في سطرين. اكتب أي كلمة واقرأ معناها.'
+            ? 'كل مصطلح تراه في البطولات والمحادثة، مشروح بالعربية في سطرين. اكتب أي كلمة واقرأ معناها.'
             : 'Every term you meet in the broadcasts and in chat, explained in two lines. Type a word and read what it means.'}
         </p>
       </header>
@@ -91,7 +91,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
       {grouped.length === 0 ? (
         <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'مفيش مصطلح بالاسم ده. جرّب كلمة أقصر.' : 'No term matches that. Try a shorter word.'}
+          {ar ? 'لا يوجد مصطلح بهذا الاسم. جرّب كلمة أقصر.' : 'No term matches that. Try a shorter word.'}
         </p>
       ) : (
         grouped.map((group) => (

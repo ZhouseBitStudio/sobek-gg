@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Coins,
   Layers,
   Loader2,
   Package,
@@ -19,6 +18,7 @@ import {
   type AugmentRarity,
   type AugmentsDataset,
 } from './AugmentCard';
+import { ItemTooltip } from './ItemTooltip';
 import { getItemIcon } from '../data/cdn';
 import { LOL_ITEMS_AR } from '../data/itemDescriptionsAr';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
@@ -291,45 +291,51 @@ export const ModesSection: React.FC<ModesSectionProps> = ({
   const filteredMain = useMemo(() => filterCards(mainCards), [mainCards, searchQ, rarityFilter, groupFilter, modeKey]);
   const filteredExtra = useMemo(() => filterCards(extraCards), [extraCards, searchQ, rarityFilter, groupFilter, modeKey]);
 
-  // Mode-exclusive LoL PC items
-  const modeItems = useMemo(() => {
+  // Mode-exclusive LoL PC items grouped identically to ItemsEncyclopediaTab
+  const modeItemGroups = useMemo(() => {
     if (game !== 'lol-pc') return [];
-    const ids = new Set<string>();
-    if (mode === 'arena') {
-      ARENA_ONLY_LOL_IDS.forEach((id) => ids.add(id));
-      ARAM_AND_ARENA_LOL_IDS.forEach((id) => ids.add(id));
-    } else {
-      ARAM_ONLY_LOL_IDS.forEach((id) => ids.add(id));
-      ARAM_AND_ARENA_LOL_IDS.forEach((id) => ids.add(id));
-      RIFT_AND_ARAM_LOL_IDS.forEach((id) => ids.add(id));
-    }
-    const list = [...ids]
-      .map((id) => {
-        const raw = allItems[id];
-        if (!raw) return null;
-        const canonicalEn = raw.nameEn || raw.name;
-        const guide = getSimpleItemGuide('lol-pc', canonicalEn, id);
-        const arOverride = LOL_ITEMS_AR[id];
-        const tag = ARENA_ONLY_LOL_IDS.has(id)
-          ? lang !== 'en' ? 'Arena فقط' : 'Arena Only'
-          : ARAM_ONLY_LOL_IDS.has(id)
-          ? lang !== 'en' ? 'ARAM فقط' : 'ARAM Only'
-          : RIFT_AND_ARAM_LOL_IDS.has(id)
-          ? lang !== 'en' ? 'وادي الاستدعاء وARAM' : "Summoner's Rift & ARAM"
-          : lang !== 'en' ? 'ARAM وArena' : 'ARAM & Arena';
-        return {
-          id,
-          nameEn: canonicalEn,
-          nameAr: guide?.nameAr || (raw.name !== canonicalEn ? raw.name : canonicalEn),
-          gold: raw.gold?.total || 0,
-          iconUrl: getItemIcon(id, liveVersion) || '',
-          modeTag: tag,
-          desc: arOverride?.descAr || guide?.oneLine?.replace(/<[^>]+>/g, '') || raw.plaintext || '',
-        };
+    const defs: Array<{ key: string; ar: string; en: string; color: string; ids: Set<string> }> =
+      mode === 'arena'
+        ? [
+            { key: 'aram-arena', ar: 'أدوات ARAM و Arena المشتركة', en: 'ARAM & Arena Shared Items', color: '#a855f7', ids: ARAM_AND_ARENA_LOL_IDS },
+            { key: 'arena', ar: 'أدوات Arena فقط', en: 'Arena Exclusive Items', color: '#f59e0b', ids: ARENA_ONLY_LOL_IDS },
+          ]
+        : [
+            { key: 'aram-arena', ar: 'أدوات ARAM و Arena المشتركة', en: 'ARAM & Arena Shared Items', color: '#a855f7', ids: ARAM_AND_ARENA_LOL_IDS },
+            { key: 'aram', ar: 'أدوات ARAM فقط', en: 'ARAM Exclusive Items', color: '#38bdf8', ids: ARAM_ONLY_LOL_IDS },
+            { key: 'rift-aram', ar: 'مشتركة: وادي الاستدعاء وARAM', en: "Shared: Summoner's Rift & ARAM", color: '#22c55e', ids: RIFT_AND_ARAM_LOL_IDS },
+          ];
+
+    return defs
+      .map((grp) => {
+        const items = [...grp.ids]
+          .map((id) => {
+            const raw = allItems[id];
+            if (!raw) return null;
+            const canonicalEn = raw.nameEn || raw.name;
+            const guide = getSimpleItemGuide('lol-pc', canonicalEn, id);
+            const arOverride = LOL_ITEMS_AR[id];
+            const arName = guide?.nameAr || (raw.name !== canonicalEn ? raw.name : canonicalEn);
+            const plainArTip = guide?.oneLine?.replace(/<[^>]+>/g, '').trim() || arOverride?.descAr || '';
+            const plainEnTip = raw.plaintext?.trim() || '';
+            return {
+              id,
+              nameEn: canonicalEn,
+              nameAr: arName,
+              gold: raw.gold?.total || 0,
+              iconUrl: getItemIcon(id, liveVersion) || '',
+              raw,
+              plainArTip,
+              plainEnTip,
+              groupLabel: lang !== 'en' ? grp.ar : grp.en,
+              borderColor: grp.color,
+            };
+          })
+          .filter((x): x is NonNullable<typeof x> => Boolean(x))
+          .sort((a, b) => b.gold - a.gold);
+        return { ...grp, items };
       })
-      .filter((x): x is NonNullable<typeof x> => Boolean(x))
-      .sort((a, b) => b.gold - a.gold);
-    return list;
+      .filter((g) => g.items.length > 0);
   }, [game, mode, allItems, lang, liveVersion]);
 
   // Dedicated single card detail page
@@ -588,8 +594,8 @@ export const ModesSection: React.FC<ModesSectionProps> = ({
                         { id: 'all', ar: 'الكل', en: 'All', count: rarityCounts.all, border: 'var(--border-subtle)', text: 'var(--text-primary)' },
                         { id: 'silver', ar: 'فضي', en: 'Silver', count: rarityCounts.silver, border: RARITY_STYLE.silver.badgeBorder, text: RARITY_STYLE.silver.badgeText },
                         { id: 'gold', ar: 'ذهبي', en: 'Gold', count: rarityCounts.gold, border: RARITY_STYLE.gold.badgeBorder, text: RARITY_STYLE.gold.badgeText },
-                        { id: 'prismatic', ar: 'أعلى ندرة', en: 'Prismatic', sub: 'Prismatic', count: rarityCounts.prismatic, border: RARITY_STYLE.prismatic.badgeBorder, text: RARITY_STYLE.prismatic.badgeText },
-                      ] as Array<{ id: 'all' | AugmentRarity; ar: string; en: string; sub?: string; count: number; border: string; text: string }>
+                        { id: 'prismatic', ar: 'أعلى ندرة', en: 'Prismatic', count: rarityCounts.prismatic, border: RARITY_STYLE.prismatic.badgeBorder, text: RARITY_STYLE.prismatic.badgeText },
+                      ] as Array<{ id: 'all' | AugmentRarity; ar: string; en: string; count: number; border: string; text: string }>
                     ).map((btn) => {
                       const active = rarityFilter === btn.id;
                       return (
@@ -605,11 +611,6 @@ export const ModesSection: React.FC<ModesSectionProps> = ({
                           }}
                         >
                           <span>{lang !== 'en' ? btn.ar : btn.en}</span>
-                          {lang !== 'en' && btn.sub && (
-                            <span dir="ltr" className="text-[10px] opacity-80">
-                              {btn.sub}
-                            </span>
-                          )}
                           <span dir="ltr" className="text-[10.5px] opacity-75 tabular-nums">
                             ({btn.count})
                           </span>
@@ -646,7 +647,7 @@ export const ModesSection: React.FC<ModesSectionProps> = ({
                       <option value="all">{lang !== 'en' ? 'اختر مجموعة...' : 'Select a group...'}</option>
                       {wrGroups.map((g) => (
                         <option key={g.id} value={g.id}>
-                          {lang !== 'en' ? `${g.ar} (${g.en})` : g.en}
+                          {lang !== 'en' ? g.ar : g.en}
                         </option>
                       ))}
                     </select>
@@ -727,65 +728,89 @@ export const ModesSection: React.FC<ModesSectionProps> = ({
                   : 'Standard Wild Rift items remain under the Items tab; LoL PC items are never copied here.'}
               </p>
             </div>
-          ) : modeItems.length === 0 ? (
+          ) : modeItemGroups.length === 0 ? (
             <div className="py-10 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'جاري تحميل أدوات النمط...' : 'Loading mode items...'}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {modeItems.map((it) => (
-                <button
-                  key={it.id}
-                  type="button"
-                  onClick={() => navigateRoute(`/items/lol-pc/${encodeURIComponent(lolItemUrlSegment(it.id))}`)}
-                  className="ui-card p-3.5 text-start flex items-start gap-3 cursor-pointer transition-colors hover:opacity-95"
-                >
-                  {it.iconUrl && (
-                    <img
-                      src={it.iconUrl}
-                      alt={it.nameEn}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-12 h-12 rounded-lg shrink-0 object-cover border"
-                      style={{ borderColor: 'rgba(205, 174, 110, 0.45)' }}
-                    />
-                  )}
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        className="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold border"
-                        style={{
-                          borderColor: 'rgba(205,174,110,0.4)',
-                          backgroundColor: 'rgba(205,174,110,0.1)',
-                          color: 'var(--brand-gold)',
-                        }}
-                      >
-                        LoL PC · {it.modeTag}
-                      </span>
-                      <span
-                        dir="auto"
-                        className="inline-flex items-center gap-1 text-[10.5px] font-bold tabular-nums"
-                        style={{ color: 'var(--amber-text)' }}
-                      >
-                        <Coins className="w-3 h-3" />
-                        <span>{lang !== 'en' ? `${it.gold} قطعة ذهب` : `${it.gold}g`}</span>
-                      </span>
+            <div className="space-y-6">
+              {modeItemGroups.map((grp) => (
+                <section key={grp.key} className="space-y-3">
+                  <div
+                    className="flex items-center justify-between gap-2 pb-1.5 border-b"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: grp.color }} />
+                      <h3 className="text-xs sm:text-sm font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                        {lang !== 'en' ? grp.ar : grp.en}
+                      </h3>
                     </div>
-                    <div className="text-sm font-black leading-snug truncate" style={{ color: 'var(--text-primary)' }}>
-                      {lang !== 'en' ? it.nameAr : it.nameEn}
-                    </div>
-                    {lang !== 'en' && it.nameAr !== it.nameEn && (
-                      <div dir="ltr" className="text-[10.5px] font-semibold truncate" style={{ color: 'var(--text-secondary)' }}>
-                        {it.nameEn}
-                      </div>
-                    )}
-                    {it.desc && (
-                      <p className="text-[11.5px] leading-5 line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
-                        {it.desc}
-                      </p>
-                    )}
+                    <span
+                      dir="ltr"
+                      className="text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums"
+                      style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                    >
+                      {grp.items.length}
+                    </span>
                   </div>
-                </button>
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(54px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(62px,1fr))] gap-2.5">
+                    {grp.items.map((it) => {
+                      const itemUrl = `/items/lol-pc/${encodeURIComponent(lolItemUrlSegment(it.id))}`;
+                      return (
+                        <ItemTooltip
+                          key={it.id}
+                          game="lol-pc"
+                          itemId={it.id}
+                          name={it.nameEn}
+                          nameAr={it.nameAr}
+                          itemData={it.raw}
+                          customNoteAr={it.plainArTip}
+                          customNoteEn={it.plainEnTip}
+                          categoryLabel={it.groupLabel}
+                          detailUrl={itemUrl}
+                          onNavigate={navigateRoute}
+                          lang={lang}
+                          className="w-full"
+                        >
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                navigateRoute(itemUrl);
+                              }
+                            }}
+                            aria-label={lang !== 'en' ? it.nameAr : it.nameEn}
+                            className="group relative w-full aspect-square rounded-lg overflow-hidden border cursor-pointer transition-transform duration-150 hover:scale-105 hover:z-10 focus-visible:outline-2 focus-visible:outline-[var(--brand-gold)]"
+                            style={{
+                              backgroundColor: 'var(--bg-surface)',
+                              borderColor: `${grp.color}88`,
+                            }}
+                          >
+                            {it.iconUrl ? (
+                              <img
+                                src={it.iconUrl}
+                                alt={lang !== 'en' ? it.nameAr : it.nameEn}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span
+                                className="w-full h-full flex items-center justify-center text-xs font-extrabold"
+                                style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                              >
+                                {(lang !== 'en' ? it.nameAr : it.nameEn).slice(0, 2)}
+                              </span>
+                            )}
+                          </div>
+                        </ItemTooltip>
+                      );
+                    })}
+                  </div>
+                </section>
               ))}
             </div>
           )}

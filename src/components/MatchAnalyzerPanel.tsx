@@ -657,7 +657,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
           const msg =
             json?.error ||
             (ar
-              ? 'خلصت تحاليل الصور المجانية النهارده (3 صور). ارجع بكرة، أو ضيف مفتاح Gemini المجاني بتاعك وكمّل بحصتك المجانية من جوجل.'
+              ? 'انتهت تحليلات الصور المجانية لهذا اليوم (3 صور). عُد غدًا، أو أضف مفتاح Gemini المجاني الخاص بك وتابع عبر حصتك المجانية من Google.'
               : "You've reached today's free image analysis limit (3). Come back tomorrow or add your own free Gemini key.");
           setError(msg);
           onLimitReached?.(msg);
@@ -782,7 +782,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                     return;
                   }
                 }
-                setError(ar ? 'مفيش صورة في الحافظة حالياً — انسخ صورة الماتش الأول.' : 'No image found in clipboard — copy a screenshot first.');
+                setError(ar ? 'لا توجد صورة في الحافظة حاليًا — انسخ صورة المباراة أولًا.' : 'No image found in clipboard — copy a screenshot first.');
               } catch {
                 setError(ar ? 'تعذر الوصول للحافظة — اسمح باللصق أو ارفع الصورة من الجهاز.' : 'Clipboard access blocked — upload the screenshot instead.');
               }
@@ -849,7 +849,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
             onChange={(e) => setNote(e.target.value)}
             placeholder={
               ar
-                ? 'ملاحظة اختيارية (مثلاً: أنا Yasuo مِد، إيه اللي كان مفروض أعمله؟)'
+                ? 'ملاحظة اختيارية (مثلًا: ألعب بـ Yasuo في المسار الأوسط، ما الذي كان ينبغي عليّ فعله؟)'
                 : 'Optional note (e.g. I played Yasuo mid — what should I have built?)'
             }
             className="flex-1 h-10 px-3 rounded-md border text-xs sm:text-sm outline-none focus:border-[var(--brand-gold)]"
@@ -992,7 +992,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
           {rosterEdited && imagePayload && (
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'rgba(217,168,78,0.35)' }}>
               <span className="text-xs font-semibold" style={{ color: 'var(--brand-gold)' }}>
-                {ar ? 'عدّلت أسماء الأبطال — تقدر تعيد التحليل بالتشكيلة الصح دلوقتي.' : 'Roster updated — re-analyze with the corrected champions.'}
+                {ar ? 'تم تعديل أسماء الأبطال — يمكنك إعادة التحليل بالتشكيلة الصحيحة الآن.' : 'Roster updated — re-analyze with the corrected champions.'}
               </span>
               <button
                 type="button"
@@ -1090,7 +1090,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
                     onClick={() =>
                       onAskInChat(
                         ar
-                          ? `حلّلت سكرين شوت من ماتش ${analysis.detectedGame || ''}: ${analysis.summary || ''}\nخلينا نناقش التفاصيل وإيه اللي أعمله الماتش الجاي.`
+                          ? `حلّلت لقطة شاشة من مباراة ${analysis.detectedGame || ''}: ${analysis.summary || ''}\nلنناقش التفاصيل وما ينبغي فعله في المباراة القادمة.`
                           : `I analyzed a ${analysis.detectedGame || ''} match screenshot: ${analysis.summary || ''}\nLet's dive deeper into what I should improve next game.`,
                       )
                     }
@@ -1216,7 +1216,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
           {((analysis.myTeam?.length || 0) > 0 || (analysis.enemyTeam?.length || 0) > 0) && (
             <div id="roster-edit-section" className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-5 border-b" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
               {([
-                { key: 'myTeam' as const, title: ar ? 'فريقك (معاك)' : 'Your Team', color: 'text-emerald-400', icon: <Shield className="w-3.5 h-3.5" />, totals: myTotals, rows: analysis.myTeam || [] },
+                { key: 'myTeam' as const, title: ar ? 'فريقك (معك)' : 'Your Team', color: 'text-emerald-400', icon: <Shield className="w-3.5 h-3.5" />, totals: myTotals, rows: analysis.myTeam || [] },
                 { key: 'enemyTeam' as const, title: ar ? 'الفريق المنافس (ضدك)' : 'Enemy Team', color: 'text-rose-400', icon: <Swords className="w-3.5 h-3.5" />, totals: enemyTotals, rows: analysis.enemyTeam || [] },
               ]).map((side) => (
                 <div key={side.key} className="space-y-1">
@@ -1464,7 +1464,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
               <div className="space-y-1">
                 <h3 className="pb-2 border-b text-xs font-black flex items-center gap-1.5 text-amber-400" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
                   <AlertTriangle className="w-3.5 h-3.5" />
-                  <span>{ar ? 'الأخطاء اللي ظهرت' : 'Key Mistakes Found'}</span>
+                  <span>{ar ? 'الأخطاء التي ظهرت' : 'Key Mistakes Found'}</span>
                 </h3>
                 <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
                   {(analysis.mistakes || []).map((m, i) => {
@@ -1490,7 +1490,7 @@ export const MatchAnalyzerPanel: React.FC<MatchAnalyzerPanelProps> = ({
             {(analysis.blameBreakdown?.length || 0) > 0 && (
               <div className="space-y-1">
                 <h3 className="pb-2 border-b text-xs font-black" style={{ color: 'var(--text-primary)', borderColor: 'rgba(255,255,255,0.08)' }}>
-                  {ar ? 'مين الغلطان ومين مش غلطان؟' : 'Fault Breakdown'}
+                  {ar ? 'تحليل المسؤولية والأخطاء' : 'Fault Breakdown'}
                 </h3>
                 <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
                   {(analysis.blameBreakdown || []).map((b, i) => {

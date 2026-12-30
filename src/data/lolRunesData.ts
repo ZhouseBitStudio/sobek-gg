@@ -34,7 +34,7 @@ export const LOL_RUNE_EXTRA: Record<string, { nameAr: string; descAr: string; de
   },
   timewarptonic: {
     nameAr: 'جرعة تسريع الوقت',
-    descAr: 'الجرعات والحلويات بتشتغل فورًا وبتديك سرعة حركة مؤقتة، وتقدر تتحرك وهي شغالة.',
+    descAr: 'الجرعات والحلويات تعمل فورًا وتمنحك سرعة حركة مؤقتة، ويمكنك التحرك أثناء فعاليتها.',
     descEn: 'Potions and Biscuits take effect instantly and grant a burst of movement speed.',
     icon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png',
   },

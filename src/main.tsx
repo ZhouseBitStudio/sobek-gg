@@ -93,7 +93,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
           <p style={{ fontSize: '13px', opacity: 0.75, marginBottom: '18px', lineHeight: 1.6 }}>
             {isEn
               ? 'You can reload or return to the homepage without losing your settings.'
-              : 'تقدر تعيد تحميل الصفحة أو ترجع للرئيسية وإعداداتك محفوظة زي ما هي.'}
+              : 'يمكنك إعادة تحميل الصفحة أو العودة إلى الرئيسية، وستبقى إعداداتك محفوظة كما هي.'}
           </p>
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
             <button

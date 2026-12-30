@@ -1244,25 +1244,25 @@ export function App() {
       home: { dAr: 'منصة الرياضات الإلكترونية والألعاب: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An esports & gaming hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
-      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/renekton-hero.webp' },
+      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال الذين تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/renekton-hero.webp' },
       valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/valorant-card.webp' },
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
       teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/renekton-hero.webp' },
       matches: { dAr: 'مباريات اليوم المباشرة والقادمة والنتائج السابقة لكل لعبة.', dEn: 'Today live and upcoming matches plus past results for each game.', img: '/hero/wild-rift-card.webp' },
-      streamers: { dAr: 'صنّاع المحتوى في الألعاب الثلاث، ومين شغال لايف دلوقتي.', dEn: 'Content creators across League of Legends, Wild Rift and VALORANT, and who is live right now.', img: '/hero/zaahen-card.webp' },
+      streamers: { dAr: 'صنّاع المحتوى في الألعاب الثلاث، ومن يبث مباشرًا الآن.', dEn: 'Content creators across League of Legends, Wild Rift and VALORANT, and who is live right now.', img: '/hero/zaahen-card.webp' },
       lore: { dAr: 'عوالم رونتيرا: الخريطة الرسمية، وحكاية كل منطقة وأبطالها.', dEn: 'The world of Runeterra: the official map, each region story and its champions.', img: '/lore/regions/ionia-hero.webp' },
       glossary: { dAr: 'شرح مصطلحات الرياضات الإلكترونية والألعاب، من الميتا للبلاي أوف.', dEn: 'Esports and gaming terms explained clearly, from meta to playoffs.', img: '/hero/wild-rift-card.webp' },
       tips: { dAr: 'دليل عملي لـ 34 نصيحة وتريكة في League of Legends: إعدادات، جانجل، ماكرو، تيم فايت، وأيتمز.', dEn: 'A practical guide of 34 League of Legends tips: settings, jungle, macro, teamfights, and items.', img: '/hero/wild-rift-card.webp' },
       leaks: { dAr: 'التسريبات والتحديثات القادمة لألعاب Riot، مع مصدر لكل خبر.', dEn: 'Upcoming Riot leaks and patch previews with a source for each.', img: '/champs/Ahri.webp' },
-      about: { dAr: 'مين إحنا، وليه SOBEK GG اتعملت، وإيه اللي بنقدمه.', dEn: 'Who we are, why SOBEK GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
+      about: { dAr: 'من نحن، ولماذا أُنشئت SOBEK GG، وما الذي نقدمه.', dEn: 'Who we are, why SOBEK GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
       contact: { dAr: 'تواصل معنا للاقتراحات أو الإبلاغ عن خطأ أو التعاون.', dEn: 'Reach us with a suggestion, a correction or a partnership.', img: '/hero/wild-rift-card.webp' },
-      privacy: { dAr: 'سياسة الخصوصية: إيه البيانات اللي بنحفظها وإزاي بنستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
+      privacy: { dAr: 'سياسة الخصوصية: ما البيانات التي نحفظها وكيف نستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
       terms: { dAr: 'شروط الاستخدام: حقوق الملكية الفكرية، الحسابات، الإعلانات وإخلاء المسؤولية.', dEn: 'Terms of Service: intellectual property, accounts, advertising and disclaimers.', img: '/hero/varus-hero.webp' },
       download: { dAr: 'تحميل برنامج إشعارات اللايف لويندوز (29 KB) وتثبيت تطبيق SOBEK GG على أندرويد وآيفون بتحديثات تلقائية.', dEn: 'Download the 29 KB Windows live notifier and install SOBEK GG on Android and iPhone with automatic updates.', img: '/hero/wild-rift-card.webp' },
       search: { dAr: 'البحث الشامل في الأبطال والأدوات والبطولات وصنّاع المحتوى.', dEn: 'Global search across champions, items, tournaments and creators.', img: '/hero/wild-rift-card.webp' },
       settings: { dAr: 'الإعدادات والتحكم: المظهر واللغة والحساب والإشعارات.', dEn: 'Settings and control panel: theme, language, account and notifications.', img: '/hero/wild-rift-card.webp' },
       player: { dAr: 'صفحة اللاعب: فريقه وألقابه وتاريخه.', dEn: 'Player page: team, titles and history.', img: '/champs/Ahri.webp' },
-      'not-found': { dAr: 'الصفحة اللي بتدور عليها مش موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
+      'not-found': { dAr: 'الصفحة التي تبحث عنها غير موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
     };
     const meta = META[activeSection] || META.home;
     const desc = dynamicDesc ? (lang === 'en' ? dynamicDesc.en : dynamicDesc.ar) : (lang === 'en' ? meta.dEn : meta.dAr);
@@ -1514,7 +1514,7 @@ export function App() {
             </h1>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar'
-                ? 'العنوان ده مش موجود عندنا، يا إما اتكتب غلط يا إما الصفحة اتنقلت. تقدر ترجع للرئيسية أو تدوّر على أي بطل أو أداة أو بطولة من البحث.'
+                ? 'هذا العنوان غير موجود لدينا، إمّا كُتب خطأً وإمّا نُقلت الصفحة. يمكنك العودة إلى الرئيسية أو البحث عن أي بطل أو أداة أو بطولة من شريط البحث.'
                 : 'This address does not exist. Either it was typed wrong or the page has moved. Head back home, or search for any champion, item or tournament.'}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -2048,7 +2048,7 @@ export function App() {
             </div>
             <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'عشان توصلك إشعارات اللايفات فوراً حتى لو الموبايل مقفول أو التطبيق مغلق.'
+                ? 'لتصلك إشعارات البثوث المباشرة فورًا حتى لو كان الهاتف مقفلًا أو التطبيق مغلقًا.'
                 : 'Get instant live alerts even when your phone is locked or the app is closed.'}
             </p>
           </div>

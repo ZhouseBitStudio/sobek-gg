@@ -314,7 +314,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
               style={{ color: 'var(--text-secondary)' }}
             >
               {ar
-                ? 'نصايح عملية متقسمة على حسب احتياجك جوه الجيم: إعدادات، جانجل، لين وماكرو، تيم فايت، أيتمز، شامبيونز، وقرارات بتكسب جيمز.'
+                ? 'نصائح عملية مقسّمة حسب احتياجك داخل المباراة: الإعدادات، والغابة، والمسار، والتخطيط العام، والقتالات الجماعية، والأدوات، والأبطال، والقرارات الحاسمة.'
                 : 'Practical League of Legends tips organized by what you need in game: settings, jungle, macro, teamfights, items, champions, and mindset.'}
             </p>
           </div>
@@ -447,7 +447,7 @@ export const TipsGuideView: React.FC<TipsGuideViewProps> = ({ lang }) => {
         <div className="riot-panel rounded-xl py-12 text-center">
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             {ar
-              ? 'مفيش نصيحة مطابقة لبحثك. جرّب كلمة تانية أو امسح البحث.'
+              ? 'لا توجد نصيحة مطابقة لبحثك. جرّب كلمة أخرى أو امسح البحث.'
               : 'No tips match your search. Try another word or clear the filter.'}
           </p>
           <button

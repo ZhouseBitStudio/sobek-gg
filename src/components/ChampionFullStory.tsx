@@ -935,7 +935,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
             {savedVocab.length === 0 ? (
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en'
-                  ? 'لسه مفيش كلمات محفوظة — افتح القصة بالإنجليزي واضغط على أي كلمة واحفظها!'
+                  ? 'لا توجد كلمات محفوظة بعد — افتح القصة بالإنجليزية واضغط على أي كلمة لحفظها!'
                   : 'No saved words yet — click any English word in the story to save it!'}
               </p>
             ) : (

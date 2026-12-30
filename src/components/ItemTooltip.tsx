@@ -18,6 +18,8 @@ interface ItemTooltipProps {
   customNoteEn?: string;
   customIconSrc?: string;
   categoryLabel?: string;
+  detailUrl?: string;
+  onNavigate?: (url: string) => void;
   lang: Lang;
   className?: string;
   children: React.ReactNode;
@@ -36,6 +38,9 @@ function parseDDragonStats(html: string): { stats: string[]; body: string } {
     .replace(/<br\s*\/?>/gi, ' • ')
     .replace(/<[^>]+>/g, '')
     .replace(/\s+/g, ' ')
+    .replace(/(?:•\s*){2,}/g, '• ')
+    .replace(/^[\s•]+|[\s•]+$/g, '')
+    .replace(/\.([A-Za-z])/g, '. $1')
     .trim();
 
   return { stats, body };
@@ -98,6 +103,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   customNoteEn,
   customIconSrc,
   categoryLabel,
+  detailUrl,
+  onNavigate,
   lang,
   className,
   children,
@@ -203,9 +210,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const iconSrc = customIconSrc || getItemIcon(itemId);
 
   const primaryTitle = lang !== 'en' ? (nameAr || officialName || name) : (officialName || name);
-  const subTitleEn = lang !== 'en' && nameAr && (officialName || name) && (officialName || name) !== nameAr
-    ? (officialName || name)
-    : undefined;
+  const subTitleEn = undefined;
 
   return (
     <div
@@ -329,6 +334,22 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
               </span>
               <span>{note}</span>
             </div>
+          )}
+
+          {detailUrl && onNavigate && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setPinned(false);
+                setHovered(false);
+                onNavigate(detailUrl);
+              }}
+              className="w-full pt-2 border-t text-start text-[11px] font-extrabold cursor-pointer hover:underline"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--amber-text)' }}
+            >
+              {lang !== 'en' ? 'افتح صفحة الأداة ←' : 'Open item page →'}
+            </button>
           )}
           </div>,
           document.body
