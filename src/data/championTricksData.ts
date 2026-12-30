@@ -139,6 +139,44 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       "summaryEn": "First ability through minions, one attack for the shield, and a swing reset by takedowns."
     }
   },
+  Ambessa: {
+    "lol": {
+          "titleAr": "حافة الاكتساح واندفاع قطري وضربة مشحونة",
+          "titleEn": "Sweep Edge, Diagonal Dash, Empowered Attack",
+          "level": "متوسط",
+          "levelEn": "Intermediate",
+          "tipsAr": [
+                "أعط أمر الحركة أثناء إلقاء المهارة لا بعدها، واندفع قطريا إلى جنب الخصم، فتتفادى رده وتضرب ضربتك المشحونة من زاوية لا يتوقعها.",
+                "تراجع خطوة صغيرة قبل الاكتساح الأول لتصيب الخصم بحافة النصل لا بوسطه، فالحافة ضعف الضرر وهي التي تفتح الضربة الثانية.",
+                "إذا أخطأ الاكتساح الأول فلا تكمل بالتمزيق والرفض انتقاما، اخرج وانتظر عودته، فالدخول بلا حافة وبلا ضربات مشحونة يفرغ طاقتك."
+          ],
+          "tipsEn": [
+                "Input the move command during the cast, not after it, and dash diagonally to the enemy's side so you dodge their answer and land the empowered attack from an unexpected angle.",
+                "Step back slightly before the first sweep so the blade edge, not the center, connects; the edge deals double damage and unlocks the second strike.",
+                "If the first sweep misses, do not spend Lacerate and Repudiation out of spite; back out and wait, because going in with no edge and no empowered attacks just drains your energy."
+          ],
+          "summaryAr": "حافة الاكتساح تفتح الضربة الثانية، وكل مهارة اندفاع قطري وضربة مشحونة تعيد الطاقة.",
+          "summaryEn": "The sweep edge unlocks the second strike, and every ability becomes a diagonal dash and an energy-refunding empowered attack."
+    },
+    "wr": {
+          "titleAr": "حافة المهارة الأولى ورفض يلغي التحكم",
+          "titleEn": "Skill 1 Edge and a Repudiation That Cancels Crowd Control",
+          "level": "متوسط",
+          "levelEn": "Intermediate",
+          "tipsAr": [
+                "حرك العصا أثناء إلقاء المهارة واندفع قطريا إلى جنب الخصم، فتتفادى رده وتضرب ضربتك المشحونة من زاوية آمنة.",
+                "تراجع خطوة قبل الاكتساح الأول لتصيب بحافة النصل لا بوسطه، فالحافة ضعف الضرر وتفتح الضربة الثانية.",
+                "إذا أخطأ الاكتساح الأول فاخرج بالتمزيق ولا تكمل، فلا ضربة ثانية عندك والمطاردة تفرغ طاقتك."
+          ],
+          "tipsEn": [
+                "Move the stick during the cast and dash diagonally to the enemy's side, dodging their answer and landing the empowered attack from a safe angle.",
+                "Step back before the first sweep so the blade edge, not the center, connects; the edge deals double damage and unlocks the second strike.",
+                "If the first sweep misses, leave with Lacerate instead of continuing, because you have no second strike and chasing only drains your energy."
+          ],
+          "summaryAr": "حافة المهارة الأولى تفتح الضربة الثانية، والمهارة الثانية محفوظة لتحكم الخصم نفسه.",
+          "summaryEn": "Skill 1 edge unlocks the second strike, and Skill 2 is saved for the enemy crowd control itself."
+    }
+  },
   Alistar: {
     "lol": {
       "titleAr": "نطحة وسحق في المكان ودهس يثبت",
