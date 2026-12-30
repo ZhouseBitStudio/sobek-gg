@@ -1049,4 +1049,42 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Level-6 XP leads and shared W dodge into R pulls carry botlane.'
     }
   },
+  Zed: {
+    lol: {
+      titleAr: 'بطء الظل قبل النجمتين وثلاث نجوم على العلامة',
+      titleEn: 'Shadow Slow into Double Shuriken and Triple Shuriken Mark',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'العب بالظل ثم ضربة الظل ثم النجوم حين يكون الظل بجانب الهدف: بطء ضربة الظل يجعل النجمتين أسهل، وإصابتهما الهدف نفسه تعيد إليك الطاقة.',
+        'ضع الظل في زاوية هروب أو زاوية نجمة ثالثة قبل علامة الموت أو بعدها مباشرة، وتذكّر أن كل ظل يتبدل مرة واحدة وأن التبديل يغير مكان أمانك.',
+        'المس أكثر من بطل بضربة الظل التي منك أنت في القتال الطويل، فكل إصابة تنقص انتظار الظل الحي 3 ثواني وترجع ظلالك أسرع.'
+      ],
+      tipsEn: [
+        'Play Living Shadow, then Shadow Slash, then Razor Shuriken when your shadow is beside the target: the shadow slow makes both shurikens easy, and hitting the same target with both restores energy.',
+        'Place Living Shadow on an escape angle or a third-shuriken angle right before or after Death Mark, and remember each shadow swaps only once and the swap moves your safe spot.',
+        'Touch several champions with your own Shadow Slash in a long fight: each hit cuts 3 seconds off Living Shadow\'s cooldown and brings your shadows back faster.'
+      ],
+      summaryAr: 'البطء من الظل أولًا يجعل النجمتين مضمونتين، وثلاث نجوم داخل العلامة هي قتلك الكامل.',
+      summaryEn: 'Slow from the shadow first makes both shurikens land, and three shurikens inside the mark are your full kill.'
+    },
+    wr: {
+      titleAr: 'بطء الظل قبل النجمتين وثلاث نجوم على العلامة',
+      titleEn: 'Shadow Slow into Double Shuriken and Triple Shuriken Mark',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'في المسار: الظل الحي ثم ضربة الظل للإبطاء ثم النجوم من زاويتين، وإصابة النجمتين الهدف نفسه تعيد إليك الطاقة.',
+        'لأقصى ضرر: علامة الموت ثم الظل الحي لظل إضافي ثم ضربة الظل والنجوم، فتصل ثلاث نجوم إن اصطفت الزوايا على الهدف.',
+        'للأمان: ضع ظل الظل الحي بعيدًا قبل علامة الموت ثم بدّل إليه بعد وضع العلامة أو لتفادي مهارة، وانتبه لبقائه 4.5 ثانية فقط.'
+      ],
+      tipsEn: [
+        'In lane: Living Shadow, then Shadow Slash to slow, then Razor Shuriken from two angles, and hitting the same target with both shurikens restores energy.',
+        'For maximum damage: Death Mark, then Living Shadow for an extra shadow, then Shadow Slash and Razor Shuriken, so three shurikens land if the angles line up.',
+        'For safety: place your Living Shadow far away before Death Mark, then swap to it after applying the mark or to dodge a skill, and remember it lasts only 4.5 seconds.'
+      ],
+      summaryAr: 'البطء من الظل أولًا يجعل النجمتين مضمونتين، وثلاث نجوم داخل العلامة هي قتلك الكامل.',
+      summaryEn: 'Slow from the shadow first makes both shurikens land, and three shurikens inside the mark are your full kill.'
+    }
+  },
 };
