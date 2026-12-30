@@ -3382,23 +3382,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         ? 'المهارات (Passive + Q / W / E / R)'
                         : 'Abilities (Passive + Q / W / E / R)'}
                   </h2>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                    {([
-                      [SKILL_STAT_CLASSES.physical, lang === 'en' ? 'Physical / AD' : 'فيزيائي / AD'],
-                      [SKILL_STAT_CLASSES.magic, lang === 'en' ? 'Magic / AP' : 'سحري / AP'],
-                      [SKILL_STAT_CLASSES.trueDamage, lang === 'en' ? 'True damage' : 'ضرر حقيقي'],
-                      [SKILL_STAT_CLASSES.crit, lang === 'en' ? 'Critical' : 'ضرر حرج'],
-                      [SKILL_STAT_CLASSES.heal, lang === 'en' ? 'Heal / Health / Regen' : 'علاج / صحة / تجديد'],
-                      [SKILL_STAT_CLASSES.shield, lang === 'en' ? 'Shield' : 'درع حماية'],
-                      [SKILL_STAT_CLASSES.armor, 'Armor'],
-                      [SKILL_STAT_CLASSES.magicResist, 'MR'],
-                      [SKILL_STAT_CLASSES.speed, lang === 'en' ? 'Speed / Slow' : 'سرعة / بطء'],
-                      [SKILL_STAT_CLASSES.mana, lang === 'en' ? 'Mana' : 'مانا'],
-                      [SKILL_STAT_CLASSES.cooldown, lang === 'en' ? 'Cooldown / Range' : 'انتظار / مدى'],
-                    ] as Array<[string, string]>).map(([cls, label]) => (
-                      <span key={label} className={cls}>{label}</span>
-                    ))}
-                  </div>
 
                   {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
