@@ -1,1 +1,63 @@
-[{"t":"Core Combo — Dr. Mundo (Q → AA → E)","q":"Q → AA → E","k":["Q","AA","E"],"s":["Land Q on the champion, not a minion: the bonesaw damages the first enemy for a percent of their current health and slows 40% for 2 seconds, and hitting a champion refunds the full health cost.","Walk in behind the slow and land one basic attack (AA).","Activate E immediately after: it is an empowered attack that resets your swing, hitting harder the more health you are missing. Killing the target launches its corpse through enemies behind it."],"w":"Q is how Mundo reaches anyone since he has no dash, and E right after the basic attack gives a fast extra hit instead of waiting for the next swing.","m":"Works before your ultimate once Q and E are unlocked, no Flash needed. Mundo pays health instead of mana, so do not walk in very low with Q unavailable.","f":"If Q misses or minions block it, do not chase and waste E; step back behind the wave and wait for Q, because repeated misses eat your health."},{"t":"Full Combo — Dr. Mundo (Q → R → W → AA → E → W)","q":"Q → R (while missing health) → W → AA → E → W recast","k":["Q","R","W","AA","E","W2"],"s":["Poke with Q first and let the enemy trade back, because the ultimate gains value while your health is missing.","Cast R while actually missing health, not at full: it grants bonus maximum health based on the missing amount, plus move speed and huge regeneration for 10 seconds. Run down the slowed target.","Turn on W right before enemy burst lands: it damages nearby enemies and stores most damage taken in the first 0.75 seconds, only a quarter after that.","Land one basic attack (AA) while stuck to the champion.","Activate E right after for the empowered reset hit, stronger while your health is missing.","Recast W beside an enemy champion (available after 0.5 seconds): if the burst hits a champion or large monster you restore 100% of the stored health, otherwise only 50%."],"w":"This order gets full value from R, lets W absorb damage during its strongest storing window, and detonating beside the champion completes the heal instead of losing half of it.","m":"Requires R from level 6, no Flash needed. Never pop R at full health, and do not start W from far away or the enemy simply walks out and the stored heal is wasted.","f":"If Q misses and the enemy escapes, do not burn R on an empty chase. If they create distance while W runs, close in before detonating or accept the smaller heal, and do not abandon your team chasing."},{"t":"Long Trade — Dr. Mundo (Q → W → AA → E → W)","q":"Q → W → AA → E → W recast","k":["Q","W","AA","E","W2"],"s":["Land Q and only walk in if the enemy will actually fight back instead of running.","Start W as their damage is about to land, not from range: the first 0.75 seconds store most of the damage.","Land one basic attack (AA) on the champion.","Activate E right after for the empowered reset hit.","Detonate W beside the champion to restore 100% of stored health, instead of 50% if the burst hits no champion or large monster."],"w":"This is the extended trade without ultimate: W turns enemy damage into healing, but only if the detonation hits the champion.","m":"Works before your ultimate with no Flash, but W has a long cooldown and costs health, so do not spend it on light poke the enemy walks away from.","f":"If the enemy disengages as soon as W starts, do not chase through minions and tower range for the detonation; back off and wait for cooldowns."}]
+[
+ {
+  "t": "Short Bonesaw Trade — Slow Into Empowered Hit",
+  "q": "Infected Bonesaw, basic attack, Blunt Force Trauma, basic attack",
+  "k": [
+   "Q",
+   "AA",
+   "E",
+   "AA"
+  ],
+  "s": [
+   "Throw Infected Bonesaw at the champion through a gap in the wave, slowing them by 40% for 2 seconds while the hit refunds its full cost.",
+   "Walk in behind the slow and land one basic attack while stuck to them.",
+   "Cast Blunt Force Trauma at once to reset your swing, hitting harder the more health you are missing.",
+   "Land one last basic attack, then step out before the slow ends and they answer with full control."
+  ],
+  "w": "A short trade at almost no health cost when the bonesaw lands, with the reset empowered hit as its core damage.",
+  "m": "From when Infected Bonesaw and Blunt Force Trauma are unlocked, without Flash. It requires the bonesaw to hit the champion, not a minion.",
+  "f": "If the bonesaw misses or minions block it, do not chase the champion or spend Blunt Force Trauma; step behind the wave until it returns in 4 seconds."
+ },
+ {
+  "t": "Full Fight — Maximum Dosage and Delayed Healing",
+  "q": "Infected Bonesaw, Maximum Dosage while missing health, Heart Zapper, basic attack, Blunt Force Trauma, Heart Zapper detonation",
+  "k": [
+   "Q",
+   "R",
+   "W",
+   "AA",
+   "E",
+   "W"
+  ],
+  "s": [
+   "Chunk the enemy with the bonesaw from range and let them hit you back, because Maximum Dosage grows in value while your health is missing.",
+   "Cast Maximum Dosage while genuinely missing health for bonus health, speed and regeneration for 10 seconds, and run at the slowed target.",
+   "Switch Heart Zapper on before the enemy combo so it stores most of the first 0.75 seconds of damage as grey health.",
+   "Basic attack, then Blunt Force Trauma to reset your swing with damage that grows as your health drops.",
+   "Detonate Heart Zapper while stuck to an enemy champion to heal for 100% of the stored health instead of 50%."
+  ],
+  "w": "A full fight with bonus health, regeneration and chase speed, plus delayed healing that returns the enemy's first damage to you as health.",
+  "m": "Needs Maximum Dosage from level 6, missing health and a fight that will last. Do not start at full health, or into ready anti-heal with your team far away.",
+  "f": "If the bonesaw misses and nothing is slowed, do not spend Maximum Dosage on a blind chase, and if enemies leave Heart Zapper range detonate on the nearest enemy instead of losing all its healing."
+ },
+ {
+  "t": "Ghost Chase — Reaching Them Without a Dash",
+  "q": "Infected Bonesaw, Ghost, basic attack, Blunt Force Trauma, second Infected Bonesaw",
+  "k": [
+   "Q",
+   "Ghost",
+   "AA",
+   "E",
+   "Q"
+  ],
+  "s": [
+   "Land Infected Bonesaw on the runner, slowing them by 40% for 2 seconds.",
+   "Activate Ghost the moment the slow lands so you reach them before they leave your attack range, because you have no dash.",
+   "Basic attack, then Blunt Force Trauma to reset your swing with damage that grows as your health drops.",
+   "Throw the second bonesaw when it returns in 4 seconds at the same runner to renew the slow and finish the chase or force their Flash."
+  ],
+  "w": "Turns the bonesaw slow into a kill or a forced Flash, because your sustained speed keeps you on a target who cannot easily shake you off.",
+  "m": "Needs Ghost, a landed bonesaw and a long escape path. Do not spend it if the target is near their tower or their team will turn on you.",
+  "f": "If the first bonesaw misses, do not spend Ghost chasing a target that was never slowed; keep it for a fight you can actually reach."
+ }
+]

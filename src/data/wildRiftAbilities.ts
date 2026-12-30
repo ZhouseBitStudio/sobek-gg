@@ -1003,47 +1003,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "DrMundo": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت انتظار الكامنة 40 ثانية وأخذ العلبة يقلله 10 ثوان، والمهارة الأولى نسبتها ثابتة 20%، والمهارة الثانية مدتها 4 ثوان وعلاجها من الضرر المتحمل، والمهارة الثالثة تشتد حتى 60%، والمهارة الخارقة تفتح عند المستوى 5 وعلاجها 15 / 35 / 55%.",
+    "wrDiffEn": "In Wild Rift the passive cooldown is 40 seconds and taking the canister cuts it by 10 seconds, skill 1 is a flat 20%, skill 2 lasts 4 seconds and heals from damage taken, skill 3 grows by up to 60%, and the ultimate unlocks at level 5 healing 15 / 35 / 55%.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "GOES WHERE HE PLEASES",
         "nameAr": "يذهب حيث يشاء",
-        "descAr": "يقاوم د. موندو أول تأثير شل حركة يصيبه، حيث يخسر الصحة بدل ذلك ويُسقط عبوة كيميائية في الجوار. يستطيع د. موندو التقاط العبوة عبر السير فوقها، فيستعيد بذلك الصحة وتتقلص فترة تبريد هذه الفعالية. كما يحصل د. موندو على زيادة واضحة في تجدد الصحة.",
-        "descEn": "Dr. Mundo resists the first Immobilizing effect that hits him, instead losing Health and dropping a chemical cannister nearby. Dr. Mundo can pick it up by walking over it, restoring Health and reducing this Ability's Cooldown. Dr. Mundo also has significantly increased Health regeneration.",
+        "descAr": "شرح مبسط: انتظارها 40 ثانية، تقاوم أول تثبيت وتدفع 3% من صحتك الحالية وتسقط علبة تعالجك بنسبة 4% من صحتك القصوى وتقلل الانتظار 10 ثوان إن مشيت عليها، وتتجدد صحتك بنسبة 1% من صحتك القصوى كل 5 ثوان.",
+        "descEn": "Simple: 40 second cooldown; you resist the first immobilize, pay 3% of your current health and drop a canister that heals you for 4% of your maximum health and cuts the cooldown by 10 seconds if you walk over it, and you regenerate 1% of your maximum health every 5 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b0dd4fe2be33bdd3e7af378707126731de0c8c0e-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "INFECTED BONESAW",
         "nameAr": "منشار العظم الملوث",
-        "descAr": "يرمي د. موندو بمنشار عظم ملوث، فيلحق الضرر بأول عدو يصيبه حسب صحته الحالية، كما يبطئه.",
-        "descEn": "Dr. Mundo throws an infected bonesaw, dealing damage to the first enemy hit based on their current health and slowing them.",
+        "descAr": "شرح مبسط: انتظارها 40 ثانية، تقاوم أول تثبيت وتدفع 3% من صحتك الحالية وتسقط علبة تعالجك بنسبة 4% من صحتك القصوى وتقلل الانتظار 10 ثوان إن مشيت عليها، وتتجدد صحتك بنسبة 1% من صحتك القصوى كل 5 ثوان.",
+        "descEn": "Simple: costs 50 health, 4 second cooldown, magic damage equal to 20% of the target current health, minimum 90, and a 40% slow for 2 seconds; a hit heals you, twice as much on a champion or monster.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/091e76cc15032518451cc6a8434da7b559e205a8-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "HEART ZAPPER",
         "nameAr": "صاعق القلب",
-        "descAr": "يصعق د. موندو نفسه، فيلحق ضررًا مستمرًا بالأعداء في الجوار، ويستعيد جزءًا من الضرر الذي يتلقاه. وفي نهاية فترة القدرة أو عند إعادة إلقائها، يلحق د. موندو دفقة من الضرر بالأعداء في الجوار. فإذا أصابت الدفقة أحد الأعداء، يعالج نفسه بنسبة مئوية من الضرر المخزن.",
-        "descEn": "Dr. Mundo electrocutes himself, dealing persistent damage to nearby enemies and storing a portion of damage he takes. At the end of the duration or on Recast, Dr. Mundo deals a burst of damage to nearby enemies. If the burst hit an enemy, he heals a percentage of the stored damage.",
+        "descAr": "شرح مبسط: انتظارها 40 ثانية، تقاوم أول تثبيت وتدفع 3% من صحتك الحالية وتسقط علبة تعالجك بنسبة 4% من صحتك القصوى وتقلل الانتظار 10 ثوان إن مشيت عليها، وتتجدد صحتك بنسبة 1% من صحتك القصوى كل 5 ثوان.",
+        "descEn": "Simple: costs 5% of your current health, cooldown 13 / 12 / 11 / 10 seconds; you electrocute yourself for 4 seconds storing part of the damage, and the detonation deals 20 / 40 / 60 / 80 magic damage and heals you for 30 / 35 / 40 / 45% of the damage taken if it hits a champion or monster.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/136b1e2f54efa5cc1c43ab209aba192c050da3de-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "BLUNT FORCE TRAUMA",
         "nameAr": "إصابة القوة الغاشمة",
-        "descAr": "تأثير كامن - يكسب د. موندو ضرر هجوم إضافيًا يزداد حسب صحته الناقصة. تأثير نشط: يضرب د. موندو أحد الأعداء بحقيبته \"الطبية\"، فيلحق به ضررًا إضافيًا حسب صحته الناقصة. فإذا مات العدو، يتم قذفه بعيدًا، فيلحق الضرر بمن يمر عبرهم من الأعداء.",
-        "descEn": "Passive - Dr. Mundo gains bonus Attack Damage, increasing based on his missing Health. Active - Dr. Mundo slams his “medical” bag into an enemy, dealing additional damage based on his missing Health. If the enemy dies they are swatted away, dealing damage to enemies they pass through.",
+        "descAr": "شرح مبسط: انتظارها 40 ثانية، تقاوم أول تثبيت وتدفع 3% من صحتك الحالية وتسقط علبة تعالجك بنسبة 4% من صحتك القصوى وتقلل الانتظار 10 ثوان إن مشيت عليها، وتتجدد صحتك بنسبة 1% من صحتك القصوى كل 5 ثوان.",
+        "descEn": "Simple: costs 10 health, cooldown 8 / 7 / 7 / 6 seconds, 30 / 40 / 50 / 60 bonus attack damage growing as your health drops, and an empowered hit for 5 / 20 / 35 / 50 bonus damage increased by up to 60% based on missing health that flings whoever it kills.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dea04d33b2f28efba5752bc0b16f31cd835ebd4d-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "MAXIMUM DOSAGE",
         "nameAr": "الجرعة القصوى",
-        "descAr": "يحقن د. موندو نفسه بالمواد الكيميائية، فيتعالج بشكل فوري بنسبة مئوية من صحته الناقصة. ثم يكسب زيادة في ضرر الهجوم وسرعة الحركة، ويجدّد جزءًا من صحته القصوى على فترة طويلة.",
-        "descEn": "Dr. Mundo pumps himself with chemicals, instantly healing a percent of his missing Health. He then gains bonus Attack Damage and Move Speed, and regenerates a portion of his maximum Health over a long duration.",
+        "descAr": "شرح مبسط: انتظارها 40 ثانية، تقاوم أول تثبيت وتدفع 3% من صحتك الحالية وتسقط علبة تعالجك بنسبة 4% من صحتك القصوى وتقلل الانتظار 10 ثوان إن مشيت عليها، وتتجدد صحتك بنسبة 1% من صحتك القصوى كل 5 ثوان.",
+        "descEn": "Simple: cooldown 70 / 65 / 60 seconds, unlocked at levels 5, 9 and 13, bonus health of 25 / 30 / 35% of your missing health, 15 / 25 / 35% movement speed and healing of 15 / 35 / 55% of your maximum health over 10 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/c3aac306cd79a33ffe3b30703d4e9c081e362223-96x96.jpg?accountingTag=WR"
       }
     ]

@@ -679,6 +679,56 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       "summaryEn": "Mark with skill 1, dash in and leave on the reset; charge your ultimate while moving toward the back line."
     }
   },
+  DrMundo: {
+    "lol": {
+      "titleAr": "علبة ومنشار وعلاج مؤجل",
+      "titleEn": "Canister, Bonesaw and Delayed Healing",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "شغل صاعق القلب (Heart Zapper) قبل تسلسل الخصم لا بعده، وفجره وأنت ملتصق ببطل عدو ليعود 100% من المخزن بدل 50%.",
+        "العلبة تسقط باتجاه مصدر التثبيت، فخطط لطريق أخذها ولا تركض خلفها إلى خطاف أو برج، واجعل العدو يختار بين ضربك وإنكارها.",
+        "اقتل تابعا بإصابة القوة الغاشمة (Blunt Force Trauma) أمام بطل عدو فيطير جسده إليه مضايقة من مدى أبعد من ضربتك.",
+        "ألق منشار العظم الملوث (Infected Bonesaw) من فتحة في الموجة أو حين يقترب الخصم لأخذ تابع؛ إصابته ترد تكلفته كلها على بطل وتبطئه بنسبة 40% مدة ثانيتين فتفتح التبادل.",
+        "ألق الجرعة القصوى (Maximum Dosage) وصحتك ناقصة وفي قلب القتال، وفي رتبتها الثالثة انتظر قرب أعداء أكثر إن أمكن بلا موت لأن كل بطل قريب يزيد صحتها وتجددها.",
+        "اضرب ضربة عادية ثم فعّل إصابة القوة الغاشمة (Blunt Force Trauma) فورا لإعادة ضبط ضربك، وكلما نقصت صحتك زاد ضررها حتى 40% فلا تصرفها مبكرا بصحة كاملة إن كان التبادل سيطول."
+      ],
+      "tipsEn": [
+        "Switch Heart Zapper on before the enemy combo, not after, and detonate while stuck to an enemy champion so 100% of the stored health returns instead of 50%.",
+        "The canister lands toward the source of the immobilize, so plan your path to it, never chase it into a hook or tower, and make the enemy choose between hitting you and denying it.",
+        "Kill a minion with Blunt Force Trauma in front of an enemy champion so its body flies into them as poke from beyond your attack range.",
+        "Throw Infected Bonesaw through a gap in the wave or as the enemy steps up to last-hit; hitting a champion refunds the full cost and slows them by 40% for 2 seconds, opening the trade.",
+        "Cast Maximum Dosage while missing health in the middle of the fight, and at rank 3 wait for more nearby enemies if you can without dying, because each one increases its health and regeneration.",
+        "Basic attack, then cast Blunt Force Trauma at once to reset your swing, and the lower your health the more its damage grows, up to 40%, so do not spend it at full health if the trade will run long."
+      ],
+      "summaryAr": "أصب المنشار فادخل خلف بطئه، وشغل صاعق القلب قبل ضررهم وفجره على بطل، والجرعة القصوى وصحتك ناقصة في قلب القتال.",
+      "summaryEn": "Land the bonesaw and walk in behind its slow, start Heart Zapper before their damage and detonate it on a champion, and cast Maximum Dosage while missing health in the middle of the fight."
+    },
+    "wr": {
+      "titleAr": "علبة ومنشار وخارقة من المستوى 5",
+      "titleEn": "Canister, Bonesaw and a Level 5 Ultimate",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "شغل المهارة الثانية صاعق القلب (Heart Zapper) قبل تسلسل الخصم لا بعده، وفجرها وأنت ملتصق ببطل ليعود العلاج الأكبر من الضرر المتحمل.",
+        "اجعل العدو يختار بين ضربك وإنكار علبة الكامنة، ولا تركض خلفها إلى خطاف أو برج مقابل علاج صغير.",
+        "اقتل وحدة بالمهارة الثالثة إصابة القوة الغاشمة (Blunt Force Trauma) أمام بطل عدو فيطير جسدها إليه مضايقة من مدى أبعد.",
+        "ألق المهارة الأولى منشار العظم الملوث (Infected Bonesaw) من فتحة في الموجة؛ بطؤها بنسبة 40% مدة ثانيتين هو ما يوصلك لأنك بلا اندفاع.",
+        "ألق مهارتك الخارقة الجرعة القصوى (Maximum Dosage) وصحتك ناقصة وفي قلب القتال، فصحتها الإضافية وعلاجها يكبران مع الناقص وسرعتها تبقيك على الهدف.",
+        "المهارة الثالثة تشتد حتى 60% كلما نقصت صحتك، فاحفظ ضربتها لآخر التبادل الطويل بدل صرفها بصحة كاملة في أوله."
+      ],
+      "tipsEn": [
+        "Switch skill 2 Heart Zapper on before the enemy combo, not after, and detonate while stuck to a champion for the larger heal from the damage you took.",
+        "Make the enemy choose between hitting you and denying your passive canister, and never chase it into a hook or tower for a small heal.",
+        "Kill a unit with skill 3 Blunt Force Trauma in front of an enemy champion so its body flies into them as poke from longer range.",
+        "Throw skill 1 Infected Bonesaw through a gap in the wave; its 40% slow for 2 seconds is what gets you in, because you have no dash.",
+        "Cast your ultimate Maximum Dosage while missing health in the middle of the fight, since its bonus health and healing grow with what is missing and its speed keeps you on the target.",
+        "Skill 3 grows by up to 60% as your health drops, so save its hit for late in a long trade instead of spending it at full health at the start."
+      ],
+      "summaryAr": "أصب المهارة الأولى فادخل خلف بطئها، وشغل المهارة الثانية قبل ضررهم وفجرها على بطل، ومهارتك الخارقة وصحتك ناقصة في قلب القتال.",
+      "summaryEn": "Land skill 1 and walk in behind its slow, start skill 2 before their damage and detonate it on a champion, and cast your ultimate while missing health in the middle of the fight."
+    }
+  },
   Elise: {
     lol: {
       titleAr: 'كومبو Human E-W-Q → Spider Q-W-E للـ Dive تحت البرج',
@@ -1849,7 +1899,7 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       levelEn: 'Intermediate',
       tipsAr: [
         'سيب السيف الروحي ورا الخصم في اللين، فسحب Q يعدي من جواه وتاخد أعلى ضربات وبطء الهروب وسرعة الهجوم 50%.',
-        'اعمل Flash أثناء داش E قبل ما يخلص، الاستفزاز بيطبق في مكان وصولك الجديد فبيبقى شبه مستحيل يتفادى.',
+        'اعمل Flash أثناء داش E قبل ما يخلص، إجبار العدو على الهجوم بيطبق في مكان وصولك الجديد فبيبقى شبه مستحيل يتفادى.',
         'Q وW يتلعبوا أثناء الداش، والعب R بدري على اللي بيتهاجم لأن الدرع الفوري بينقذه مش وصولك بعد الشانل.'
       ],
       tipsEn: [
@@ -1868,7 +1918,7 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       tipsAr: [
         'حط نصلك ورا الخصم قبل التبادل، فسحب المهارة 1 يعدي من جواه وتاخد أعلى ضربات وبطء الهروب وسرعة الهجوم 50%.',
         'المهارة 2 انت اللي بتبعت النصل بيها، فابعتها للكاري اللي بيتهاجم عشان منطقة صد الضربات تبقى حواليه مش حواليك وانت بعيد.',
-        'اعمل Flash أثناء اندفاعة المهارة 3 لمد الاستفزاز، والعب الـ Ult بدري لأن الدرع الفوري بينقذ الحليف قبل وصولك.'
+        'اعمل Flash أثناء اندفاعة المهارة 3 لمد إجبار العدو على الهجوم، والعب الـ Ult بدري لأن الدرع الفوري بينقذ الحليف قبل وصولك.'
       ],
       tipsEn: [
         'Park your blade behind the enemy before trading, so pulling Skill 1 drags it through them for the highest attacks, the flee slow and 50% attack speed.',

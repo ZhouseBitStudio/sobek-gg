@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Resists the first immobilizing effect, losing health and dropping a chemical canister nearby; picking it up heals 4% of maximum health and reduces the passive cooldown, alongside high natural regeneration. An enemy champion reaching it first destroys it."},{"k":"1","d":"Infected bonesaw dealing damage based on the target's current health and slowing 40% for 2 seconds; it costs health and heals on hit, more against champions or monsters."},{"k":"2","d":"Electrocutes yourself for continuous damage around you while storing part of the damage taken; on ending or recast it bursts, and the heal only comes if the burst hits an enemy, larger against a champion or monster."},{"k":"3","d":"Passive bonus AD increasing as your health drops. Active is an empowered hit dealing more damage while your health is missing; killing the target sends its body flying through enemies behind it."},{"k":"Ult","d":"Instant healing based on missing health, plus bonus AD, move speed, and heavy regeneration for 10 seconds. Never cast it at full health."}],"tricks":["Bait out the first immobilize with the passive, grab the canister, and keep pushing — just do not chase it into a hook or tower.","Enemies can step on the canister to destroy it, so force them to choose between hitting you and denying it.","Activate Skill 2 as damage is about to land and detonate after enemies commit; the heal only comes if the burst hits an enemy.","Cast Ult after taking meaningful damage, not at full health and not so late that you die before the healing.","Skill 3 on a dying minion can launch it into the champion behind."],"tips":["Skill 1 then Skill 3 then Skill 2 is the standard leveling order.","Stack health and be the frontline soaking abilities for your team.","In teamfights cast Ult once you are in and actually taking focus, not long before."],"with":["Let him walk forward soaking damage while you deal damage behind his Ult healing.","Follow up on Skill 1 slows to run retreating targets down.","Do not take early farm he needs; his power comes from health and items."],"against":["Follow with a second immobilize after his passive blocks the first and drops the canister, and step on the canister before he picks it up.","Apply anti-heal before he casts Ult and avoid prolonged brawls while he regenerates.","Stand behind minions against the bonesaw and shred him with percent-health damage."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "Goes Where He Pleases: no cast cost, cooldown 40 seconds. Simple: you resist the first immobilizing effect, paying 3% of your current health and dropping a chemical canister nearby; walking over it heals you for 4% of your maximum health and reduces this cooldown by 10 seconds, while an enemy champion reaching it first destroys it, and you regenerate 1% of your maximum health every 5 seconds. Detailed: How it works: it blocks only the first immobilize, so walk into it when the canister will land safely and make the enemy choose between hitting you and denying the canister. When and why: to open a fight and reach the back line without stopping, and to stay in lane on its constant regeneration. Common mistake: chasing the canister into a hook or tower and paying your whole health bar for its small heal."
+  },
+  {
+   "k": "1",
+   "d": "Skill 1 Infected Bonesaw: costs 50 health, cooldown 4 seconds. Simple: you throw a bonesaw that hits the first enemy for magic damage equal to 20% of their current health, minimum 90, slowing them by 40% for 2 seconds; a hit heals you, and twice as much if the target is a champion or monster. Detailed: How it works: its percentage is flat and does not grow with ranks, and it is your way in because you have no dash, so throw it through gaps in the wave or as the enemy steps up to last-hit. When and why: for safe farming early and to start and chase after it lands and slows. Common mistake: missing it repeatedly and draining your own health, or chasing a target that was never slowed."
+  },
+  {
+   "k": "2",
+   "d": "Skill 2 Heart Zapper: costs 5% of your current health, cooldown 13 / 12 / 11 / 10 seconds. Simple: you electrocute yourself for 4 seconds, dealing magic damage to nearby enemies and storing part of the damage you take while charging, and recasting detonates it for 20 / 40 / 60 / 80 magic damage. Detailed: How it works: if the detonation hits an enemy champion or monster it heals you for 30 / 35 / 40 / 45% of the damage you took while charging, half that if it hits anything else, and hitting nobody loses the heal. When and why: switch it on before the enemy combo, not after, and detonate while stuck to a champion for the larger heal. Common mistake: starting it after the big damage landed, or detonating away from every enemy."
+  },
+  {
+   "k": "3",
+   "d": "Skill 3 Blunt Force Trauma: costs 10 health, cooldown 8 / 7 / 7 / 6 seconds. Simple: passively you gain 30 / 40 / 50 / 60 bonus attack damage, growing as your health drops, and on cast your next basic attack deals 5 / 20 / 35 / 50 bonus physical damage, increased by up to 60% based on your missing health. Detailed: How it works: if the attack kills its target or it is a small monster, the body is knocked away damaging enemies it hits, so killing a unit in front of a champion pokes them from longer range. When and why: after a basic attack inside a trade, and harder the lower your health is, so do not spend it at full health if the fight will run long. Common mistake: casting it before you arrive so it is wasted, or spending it on a unit far from any champion for nothing."
+  },
+  {
+   "k": "Ult",
+   "d": "Ultimate Maximum Dosage: no cost, cooldown 70 / 65 / 60 seconds, unlocked at levels 5, 9 and 13. Simple: for 10 seconds you gain bonus health equal to 25 / 30 / 35% of your missing health, 15 / 25 / 35% bonus movement speed, and healing of 15 / 35 / 55% of your maximum health over the duration. Detailed: How it works: its value grows with the health you are missing before casting, and its speed is what keeps you stuck to a target slowed by skill 1 throughout the fight. When and why: while missing health in the middle of a fight that will last, not at full health and not after escaping. Common mistake: casting it before your health drops and wasting the missing-health portion, or so late that you die before its healing works."
+  }
+ ],
+ "tricks": [
+  "Switch skill 2 Heart Zapper on before the enemy combo, not after, and detonate while stuck to a champion for the larger heal from the damage you took.",
+  "Make the enemy choose between hitting you and denying your passive canister, and never chase it into a hook or tower for a small heal.",
+  "Kill a unit with skill 3 Blunt Force Trauma in front of an enemy champion so its body flies into them as poke from longer range.",
+  "Throw skill 1 Infected Bonesaw through a gap in the wave; its 40% slow for 2 seconds is what gets you in, because you have no dash.",
+  "Cast your ultimate Maximum Dosage while missing health in the middle of the fight, since its bonus health and healing grow with what is missing and its speed keeps you on the target.",
+  "Skill 3 grows by up to 60% as your health drops, so save its hit for late in a long trade instead of spending it at full health at the start."
+ ],
+ "tips": [
+  "How to play him: max skill 1 first, then skill 3, then skill 2, taking your ultimate at levels 5, 9 and 13; farm with the bonesaw early and be patient until your first health item.",
+  "How to play him: you have no dash, so only go in after skill 1 lands and slows, and stand in front of your team at objectives soaking abilities instead of chasing a distant target and leaving them.",
+  "How to play him: your strength is a long fight at missing health, so start skill 2 before the damage and your ultimate in the middle of the fight, not long before it."
+ ],
+ "with": [
+  "How to play with him: let him walk in front soaking the first immobilize and the damage, deal damage behind his ultimate healing, and do not leave him alone in the middle.",
+  "How to play with him: follow up the moment skill 1 slows, because it is his only way in and the slow gives you time to reach the target.",
+  "How to play with him: do not take farm he needs early, since his power comes with health and items, and help him take his canister safely."
+ ],
+ "against": [
+  "How to play against him: apply anti-heal before he casts his ultimate, do not fight him for long while he heals in the middle of the fight, and step out of skill 2 before it detonates.",
+  "How to play against him: stand behind units against skill 1, punish him early before his health items, and destroy his canister if you reach it first.",
+  "How to play against him: hit him with percent-health damage, do not spend your only immobilize while his passive is ready, and follow with a second immobilize after he resists the first."
+ ]
+}
