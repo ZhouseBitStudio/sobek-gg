@@ -345,7 +345,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
               )}
 
               {selectedTreeId === tree.id && !isSearching && (
-                <p className="text-xs leading-relaxed max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-xs leading-relaxed w-full" style={{ color: 'var(--text-secondary)' }}>
                   {ar ? tree.descAr : tree.descEn}
                 </p>
               )}
@@ -436,7 +436,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 }
                                 return (
                                   <p
-                                    className="text-[13px] leading-relaxed max-w-3xl"
+                                    className="text-[13px] leading-relaxed w-full"
                                     style={{ color: 'var(--text-secondary)' }}
                                   >
                                     {desc || (ar ? 'مفيش شرح متاح للرونة دي حالياً.' : 'No description available yet.')}

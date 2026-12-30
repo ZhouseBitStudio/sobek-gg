@@ -177,7 +177,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
 
   return (
     <div
-      className={compact ? 'space-y-3.5 text-[12.5px] leading-relaxed' : 'space-y-5 max-w-[70ch]'}
+      className={compact ? 'space-y-3.5 text-[12.5px] leading-relaxed w-full' : 'space-y-5 w-full'}
     >
       {/* Optional uncertainty notice — subtle start rule, no heavy box */}
       {entry.uncertain && !hideUncertain && (

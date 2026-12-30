@@ -876,7 +876,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     const rec = getBestForMeta(selectedItem.tags, selectedItem.name, selectedItem.stats);
 
     return (
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         {/* Top Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -1012,7 +1012,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         <div className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                           {lang !== 'en' ? 'الإحصاءات الرسمية' : 'Stats'}
                         </div>
-                        <ul className="space-y-1.5 max-w-md">
+                        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1.5">
                           {selectedItem.stats.map((st, idx) => {
                             const { value, label } = splitStatChip(st, lang);
                             const c = statColor(label);
@@ -1040,7 +1040,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       <div className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                         {lang !== 'en' ? 'التأثير الرسمي للّعبة' : 'Official Item Effect'}
                       </div>
-                      <div className="space-y-3.5 max-w-[70ch]">
+                      <div className="space-y-3.5 w-full">
                         {officialSections.map((section, idx) => (
                           <div
                             key={idx}
@@ -1064,7 +1064,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
                 {/* 2. Simple Explanation — clean open text with thin accent rule */}
                 <div
-                  className="border-s-2 ps-4 space-y-1.5 max-w-[70ch]"
+                  className="border-s-2 ps-4 space-y-1.5 w-full"
                   style={{ borderColor: accentText }}
                 >
                   <div className="text-xs font-extrabold" style={{ color: accentText }}>
@@ -1091,7 +1091,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
                 {/* 3. Always-open Detailed Guide — open editorial flow, no nested boxes */}
                 {(simpleGuide || (lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w))) && (
-                  <div className="pt-5 border-t space-y-4 max-w-[70ch]" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="pt-5 border-t space-y-4 w-full" style={{ borderColor: 'var(--border-subtle)' }}>
                     <h3 className="text-xs sm:text-[13px] font-black" style={{ color: 'var(--brand-gold)' }}>
                       {lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}
                     </h3>
