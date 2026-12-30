@@ -1473,6 +1473,32 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       summaryEn: 'Skill 3 before the hook, dash interrupts and a well-timed lantern are the heart of Thresh in Wild Rift.'
     }
   },
+  Elise: {
+    "lol": {
+      "titleAr": "شرنقة ثم إجهاز وهبوط يخرجك",
+      "titleEn": "Cocoon Into Execute and Rappel Out",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "ألق عنكبوتا متفجرا (Volatile Spiderling) جانبا لا على الهدف، ثم تحول واهبط بالخيط (Rappel) وعض بعضة سامة (Venomous Bite)، فيندفع العنكبوت المتفجر إلى هدف العضة وينفجر عليه وأنت فوقه.",
+        "جهز عناكبك الصغيرة بضرب وحش بمهارات الإنسان قبل الهجوم، واجعلها تتحمل ضربات الوحوش وتقف بينك وبين مهارة خطية خطيرة، فهي حاجز وضرر في وقت واحد.",
+        "استخدم هبوطا بالخيط (Rappel) في آخر لحظة لتفادي ضربة برج أو مهارة قاتلة، وابق فوق حتى يمر الخطر ثم انزل على وحدة عادية أو وحش بعيد للخروج، لا في مكانك وسطهم.",
+        "الشرنقة (Cocoon) بلا ضرر فلا تجذب ضربات البرج، لكن الوحدات تحجبها؛ ارمها من العشب أو الضباب وخطك خال، وإن أخطأت فلا تدخل بهيئة العنكبوت على هدف يستطيع الرد عليك.",
+        "اضرب ضربة عادية ثم فعل هيجانا سريعا (Skittering Frenzy) فيعيد ضبط مؤقت الضربة وتضرب فورا من جديد، وافتح بسم عصبي (Neurotoxin) على الصحة الممتلئة واحفظ العضة للصحة الناقصة.",
+        "التحول بهيئة العنكبوت (Spider Form) وحده لا يشغل نصل الليتش (Lich Bane)؛ اشحنه بمهارة إنسان أو بالعضة التي تطبق تأثيرات الإصابة، ووفر ماناك بتنظيف الغابة بهيئة العنكبوت."
+      ],
+      "tipsEn": [
+        "Cast Volatile Spiderling aside, not at the target, then transform, Rappel in and Venomous Bite, so the volatile spider dashes to the bite target and explodes on them while you are on top of them.",
+        "Ready spiderlings by hitting a camp with human abilities before a gank, and let them tank camps and stand between you and a dangerous skillshot; they are a shield and damage at once.",
+        "Use Rappel at the last moment to dodge a turret shot or lethal spell, stay above until the danger passes, then descend on a distant minion or camp to exit instead of landing in place among them.",
+        "Cocoon deals no damage so it does not draw turret attacks, but minions block it; throw it from brush or fog on a clear line, and if it misses do not enter Spider Form on a target who can turn on you.",
+        "Basic attack, then activate Skittering Frenzy to reset the attack timer and hit again at once; open with Neurotoxin on high health and save the bite for missing health.",
+        "Transforming with Spider Form alone does not charge Lich Bane; charge it with a human ability or with the bite that applies on-hit effects, and save mana by clearing in Spider Form."
+      ],
+      "summaryAr": "جهز عناكبك، اصطد بالشرنقة، أجهز بالعضة على الصحة الناقصة، واحفظ الهبوط بالخيط للخروج.",
+      "summaryEn": "Ready spiderlings, pick with Cocoon, execute missing health with the bite, and save Rappel for the exit."
+    }
+  },
   Ezreal: {
     lol: {
       titleAr: 'تريكات الرامي: الضرب العادي بين المهارات و E لتفادي الـ CC',

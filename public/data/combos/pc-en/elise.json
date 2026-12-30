@@ -1,1 +1,79 @@
-[{"t":"Core Combo - Cocoon Gank (E > W > Q > R > Q > W > AA)","k":["E","W","Q","R","Q","W","AA"],"s":["In Human Form, fire E (Cocoon) from fog or beside the wave: it stuns and reveals the first enemy hit, but minions block it, so the line must be clear.","Immediately W: the volatile spiderling walks toward the nearest enemy and explodes, and it takes time to arrive, which is why it is cast before Q.","Q while the target's health is still high: its damage grows with the target's current health, so it is strongest at the start.","R into Spider Form: you become melee and faster, and your spiderlings emerge to attack with you.","Spider Q: a lunge and bite whose damage grows with missing health, so it finishes rather than opens.","Spider W: a burst of attack speed for you and your spiderlings.","A basic attack (AA) during the frenzy; spider-form attacks deal bonus magic damage and heal you."],"w":"This is the basic gank: the Cocoon stun holds the target while Human Form damage lands, then Spider Form finishes the missing health. Casting W before Q makes the explosion and the bite arrive almost together.","m":"Starts in Human Form with R available from level 1; no Flash needed. If Cocoon misses or a minion blocks it, do not dive in Spider Form onto a target who can turn on you.","f":"If E misses, settle for W and Q poke from range, back off, and wait for Cocoon's cooldown before going in again."},{"t":"Full Combo - Volatile Spiderling Trick (W > R > E > AA > W > Q > AA)","k":["W","R","E","AA","W","Q","AA"],"s":["In Human Form, cast W away from yourself or to the side, not at the target: the volatile spiderling waits where it lands.","R into Spider Form immediately, before the volatile spiderling wanders off.","E (Rappel) onto the target: you rise untargetable and descend on them, and landing on an enemy empowers your attack damage and healing.","A basic attack (AA) as soon as you land beside them.","Spider W: attack-speed frenzy for you and your spiderlings.","Q bite to execute the missing health, and at that same moment the volatile spiderling you cast first flies to the bite's target and explodes on them.","A final basic attack (AA) if they are still alive."],"w":"The trick is that Human W is never wasted: when you bite with Spider Q, the volatile spiderling flies to the bite's target and explodes, so both forms' damage lands in one moment while you are already on top of them from Rappel.","m":"The target must be in Rappel range and W must not have exploded on its own yet; no Flash needed. Remember Rappel is also your escape, so do not spend it to engage if their team can collapse on your landing.","f":"If the target leaves Rappel range or Flashes away, do not descend somewhere dangerous: land on a nearby minion or camp and return to Human Form to poke."},{"t":"Extra Combo - Rappel Into Cocoon (E > R > E > W > Q > AA)","k":["E","R","E","W","Q","AA"],"s":["Start in Spider Form and E (Rappel) onto the target or a minion beside them to get close.","R back to Human Form immediately while you are next to them.","E (Cocoon) from point-blank range: it is very hard to dodge this close, and it stuns and reveals them.","W: the volatile spiderling explodes on them while they are stunned.","Q while their health is still high so the current-health damage is at its best.","A basic attack (AA) as you close in, then swap to Spider Form with R and bite with Q once their health is low enough to execute."],"w":"This solves Cocoon being easy to dodge from range: Rappel puts you beside the target first, so the point-blank Cocoon is nearly guaranteed, and all your Human Form damage lands while they are stunned.","m":"Starts in Spider Form with Rappel ready; no Flash needed. The cost is spending Rappel to engage, leaving no escape if the gank turns on you.","f":"If Cocoon still misses at point-blank range, do not keep going in: back off with poke and wait for cooldowns, because there is no Rappel to get you out."}]
+[
+ {
+  "t": "Core pick — Cocoon into execute",
+  "q": "Cocoon then Volatile Spiderling then Neurotoxin then Spider Form then Venomous Bite then Skittering Frenzy then basic attack",
+  "k": [
+   "E",
+   "W",
+   "Q",
+   "R",
+   "Q",
+   "W",
+   "AA"
+  ],
+  "s": [
+   "In Human Form, fire Cocoon from brush or fog on a line clear of minions, stunning and revealing the first enemy hit for 1.6 to 2.4 seconds by rank.",
+   "Immediately cast Volatile Spiderling on the stunned target, because it needs time to arrive and explode.",
+   "Hit Neurotoxin while their health is still high, because its damage grows with current health.",
+   "Transform with Spider Form so your spiderlings emerge at full health and you become faster and melee.",
+   "Bite with Venomous Bite after their health drops, lunging to them as your spiderlings dash with you and its damage grows with missing health.",
+   "Activate Skittering Frenzy for attack speed for you and your spiderlings for 3 seconds.",
+   "Finish with a basic attack during the frenzy, since spider attacks deal bonus magic damage and heal you."
+  ],
+  "w": "Elise in one sequence: the stun holds the target for Human Form damage on full health, then the transform and bite execute the missing health, and casting the volatile spider before the toxin makes the explosion and bite arrive close together.",
+  "m": "Starts in Human Form with the transform ready from level 1; no Flash needed. If Cocoon misses or a minion blocks it, do not dive in Spider Form onto a target who can turn on you.",
+  "f": "If Cocoon misses, settle for volatile spider and toxin poke from range, back off and wait for its cooldown, and do not spend Rappel to enter without a stun."
+ },
+ {
+  "t": "Volatile spider trick — explosion with the bite",
+  "q": "Volatile Spiderling aside then Spider Form then Rappel then basic attack then Skittering Frenzy then Venomous Bite then basic attack",
+  "k": [
+   "W",
+   "R",
+   "E",
+   "AA",
+   "W",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "In Human Form, cast Volatile Spiderling away from yourself or to the side, not at the target, so it waits near where it lands before chasing an enemy.",
+   "Transform with Spider Form at once, before the volatile spider wanders off or explodes alone, because it lives only 3 seconds.",
+   "Rappel onto the target, rising untargetable then descending behind them as your Spider Queen damage and healing increase after the descent.",
+   "Basic attack as soon as you land beside them.",
+   "Activate Skittering Frenzy after the attack so it resets the attack timer and grants attack speed to you and your spiderlings.",
+   "Bite with Venomous Bite to execute the missing health, and at that same moment the volatile spider you cast first dashes to the bite target and explodes on them.",
+   "Finish with a basic attack if they live and the space around you is safe."
+  ],
+  "w": "The trick is that the volatile spider is never wasted: the bite calls it to its target to explode, so both forms damage lands in one moment while you are already on top of them from Rappel.",
+  "m": "The target must be in Rappel range and the volatile spider must not have exploded alone yet; no Flash needed. Remember Rappel is also your exit, so do not spend it to engage if their team can collapse on your landing.",
+  "f": "If the target leaves Rappel range or Flashes away, do not descend somewhere dangerous: land on a nearby minion or camp and return to Human Form to poke."
+ },
+ {
+  "t": "Rappel into point-blank Cocoon",
+  "q": "Rappel then Human Form then Cocoon then Volatile Spiderling then Neurotoxin then wait for transform then Spider Form then Venomous Bite",
+  "k": [
+   "E",
+   "R",
+   "E",
+   "W",
+   "Q",
+   "R",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Start in Spider Form and Rappel onto the target or a minion beside them to get close.",
+   "Return to Human Form with Spider Form at once while you are next to them.",
+   "Fire Cocoon from point-blank range, where it is very hard to dodge, stunning and revealing them.",
+   "Cast Volatile Spiderling so it explodes on them while they are stunned.",
+   "Hit Neurotoxin while their health is still high so the current-health damage is at its best.",
+   "Wait out the 3 second transform cooldown while attacking from range or stepping back, because you cannot return to spider at once.",
+   "When the transform is ready, return with Spider Form and Venomous Bite if the target is still within 475 range and low on health.",
+   "Finish with a basic attack among your spiderlings if the landing is safe."
+  ],
+  "w": "This solves Cocoon being dodged from range: Rappel puts you beside the target first, so the point-blank Cocoon is nearly guaranteed and all Human Form damage lands while they are stunned.",
+  "m": "Starts in Spider Form with Rappel ready; no Flash needed. The cost is spending Rappel to engage and waiting 3 seconds before the bite, leaving no quick exit if the gank turns on you.",
+  "f": "If Cocoon still misses at point-blank range, do not keep going in: back off with poke and wait for cooldowns, because there is no Rappel to get you out."
+ }
+]
