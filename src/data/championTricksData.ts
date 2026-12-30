@@ -64,43 +64,43 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   }
 },
   Akali: {
-    lol: {
-      titleAr: 'استغلال حلقة الـ Passive ودخان الـ Shroud',
-      titleEn: 'Passive Ring Weaving & Shroud Control',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'بعد كل مهارة اخرج فوراً من حافة الحلقة لتشحن الضربة المعززة (Passive) قبل الضربة التالية.',
-        'ضع دخان W دائماً فوق مكان خروجك أو لانتظار كولداون الطاقة والمهارات، وليس عشوائياً.',
-        'تستطيع إلقاء E1 للخلف أو على الدخان ثم العودة بـ E2 في أي وقت حتى عبر الخريطة.'
-      ],
-      tipsEn: [
-        'Step across the edge of your Passive ring after every skill to empower your next auto.',
-        'Drop Shroud (W) to restore Energy and wait for cooldowns rather than opening blindly with it.',
-        'Mark your own Shroud with E1 as a guaranteed safety anchor.'
-      ],
-      summaryAr: 'أقوى لاعبي Akali يجمعون بين شحن الـ Passive بين كل مهارتين بدل التسرع.',
-      summaryEn: 'Great Akali players weave Passive empowered autos between abilities instead of button-mashing.'
-    },
-    wr: {
-      titleAr: 'استغلال حلقة الـ Passive والدخان (المهارة 2)',
-      titleEn: 'Passive Ring Weaving & Shroud Control',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'تحرك لخارج حافة الحلقة بعد كل مهارة لشحن الضربة المعززة وزيادة مدى الهجوم.',
-        'المهارة 2 (Shroud) تمنحك طاقة إضافية وتخفيك — استخدمها لتهدئة القتال واسترجاع الكولداون.',
-        'تستطيع تمييز الدخان بالمهارة 3 للرجوع إليه بأمان إذا دخلت وسط الخصوم.'
-      ],
-      tipsEn: [
-        'Cross your Passive ring edge after each skill for empowered burst.',
-        'Use Skill 2 (Shroud) to recover Energy and stall for cooldowns.',
-        'Mark your Shroud with Skill 3 as a safe escape anchor.'
-      ],
-      summaryAr: 'لا تضيع المهارة 3 قبل التأكد من إصابتها لأنها مصدر ضررك الرئيسي.',
-      summaryEn: 'Never waste Skill 3 blindly — it carries a massive portion of your burst.'
-    }
+  "lol": {
+    "titleAr": "الضربة المشحونة بين كل مهارتين",
+    "titleEn": "Empowered Attack Between Every Two Abilities",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "بادل بضربة النقاط الخمس ثم اخرج من الحلقة واضرب الضربة المشحونة ثم ضربة النقاط الخمس ثانية، فالضربة الثالثة تفعل الصعق الكهربائي.",
+      "ارم قلبة الشوريكن أثناء اندفاعة التنفيذ الكامل الأولى وأنت تمر بالهدف، فيعلمه الشوريكن وتعود إليه بإعادة الإلقاء من دون أن يبتعد.",
+      "علم دخان حجاب الشفق بقلبة الشوريكن قبل الدخول العميق، فيبقى لك مخرج آمن خلال 3 ثوان إن انقلب القتال."
+    ],
+    "tipsEn": [
+      "Trade with Five Point Strike, step out of the ring for the empowered attack, then Five Point Strike again; the third hit triggers Electrocute.",
+      "Throw Shuriken Flip during the first Perfect Execution dash as you pass the target, so the shuriken marks them and you dash back before they escape.",
+      "Mark your Twilight Shroud smoke with Shuriken Flip before diving deep, keeping a safe exit for 3 seconds if the fight turns."
+    ],
+    "summaryAr": "حلقة تخرج منها، وضربة مشحونة، ودخان معلم يرجعك.",
+    "summaryEn": "Leave the ring, land the empowered attack, and keep marked smoke to return to."
   },
+  "wr": {
+    "titleAr": "الضربة المشحونة بين كل مهارتين",
+    "titleEn": "Empowered Attack Between Every Two Abilities",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "بادل بالمهارة الأولى عند أقصى مدى ثم اخرج من الحلقة واضرب الضربة المشحونة، ثم ضع حجاب الشفق فورا لاستعادة الطاقة والخروج مختفيا.",
+      "ضع ضربة النقاط الخمس لحظة وصول طيران إعادة قلبة الشوريكن فيصيبان معا وتختصر زمن الاغتيال.",
+      "علم دخان حجاب الشفق بقلبة الشوريكن قبل الدخول العميق، فيبقى لك مخرج آمن خلال 3 ثوان إن انقلب القتال."
+    ],
+    "tipsEn": [
+      "Trade with the first ability at maximum range, step out of the ring for the empowered attack, then drop Twilight Shroud at once to restore energy and leave unseen.",
+      "Cast Five Point Strike the moment the Shuriken Flip recast dash arrives so both land together and shorten the assassination.",
+      "Mark your Twilight Shroud smoke with Shuriken Flip before diving deep, keeping a safe exit for 3 seconds if the fight turns."
+    ],
+    "summaryAr": "حلقة تخرج منها، وضربة مشحونة، ودخان معلم يرجعك.",
+    "summaryEn": "Leave the ring, land the empowered attack, and keep marked smoke to return to."
+  }
+},
   Aatrox: {
     lol: {
       titleAr: 'اضرب الحافة واندفع أثناء الضربة',
