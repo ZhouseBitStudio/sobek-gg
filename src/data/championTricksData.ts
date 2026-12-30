@@ -177,6 +177,44 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
           "summaryEn": "Skill 1 edge unlocks the second strike, and Skill 2 is saved for the enemy crowd control itself."
     }
   },
+  Amumu: {
+    "lol": {
+      "titleAr": "شحنتا اللفافة واللعنة والدموع",
+      "titleEn": "Two Bandages, Curse and Despair",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "ادخل باللفافة الأولى إلى تابع أو وحش لتقريب المسافة، ثم ارم الثانية على حامل الضرر خلفهم بعد 3 ثوان حين ينفتح الخط.",
+        "شغّل اليأس أثناء اندفاع اللفافة لا بعد الوصول، فيبدأ ضررها النسبي وتجديد اللعنة من أول لحظة التصاق.",
+        "المس حامل الضرر بضربة أساسية بعد الوصول قبل نوبة الغضب، فترفع اللعنة ضررك وضرر فريقك السحري عليه."
+      ],
+      "tipsEn": [
+        "Bandage a minion or monster first to close distance, then throw the second charge at the carry behind them after 3 seconds when the line opens.",
+        "Turn Despair on during the Bandage dash, not after arrival, so its percent damage and Curse refresh start at first contact.",
+        "Basic attack the carry after arriving, before Tantrum, so the Curse raises your and your team's magic damage on them."
+      ],
+      "summaryAr": "احفظ الشحنة الثانية، وشغّل اليأس أثناء الاندفاع، والمس حامل الضرر للعنة.",
+      "summaryEn": "Save the second charge, start Despair during the dash, and touch the carry for the Curse."
+    },
+    "wr": {
+      "titleAr": "شحنتا المهارة الأولى واللعنة والدموع",
+      "titleEn": "Two Bandages, Curse and Despair",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "ادخل بالمهارة الأولى إلى تابع أو وحش لتقريب المسافة، ثم ارم الثانية على حامل الضرر خلفهم بعد 3 ثوان حين ينفتح الخط.",
+        "شغّل المهارة الثانية قبل الوصول، فيبدأ ضررها النسبي وتجديد اللعنة من أول لحظة التصاق.",
+        "المس حامل الضرر بضربة أساسية بعد الوصول قبل المهارة الثالثة، فترفع اللعنة ضررك وضرر فريقك السحري عليه."
+      ],
+      "tipsEn": [
+        "Bandage a minion or monster first to close distance, then throw the second charge at the carry behind them after 3 seconds when the line opens.",
+        "Turn your second ability on before arrival so its percent damage and Curse refresh start at first contact.",
+        "Basic attack the carry after arriving, before your third ability, so the Curse raises your and your team's magic damage."
+      ],
+      "summaryAr": "احفظ الشحنة الثانية، وشغّل المهارة الثانية قبل الوصول، والمس حامل الضرر للعنة.",
+      "summaryEn": "Save the second charge, start your second ability before arrival, and touch the carry for the Curse."
+    }
+  },
   Alistar: {
     "lol": {
       "titleAr": "نطحة وسحق في المكان ودهس يثبت",
