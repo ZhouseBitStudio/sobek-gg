@@ -1,1 +1,57 @@
-[{"t":"Core Combo - Brand (3 → 1 → 2)","k":["3","1","2"],"s":["Skill 3 directly on the target: it applies the first Blaze stack and spreads to enemies next to them, and it cannot miss because it is targeted.","Skill 1 immediately through a line clear of minions: the target is ablaze, so the fireball stuns them and adds the second Blaze stack.","Skill 2 under the stunned target: it deals 30% more damage because they are ablaze, and adds the third stack so Blaze detonates after 2 seconds."],"w":"The guaranteed Skill 3 sets up the Skill 1 stun, the stun makes the delayed Skill 2 land for certain with its full bonus, and the three skills complete 3 Blaze stacks for the detonation.","m":"From level 3 once all three basic skills are ready, with no Flash needed. The target must be inside Skill 3's short range and Skill 1's line must be clear of minions.","f":"If Skill 1 hits a minion or misses, do not throw Skill 2 at a freely moving target; step back behind your wave and wait for cooldowns, because without the stun Skill 2 is easy to walk out of."},{"t":"Full Combo - Brand (3 → Ult → 1 → 2)","k":["3","4","1","2"],"s":["Skill 3 on the target or on whoever stands inside the group: first Blaze stack, spreading to anyone next to them.","Ult early into the ablaze group: it bounces up to 5 times between enemies and yourself, slows ablaze targets, and adds Blaze stacks across the whole group.","Skill 1 on the most important ablaze target through a clear line: they are stunned in place among the bounces and detonations.","Skill 2 under the stunned target or into the group: 30% bonus damage on ablaze targets and it completes the stacks of anyone close to detonation."],"w":"An early Ult into an ablaze group spreads stacks and slows across everyone, then the stun pins the key target and Skill 2 takes its bonus on ablaze enemies.","m":"From level 5 once Ult is unlocked, with no Flash needed. Best when enemies are grouped or the target stands near a wave or a teammate for Ult to bounce between; on a lone target far from you its bounces are wasted.","f":"If enemies are spread out or the target is alone and far, hold Ult instead of throwing it; wait for a group at Dragon or a turret, or for your team's crowd control."},{"t":"Extra Combo - Brand (2 → 1 → AA)","k":["2","1","AA"],"s":["Skill 2 from range on the target or where they are about to stand: it sets them ablaze with the first Blaze stack from farther than Skill 3 reaches.","Skill 1 immediately through a clear line: the ablaze target is stunned and takes the second Blaze stack.","AA only if the stun connected and you are already in attack range; do not walk forward for one basic attack when you have no escape."],"w":"Poke and a stun from range without stepping into Skill 3's short range, with the basic attack adding damage while you stay safe behind your wave.","m":"Before level 5, or when Skill 3 is not ready and you want a long-range stun, with no Flash needed. Skill 1's line must be clear and the target must stand in the pillar.","f":"If Skill 2 does not hit the target, do not fire Skill 1 at a clean target because it cannot stun; hold it until they are ablaze or to stop whoever dives you."}]
+[
+ {
+  "t": "Guaranteed ignite into stun into pillar — core combo",
+  "k": [
+   "3",
+   "1",
+   "2"
+  ],
+  "s": [
+   "Cast Skill 3 Conflagration directly on the target so they gain the first Blaze stack and the flame spreads to nearby enemies; it cannot miss because it is not a skillshot.",
+   "Throw Skill 1 Sear immediately through a line with no minions, and because the target is ablaze the fireball stuns them for 1.75 seconds and adds the second stack.",
+   "Place Skill 2 Pillar of Flame under the stunned target so they take 30% more damage while ablaze and gain the third stack, detonating Blaze after 2 seconds.",
+   "Add one basic attack while they are stunned only if you are safe, then step back before the stun ends instead of chasing with no abilities."
+  ],
+  "w": "The guaranteed ignite sets up the stun, the stun holds the target under the delayed pillar at full bonus damage, and the three abilities complete the detonation stacks.",
+  "m": "From level 3 when all three basic abilities are ready, with no Flash needed. It requires the target inside short Skill 3 range and a Skill 1 line free of minions.",
+  "f": "If Skill 1 hits a minion or misses, do not throw Skill 2 at a free-moving target; fall back behind the wave and wait for cooldowns, because without the stun the pillar is easy to dodge."
+ },
+ {
+  "t": "Ranged pillar into doubled spread into stun and ultimate — full fight",
+  "k": [
+   "2",
+   "3",
+   "1",
+   "Ult"
+  ],
+  "s": [
+   "Place Skill 2 Pillar of Flame on the target or a clump around them from range so everyone hit gains the first Blaze stack.",
+   "Cast Skill 3 Conflagration on an ablaze target so its spread range doubles and ignites the carry behind the wave with a second stack.",
+   "Throw Skill 1 Sear at the most important ablaze target through a clear line, stunning them for 1.75 seconds and completing their three stacks.",
+   "Cast the ultimate Pyroclasm into the clump while they stand close, so it bounces between ablaze champions first and adds stacks that can detonate several of them.",
+   "Wait for the Blaze detonation after 2 seconds without stepping forward; your safe position behind the frontline matters more than one last basic attack."
+  ],
+  "w": "You start from safe range with the pillar, the doubled spread reaches the backline, the stun locks the key target, and the ultimate exploits a clumped ablaze team.",
+  "m": "When the enemy groups around a major objective, in a choke, or beside a minion wave, with your ultimate ready and your team close to follow up.",
+  "f": "If the enemy spreads before the ultimate, hold it instead of throwing it at a lone distant target, keep poking, and wait for the next real clump."
+ },
+ {
+  "t": "Ultimate into the clump into spread, stun and pillar — teamfight opener",
+  "k": [
+   "Ult",
+   "3",
+   "1",
+   "2"
+  ],
+  "s": [
+   "Cast the ultimate Pyroclasm into clumped enemies or beside a minion wave so it bounces between them, igniting several champions and slowing the ablaze ones.",
+   "Cast Skill 3 Conflagration on an ablaze target in the middle so the spread doubles and adds a second stack to those around them.",
+   "Throw Skill 1 Sear at the most dangerous ablaze target through a clear line, stunning them for 1.75 seconds so they cannot escape before the detonation.",
+   "Place Skill 2 Pillar of Flame under the stunned target and the clump around them, so ablaze enemies take 30% more damage and complete their detonation stacks.",
+   "Step back after casting and wait for the Blaze detonation instead of standing in front with every ability on cooldown."
+  ],
+  "w": "The ultimate ignites the whole team at once, and the doubled spread, stun and pillar turn group Blaze into chained detonations.",
+  "m": "In a teamfight around a major objective or in a choke, with at least two champions in ultimate bounce range and your team ready to follow up.",
+  "f": "If the target is alone and far from their team and from you, do not open with the ultimate; use the core combo instead and save it for a real clump."
+ }
+]

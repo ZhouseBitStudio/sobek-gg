@@ -1,1 +1,57 @@
-[{"t":"Core Combo - Brand (E → Q → W)","k":["E","Q","W"],"s":["E directly on the target: it applies the first Blaze stack and spreads to enemies standing next to them, and it cannot miss because it is targeted.","Q immediately through a line clear of minions: the target is ablaze, so the fireball stuns them and adds the second Blaze stack.","W under the stunned target: it deals 25% more damage because they are ablaze, and adds the third stack so Blaze becomes unstable and detonates after 2 seconds."],"w":"The guaranteed E sets up the Q stun, the stun makes the delayed W land for certain with its full bonus, and the three spells complete 3 Blaze stacks for the detonation.","m":"From level 3 once all three basic abilities are ready, with no Flash needed. The target must be inside E's short range and Q's line must be clear of minions.","f":"If Q hits a minion or misses, do not throw W at a freely moving target; step back behind your wave and wait for cooldowns, because without the stun W is easy to walk out of."},{"t":"Full Combo - Brand (E → Q → W → R → AA)","k":["E","Q","W","R","AA"],"s":["E directly on the target: first Blaze stack, spreading to anyone next to them.","Q immediately through a clear line: the ablaze target is stunned and takes the second Blaze stack.","W under the stunned target: 25% bonus damage on an ablaze target and the third stack, so the detonation is coming in 2 seconds.","R on the target or the group around them: it bounces up to 5 times between enemies and yourself, slows ablaze targets, and its bounces keep stacking Blaze on champions who have not reached max yet.","AA while stepping forward: if the target is alone near you, stepping up lets R bounce off you and back onto them instead of wasting its bounces."],"w":"The same stun and detonation setup, then R exploits a group that is already ablaze: it slows them and its bounces finish the stacks of whoever is still short instead of being wasted on clean targets.","m":"From level 6, with no Flash needed. Best when enemies are grouped or the target stands near a wave or a teammate for R to bounce between; on a lone target far from you its bounces are wasted.","f":"If Q misses or the target dashes out, hold R instead of throwing it at a lone distant target; wait for a group or for your team's crowd control."},{"t":"Extra Combo - Brand (W → E → Q → R)","k":["W","E","Q","R"],"s":["W from range onto two or more grouped enemies: it sets all of them ablaze with the first Blaze stack from farther than E reaches.","E on one of them while they are ablaze: its spread is doubled, so it reaches the enemies around them and gives the main target a second Blaze stack.","Q on the most important ablaze target through a clear line: they are stunned and take the third stack, so their detonation is armed.","R into the ablaze group: it bounces up to 5 times, slows ablaze targets, and completes the stacks of anyone who has not reached detonation yet."],"w":"It starts from W's longer range and lights the whole group first, so E arrives with its doubled spread on already ablaze targets, followed by the stun and R into everyone while they burn.","m":"From level 6 when enemies are grouped and you can reach E range after W, with no Flash needed. This is the clumped-teamfight combo, not the single-target one.","f":"If W hits nobody, do not walk in with short-range E alone; back off and wait for the next W or a clearer group, because E without a prior burn spreads only a short distance."}]
+[
+ {
+  "t": "Guaranteed ignite into stun into pillar — core combo",
+  "k": [
+   "E",
+   "Q",
+   "W"
+  ],
+  "s": [
+   "Cast Conflagration directly on the target so they gain the first Blaze stack and the flame spreads to nearby enemies; it cannot miss because it is not a skillshot.",
+   "Throw Sear immediately through a line with no minions, and because the target is ablaze the fireball stuns them for 1.75 seconds and adds the second stack.",
+   "Place Pillar of Flame under the stunned target so they take 25% more damage while ablaze and gain the third stack, detonating Blaze after 2 seconds.",
+   "Add one basic attack while they are stunned only if you are safe, then step back before the stun ends instead of chasing with no abilities."
+  ],
+  "w": "The guaranteed ignite sets up the stun, the stun holds the target under the delayed pillar at full bonus damage, and the three abilities complete the detonation stacks.",
+  "m": "From level 3 when all three basic abilities are ready, with no Flash needed. It requires the target inside short Conflagration range and a Sear line free of minions.",
+  "f": "If Sear hits a minion or misses, do not throw Pillar of Flame at a free-moving target; fall back behind the wave and wait for cooldowns, because without the stun the pillar is easy to dodge."
+ },
+ {
+  "t": "Ranged pillar into doubled spread into stun and ultimate — full fight",
+  "k": [
+   "W",
+   "E",
+   "Q",
+   "R"
+  ],
+  "s": [
+   "Place Pillar of Flame on the target or a clump around them from range so everyone hit gains the first Blaze stack.",
+   "Cast Conflagration on an ablaze target so its spread range doubles and ignites the carry behind the wave with a second stack.",
+   "Throw Sear at the most important ablaze target through a clear line, stunning them for 1.75 seconds and completing their three stacks.",
+   "Cast Pyroclasm into the clump while they stand close, so it bounces between ablaze champions first and adds stacks that can detonate several of them.",
+   "Wait for the Blaze detonation after 2 seconds without stepping forward; your safe position behind the frontline matters more than one last basic attack."
+  ],
+  "w": "You start from safe range with the pillar, the doubled spread reaches the backline, the stun locks the key target, and the ultimate exploits a clumped ablaze team.",
+  "m": "When the enemy groups around a major objective, in a choke, or beside a minion wave, with your ultimate ready and your team close to follow up.",
+  "f": "If the enemy spreads before Pyroclasm, hold it instead of throwing it at a lone distant target, keep poking, and wait for the next real clump."
+ },
+ {
+  "t": "Ultimate into the clump into spread, stun and pillar — teamfight opener",
+  "k": [
+   "R",
+   "E",
+   "Q",
+   "W"
+  ],
+  "s": [
+   "Cast Pyroclasm into clumped enemies or beside a minion wave so it bounces between them, igniting several champions and slowing the ablaze ones.",
+   "Cast Conflagration on an ablaze target in the middle so the spread doubles and adds a second stack to those around them.",
+   "Throw Sear at the most dangerous ablaze target through a clear line, stunning them for 1.75 seconds so they cannot escape before the detonation.",
+   "Place Pillar of Flame under the stunned target and the clump around them, so ablaze enemies take 25% more damage and complete their detonation stacks.",
+   "Step back after casting and wait for the Blaze detonation instead of standing in front with every ability on cooldown."
+  ],
+  "w": "The ultimate ignites the whole team at once, and the doubled spread, stun and pillar turn group Blaze into chained detonations.",
+  "m": "In a teamfight around a major objective or in a choke, with at least two champions in Pyroclasm bounce range and your team ready to follow up.",
+  "f": "If the target is alone and far from their team and from you, do not open with the ultimate; use the core combo instead and save it for a real clump."
+ }
+]

@@ -279,22 +279,52 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Brand: {
     lol: {
-      titleAr: 'كومبو E-Q السريع للـ Stun وتفجير 3 Stacks في التيم فايت',
-      titleEn: 'Brand Instant E-Q Stun & 3-Stack Passive Blaze',
-      level: 'أساسي',
-      levelEn: 'Basic',
+      titleAr: "إشعال مضمون ثم صعق وانفجار اللهيب في التجمع",
+      titleEn: "Guaranteed Ignite Into Stun and Blaze Detonation",
+      level: "أساسي",
+      levelEn: "Basic",
       tipsAr: [
-        'اضغط E على مينيون مشتعل عشان النار تنتشر على الخصم بمدى واسع، وبعدين اضربه Q فوراً للـ Stun.',
-        'في القتال القريب: E → Q (Stun) → W (ضرر مضاعف للهدف المشتعل) → R لتفجير الدايرة.',
-        'ارمِ R على الخصم لما يكون جنبه حلفاء أو مينيونز عشان ترتد أكثر عدد ممكن من المرات.'
+              "أشعل تابعا أماميا بعمود النار (Pillar of Flame) ثم اضربه بالحريق الكبير (Conflagration)، فيتضاعف انتشار الاشتعال ويصل إلى حامل الضرر خلف الموجة، وبعدها يصبح صعق الحرق (Sear) جاهزا عليه.",
+              "ارم الحرق (Sear) ثم أشعل الهدف بالحريق الكبير (Conflagration) قبل أن تصل الكرة، فيتحقق الصعق عند الإصابة لأن شرطه الاشتعال قبل الوصول لا قبل الإلقاء.",
+              "في القتال الفردي اقترب خطوة قبل كارثة الحريق (Pyroclasm) حتى ترتد الكرة عليك وتعود إلى الخصم، فتكمل طبقات الاشتعال الثلاث بدل أن تضيع الارتدادات في الفراغ.",
+              "لا ترم كارثة الحريق (Pyroclasm) على هدف وحيد بعيد، وانتظر بطلين على الأقل في مدى الارتداد أو موجة تابعين بجانب الهدف أو ممرا ضيقا عند هدف كبير.",
+              "حين يقترب انفجار اللهيب (Blaze) بعد 2 ثانية ضع عمود النار (Pillar of Flame) على طريق خروج الهدف، فيختار بين الانفجار والعمود ولا يخرج سالما من الاثنين.",
+              "بعد صولجان كريستال رايلاي (Rylai's Crystal Scepter) يبطئ حرقك الهدف مع كل مهارة، فابدأ بعمود النار (Pillar of Flame) من بعيد وسيصبح خط الحرق (Sear) للصعق أسهل بكثير."
       ],
       tipsEn: [
-        'Cast E on a blazed minion to spread fire at long range, then stun with Q.',
-        'Fast combo: E → Q → W → R to trigger 3-stack AoE detonation.',
-        'Cast R when targets stand near teammates or minions for max bounces.'
+              "Ignite a front minion with Pillar of Flame then blast it with Conflagration so the doubled spread reaches the carry behind the wave, making your Sear stun ready on them.",
+              "Throw Sear then ignite the target with Conflagration before the fireball arrives, so the stun triggers on impact because its condition is Blaze before arrival, not before the cast.",
+              "In a duel step closer before Pyroclasm so the fireball bounces off you back onto the enemy and completes 3 Blaze stacks instead of wasting its bounces.",
+              "Never throw Pyroclasm at a lone distant target; wait for at least two champions in bounce range, a minion wave beside the target, or a choke at an objective.",
+              "As the Blaze detonation approaches after 2 seconds, place Pillar of Flame on the target escape path so they must choose between the explosion and the pillar.",
+              "After Rylai's Crystal Scepter your burn slows with every ability, so open with Pillar of Flame from range and the Sear stun line becomes far easier."
       ],
-      summaryAr: 'إشعال الخصم بـ E قبل Q والتركيز على تفجير الـ 3 ستاكات يذيب أي فريق.',
-      summaryEn: 'E-into-Q stuns and 3-stack Blaze explosions melt grouped teams.'
+      summaryAr: "أشعل أولا ثم اصعق، واجعل انفجار اللهيب وكارثة الحريق يصيبان تجمعا لا هدفا وحيدا بعيدا.",
+      summaryEn: "Ignite first, then stun, and make the Blaze detonation and Pyroclasm hit a clump, not a lone distant target."
+    },
+    wr: {
+      titleAr: "إشعال مضمون ثم صعق وانفجار اللهيب في التجمع",
+      titleEn: "Guaranteed Ignite Into Stun and Blaze Detonation",
+      level: "أساسي",
+      levelEn: "Basic",
+      tipsAr: [
+              "أشعل تابعا أماميا بعمود النار (Pillar of Flame) ثم اضربه بالحريق الكبير (Conflagration)، فيتضاعف انتشار الاشتعال ويصل إلى حامل الضرر خلف الموجة، وبعدها يصبح صعق الحرق (Sear) جاهزا عليه.",
+              "ارم الحرق (Sear) ثم أشعل الهدف بالحريق الكبير (Conflagration) قبل أن تصل الكرة، فيتحقق الصعق عند الإصابة لأن شرطه الاشتعال قبل الوصول لا قبل الإلقاء.",
+              "في القتال الفردي اقترب خطوة قبل كارثة الحريق (Pyroclasm) حتى ترتد الكرة عليك وتعود إلى الخصم، فتكمل طبقات الاشتعال الثلاث بدل أن تضيع الارتدادات في الفراغ.",
+              "لا ترم كارثة الحريق (Pyroclasm) على هدف وحيد بعيد، وانتظر بطلين على الأقل في مدى الارتداد أو موجة تابعين بجانب الهدف أو ممرا ضيقا عند هدف كبير.",
+              "حين يقترب انفجار اللهيب (Blaze) بعد 2 ثانية ضع عمود النار (Pillar of Flame) على طريق خروج الهدف، فيختار بين الانفجار والعمود ولا يخرج سالما من الاثنين.",
+              "بعد صولجان كريستال رايلاي (Rylai's Crystal Scepter) يبطئ حرقك الهدف مع كل مهارة، فابدأ بعمود النار (Pillar of Flame) من بعيد وسيصبح خط الحرق (Sear) للصعق أسهل بكثير."
+      ],
+      tipsEn: [
+              "Ignite a front minion with Pillar of Flame then blast it with Conflagration so the doubled spread reaches the carry behind the wave, making your Sear stun ready on them.",
+              "Throw Sear then ignite the target with Conflagration before the fireball arrives, so the stun triggers on impact because its condition is Blaze before arrival, not before the cast.",
+              "In a duel step closer before Pyroclasm so the fireball bounces off you back onto the enemy and completes 3 Blaze stacks instead of wasting its bounces.",
+              "Never throw Pyroclasm at a lone distant target; wait for at least two champions in bounce range, a minion wave beside the target, or a choke at an objective.",
+              "As the Blaze detonation approaches after 2 seconds, place Pillar of Flame on the target escape path so they must choose between the explosion and the pillar.",
+              "After Rylai's Crystal Scepter your burn slows with every ability, so open with Pillar of Flame from range and the Sear stun line becomes far easier."
+      ],
+      summaryAr: "أشعل أولا ثم اصعق، واجعل انفجار اللهيب والمهارة الخارقة يصيبان تجمعا لا هدفا وحيدا بعيدا.",
+      summaryEn: "Ignite first, then stun, and make the Blaze detonation and the ultimate hit a clump, not a lone distant target."
     }
   },
   Braum: {

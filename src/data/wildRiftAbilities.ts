@@ -642,8 +642,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "Passive",
         "nameEn": "BLAZE",
         "nameAr": "اللهيب",
-        "descAr": "تشعل تعويذات براند النار في أهدافه، حيث تلحق الضرر خلال ثانية واحدة، ويمكن تكدسها حتى مرتين. وإن قتل براند أحد الأعداء وهو يحترق، يستعيد المانا. وعندما يبلغ تأثير اللهيب الحد الأقصى من الرزم على أحد الأبطال أو على وحش كبير، فهو يفقد استقراره. وينفجر خلال 3 ثوان، حيث يطبق تأثيرات التعويذة ويلحق ضرراً هائلاً في المنطقة حول الضحية.",
-        "descEn": "Brand's spells light his targets ablaze, dealing damage over 1 seconds, stacking up to 2 times. If Brand kills an enemy while it is ablaze he regains mana. When Blaze reaches max stacks on a Champion or large monster, it becomes unstable. It detonates in 3 seconds, applying spell effects and dealing massive damage in an area around the victim.",
+        "descAr": "تشعل مهارات براند أهدافه 4 ثوان، ويتكدس الاشتعال حتى 3 مرات ويحرق كل طبقة الهدف بضرر سحري قدره 3% من صحته القصوى خلال 4 ثوان. وإن قتل براند عدوا مشتعلا استعاد مانا. وعند الطبقة الثالثة على بطل أو وحش كبير تصبح النار غير مستقرة وتنفجر بعد 2 ثانية، فتلحق بكل من حول الهدف ضررا سحريا نسبيا من صحته القصوى وتشعلهم بطبقة جديدة.",
+        "descEn": "Brand's abilities set enemies ablaze for 4 seconds, stacking up to 3 times, each stack burning for magic damage equal to 3% of maximum health over 4 seconds. Killing an ablaze enemy restores mana. At 3 stacks on a champion or large monster the fire becomes unstable and detonates after 2 seconds, dealing percent maximum health magic damage to everyone around the target and applying a fresh stack.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/9082ae5399375300780db93e5d7b8a601ea77b81-96x96.jpg?accountingTag=WR"
       },
       {
