@@ -26,43 +26,43 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
     }
   },
   Ahri: {
-    lol: {
-      titleAr: 'إتقان الـ True Damage والـ Charm المفاجئ',
-      titleEn: 'True Damage Q Spacing & Charm Angles',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'استخدم اندفاعات R للتحرك بالعرض أثناء عودة كرة Q فتصيب الخصم بضرر العودة الحقيقي (True Damage) حتماً.',
-        'ألقِ E (Charm) ثم اضغط Flash للأمام فوراً فتخرج المهارة من موقعك الجديد بدون فرصة للتفادي.',
-        'احفظ الشحنة الثالثة من R للهروب أو مطاردة قتلة آخرين بعد أخذ الـ Reset.'
-      ],
-      tipsEn: [
-        'Reposition sideways with R charges so the returning Q orb lands pure True Damage.',
-        'Buffer E into Flash to launch Charm from your post-Flash position with minimal reaction time.',
-        'Hold your final R charge to escape or chase after scoring a takedown reset.'
-      ],
-      summaryAr: 'أقصى مدى لـ Q يضرب الضرر السحري والحقيقي في نفس اللحظة تقريباً.',
-      summaryEn: 'Max-range Q hits both the magic and true damage ticks nearly simultaneously.'
-    },
-    wr: {
-      titleAr: 'إتقان الـ True Damage وزاوية المهارة 3',
-      titleEn: 'True Damage Skill 1 & Charm Angles',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'تحرك بالعرض بشحنات الألتميت (Ult) أثناء عودة كرة المهارة 1 لتصيب الخصم بالضرر الحقيقي.',
-        'يمكنك إلقاء المهارة 3 (Charm) ثم Flash فوراً للأمام لاصطياد الخصم من زاوية مفاجئة.',
-        'احفظ آخر شحنة من Ult للهروب الآمن بعد القتل.'
-      ],
-      tipsEn: [
-        'Use Ult dashes sideways so the returning Skill 1 orb lands True Damage.',
-        'Buffer Skill 3 into Flash for an unexpected catch angle.',
-        'Save your last Ult dash to disengage safely.'
-      ],
-      summaryAr: 'أقصى مدى للمهارة 1 يضرب الضررين السحري والحقيقي معاً.',
-      summaryEn: 'Max-range Skill 1 lands both magic and true damage ticks almost together.'
-    }
+  "lol": {
+    "titleAr": "القبلة أولا ثم الكرة بضربتيها",
+    "titleEn": "Charm First, Then Both Orb Passes",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "القبلة الساحرة ثم الوميض فورا: تخرج القبلة من مكان وصول الوميض لأن زمن تجهيزها قصير، فتصطاد من مسافة وزاوية لا يتوقعهما الخصم، ولا تصرف الوميض هكذا إلا لقتلة تفتح هدفا كبيرا.",
+      "ارم كرة الخداع ثم تحرك جانبا أو اندفع باندفاع الروح أثناء عودتها، فخط العودة يتبع مكانك الحالي ويصيب الضرر الحقيقي من تفادى الذهاب.",
+      "احفظ آخر اندفاعة من اندفاع الروح للخروج أو لملاحقة وميض الخصم، فكل قتلة أو مساعدة أثناءها تضيف اندفاعة وتمدد النافذة."
+    ],
+    "tipsEn": [
+      "Charm then Flash immediately: the kiss fires from your Flash destination because its cast time is short, catching from a distance and angle the enemy does not expect; spend Flash this way only for a kill that opens a major objective.",
+      "Throw Orb of Deception, then sidestep or dash with Spirit Rush during its return; the return line follows your current position and lands true damage on whoever dodged the way out.",
+      "Keep the last Spirit Rush dash to escape or chase the enemy Flash; every takedown during it adds a dash and extends the window."
+    ],
+    "summaryAr": "قبلة تصيب، وكرة بضربتيها، واندفاعة أخيرة للخروج.",
+    "summaryEn": "Charm lands, both Orb passes hit, and the last dash gets you out."
   },
+  "wr": {
+    "titleAr": "القبلة أولا ثم الكرة بضربتيها",
+    "titleEn": "Charm First, Then Both Orb Passes",
+    "level": "متوسط",
+    "levelEn": "Intermediate",
+    "tipsAr": [
+      "المهارة الثالثة ثم الوميض فورا: في وايلد ريفت تخرج القبلة من مكان وصول الوميض من دون تأخير، فتصطاد من زاوية مفاجئة، ولا تصرف الوميض هكذا إلا لقتلة تفتح هدفا كبيرا.",
+      "ارم المهارة الأولى ثم تحرك جانبا أو اندفع بالمهارة الخارقة أثناء عودتها فينحني خط العودة ويصيب الضرر الحقيقي من تفادى الذهاب.",
+      "احفظ آخر اندفاعة من المهارة الخارقة للخروج أو لملاحقة وميض الخصم، خاصة قبل قتال التنين."
+    ],
+    "tipsEn": [
+      "Skill 3 then Flash immediately: in Wild Rift the kiss fires from your Flash destination with no delay, catching from a surprise angle; spend Flash this way only for a kill that opens a major objective.",
+      "Throw Skill 1, then sidestep or dash with your ultimate during its return so the return line bends and lands true damage on whoever dodged the way out.",
+      "Keep the last ultimate dash to escape or chase the enemy Flash, especially before a dragon fight."
+    ],
+    "summaryAr": "قبلة تصيب، وكرة بضربتيها، واندفاعة أخيرة للخروج.",
+    "summaryEn": "Charm lands, both orb passes hit, and the last dash gets you out."
+  }
+},
   Akali: {
     lol: {
       titleAr: 'استغلال حلقة الـ Passive ودخان الـ Shroud',
