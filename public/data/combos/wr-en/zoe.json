@@ -1,1 +1,59 @@
-[{"t":"Core Combo — Zoe (3 → 1 → AA)","k":["3","1","AA"],"s":["Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 1 cleanly on the target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (3 → 1 → AA) so your setup step (3) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (3) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Zoe (1 → Ult → 1 → AA)","k":["1","4","1","AA"],"s":["Cast Skill 1 cleanly on the target.","Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up.","Cast Skill 1 cleanly on the target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (1 → 4 → 1 → AA) so your setup step (1) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (1) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Zoe (Ult → 3 → 1 → AA)","k":["4","3","1","AA"],"s":["Cast your Ultimate (Ult) when you have a clear angle and your team is in range to follow up.","Cast Skill 3 to apply its damage, crowd control, or mobility.","Cast Skill 1 cleanly on the target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (4 → 3 → 1 → AA) so your setup step (4) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 5) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (4) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "t": "Easiest combo — sleep then long star (3, 1 back, 1 redirect, basic attack)",
+  "q": "",
+  "k": [
+   "3",
+   "1",
+   "1",
+   "AA"
+  ],
+  "s": [
+   "Land Sleepy Trouble Bubble with Skill 3 and wait through drowsy for the 2 second sleep.",
+   "Throw Paddle Star behind you with Skill 1 and do not wake them weakly.",
+   "Redirect the star onto the sleeper as first damage for the sleep bonus up to its cap.",
+   "If they live and you are safe, add a sparkle basic attack, then step back."
+  ],
+  "w": "Sleep buys time for the longest star, and strong first damage turns sleep into a kill.",
+  "m": "Before ultimate, no Flash. Needs Skill 3 and Skill 1 ready.",
+  "f": "If the bubble misses, do not step up exposed; wait for it and poke with a star behind terrain."
+ },
+ {
+  "t": "Full combo — star back, Ultimate, redirected star (1 back, Ult, 1 redirect, basic attack)",
+  "q": "",
+  "k": [
+   "1",
+   "Ult",
+   "1",
+   "AA"
+  ],
+  "s": [
+   "Throw Paddle Star behind you with Skill 1.",
+   "Ultimate forward with your return protected behind a wall or beside your team.",
+   "Redirect the star before returning onto the target for maximum distance and damage.",
+   "Add a sparkle basic attack only if the target is in safe range."
+  ],
+  "w": "Star behind you plus Ultimate forward makes the longest flight; the return is known, so never jump from an exposed spot.",
+  "m": "Needs Ultimate from level 5, no Flash.",
+  "f": "If enemy control waits on your return, do not jump; play the sleep combo without Ultimate."
+ },
+ {
+  "t": "Important extra combo — Ultimate angle, sleep and star (Ult, 3, 1 back, 1 redirect)",
+  "q": "",
+  "k": [
+   "Ult",
+   "3",
+   "1",
+   "1"
+  ],
+  "s": [
+   "Ultimate to a surprise angle with a protected return point.",
+   "Fire Sleepy Trouble Bubble with Skill 3 during the 1 second before returning.",
+   "After returning, as the target sleeps, throw Paddle Star behind you with Skill 1.",
+   "Redirect the star onto the sleeper as strong first damage."
+  ],
+  "w": "The surprise portal angle makes the bubble harder to read, then the long star finishes the sleeper.",
+  "m": "Needs Ultimate from level 5, no Flash. Timing is tight because sleep lasts 2 seconds.",
+  "f": "If the bubble misses during Ultimate, return and retreat at once; do not chase with skills on cooldown."
+ }
+]

@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Your next basic attack after casting any ability deals bonus magic damage — weave AAs between Q, E, and W whenever safe, as a huge chunk of your close-range damage comes from it."},{"k":"Q","d":"Fires a star that can be redirected once mid-flight, gaining damage based on straight-line distance traveled after redirection — throwing it backward first then steering forward maximizes range and burst, stopping on the first enemy hit."},{"k":"W","d":"Picks up dropped Summoner Spell and active item shards from enemies or balloon minions for a single cast; casting W or your own Summoner grants Move Speed and 3 missiles prioritizing your target. Ground shards expire over time."},{"k":"E","d":"Fires a bubble inflicting Drowsy then Sleep for 2.25s, shredding 30% MR; the first instance of damage waking them deals bonus true damage up to a cap tied to the bubble. Missing leaves a 5s trap, and firing through a wall extends range after exiting."},{"k":"R","d":"Blinks to a nearby spot for 1s before snapping back to your cast point — great for extending Q, sneaking an AA, grabbing a shard, or angling E, though your return point is telegraphed and easily punished (not an escape dash)."}],"tricks":["Throw Q1 backward while walking forward, then R forward and redirect Q2 — the longer the straight path after redirection, the bigger the hit.","Fire E through thick walls from fog of war to extend its range well past normal vision and catch targets off guard.","Never wake a sleeping target with a weak AA: wait for a long-range Q or let your team's hardest single hit wake them for maximum bonus true damage.","Only pick up W shards when the path is safe or you have R to snap back — dropped spells can easily be bait.","Place your R return point behind a wall or near your team, never ulting forward when enemies can camp your portal with CC."],"tips":["Play around vision and terrain: without fog angles for E and long Qs, Zoe loses most of her threat and gets jumped on.","If the target has Cleanse, QSS, or spell immunity, bait it out first or aim E at someone else.","Don't R forward just for an AA if your return spot is exposed — Portal Jump isn't a real escape dash."],"with":["When she puts a target to sleep with E, let her land a long-range Q instead of waking them early with a weak tap.","Control vision so she can snipe through walls — her bubble travels far across terrain.","Guard her return portal after R, since she always snaps back to the exact cast spot."],"against":["Stand behind minions to block E bubbles, and step out of Q's line if you get drowsy.","Watch her R return portal and aim your CC right on it — she has to snap back there.","Dive and lock her down; she's squishy with no true mobility once R returns."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "More Sparkles!: no button. After casting any ability, your next basic attack or Spell Thief bolt within 5 seconds deals 16 to 130 bonus magic damage by level plus 20% AP. In detail: every cast refreshes it, so the attack between spells is a fixed part of lane damage. When and why: attack after Paddle Star or the bubble whenever range is safe, especially early. Common mistake: stepping forward for one sparkle attack into a ready diver."
+  },
+  {
+   "k": "Q",
+   "d": "Paddle Star!: 40 / 45 / 50 / 55 / 60 mana, 8.5 / 8 / 7.5 / 7 / 6.5 second cooldown, 800 range. Throw a star that hits the first enemy and bursts around them, then redirect it once in flight. Minimum damage is 50 / 80 / 110 / 140 / 170 plus 60% AP and a level bonus, rising to 125 / 200 / 275 / 350 / 425 plus 150% AP and the full level bonus. In detail: damage grows with straight-line distance after the last cast, so throw it behind you, walk forward, then redirect for maximum range and damage. When and why: your main poke, wave clear and sleeping-target finisher. Common mistake: firing it point blank, or waking the sleeper with a basic attack before it lands."
+  },
+  {
+   "k": "W",
+   "d": "Spell Thief: no mana, 0.25 second cooldown. Enemy summoner spells and certain item actives drop shards that last 40 seconds, and marked minions you kill can drop one; pick it up to cast it once within 60 seconds. In detail: casting a shard or your own summoner spell grants 30 / 40 / 50 / 60 / 70% bonus move speed for 2 to 3 seconds by rank and three bolts at the nearest enemy, prioritizing your attack target, for 15 / 25 / 35 / 45 / 55 plus 10% AP each; a bolt can carry More Sparkles. When and why: a stolen Flash or Ignite flips a lane, and the speed is for leaving or chasing safely. Common mistake: walking into the enemy team for a shard that is bait."
+  },
+  {
+   "k": "E",
+   "d": "Sleepy Trouble Bubble: 80 mana, 18 / 17 / 16 / 15 / 14 second cooldown, 800 range, refunding 16 to 30% of its cooldown by rank when it hits a champion. It deals 70 / 110 / 150 / 190 / 230 plus 45% AP magic damage, slows by 10 / 15 / 20 / 25 / 30% while drowsy for 1.4 seconds, then sleeps for 2.25 seconds. In detail: the sleeper loses 30% magic resist, and the first damage that wakes them deals bonus true damage equal to the damage dealt, capped at the bubble damage. It passes through one terrain piece and travels farther, or stays as a 5 second trap if it misses. When and why: from fog through walls to pick a carry, or held against a diver. Common mistake: spending it on a tank with no follow-up, or waking the sleeper with a weak hit."
+  },
+  {
+   "k": "R",
+   "d": "Portal Jump: 40 mana, 11 / 8 / 5 second cooldown, 575 range. Blink nearby for 1 second, then return to the cast point; it resets your basic attack timer. In detail: you can cast and attack during that second but cannot walk, so it is a temporary angle to extend Paddle Star, throw the bubble or grab a shard, not an escape because the return point is known. When and why: after throwing the star behind you, blink forward and redirect it farther, with your return behind a wall or beside your team. Common mistake: jumping forward while enemies camp your return with crowd control."
+  }
+ ],
+ "tricks": [
+  "Throw Paddle Star behind you, walk forward, Portal Jump, then redirect; the longest straight line after redirecting is the biggest damage.",
+  "Fire Sleepy Trouble Bubble through a wall from fog; it crosses terrain and travels farther from an angle the target does not expect.",
+  "Never wake a sleeper with a weak hit; make a long star or your team hardest hit first so the true-damage bonus is full up to its cap.",
+  "Pick up a Spell Thief shard only when the path is safe or your portal return is protected; a shard inside the enemy team is bait.",
+  "Keep your Portal Jump return behind a wall or beside your team, and never jump forward into ready crowd control on the return.",
+  "Weave a More Sparkles basic attack between spells whenever distance allows; it is free fixed damage."
+ ],
+ "tips": [
+  "How to play her: max Paddle Star, then Sleepy Trouble Bubble, then Spell Thief, taking Portal Jump at 6, 11 and 16. Play from fog and behind walls, poke with star and sparkle, and pick one target before the fight instead of front-to-back fighting.",
+  "Hardest matchups: Annie for guaranteed stun and burst, Aurelion Sol, Naafiri, Kassadin and Katarina for closing distance or absorbing poke, and Malzahar for suppression and his shield. You are stronger into Taliyah, Ezreal, Sylas, VelKoz and Azir if the bubble lands from a hidden angle. Void Staff early against magic resist, Zhonya against a physical diver, Banshee Veil against one lethal control.",
+  "In teamfights stay behind your team or on an unwarded side near the objective, sleep the first carry who walks in, and never portal from a return point the enemy can engage instantly."
+ ],
+ "with": [
+  "How to play with her: when she sleeps a target, do not wake it with a weak hit; let her long star or your hardest hit land first.",
+  "Ward river and jungle so she can pick through walls; her bubble travels farther after terrain.",
+  "Guard her Portal Jump return, because she always snaps back to that exact spot."
+ ],
+ "against": [
+  "How to play against her: stand behind minions because star and bubble stop on the first enemy, and if drowsy step out of the incoming star line or behind an ally.",
+  "Watch her portal return and aim crowd control there; she must come back after 1 second.",
+  "Dive her after the bubble is spent; she is fragile and the portal is not an escape, and beware using Flash near her because it leaves her a Flash shard."
+ ]
+}

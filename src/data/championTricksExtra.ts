@@ -1201,4 +1201,24 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Field slows, two bombs stun, shield reaches the carry, and revive protects the stand-up.'
     }
   },
+  Zoe: {
+    lol: {
+      titleAr: 'نوم عبر جدار ونجمة أطول ما يمكن',
+      titleEn: 'Wall Sleep and the Longest Star',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['أطلق فقاعة النوم عبر جدار من الضباب فتطول بعد التضاريس وتصل من زاوية لا ينتظرها الهدف.','لا توقظ النائم بضربة ضعيفة، بل اجعل نجمة طويلة أول ضرر حتى تأخذ مكافأة الضرر الحقيقي كاملة حتى حدها.','ارم النجمة خلفك ثم اقفز بالبوابة وأعد توجيهها، ومكان عودتك خلف جدار أو بجانب فريقك لا مكشوفا لتحكم.'],
+      tipsEn: ['Fire Sleepy Trouble Bubble through a wall from fog so it travels farther from an unexpected angle.','Never wake the sleeper weakly; make a long star first damage for the full true-damage bonus up to its cap.','Throw the star behind you, portal forward and redirect it, keeping your return behind terrain or beside your team.'],
+      summaryAr: 'نوم مخفي، ونجمة أطول ما يمكن أول ضرر، وبوابة زاوية لا هروب.',
+      summaryEn: 'Hidden sleep, longest star as first damage, and a portal angle that is not an escape.'
+    },
+    wr: {
+      titleAr: 'فقاعة عبر جدار ونجمة لا توقظ بضعف',
+      titleEn: 'Wall Bubble and No Weak Wake-Up',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ارم المهارة الثالثة عبر جدار لمدى أطول، وانتبه أن النوم هنا ثانيتان ولا ينقص مقاومة الهدف السحرية.','جهز المهارة الأولى خلفك وأعد توجيهها على النائم أول ضرر، ولا تضرب ضربة أساسية قبلها.','المهارة الخارقة زاوية ثانية واحدة ثم عودة معروفة وعجز لحظي، فلا تقفز من مكان ينتظره تحكم.'],
+      tipsEn: ['Throw Skill 3 through a wall for range, noting sleep is 2 seconds here with no magic-resist shred.','Prepare Skill 1 behind you and redirect it onto the sleeper as first damage, with no basic attack before it.','Ultimate is a 1 second angle with a known return and brief lockout, so never jump where control waits.'],
+      summaryAr: 'نوم ثانيتين عبر جدار، ونجمة طويلة أول ضرر، وعودة محمية.',
+      summaryEn: 'Two-second wall sleep, long star first, and a protected return.'
+    }
+  },
 };

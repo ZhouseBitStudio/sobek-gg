@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Your basic attack after casting a skill adds bonus magic damage."},{"k":"1","d":"Fires a star that can be redirected once, dealing more damage the farther it flies after casting or redirecting; if not redirected, it automatically flies toward where you're looking."},{"k":"2","d":"Picks up shards of enemy summoner spells and active items for one-time use, granting movement speed and missiles when casting a spell; shards can also drop from balloon minions."},{"k":"3","d":"Fires a bubble that makes the target drowsy and slowing before putting them to sleep; extends through terrain once, and leaves a trap on the ground if it misses. The first damage breaking sleep deals bonus true damage up to a cap."},{"k":"Ult","d":"Blinks to a nearby spot for 1 second then automatically returns to the cast point; you can cast skills and attack during it, but cannot walk."}],"tricks":["Throw Skill 3 through a wall for longer range and an angle the target cannot fully see.","After landing sleep, don't hit an AA; prep Skill 1 far away then redirect it to be the first hit and claim the full sleep bonus up to its cap.","Skill 1 then Ult then redirecting Skill 1 extends range and damage safely; delaying Ult until the last moment is harder to read but riskier.","Only pick up a Skill 2 shard if the path is safe, and never walk into an enemy group for one.","Save Skill 3 to catch a carry or peel a diver instead of wasting it on a tank with no follow-up."],"tips":["Play from fog and behind walls; your strength is picking off single targets, not long frontline fights.","If you miss Skill 3, back off until it returns instead of stepping up exposed—remember a missed bubble stays as a useful trap.","Watch your Ult return spot so you don't snap back into ready CC."],"with":["When she sleeps a target with Skill 3 bubble, let her throw Skill 1 from afar for huge damage instead of waking them with a weak hit.","Place vision and help her snipe from behind walls; her bubble passes through terrain and extends.","Cover her return spot after Ult; she snaps back to the same point and gets deleted there."],"against":["Stand behind minions against her Skill 3 bubble, and if slept, move away from the incoming Skill 1 line.","Watch her return spot after Ult and aim your CC there, since she has to return to the same point.","Dive and lock her down; she is squishy with no real escape after blinking."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "More Sparkles!: no button. After using an ability, your next basic attack deals 9 to 128 bonus magic damage by level plus 20% AP. In detail: every ability refreshes it, so the attack between skills is part of lane damage, but never worth stepping into ready engage. When and why: after Paddle Star or the bubble at safe range, then leave. Common mistake: chasing one sparkle attack into a diver."
+  },
+  {
+   "k": "1",
+   "d": "Paddle Star!: 50 / 55 / 60 / 65 mana, 8 / 7.5 / 7 / 6.5 second cooldown. Throw a star that bursts on the first enemy for magic damage and 80% to enemies around them, growing with travel distance. Minimum is 45 / 80 / 115 / 150 plus 60% AP and a 3 to 52 level bonus; maximum is about 100 / 192 / 283 / 375 plus 150% AP and the full 7.5 to 130 level bonus. In detail: the star lingers at maximum range for 1.5 seconds; redirecting speeds it up and resets its distance count, and if you do not redirect it fires automatically where you face. When and why: throw it away from the target, then redirect onto the sleeper or from a side angle. Common mistake: letting it auto-fire toward your facing while you wait."
+  },
+  {
+   "k": "2",
+   "d": "Spell Thief: needs a shard, 0.3 second cooldown. Enemies drop shards when casting a summoner spell or boot enchantment, and marked minions drop one when you or a nearby ally kill them; shards last 20 seconds on the ground and 60 seconds once picked up for one cast. In detail: casting a shard or any spell grants 25 / 30 / 35 / 40% move speed and three bolts orbiting for up to 10 seconds, firing one by one at the nearest non-sleeping enemy, prioritizing your attack target, for 25 / 35 / 45 / 55 plus 15% AP each. When and why: a stolen Flash or Ignite flips a fight; speed is for leaving or a safe chase. Common mistake: entering the enemy group for a shard, or waking the sleeper with a bolt before the star."
+  },
+  {
+   "k": "3",
+   "d": "Sleepy Trouble Bubble: 80 mana, 15 / 14 / 13 / 12 second cooldown, 750 range. Deals 40 / 90 / 140 / 190 plus 50% AP magic damage, slows by 15 / 20 / 25 / 30% while drowsy for 1.4 seconds, then sleeps for 2 seconds. In detail: the first non-persistent damage from a champion, large monster or turret that wakes them deals bonus true damage equal to the damage dealt, capped at the bubble damage, with no magic-resist shred here unlike PC. It crosses terrain once and travels farther, or becomes a 5 second trap after 1 second at maximum range. When and why: through a wall from fog to pick a carry, or held to peel a diver. Common mistake: spending it on a tank with no follow-up and staying exposed."
+  },
+  {
+   "k": "Ult",
+   "d": "Portal Jump: 50 mana, 11 / 8 / 5 second cooldown, 550 range. After a 0.15 second delay, blink nearby for 1 second, then return to the cast point; it resets your basic attack timer. In detail: you can cast and attack during it but cannot walk, and you are briefly unable to act after jumping and after returning, so it is a temporary angle, not an escape. When and why: blink forward after throwing the star behind you to redirect it farther, or surprise with the bubble while your return is protected. Common mistake: jumping from a return point where enemy control is waiting."
+  }
+ ],
+ "tricks": [
+  "Throw Sleepy Trouble Bubble through a wall for longer range and an angle the target cannot fully see.",
+  "After sleep lands, do not basic attack; prepare Paddle Star far away and redirect it as the first hit for the full sleep bonus up to its cap.",
+  "Paddle Star behind you, Ultimate forward, then redirect the star to extend range and damage, with a protected return point.",
+  "Pick up a Spell Thief shard only when the path is safe; never walk into the enemy group for one.",
+  "Save the bubble to catch a carry or peel a diver instead of wasting it on a tank with no follow-up.",
+  "Mind your facing if you do not redirect the star; it auto-fires where you look after 1.5 seconds."
+ ],
+ "tips": [
+  "How to play her: max Skill 1, then Skill 3, then Skill 2, taking Ultimate at 5, 9 and 13. Play from fog and behind walls and pick one target with sleep and a long star instead of front fighting.",
+  "Hardest matchups: Fizz because his jump dodges the bubble, Yasuo because his wall eats bubble and star while dashes cross your kill zone, and Diana, Irelia, Kassadin and Zed because they reach you before cooldowns return. You are stronger into Veigar, Vladimir, Aurelion Sol and Orianna if your return stays outside their control. Oceanid Trident early against big shields, Void Staff against magic resist, Banshee Veil against a hook or guaranteed stun, Morellonomicon against healing.",
+  "In teamfights stay behind terrain or on an unwarded side, sleep a carry before the fight, and never Ultimate from a return point the enemy can engage instantly."
+ ],
+ "with": [
+  "How to play with her: when she sleeps a target with Skill 3, do not wake it weakly; let her long star or your hardest hit land first.",
+  "Ward and help her pick behind walls; her bubble crosses terrain and travels farther.",
+  "Guard her Ultimate return; she snaps back there briefly unable to act."
+ ],
+ "against": [
+  "How to play against her: stand behind minions against the bubble, and if drowsy move out of the star line or behind an ally before sleep.",
+  "Watch her Ultimate return and aim control there; she returns after 1 second.",
+  "Dive her after the bubble is spent; she is fragile with no real escape, and beware casting your spell near her because it leaves a shard."
+ ]
+}
