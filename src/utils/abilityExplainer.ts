@@ -26,7 +26,7 @@ const TERMS: TermMatcher[] = [
     re: /تحكم|ذهول|تثبيت|إسكات|إعاقة حركة|خضوع|إخافة|فتنة|تسحر|يفتن|استفزاز|يصعق|يذهل|يخوف|يستفز|يجذر|يثبت|يطيح|يرمي بهم في الهواء|يرفع.*الهواء|crowd control|\bcc\b|stun|root|silence|knock|charm|taunt|fear|suspend|displace|airborne|toss(?:es|ing)?[^.]{0,30}air|decelerating|disabling|شل الحركة|ينقص سرعتي/i,
     ar: 'تأثيرات التحكم (CC)',
     en: 'Crowd Control (CC)',
-    explainAr: 'أي حاجة تمنع الهدف يتحرك أو يرمي مهاراته: ذهول، تثبيت، إسكات، رفع في الهوا… حسب نوع التحكم المكتوب في المهارة نفسها.',
+    explainAr: 'أي تأثير يمنع الهدف من الحركة أو من استخدام مهاراته، مثل الذهول أو التثبيت أو الإسكات أو الرفع في الهواء، بحسب نوع التحكم المكتوب في المهارة نفسها.',
     explainEn: 'Anything that stops a target moving or casting: stun, root, silence, knock-up… exactly as written in the ability itself.',
   },
   {
@@ -35,7 +35,7 @@ const TERMS: TermMatcher[] = [
     re: /درع(?!و)|shield/i,
     ar: 'الدرع (Shield)',
     en: 'Shield',
-    explainAr: 'حماية مؤقتة بتمتص ضرر قبل ما يوصل للدم، وبتختفي بعد مدة أو لما تتكسر.',
+    explainAr: 'حماية مؤقتة تمتص الضرر قبل أن يصل إلى الصحة، ثم تختفي بعد مدة أو عندما تُكسر.',
     explainEn: 'Temporary protection that soaks damage before your health, then expires or breaks.',
   },
   {
@@ -43,7 +43,7 @@ const TERMS: TermMatcher[] = [
     re: /يعالج|تعالج|علاج|شفاء|بيهيل|يهيل|هيل|يستعيد الصحة|يستعيد صحته|heal(?!th)/i,
     ar: 'العلاج (Heal)',
     en: 'Healing',
-    explainAr: 'بيرجع جزء من دمك أو دم حليفك.',
+    explainAr: 'يعيد جزءًا من صحتك أو من صحة حليفك.',
     explainEn: 'Restores health to you or an ally.',
   },
   {
@@ -51,7 +51,7 @@ const TERMS: TermMatcher[] = [
     re: /سرقة الحياة|سرقة حياة|lifesteal|omnivamp|امتصاص/i,
     ar: 'سرقة الحياة (Lifesteal)',
     en: 'Lifesteal',
-    explainAr: 'بترجع دمك بنسبة من الضرر اللي بتعمله.',
+    explainAr: 'تستعيد صحتك بنسبة من الضرر الذي تلحقه.',
     explainEn: 'Heals you for a share of the damage you deal.',
   },
   {
@@ -59,7 +59,7 @@ const TERMS: TermMatcher[] = [
     re: /اندفاع|وثبة|يندفع|ينقض|يقفز|ينتقل|يشد نفسه|يسحب نفسه|يثب|يتشقلب|يتدحرج|يطير نحو|يطير لمسافة|يحلق|تتقدم|blink|dash|leap|lunges?|charges? (?:at|toward|to|forward)|pulls? (?:himself|herself|itself)|tumbles?|rolls? evasively|steps? forward|flies (?:to|a short)|takes flight|propels? (?:himself|herself|itself|her|him) to|launch(?:es)? (?:himself|herself|itself)|teleport(?:s|ing)? to/i,
     ar: 'الاندفاع (Dash)',
     en: 'Dash',
-    explainAr: 'حركة سريعة لمسافة قصيرة؛ اتجاهها وهدفها حسب المهارة نفسها: فيه داش داخل على عدو، وفيه داش لمكان أو لحليف.',
+    explainAr: 'حركة سريعة لمسافة قصيرة، ويتحدد اتجاهها وهدفها بحسب المهارة نفسها؛ فقد تكون نحو عدو، أو إلى مكان، أو إلى حليف.',
     explainEn: 'Quick movement over a short distance; its direction and target depend on the ability itself — some dash onto an enemy, others to a location or ally.',
   },
   {
@@ -67,7 +67,7 @@ const TERMS: TermMatcher[] = [
     re: /اختفاء|متخف|غير مرئي|stealth|invisib/i,
     ar: 'الاختفاء (Stealth)',
     en: 'Stealth',
-    explainAr: 'بتتخفى عن نظر الخصم؛ القرب الشديد أو أدوات الكشف ممكن تفضحك حسب نوع التخفي المكتوب في المهارة.',
+    explainAr: 'تختفي عن نظر الخصم، وقد يكشفك القرب الشديد أو أدوات الكشف بحسب نوع التخفي المكتوب في المهارة.',
     explainEn: 'Hides you from enemies; close proximity or reveal tools can expose you, depending on the stealth type written in the ability.',
   },
   {
@@ -75,7 +75,7 @@ const TERMS: TermMatcher[] = [
     re: /ضرر حقيقي|true damage/i,
     ar: 'الضرر الحقيقي (True Damage)',
     en: 'True Damage',
-    explainAr: 'بيتخطى الدروع ومقاومة السحر، فالدفاع العادي مش بيقلله.',
+    explainAr: 'يتجاوز الدروع ومقاومة السحر، فلا يقلله الدفاع العادي.',
     explainEn: 'Ignores armor and magic resist, so ordinary defenses do not reduce it.',
   },
   {
@@ -83,7 +83,7 @@ const TERMS: TermMatcher[] = [
     re: /ضرر الهجوم|هجوم جسدي|\bad\b|attack damage/i,
     ar: 'ضرر الهجوم (AD)',
     en: 'Attack Damage (AD)',
-    explainAr: 'بيزيد بالأدوات والرونز اللي بتعطي AD، وبيقوّي ضرباتك العادية.',
+    explainAr: 'يزداد بالأدوات والرونات التي تمنح ضرر الهجوم، ويقوّي ضرباتك العادية.',
     explainEn: 'Scales with AD items and runes; boosts basic attacks.',
   },
   {
@@ -91,7 +91,7 @@ const TERMS: TermMatcher[] = [
     re: /قوة المهارات|قوة سحرية|\bap\b|ability power/i,
     ar: 'قوة المهارات (AP)',
     en: 'Ability Power (AP)',
-    explainAr: 'بتقوّي ضرر المهارات السحرية.',
+    explainAr: 'تقوّي ضرر المهارات السحرية.',
     explainEn: 'Increases magic ability damage.',
   },
   {
@@ -99,7 +99,7 @@ const TERMS: TermMatcher[] = [
     re: /دروع|armor/i,
     ar: 'الدروع (Armor)',
     en: 'Armor',
-    explainAr: 'بتقلل الضرر الفيزيائي (الضربات العادية ومهارات AD).',
+    explainAr: 'تقلل الضرر المادي، وهو ضرر الضربات العادية والمهارات المعتمدة على ضرر الهجوم.',
     explainEn: 'Reduces physical damage (auto attacks and AD abilities).',
   },
   {
@@ -107,7 +107,7 @@ const TERMS: TermMatcher[] = [
     re: /مقاومة سحر|magic resist/i,
     ar: 'مقاومة السحر (MR)',
     en: 'Magic Resist',
-    explainAr: 'بتقلل الضرر السحري (مهارات AP).',
+    explainAr: 'تقلل الضرر السحري، وهو ضرر المهارات المعتمدة على قوة المهارات.',
     explainEn: 'Reduces magic damage (AP abilities).',
   },
   {
@@ -115,15 +115,15 @@ const TERMS: TermMatcher[] = [
     re: /تسريع المهارات|تسارع قدرة|ability haste/i,
     ar: 'تسريع المهارات (Ability Haste)',
     en: 'Ability Haste',
-    explainAr: 'بيقلل فترة التبريد بتاعة مهاراتك.',
+    explainAr: 'يقلل زمن انتظار مهاراتك قبل أن تصبح جاهزة من جديد.',
     explainEn: 'Reduces your cooldowns.',
   },
   {
     id: 'cd',
     re: /فترة التبريد|كولداون|cooldown/i,
-    ar: 'فترة التبريد (Cooldown)',
+    ar: 'زمن الانتظار (Cooldown)',
     en: 'Cooldown',
-    explainAr: 'الوقت اللي لازم تستناه قبل ما تستخدم المهارة تاني.',
+    explainAr: 'الوقت الذي تنتظره قبل أن تستطيع استخدام المهارة من جديد.',
     explainEn: 'Time before you can cast again.',
   },
   {
@@ -131,15 +131,15 @@ const TERMS: TermMatcher[] = [
     re: /عند الضرب|on-hit/i,
     ar: 'تأثير عند الضرب (On-Hit)',
     en: 'On-Hit',
-    explainAr: 'بيشتغل مع كل ضربة عادية أو مهارة بتتعامل كضربة.',
+    explainAr: 'يعمل مع كل ضربة عادية، أو مع مهارة تُعامل معاملة الضربة.',
     explainEn: 'Applies on every basic attack or ability treated as one.',
   },
   {
     id: 'aoe',
     re: /مساحة|في نطاق|حولك|منطقة|\baoe\b|area/i,
-    ar: 'ضرر في مساحة (AoE)',
+    ar: 'الضرر في مساحة (AoE)',
     en: 'Area of Effect (AoE)',
-    explainAr: 'بيضرب أكتر من هدف مرة واحدة.',
+    explainAr: 'يصيب أكثر من هدف في مرة واحدة.',
     explainEn: 'Hits multiple targets at once.',
   },
   {
@@ -147,7 +147,7 @@ const TERMS: TermMatcher[] = [
     re: /إعدام|حسم|execute/i,
     ar: 'الإعدام (Execute)',
     en: 'Execute',
-    explainAr: 'ضرر أو قتل بيشتغل أقوى لما دم الهدف ينزل تحت حد معين، حسب المكتوب في المهارة.',
+    explainAr: 'ضرر أو قتل يصبح أقوى عندما تنخفض صحة الهدف دون حد معين، بحسب المكتوب في المهارة.',
     explainEn: 'Damage or a kill that becomes stronger below a health threshold, as written in the ability.',
   },
   {
@@ -155,7 +155,7 @@ const TERMS: TermMatcher[] = [
     re: /مضاد الشفاء|جروح بالغة|grievous/i,
     ar: 'مضاد الشفاء (Grievous Wounds)',
     en: 'Grievous Wounds',
-    explainAr: 'بيقلل العلاج اللي بيوصل للخصم.',
+    explainAr: 'يقلل العلاج الذي يصل إلى الخصم.',
     explainEn: "Reduces the healing the target receives.",
   },
   {
@@ -163,7 +163,7 @@ const TERMS: TermMatcher[] = [
     re: /رؤية|كاشف|كواشف|وارد|\bward\b|vision/i,
     ar: 'الكواشف والرؤية (Vision)',
     en: 'Wards & Vision',
-    explainAr: 'بتكشف منطقة أو أعداء أو كواشف مخفية، حسب المكتوب في المهارة نفسها.',
+    explainAr: 'تكشف منطقة أو أعداء أو كواشف مخفية، بحسب المكتوب في المهارة نفسها.',
     explainEn: 'Reveals an area, enemies, or hidden wards, exactly as written in the ability itself.',
   },
   {
@@ -171,7 +171,7 @@ const TERMS: TermMatcher[] = [
     re: /غير قابل للاستهداف|untargetable/i,
     ar: 'غير قابل للاستهداف (Untargetable)',
     en: 'Untargetable',
-    explainAr: 'مفيش حاجة تقدر تضربك خلالها إلا ضرر مستمر في بعض الحالات.',
+    explainAr: 'لا يستطيع أحد استهدافك خلالها، إلا بعض الضرر المستمر في حالات معينة.',
     explainEn: 'Cannot be targeted; only some ongoing effects still apply.',
   },
   {
@@ -179,7 +179,7 @@ const TERMS: TermMatcher[] = [
     re: /قوة متكيفة|adaptive/i,
     ar: 'القوة المتكيفة (Adaptive Force)',
     en: 'Adaptive Force',
-    explainAr: 'بتتحول تلقائيًا لـ AD أو AP، الأقوى عندك.',
+    explainAr: 'تتحول تلقائيًا إلى ضرر هجوم أو قوة مهارات، أيهما أقوى لديك.',
     explainEn: 'Turns into AD or AP, whichever is stronger for you.',
   },
 ];
@@ -277,7 +277,7 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
 
   if (slotKey === 'P') {
     hints.push({
-      ar: 'دي الباسيف: شغالة على طول من غير ما تضغط زر — العب عليها بدل ما تنساها.',
+      ar: 'هذه هي المهارة الكامنة: تعمل دائمًا دون أن تضغط زرًا، فالعب معتمدًا عليها ولا تنسها.',
       en: 'Passive: always on, no button — play around it.',
     });
   }
@@ -319,62 +319,62 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
 
   if (bothTargetDash) {
     hints.push({
-      ar: 'حركتها على هدف تختاره: على الحليف للحماية أو الرجوع له، وعلى العدو للدخول والضرب — مش داش حر في أي اتجاه.',
+      ar: 'حركتها نحو هدف تختاره: إلى الحليف للحماية أو الرجوع إليه، وإلى العدو للدخول والضرب، وليست اندفاعًا حرًا في أي اتجاه.',
       en: 'It moves to a chosen target: onto an ally to protect or return, onto an enemy to engage and hit — not a free dash in any direction.',
     });
   } else if (pullThenDash) {
     hints.push({
-      ar: 'الأولى سحب: بتجيب العدو ليك، وإعادة التفعيل اختيارك تدخل عنده بنفسك — متدخلش إلا لو فريقك جاهز يخلص عليه.',
+      ar: 'الاستخدام الأول سحب يجلب العدو إليك، وإعادة التفعيل اختيارك للدخول إليه بنفسك، فلا تدخل إلا إذا كان فريقك جاهزًا للقضاء عليه.',
       en: 'First a pull: it brings the enemy to you, and reactivating is your choice to go to them — only go in if your team can finish them.',
     });
   } else if (recastEnemyDash && explicitLocationFirst) {
     hints.push({
-      ar: 'مرحلتين: الأولى داش لمكان أو رجوع، وإعادة الإلقاء دخول على العدو والالتصاق بيه — متصرفش الإعادة لو مش عايز تدخل.',
+      ar: 'على مرحلتين: الأولى اندفاع إلى مكان أو رجوع، وإعادة الإلقاء دخول إلى العدو والتصاق به، فلا تستعمل الإعادة إن لم تكن تريد الدخول.',
       en: 'Two phases: the first dash repositions or backs off, the recast goes onto the enemy and sticks — do not spend the recast unless you want in.',
     });
   } else if (ramKnockback) {
     hints.push({
-      ar: 'دي دخول بزقة: ادخل بيها وازق الهدف بعيد عن فريقه أو ناحية فريقك، مش داش هروب.',
+      ar: 'دخول مع دفع: ادخل بها وادفع الهدف بعيدًا عن فريقه أو نحو فريقك، وليست اندفاعًا للهروب.',
       en: 'An engage with a knockback: go in and shove the target away from their team or toward yours — not an escape dash.',
     });
   } else if (allyDash && !has(/(?:dash|leap|lunge|يندفع|يقفز)[^.]{0,50}(?:enemy|عدو)/i, desc)) {
     hints.push({
-      ar: 'حركتها مربوطة بحليف: استخدمها للوصول لحليفك أو الرجوع له، مش للهروب لوحدك في أي اتجاه.',
+      ar: 'حركتها مرتبطة بحليف: استخدمها للوصول إلى حليفك أو الرجوع إليه، لا للهروب وحدك في أي اتجاه.',
       en: 'Its movement is tied to an ally: use it to reach or return to your ally, not as a free escape in any direction.',
     });
   } else if (enemyDash && !petPounce && (!locationDash || !explicitLocationFirst)) {
     hints.push({
-      ar: 'دي داش داخل على العدو: ادخل بيها والزق فيه واضرب، مش أداة هروب — متدخلش بيها لو مفيش خروج أو فريق وراك.',
+      ar: 'اندفاع نحو العدو: ادخل بها والتصق به واضربه، وليست أداة هروب، فلا تدخل بها دون مخرج أو فريق خلفك.',
       en: 'This dashes onto the enemy: go in, stick to them and hit — it is not an escape, so do not commit without a way out or your team behind you.',
     });
   } else if (freeDashWithAllyBonus) {
     hints.push({
-      ar: 'داش حر في اتجاه، ولو وجهته لحليف بيبقى أطول أو بيحميكم: للدخول أو الهروب أو الرجوع لحليفك حسب الموقف.',
+      ar: 'اندفاع حر في اتجاه، وإذا وجّهته إلى حليف صار أطول أو حماكما معًا؛ فهو للدخول أو الهروب أو الرجوع إلى حليفك بحسب الموقف.',
       en: 'A free directional dash that goes farther or protects when aimed at an ally: engage, escape, or return to your ally as the moment needs.',
     });
   } else if (allyDash && !enemyDash) {
     hints.push({
-      ar: 'حركتها مربوطة بحليف: استخدمها للوصول لحليفك أو الرجوع له، مش للهروب لوحدك في أي اتجاه.',
+      ar: 'حركتها مرتبطة بحليف: استخدمها للوصول إلى حليفك أو الرجوع إليه، لا للهروب وحدك في أي اتجاه.',
       en: 'Its movement is tied to an ally: use it to reach or return to your ally, not as a free escape in any direction.',
     });
   } else if (tags.has('mobility')) {
     hints.push({
-      ar: 'بتنقلك بسرعة لمكان أو اتجاه: للدخول أو الهروب أو تفادي مهارة — بس خد بالك من فترة تبريدها قبل ما تدخل.',
+      ar: 'تنقلك بسرعة إلى مكان أو في اتجاه: للدخول أو الهروب أو تفادي مهارة، لكن انتبه إلى زمن انتظارها قبل أن تدخل.',
       en: 'Fast repositioning to a place or direction: engage, escape, or dodge — mind the cooldown before committing.',
     });
   } else if (selfKnockback) {
     hints.push({
-      ar: 'ارتدادها بيبعدك انت: استخدمها تفتح مسافة وانت بترجع، وصوّب الشبكة أو المهارة على اللي بيطاردك.',
+      ar: 'ارتدادها يبعدك أنت: استخدمها لفتح مسافة أثناء رجوعك، وصوّب الشبكة أو المهارة على من يطاردك.',
       en: 'Its recoil knocks you back: use it to open distance while retreating, aimed at whoever is chasing you.',
     });
   } else if (pullEnemy) {
     hints.push({
-      ar: 'دي بتجيب العدو ليك مش بتنقلك انت: صوّبها على اللي عايز تسحبه لفريقك، ومتضيعهاش على هدف مش هتقدر تخلص عليه.',
+      ar: 'تجلب العدو إليك ولا تنقلك أنت: صوّبها على من تريد سحبه إلى فريقك، ولا تضيّعها على هدف لا تستطيع القضاء عليه.',
       en: 'This brings the enemy to you instead of moving you: aim it at the target you want pulled into your team.',
     });
   } else if (moveSpeedOnly) {
     hints.push({
-      ar: 'سرعة حركة بس، مش داش: بتنفع للمطاردة أو إعادة التموضع أو الهروب جريًا، ومش هتعديك من حيطة أو تحكم.',
+      ar: 'سرعة حركة فقط وليست اندفاعًا: تنفع للمطاردة أو تغيير المكان أو الهروب جريًا، ولن تعبر بك جدارًا أو تأثير تحكم.',
       en: 'Move speed only, not a dash: chase, reposition, or run out — it will not cross walls or break crowd control.',
     });
   }
@@ -398,22 +398,22 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
   const lifesteal = has(/سرقة الحياة|سرقة حياة|lifesteal|omnivamp|شفاء مطلق/i, desc);
   if (healOnEnemy) {
     hints.push({
-      ar: 'علاجها بييجي من ضرب العدو نفسه: استخدمها وانت جوه القتال على العدو، خصوصًا ودمك نازل، مش بعد ما تطلع من الخناقة.',
+      ar: 'علاجها يأتي من ضرب العدو نفسه: استخدمها داخل القتال على العدو، ولا سيما عندما تنخفض صحتك، لا بعد خروجك من القتال.',
       en: 'Its healing comes from hitting the enemy: use it inside the fight on the enemy, especially at low health — not after leaving the fight.',
     });
   } else if (healAlly) {
     hints.push({
-      ar: 'علاج للحلفاء: احفظها للحظة اللي حليفك هيقع فيها أو قبل ما الضرر الكبير يوصل له.',
+      ar: 'علاج للحلفاء: احتفظ بها للحظة التي يوشك فيها حليفك على السقوط، أو قبل أن يصله الضرر الكبير.',
       en: 'Ally healing: hold it for the moment your ally is about to fall or before the big damage lands.',
     });
   } else if (lifesteal) {
     hints.push({
-      ar: 'سرقة حياة: دمك بيرجع طول ما انت بتضرب، فالوقوف والضرب بيعالجك والهروب بيوقف العلاج.',
+      ar: 'سرقة حياة: تستعيد صحتك ما دمت تضرب، فالوقوف والضرب يعالجانك والهروب يوقف العلاج.',
       en: 'Lifesteal: your health returns while you keep hitting, so standing and attacking heals you and running stops it.',
     });
   } else if (tags.has('heal')) {
     hints.push({
-      ar: 'بتشحن دمك: استخدمها في الوقت اللي العلاج هيفرق فيه فعلًا، مش ودمك مليان.',
+      ar: 'تستعيد صحتك: استخدمها في الوقت الذي يصنع فيه العلاج فرقًا حقيقيًا، لا عندما تكون صحتك ممتلئة.',
       en: 'Restores health: use it when the healing actually matters, not at full health.',
     });
   }
@@ -426,12 +426,12 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
       has(/ذهول|تثبيت|إسكات|خضوع|استفزاز|فتنة|إخافة|stun|root|silence|taunt|charm|fear|suspend/i, desc);
     if (peel && !hardSetup) {
       hints.push({
-        ar: 'تحكمها إبعاد: استخدمها تبعد اللي داخل على فريقك أو تقطع دخوله، مش تفتح بيها خناقة من بعيد.',
+        ar: 'تحكمها إبعاد: استخدمها لإبعاد من يدخل على فريقك أو لقطع دخوله، لا لبدء قتال من بعيد.',
         en: 'Its control is a knock-away: peel whoever dives your team or cut their engage, rather than opening a fight from range.',
       });
     } else if (hardSetup) {
       hints.push({
-        ar: 'ثبّت الخصم بيها قبل مهاراتك التانية عشان تضمن إصابتها، أو امسك بيها اللي داخل عليك وانت بترجع.',
+        ar: 'ثبّت الخصم بها قبل مهاراتك الأخرى لتضمن إصابتها، أو أمسك بها من يدخل عليك أثناء رجوعك.',
         en: 'Lock the target with it before your other skills so they land, or catch whoever dives you while you retreat.',
       });
     }
@@ -445,22 +445,22 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
     const dodge = has(/تفادي|dodge/i, desc);
     if (shieldAlly) {
       hints.push({
-        ar: 'درع للحليف: حطه على اللي الضرر رايح له قبل ما يوصل، مش بعد ما يقع.',
+        ar: 'درع للحليف: ضعه على من سيصله الضرر قبل أن يصله، لا بعد أن يسقط.',
         en: 'Ally shield: put it on whoever the damage is heading to before it lands.',
       });
     } else if (immunity) {
       hints.push({
-        ar: 'حصانة أو عدم استهداف: شغّلها على المهارة الكبيرة اللي جاية عليك، ومتحرقهاش على ضرر صغير.',
+        ar: 'حصانة أو منع استهداف: فعّلها أمام المهارة الكبيرة القادمة إليك، ولا تضيّعها على ضرر صغير.',
         en: 'Immunity or untargetability: spend it on the big ability coming at you, not on small damage.',
       });
     } else if (dodge) {
       hints.push({
-        ar: 'تفادي ضربات: شغّلها وانت في وش الضربات العادية، وافتكر إن مهارات التصويب لسه ممكن تصيبك.',
+        ar: 'تفادي ضربات: فعّلها وأنت في مواجهة الضربات العادية، وتذكّر أن مهارات التصويب قد تصيبك رغم ذلك.',
         en: 'Attack dodge: use it facing basic attacks, and remember aimed abilities can still hit you.',
       });
     } else {
       hints.push({
-        ar: 'بتخفف الضرر: استخدمها قبل ما الخصم يرمي مهاراته الكبيرة، مش بعد ما تضرب.',
+        ar: 'تخفف الضرر: استخدمها قبل أن يستعمل الخصم مهاراته الكبيرة، لا بعد أن تصيبك.',
         en: 'Mitigates damage: use it before the enemy burst lands, not after.',
       });
     }
@@ -470,22 +470,22 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
   if (tags.has('damage') && !enemyDash) {
     if (has(/إعدام|حسم|execute|missing health|صحة مفقودة|صحته الناقصة/i, desc)) {
       hints.push({
-        ar: 'ضررها بيكبر على الدم النازل: احفظها للإنهاء، ومتفتحش بيها على هدف دمُه مليان.',
+        ar: 'ضررها يزداد على الصحة المنخفضة: احتفظ بها للإنهاء، ولا تبدأ بها على هدف صحته ممتلئة.',
         en: 'Its damage grows on low health: hold it to finish, do not open with it on a full-health target.',
       });
     } else if (has(/نسبة من صح|%[^.]{0,30}(?:صحة|health)|max(?:imum)? health|صحة قصوى/i, desc)) {
       hints.push({
-        ar: 'ضررها نسبة من الصحة: قيمتها أعلى على التانكات وأصحاب الدم الكبير، مش على الأهداف الهشة.',
+        ar: 'ضررها نسبة من الصحة: قيمتها أعلى على أصحاب الصحة الكبيرة والدفاع العالي، لا على الأهداف الهشة.',
         en: 'Percent-health damage: it is worth most on tanks and high-health targets, not fragile ones.',
       });
     } else if (has(/مساحة|في نطاق|حولك|منطقة|area|around/i, desc)) {
       hints.push({
-        ar: 'ضرر في مساحة: قيمتها بتكبر لما الأعداء يتجمعوا، وبتقل على هدف واحد واقف لوحده.',
+        ar: 'ضرر في مساحة: تزداد قيمتها عندما يتجمع الأعداء، وتقل على هدف واحد يقف وحده.',
         en: 'Area damage: its value grows when enemies group up and drops on a single isolated target.',
       });
     } else if (has(/مقذوف|projectile|skillshot|خط مستقيم|in a line/i, desc)) {
       hints.push({
-        ar: 'مهارة تصويب: صوّب على مكان الخصم الجاي مش مكانه الحالي، والمينيونز ممكن تحجبها لو مكتوب إنها بتقف عند أول هدف.',
+        ar: 'مهارة تصويب: صوّب على المكان الذي سيصل إليه الخصم لا مكانه الحالي، وقد تحجبها الوحدات الصغيرة إن كان مكتوبًا أنها تقف عند أول هدف.',
         en: 'Aimed ability: aim where the enemy will be, not where they are; minions can block it if it stops on the first target.',
       });
     }
@@ -496,12 +496,12 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
     const ward = has(/وارد|كواشف|ward/i, desc) && has(/يضع|حط|place|put/i, desc);
     if (ward) {
       hints.push({
-        ar: 'بتتحط كوارد: حطها قبل الأهداف الكبيرة وفي مداخل غابة الخصم.',
+        ar: 'توضع كاشفًا: ضعها قبل الأهداف الكبيرة وفي مداخل غابة الخصم.',
         en: 'Placed as a ward: put it before big objectives and at enemy jungle entrances.',
       });
     } else {
       hints.push({
-        ar: 'بتكشف منطقة أو أعداء: استخدمها تشيك على جنط أو هدف قبل ما تدخل، مش أداة زرع رؤية دائمة.',
+        ar: 'تكشف منطقة أو أعداء: استخدمها لفحص مكان أو هدف قبل أن تدخل، وليست أداة رؤية دائمة.',
         en: 'Reveals an area or enemies: check a bush or objective before entering; it is not permanent placed vision.',
       });
     }
@@ -510,41 +510,41 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
   // --- Stealth / portal / flight / attack-speed windows. ---
   if (has(/غير مرئي|تمويه|اختفاء|invisible|invisibility|camouflage|stealth/i, desc)) {
     hints.push({
-      ar: 'تخفّي: ادخل من زاوية مش متشافة وخلي ضربتك الأولى من التخفي، وافتكر إن الضرب أو القرب الشديد ممكن يفضحك حسب نوعه.',
+      ar: 'تخفٍّ: ادخل من زاوية غير مكشوفة واجعل ضربتك الأولى من التخفي، وتذكّر أن الضرب أو القرب الشديد قد يكشفك بحسب نوعه.',
       en: 'Stealth: approach from an unseen angle and make your first hit count; attacking or close proximity can reveal you depending on its type.',
     });
   } else if (has(/بوابة|portal|tunnel/i, desc)) {
     hints.push({
-      ar: 'بوابة عبر تضاريس: بتنفع للرووم أو الهروب أو دخول مفاجئ، وافتكر إن العدو يقدر يعدي منها وراك لو مكتوب كده.',
+      ar: 'بوابة عبر التضاريس: تنفع للتنقل أو الهروب أو الدخول المفاجئ، وتذكّر أن العدو قد يعبر منها خلفك إن كان ذلك مكتوبًا.',
       en: 'A terrain portal: roam, escape, or arrive by surprise — and remember enemies may follow through it if the text says so.',
     });
   } else if (has(/يطير فوق التضاريس|flies over terrain|flight ignoring terrain|يحلق متجاهلًا التضاريس/i, desc)) {
     hints.push({
-      ar: 'طيران فوق التضاريس: اعبر بيه حيطة أو نهر للدخول أو الخروج، ومتقفش في مكان مكشوف وانت طاير.',
+      ar: 'طيران فوق التضاريس: اعبر به جدارًا أو نهرًا للدخول أو الخروج، ولا تقف في مكان مكشوف أثناء الطيران.',
       en: 'Flight over terrain: cross a wall or river to enter or leave, and do not hover exposed.',
     });
   }
   if (has(/سرعة هجوم|سرعة الهجوم|attack speed/i, desc) && !has(/سرعة هجوم.*(?:حليف)|\bally\b.*attack speed/i, desc)) {
     hints.push({
-      ar: 'نافذة سرعة هجوم: شغّلها وانت قادر تضرب طول مدتها، ومتحرقهاش وانت بعيد عن أي هدف.',
+      ar: 'نافذة سرعة هجوم: فعّلها وأنت قادر على الضرب طوال مدتها، ولا تضيّعها وأنت بعيد عن أي هدف.',
       en: 'Attack-speed window: turn it on while you can keep hitting for its whole duration, not while far from any target.',
     });
   }
   if (has(/هجومه التالي|هجومها التالي|هجوماه التاليان|الضربة التالية|next (?:basic )?attack/i, desc)) {
     hints.push({
-      ar: 'بتقوّي ضربتك الجاية: اضرب بعدها على طول على الهدف المقصود ومتضيعهاش على مينيون قبل خناقة.',
+      ar: 'تقوّي ضربتك التالية: اضرب بعدها مباشرة على الهدف المقصود، ولا تضيّعها على وحدة صغيرة قبل القتال.',
       en: 'It empowers your next attack: hit the intended target right after and do not waste it on a minion before a fight.',
     });
   }
   if (has(/slows?|slowing|يبطئ|تباطؤ|بطء/i, desc) && !hints.some((h) => h.en.includes('slow') || h.ar.includes('بطء'))) {
     hints.push({
-      ar: 'فيها بطء: استخدمها تمسك الهدف للمطاردة أو تفتح مسافة وانت بترجع، حسب اتجاه الخناقة.',
+      ar: 'فيها إبطاء: استخدمها للإمساك بالهدف في المطاردة أو لفتح مسافة أثناء رجوعك، بحسب اتجاه القتال.',
       en: 'It slows: use it to hold a target for a chase or to open distance while retreating, depending on the fight.',
     });
   }
   if (has(/walk through terrain|يمر عبر التضاريس|swing in a circle|يتأرجح/i, desc)) {
     hints.push({
-      ar: 'حركة عبر التضاريس أو تأرجح: اعبر بيها حيطة أو غيّر زاويتك، وخد بالك من مكان نزولك.',
+      ar: 'حركة عبر التضاريس أو تأرجح: اعبر بها جدارًا أو غيّر زاويتك، وانتبه إلى مكان نزولك.',
       en: 'Terrain movement or a swing: cross a wall or change your angle, and mind where you land.',
     });
   }
@@ -555,14 +555,14 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
       has(/damage|ضرر|fires?|shoots?|throws?|launches?|hurls?|flings?|slashes?|blast|rockets?|missiles?|spear|dagger|يطلق|يرمي|يقذف/i, desc))
   ) {
     hints.push({
-      ar: 'مهارة ضرر: استخدمها على الهدف أو الموجة حسب الموقف، وخد بالك من انتظارها قبل خناقة قريبة.',
+      ar: 'مهارة ضرر: استخدمها على الهدف أو على الموجة بحسب الموقف، وانتبه إلى زمن انتظارها قبل قتال قريب.',
       en: 'Damage ability: use it on the target or the wave as the moment needs, and mind its cooldown before a nearby fight.',
     });
   }
 
   if (hints.length === 0 && slotKey !== 'P' && !isUlt) {
     hints.push({
-      ar: 'استخدمها لما تأثيرها المكتوب فوق هيفرق في التبادل أو الدخول أو الرجوع، ومتحرقهاش قبل خناقة قريبة وانتظارها لسه شغال.',
+      ar: 'استخدمها عندما يصنع تأثيرها المكتوب أعلاه فرقًا في التبادل أو الدخول أو الرجوع، ولا تضيّعها قبل قتال قريب وزمن انتظارها طويل.',
       en: 'Use it when the effect written above will matter in the trade, engage, or retreat, and do not burn it right before a nearby fight.',
     });
   }
@@ -575,17 +575,17 @@ export function abilityHints(desc: string, slotKey: string, context: AbilityHint
     const empower = ['karma', 'heimerdinger'].includes(champ);
     if (empower) {
       hints.push({
-        ar: 'دي بتقوّي مهارتك الجاية: اختار المهارة اللي الموقف محتاجها قبل ما تضغطها، مش أي مهارة وخلاص.',
+        ar: 'تقوّي مهارتك التالية: اختر المهارة التي يحتاجها الموقف قبل أن تضغطها، لا أي مهارة عشوائيًا.',
         en: 'This empowers your next ability: choose the ability the moment needs before pressing it.',
       });
     } else if (transform) {
       hints.push({
-        ar: 'دي تحوّل أو موقف قتال: قيمتها في مدة الشكل والقتال جواه، مش ضربة واحدة تستناها لآخر لحظة.',
+        ar: 'تحوّل أو وضع قتال: قيمتها في مدة الشكل والقتال داخله، لا في ضربة واحدة تنتظر بها اللحظة الأخيرة.',
         en: 'This is a transformation or stance: its value is fighting inside the form, not one saved burst moment.',
       });
     } else {
       hints.push({
-        ar: 'دي المهارة الخارقة (الألتيميت): أقوى مهارة عندك — احتفظ بها للحظة اللي هتقلب القتال، ومتحرقهاش على هدف هيموت من غيرها.',
+        ar: 'هذه هي المهارة الخارقة، أقوى مهاراتك: احتفظ بها للحظة التي تقلب القتال، ولا تضيّعها على هدف سيموت دونها.',
         en: 'Ultimate: your strongest skill — save it for the moment that turns the fight, not on a target dying anyway.',
       });
     }
@@ -602,7 +602,7 @@ export interface SkillGuideParts {
 }
 
 const HOW_AR =
-  /^(?:كبّرها|كبرها|فعّلها|فعلها|حطه|حطها|استخدمها|استخدمه|راقب|غلطة|استنى|ارمِ|ارمي|ادخل|افتح|اظهر|اصطف|فجّر|فجر|صوّب|صوب|اختر|استخدم|خلي|خلّي|حافظ|راقب|ابعد|اقرب|اضرب|اسرق|افتكر|خد بالك|مكانك|دي زر|الغلطة|الأفضل|أحسن وقت|استغل|عاقب|امسك|جرّب|جرب|سيب|حطها|حطه|العب|قاتل|مت|ما ت|ودّي|ثبّت الخصم|احفظها|متخانقش|متدخلش)/;
+  /^(?:طوّرها|طوّر|اختم|احتفظ|وجّه|أطلق|استعمل|لا تستخدم|لا تدخل|لا تضيّع|الخطأ|كبّرها|كبرها|فعّلها|فعلها|حطه|حطها|استخدمها|استخدمه|راقب|غلطة|استنى|ارمِ|ارمي|ادخل|افتح|اظهر|اصطف|فجّر|فجر|صوّب|صوب|اختر|استخدم|خلي|خلّي|حافظ|راقب|ابعد|اقرب|اضرب|اسرق|افتكر|خد بالك|مكانك|دي زر|الغلطة|الأفضل|أحسن وقت|استغل|عاقب|امسك|جرّب|جرب|سيب|حطها|حطه|العب|قاتل|مت|ما ت|ودّي|ثبّت الخصم|احفظها|متخانقش|متدخلش)/;
 const HOW_EN =
   /^(?:Max (?:first|second|third|last)|Attack between|Aim|Never|Wait|Throw|Enter|Use|Save|Steal what|Position|Don't|Do not|Cast|Open|Hold|Keep|Focus|Avoid|Bait|Punish|Play|Fight|Take|Leave|Place|Put|Land it|Fire it|Dash in|Go in|Trade|Poke|Kite|Stay|Move|Walk|Stand|Hit|Pop|Detonate|Choose|Pick|Time it|Your .* (?:tool|button))/i;
 

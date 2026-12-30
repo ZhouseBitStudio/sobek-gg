@@ -431,11 +431,11 @@ function laneArLabel(lane: string): string {
 // the same advice must speak Wild Rift (1/2/3/4).
 const toWildRiftTerms = (text: string, lang: Lang) =>
   text
-    .replace(/\bQ\b/g, '1')
-    .replace(/\bW\b/g, '2')
-    .replace(/\bE\b/g, '3')
-    .replace(/\bR\b/gi, lang === 'en' ? 'Ult (4)' : 'ألت (4)')
-    .replace(/\bUlt(?:imate)?\b/gi, lang === 'en' ? 'Ult (4)' : 'ألت (4)');
+    .replace(/\bQ\b/g, lang === 'en' ? 'Skill 1' : 'المهارة 1')
+    .replace(/\bW\b/g, lang === 'en' ? 'Skill 2' : 'المهارة 2')
+    .replace(/\bE\b/g, lang === 'en' ? 'Skill 3' : 'المهارة 3')
+    .replace(/\bR\b/gi, lang === 'en' ? 'Ult' : 'المهارة الخارقة')
+    .replace(/\bUlt(?:imate)?\b/gi, lang === 'en' ? 'Ult' : 'المهارة الخارقة');
 
 function buildAbilitiesForChamp(
   detail: DDragonChampionDetail | null,
@@ -534,13 +534,24 @@ function resolveAbilityFromToken(token: string, abilities: AbilityMeta[]): Abili
     if (byName) return byName;
   }
 
-  if (low === 'p' || low === 'passive' || low === 'الـ passive' || low === 'الباسيف' || low === 'الpassive') {
+  if (
+    low === 'p' ||
+    low === 'passive' ||
+    low === 'الـ passive' ||
+    low === 'الباسيف' ||
+    low === 'الpassive' ||
+    stripped === 'المهارة الكامنة'
+  ) {
     return abilities[0];
   }
   if (/^(q[123]?|1|skill\s*1|المهارة\s*1)$/i.test(stripped)) return abilities[1];
   if (/^(w[123]?|2|skill\s*2|المهارة\s*2)$/i.test(stripped)) return abilities[2];
   if (/^(e[123]?|3|skill\s*3|المهارة\s*3)$/i.test(stripped)) return abilities[3];
-  if (/^(r[123]?|4|ult|ultimate|ألت(?:\s*\(4\))?|الألتميت(?:\s*\(ult\))?)$/i.test(stripped)) return abilities[4];
+  if (
+    /^(r[123]?|4|ult|ultimate|ألت(?:\s*\(4\))?|الألتميت(?:\s*\(ult\))?)$/i.test(stripped) ||
+    /^المهارة الخارقة(?:\s*\(ult\))?$/i.test(stripped)
+  )
+    return abilities[4];
   return undefined;
 }
 
@@ -785,24 +796,19 @@ function getFallbackTips(champ: { id: string; name: string; role?: string }, lan
 
 function simplifyChampionTip(tip: string, lang: Lang): string {
   if (lang === 'en') return tip;
-  if (/محاطًا بأعدائه|محاطا بأعدائه|إمكانية قتل ووكونغ أصعب/.test(tip)) {
-    return 'الباسيف بتاع Wukong بيزودله الدروع (Armor) والهيل كل ما يكون حواليه أعداء أكتر في الفايت، فحاول تعزله وتضربه لوحده بدل ما تتجمعوا حواليه.';
-  }
+  // The explanation standard is simple, correct fusha: dialect words and
+  // English terms buried mid-sentence become plain Arabic, never the reverse.
   return tip
-    .replace(/القدرة الخارقة/g, 'الألتيميت')
-    .replace(/التأثير الكامن/g, 'الباسيف')
-    .replace(/فترة التبريد/g, 'الـ Cooldown')
-    .replace(/تأثيرات إعاقة الحركة/g, 'التثبيت والـ CC')
-    .replace(/نقاط الصحة/g, 'الدم (HP)')
-    .replace(/نقاط السحر/g, 'المانا')
-    .replace(/ضرر الهجوم/g, 'الضرر (AD)')
-    .replace(/قوة القدرة/g, 'السحر (AP)')
-    .replace(/معدل تجديد الصحة/g, 'الهيل')
-    .replace(/إمكانية قتل/g, 'قتل')
-    .replace(/يُلحق ضررًا|يلحق ضررًا/g, 'يعمل ضرر')
-    .replace(/الحلفاء/g, 'تيمك')
-    // Riot's Arabic tips sometimes put the sign first ("%55") or forget the
-    // space after a full stop ("آري.وتستعيد").
+    .replace(/الباسيف/g, 'المهارة الكامنة')
+    .replace(/الألتميت|الألت(?![\u0600-\u06FF])/g, 'المهارة الخارقة')
+    .replace(/الـ\s*Cooldown|الكولداون/g, 'زمن الانتظار')
+    .replace(/الـ\s*CC|\bCC\b/g, 'تأثيرات التحكم')
+    .replace(/الدم \(HP\)|\bHP\b/g, 'الصحة')
+    .replace(/الضرر \(AD\)|\bAD\b/g, 'ضرر الهجوم')
+    .replace(/السحر \(AP\)|\bAP\b/g, 'قوة المهارات')
+    .replace(/الهيل/g, 'العلاج')
+    .replace(/تيمك/g, 'فريقك')
+    .replace(/يعمل ضرر/g, 'يلحق ضررًا')
     .replace(/%(\d+(?:\.\d+)?)/g, '$1%')
     .replace(/([.!?])(?=[\u0600-\u06FF])/g, '$1 ')
     .replace(/[ \t]{2,}/g, ' ');
@@ -1262,44 +1268,92 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return map;
   }, [allChampions]);
 
-  const TRICK_ITEM_IDS: Array<{ label: string; id: string }> = [
-    { label: "Lord Dominik's Regards", id: '3036' },
-    { label: "Lord Dominik's", id: '3036' },
-    { label: 'Blade of the Ruined King', id: '3153' },
-    { label: 'BotRK', id: '3153' },
-    { label: 'Black Cleaver', id: '3071' },
-    { label: "Liandry's Torment", id: '6653' },
-    { label: 'Void Staff', id: '3135' },
-    { label: "Executioner's Calling", id: '3123' },
-    { label: 'Oblivion Orb', id: '3916' },
-    { label: 'Bramble Vest', id: '3076' },
-    { label: "Serpent's Fang", id: '6695' },
-    { label: "Zhonya's Hourglass", id: '3157' },
-    { label: "Zhonya's", id: '3157' },
-    { label: "Youmuu's Ghostblade", id: '3142' },
-    { label: "Youmuu's", id: '3142' },
-    { label: "Serylda's Grudge", id: '6694' },
-    { label: 'Frozen Heart', id: '3110' },
-    { label: "Randuin's", id: '3143' },
-    { label: 'Plated Steelcaps', id: '3047' },
-    { label: 'Mortal Reminder', id: '3033' },
-    { label: 'Morellonomicon', id: '3165' },
-    { label: 'Eclipse', id: '6692' },
-    { label: 'Hubris', id: '6697' },
-    { label: 'Opportunity', id: '6701' },
-    { label: 'Kraken Slayer', id: '6672' },
-    { label: 'Control Ward', id: '2055' },
-    { label: 'Long Sword', id: '1036' },
-    { label: 'Amplifying Tome', id: '1052' },
-    { label: 'Dark Seal', id: '1082' },
-    { label: 'Cull', id: '1083' },
-    { label: "Sterak's Gage", id: '3053' },
-    { label: 'Immortal Shieldbow', id: '6673' },
-  ];
+  // Visual guide chips: every item, summoner spell, ability or champion named
+  // in tricks/tips text renders as its picture with its name beside it, and
+  // the chip tooltip explains it in simple Arabic (or English). A known name
+  // is never left as a bare word inside a sentence.
+  interface GuideChipItem {
+    id: string;
+    name: string;
+    nameAr?: string;
+    wr?: (typeof WILD_RIFT_ITEMS_DB)[string];
+  }
+  const guideItemByLabel = useMemo(() => {
+    const map = new Map<string, GuideChipItem>();
+    const bannedAr = /ملاك|إله|آلهة/;
+    const arBase = (s?: string) =>
+      (s || '').replace(/\s*\(.*$/, '').replace(/\s*—.*$/, '').trim();
+    if (game === 'wild-rift') {
+      for (const meta of Object.values(WILD_RIFT_ITEMS_DB)) {
+        const entry: GuideChipItem = {
+          id: meta.id,
+          name: meta.name,
+          nameAr: meta.nameAr && !bannedAr.test(meta.nameAr) ? meta.nameAr : undefined,
+          wr: meta,
+        };
+        if (!map.has(meta.name)) map.set(meta.name, entry);
+        const base = arBase(meta.nameAr);
+        if (base && /[\u0600-\u06FF]/.test(base) && !bannedAr.test(base) && !map.has(base)) {
+          map.set(base, entry);
+        }
+      }
+    } else {
+      for (const [id, info] of Object.entries(allItems)) {
+        if (info?.name && !map.has(info.name)) map.set(info.name, { id, name: info.name });
+      }
+    }
+    // Short forms guides actually write, resolved to the real item.
+    const aliasTargets: Record<string, string> = {
+      BotRK: 'Blade of the Ruined King',
+      "Lord Dominik's": "Lord Dominik's Regards",
+      "Zhonya's": "Zhonya's Hourglass",
+      "Youmuu's": "Youmuu's Ghostblade",
+      "Randuin's": "Randuin's Omen",
+      'Doran Blade': "Doran's Blade",
+      'Doran Ring': "Doran's Ring",
+      'Doran Shield': "Doran's Shield",
+    };
+    const aliasFallbackIds: Record<string, string> = {
+      BotRK: '3153',
+      "Lord Dominik's": '3036',
+      "Zhonya's": '3157',
+      "Youmuu's": '3142',
+      "Randuin's": '3143',
+      'Doran Blade': '1055',
+      'Doran Ring': '1056',
+      'Doran Shield': '1054',
+      'Long Sword': '1036',
+      'Health Potion': '2003',
+    };
+    for (const [alias, target] of Object.entries(aliasTargets)) {
+      const hit = map.get(target);
+      if (hit && !map.has(alias)) map.set(alias, hit);
+    }
+    if (game !== 'wild-rift') {
+      for (const [alias, id] of Object.entries(aliasFallbackIds)) {
+        if (!map.has(alias)) map.set(alias, { id, name: aliasTargets[alias] || alias });
+      }
+    }
+    return map;
+  }, [game, allItems]);
 
-  const openTrickItem = (itemLabel: string) => {
-    navigateRoute(`/items/${game}/${encodeURIComponent(itemLabel)}`);
-  };
+  const guideSpellByLabel = useMemo(() => {
+    const map = new Map<string, (typeof SUMMONER_SPELLS_INFO)[string]>();
+    for (const info of Object.values(SUMMONER_SPELLS_INFO)) {
+      map.set(info.nameEn, info);
+      const base = info.nameAr.replace(/\s*\(.*$/, '').trim();
+      if (base) map.set(base, info);
+    }
+    return map;
+  }, []);
+
+  const guideLabelPattern = useMemo(() => {
+    const labels = [...guideItemByLabel.keys(), ...guideSpellByLabel.keys()]
+      .filter((s) => s.length >= 3)
+      .sort((a, b) => b.length - a.length)
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return labels.join('|');
+  }, [guideItemByLabel, guideSpellByLabel]);
 
   const renderSkillPriorityIcons = (priority: string | string[], abilities: AbilityMeta[]) => {
     const steps = Array.isArray(priority)
@@ -1335,29 +1389,37 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 game={game}
                 name={ab.name}
                 nameAr={ab.name}
-                categoryLabel={lang !== 'en' ? `مهارة (${ab.key})` : `Ability (${ab.key})`}
+                categoryLabel={lang !== 'en' ? (ab.key === 'P' ? 'المهارة الكامنة' : ab.key === '4' || ab.key === 'R' ? 'المهارة الخارقة' : `المهارة ${ab.key}`) : `Ability (${ab.key === '4' ? 'Ult' : ab.key})`}
                 customIconSrc={ab.icon}
                 customNoteAr={ab.desc}
                 customNoteEn={ab.desc}
                 lang={lang}
               >
                 <span
-                  className="relative inline-flex w-7 h-7 horus-icon-bevel overflow-hidden cursor-help transition-transform hover:scale-110"
-                  style={{ backgroundColor: 'var(--bg-surface)', boxShadow: `inset 0 0 0 1px var(--border-subtle)` }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border ps-1 pe-2 py-0.5 cursor-help transition-transform hover:scale-[1.03]"
+                  style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <img
-                    src={ab.icon}
-                    alt={ab.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                  <span
-                    className="absolute bottom-0 inset-x-0 text-[8px] font-black text-center leading-tight py-[0.5px]"
-                    style={{ backgroundColor: 'rgba(10,13,18,0.85)', color: '#fff' }}
-                  >
-                    {ab.key}
+                  <span className="relative inline-flex w-7 h-7 horus-icon-bevel overflow-hidden shrink-0">
+                    <img
+                      src={ab.icon}
+                      alt={ab.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                    <span
+                      className="absolute bottom-0 inset-x-0 text-[8px] font-black text-center leading-tight py-[0.5px]"
+                      style={{ backgroundColor: 'rgba(10,13,18,0.85)', color: '#fff' }}
+                      dir="ltr"
+                    >
+                      {ab.key === '4' ? 'Ult' : ab.key}
+                    </span>
                   </span>
+                  <bdi dir="auto" className="text-[12px] font-bold leading-tight">
+                    {lang !== 'en' && /[\u0600-\u06FF]/.test(ab.name.replace(/\s*\(.*$/, ''))
+                      ? ab.name.replace(/\s*\(.*$/, '').trim()
+                      : ab.name}
+                  </bdi>
                 </span>
               </ItemTooltip>
               {idx < resolved.length - 1 && (
@@ -1373,112 +1435,166 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   };
 
   const renderTextWithChampLinks = (text: string, trick?: TrickEntry, activeAbilities?: AbilityMeta[]) => {
-    const itemPattern = TRICK_ITEM_IDS.map((i) => i.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    const multiChampPattern = MULTI_WORD_CHAMPS.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    const spellNamePatterns =
+    const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const abilityNamePatterns =
       activeAbilities && activeAbilities.length > 0
         ? activeAbilities
             .flatMap((ab) => {
               const parts = [ab.name];
               const paren = ab.name.match(/\(([^)]+)\)/);
               if (paren && paren[1]) parts.push(paren[1]);
+              const arBase = ab.name.replace(/\s*\(.*$/, '').trim();
+              if (arBase && arBase !== ab.name) parts.push(arBase);
               for (const p of [...parts]) {
-                if (p.includes('/')) {
-                  p.split('/').forEach((sub) => parts.push(sub.trim()));
-                }
+                if (p.includes('/')) p.split('/').forEach((sub) => parts.push(sub.trim()));
               }
               return parts;
             })
             .map((s) => s.trim())
             .filter((s) => s.length >= 3)
             .sort((a, b) => b.length - a.length)
-            .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+            .map(escapeRe)
         : [];
-    const skillPatternParts = [
-      ...spellNamePatterns,
-      'المهارة\\s*[123]',
-      'الألتميت(?:\\s*\\(Ult\\))?',
-      'الـ?\\s*Passive',
-      'Skill\\s*[123]',
-      '\\((?:Q[123]?|W[123]?|E[123]?|R[123]?|Ult|Passive|P|[123])\\)',
-    ];
-    const skillPattern =
-      activeAbilities && activeAbilities.length > 0 ? `${skillPatternParts.join('|')}|` : '';
-    const regex = new RegExp(`(${skillPattern}${itemPattern}|${multiChampPattern}|\\b[A-Z][A-Za-z'.]{2,15}\\b)`, 'g');
+    const skillTokenPatterns =
+      activeAbilities && activeAbilities.length > 0
+        ? [
+            'المهارة\\s*الخارقة(?:\\s*\\(Ult\\))?',
+            'المهارة\\s*الكامنة',
+            'المهارة\\s*[123]',
+            'الألتميت(?:\\s*\\(Ult\\))?',
+            'Skill\\s*[123]',
+            '\\((?:Q[123]?|W[123]?|E[123]?|R[123]?|Ult|Passive|P|[123])\\)',
+            '\\bUlt(?:imate)?\\b',
+            '\\bPassive\\b',
+            '\\b[QWER]\\b',
+          ]
+        : [];
+    const multiChampPattern = MULTI_WORD_CHAMPS.map(escapeRe).join('|');
+    const regex = new RegExp(
+      `(${[...abilityNamePatterns, ...skillTokenPatterns, guideLabelPattern, multiChampPattern, "\\b[A-Z][A-Za-z'.]{2,15}\\b"].filter(Boolean).join('|')})`,
+      'g'
+    );
+    const chipShell = (icon: string, label: string, badge?: string, round = false) => (
+      <span
+        className="inline-flex items-center gap-1.5 align-middle rounded-lg border ps-1 pe-2 py-0.5 mx-0.5 my-0.5 cursor-help transition-transform hover:scale-[1.03]"
+        style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+      >
+        <span className="relative inline-flex w-6 h-6 shrink-0 overflow-hidden rounded-md">
+          <img src={icon} alt={label} loading="lazy" decoding="async" className={`w-full h-full object-cover ${round ? 'rounded-full' : ''}`} />
+          {badge && (
+            <span
+              className="absolute bottom-0 inset-x-0 text-[8px] font-black text-center leading-none py-[1px]"
+              style={{ backgroundColor: 'rgba(10,13,18,0.85)', color: '#fff' }}
+              dir="ltr"
+            >
+              {badge}
+            </span>
+          )}
+        </span>
+        <bdi dir="auto" className="text-[12px] font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>
+          {label}
+        </bdi>
+      </span>
+    );
+    const plainColored = (part: string, key: number) => (
+      <React.Fragment key={key}>
+        {colorizeSkillText(part).map((seg, i) =>
+          seg.cls ? (
+            <bdi key={i} dir="auto" className={seg.cls} style={{ unicodeBidi: 'isolate' }}>
+              {seg.text}
+            </bdi>
+          ) : (
+            <span key={i}>{seg.text}</span>
+          )
+        )}
+      </React.Fragment>
+    );
     const tokens = text.split(regex);
     return tokens.map((part, idx) => {
       if (!part) return null;
       if (activeAbilities && activeAbilities.length > 0) {
         const abMatch = resolveAbilityFromToken(part, activeAbilities);
         if (abMatch) {
+          const paren = abMatch.name.match(/\(([^)]+)\)/);
+          const arBase = abMatch.name.replace(/\s*\(.*$/, '').trim();
+          const label =
+            lang !== 'en'
+              ? /[\u0600-\u06FF]/.test(arBase)
+                ? arBase
+                : abMatch.name
+              : paren && paren[1] && !/[\u0600-\u06FF]/.test(paren[1])
+                ? paren[1]
+                : arBase;
+          const badge = abMatch.key === '4' ? 'Ult' : abMatch.key;
+          const category =
+            lang !== 'en'
+              ? abMatch.key === 'P'
+                ? 'المهارة الكامنة'
+                : abMatch.key === '4' || abMatch.key === 'R'
+                  ? 'المهارة الخارقة'
+                  : `المهارة ${abMatch.key}`
+              : `Ability (${badge})`;
           return (
             <ItemTooltip
               key={idx}
               game={game}
               name={abMatch.name}
               nameAr={abMatch.name}
-              categoryLabel={lang !== 'en' ? `مهارة (${abMatch.key})` : `Ability (${abMatch.key})`}
+              categoryLabel={category}
               customIconSrc={abMatch.icon}
               customNoteAr={abMatch.desc}
               customNoteEn={abMatch.desc}
               lang={lang}
             >
-              <span
-                className="relative inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-help mx-1"
-                style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-              >
-                <img
-                  src={abMatch.icon}
-                  alt={abMatch.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <span
-                  className="absolute bottom-0 inset-x-0 text-[8px] font-black text-center leading-none py-[1px]"
-                  style={{ backgroundColor: 'rgba(10,13,18,0.82)', color: '#fff' }}
-                >
-                  {abMatch.key}
-                </span>
-              </span>
+              {chipShell(abMatch.icon, label, badge)}
             </ItemTooltip>
           );
         }
       }
-      const itemHit = TRICK_ITEM_IDS.find((i) => i.label.toLowerCase() === part.toLowerCase());
+      const spellHit = guideSpellByLabel.get(part);
+      if (spellHit) {
+        const arBase = spellHit.nameAr.replace(/\s*\(.*$/, '').trim();
+        const label = lang !== 'en' ? arBase : spellHit.nameEn;
+        const icon = getSpellIcon(spellHit.key, liveVersion, game);
+        return (
+          <ItemTooltip
+            key={idx}
+            game={game}
+            name={spellHit.nameEn}
+            nameAr={spellHit.nameAr}
+            categoryLabel={lang !== 'en' ? 'تعويذة استدعاء' : 'Summoner spell'}
+            customIconSrc={icon}
+            customNoteAr={spellHit.descAr}
+            customNoteEn={spellHit.descEn}
+            lang={lang}
+          >
+            {chipShell(icon, label)}
+          </ItemTooltip>
+        );
+      }
+      const itemHit = guideItemByLabel.get(part);
       if (itemHit) {
-        const iconUrl = getItemIcon(itemHit.id, liveVersion);
+        const iconUrl = getItemIcon(itemHit.id, liveVersion) || '';
+        const arBase = (itemHit.nameAr || '').replace(/\s*\(.*$/, '').replace(/\s*—.*$/, '').trim();
+        const label = lang !== 'en' && arBase && /[\u0600-\u06FF]/.test(arBase) ? arBase : itemHit.name;
         return (
           <ItemTooltip
             key={idx}
             game={game}
             itemId={itemHit.id}
-            name={itemHit.label}
-            itemData={allItems[itemHit.id]}
+            name={itemHit.name}
+            nameAr={itemHit.nameAr}
+            itemData={game === 'lol-pc' ? allItems[itemHit.id] : undefined}
+            wrItemData={itemHit.wr}
             lang={lang}
           >
-            <button
-              type="button"
-              onClick={() => openTrickItem(itemHit.label)}
-              aria-label={itemHit.label}
-              className="inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-pointer mx-1"
-              style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-            >
-              {iconUrl && (
-                <img
-                  src={iconUrl}
-                  alt={itemHit.label}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              )}
-            </button>
+            {chipShell(iconUrl, label)}
           </ItemTooltip>
         );
       }
       const cleaned = part.toLowerCase().replace(/[^a-z]/g, '');
       const match = champByToken.get(part.toLowerCase()) || champByToken.get(cleaned);
-      if (!match) return <React.Fragment key={idx}>{part}</React.Fragment>;
+      if (!match) return plainColored(part, idx);
       const contextNote = trick?.champNotes?.[match.id];
       return (
         <ItemTooltip
@@ -1496,15 +1612,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             type="button"
             onClick={() => openChampion(match, 'all')}
             aria-label={match.name}
-            className="inline-flex align-middle w-6 h-6 rounded-full overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-pointer mx-1"
-            style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
+            className="inline-flex cursor-pointer"
           >
-            <img
-              src={getChampIcon(match.id)}
-              alt={match.name}
-              loading="lazy"
-              className="w-full h-full object-cover"
-            />
+            {chipShell(getChampIcon(match.id), match.name, undefined, true)}
           </button>
         </ItemTooltip>
       );
@@ -3452,7 +3562,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   {activeAbility.cd && (
                                     <span className={SKILL_STAT_CLASSES.cooldown}>
                                       {lang !== 'en'
-                                        ? `التبريد: ${activeAbility.cd === 'Passive' ? 'سلبي (Passive)' : activeAbility.cd}`
+                                        ? `زمن الانتظار: ${activeAbility.cd === 'Passive' ? 'كامنة' : activeAbility.cd}`
                                         : `CD: ${activeAbility.cd}`}
                                     </span>
                                   )}
@@ -3502,11 +3612,20 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 const howLines = guideParts.explanation.filter(
                                   (l) => !mistakeLines.includes(l)
                                 );
-                                const howItWorks = [
+                                const dedupeLines = (arr: string[]) => {
+                                  const seen = new Set<string>();
+                                  return arr.filter((line) => {
+                                    const key = line.replace(/\s+/g, ' ').trim().toLowerCase();
+                                    if (!key || seen.has(key)) return false;
+                                    seen.add(key);
+                                    return true;
+                                  });
+                                };
+                                const howItWorks = dedupeLines([
                                   ...(descRest ? [descRest] : []),
                                   ...mechanicLines,
                                   ...guideParts.secondary,
-                                ];
+                                ]);
                                 const guideKey =
                                   championGuide?.skills?.[selectedAbilityIdx]?.k ||
                                   activeAbility.key;
@@ -3525,12 +3644,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       !howLines.some((l) => t.includes(l.slice(0, 30)))
                                   )
                                   .slice(0, 3);
-                                const explanation = [
+                                const explanation = dedupeLines([
                                   ...howItWorks,
                                   ...howLines,
                                   ...mistakeLines,
                                   ...skillTricks,
-                                ];
+                                ]);
                                 if (!explanation.length && skillStats?.short) {
                                   howLines.push(skillStats.short);
                                   explanation.push(skillStats.short);
@@ -3559,7 +3678,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         style={{ color: 'var(--text-secondary)' }}
                                       >
                                         {lines.map((line, li) => (
-                                          <li key={li}>{renderColored(line)}</li>
+                                          <li key={li}>{renderTextWithChampLinks(line, undefined, abilitiesList)}</li>
                                         ))}
                                       </ul>
                                     </div>
@@ -3635,7 +3754,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       <ul className="space-y-1.5 list-disc ms-4">
                                         {detailLines.map((line, li) => (
                                           <li key={li} className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                                            {renderColored(line)}
+                                            {renderTextWithChampLinks(line, undefined, abilitiesList)}
                                           </li>
                                         ))}
                                       </ul>
@@ -3658,13 +3777,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                             {foldSection(
                                               lang === 'en'
                                                 ? 'How it works in detail'
-                                                : 'إزاي بتشتغل بالتفصيل',
+                                                : 'كيف تعمل بالتفصيل',
                                               howItWorks
                                             )}
                                             {foldSection(
                                               lang === 'en'
                                                 ? 'When to use it, and why'
-                                                : 'إمتى تستخدمها وليه',
+                                                : 'متى تستخدمها ولماذا',
                                               howLines
                                             )}
                                             {hints.length > 0 && (
@@ -3673,20 +3792,20 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                                 style={{ color: 'var(--text-secondary)' }}
                                               >
                                                 {hints.map((h, i) => (
-                                                  <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
+                                                  <li key={i}>{renderTextWithChampLinks(lang === 'en' ? h.en : h.ar, undefined, abilitiesList)}</li>
                                                 ))}
                                               </ul>
                                             )}
                                             {foldSection(
                                               lang === 'en'
                                                 ? 'The common mistake'
-                                                : 'الغلطة الشائعة',
+                                                : 'الخطأ الشائع',
                                               mistakeLines
                                             )}
                                             {foldSection(
                                               lang === 'en'
                                                 ? 'Tips for this ability'
-                                                : 'نصايح خاصة بيها',
+                                                : 'نصائح خاصة بهذه المهارة',
                                               skillTricks
                                             )}
                                             {terms.length > 0 && (
@@ -3697,7 +3816,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                                 >
                                                   {lang === 'en'
                                                     ? `Terms in this ability (${terms.length})`
-                                                    : `مصطلحات في المهارة (${terms.length})`}
+                                                    : `مصطلحات في هذه المهارة (${terms.length})`}
                                                 </div>
                                                 <ul
                                                   className="text-xs leading-relaxed space-y-1"
@@ -3822,7 +3941,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <div className="riot-panel p-5 sm:p-6 space-y-2.5 h-full">
                       <h3 className="text-sm font-extrabold text-emerald-400 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4" />
-                        <span>{lang !== 'en' ? (verifiedWithTips.length ? `إزاي تلعب مع ${activeChamp.name}` : `نصايح اللعب بـ ${activeChamp.name}`) : `Playing As ${activeChamp.name}`}</span>
+                        <span>{lang !== 'en' ? (verifiedWithTips.length ? `كيف تلعب معه (${activeChamp.name})` : `كيف تلعب به (${activeChamp.name})`) : `Playing As ${activeChamp.name}`}</span>
                       </h3>
                       {(() => {
                         const shown = allyTips
@@ -3832,7 +3951,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <>
                             <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                               {shown.map((tip, i) => (
-                                <li key={i}>• {tip}</li>
+                                <li key={i}>• {renderTextWithChampLinks(tip, undefined, abilitiesList)}</li>
                               ))}
                             </ul>
                             <TermExplanations text={shown.join(' ')} lang={lang} accentText={accentText} />
@@ -3845,13 +3964,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <div className="riot-panel p-5 sm:p-6 space-y-2.5 h-full">
                       <h3 className="text-sm font-extrabold text-rose-400 flex items-center gap-1.5">
                         <ShieldAlert className="w-4 h-4" />
-                        <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
+                        <span>{lang !== 'en' ? `كيف تلعب ضده (${activeChamp.name})` : `Playing Against ${activeChamp.name}`}</span>
                       </h3>
                       {lang !== 'en' && enemyTipsFromCustom ? (
                         <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                           {game === 'wild-rift'
-                            ? 'الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. أزرار المهارات هنا 1/2/3 وألت (4).'
-                            : 'الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. أزرار المهارات هنا Q/W/E/R.'}
+                            ? 'شرح مبسّط: أخطر ما في مهاراته وما الذي تفعله أمامه. مهاراته هنا هي المهارة 1 والمهارة 2 والمهارة 3 والمهارة الخارقة.'
+                            : 'شرح مبسّط: أخطر ما في مهاراته وما الذي تفعله أمامه. مهاراته هنا هي Q وW وE وR.'}
                         </p>
                       ) : null}
                       {(() => {
@@ -3862,7 +3981,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <>
                             <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                               {shown.map((tip, i) => (
-                                <li key={i}>• {tip}</li>
+                                <li key={i}>• {renderTextWithChampLinks(tip, undefined, abilitiesList)}</li>
                               ))}
                             </ul>
                             <TermExplanations text={shown.join(' ')} lang={lang} accentText={accentText} />
@@ -5189,7 +5308,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <Sparkles className="w-4 h-4" />
                         <span>
                           {lang !== 'en'
-                            ? `تريكات ونصايح ${activeChamp.name}`
+                            ? `حيل ونصائح ${activeChamp.name}`
                             : `${activeChamp.name} Pro Tricks & Tips`}
                         </span>
                       </h2>
@@ -5248,14 +5367,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {championGuide.tricks.length > 0 && (
                             <div className="space-y-2">
                               <h3 className="text-sm sm:text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                                {lang !== 'en' ? `أهم تركات ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
+                                {lang !== 'en' ? `أهم حيل ${activeChamp.name}` : `Key ${activeChamp.name} Tricks`}
                               </h3>
                               <ul className="space-y-2 text-[13px] sm:text-sm leading-7">
                                 {championGuide.tricks.map((tipLine, tIdx) => (
                                   <li key={tIdx} className="flex gap-2 items-start">
                                     <span className="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accent }} />
                                     <span className="min-w-0 flex-1" style={{ color: 'var(--text-primary)' }}>
-                                      {tipLine}
+                                      {renderTextWithChampLinks(simplifyChampionTip(tipLine, lang), undefined, abilitiesList)}
                                     </span>
                                   </li>
                                 ))}
@@ -5269,11 +5388,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                             >
                               <div className="font-bold" style={{ color: 'var(--gold-text)' }}>
-                                {lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}:` : `Tips for Playing ${activeChamp.name}:`}
+                                {lang !== 'en' ? `كيف تلعب به:` : `How to play ${activeChamp.name}:`}
                               </div>
                               {championGuide.tips.map((tip, i) => (
                                 <p key={i} style={{ color: 'var(--text-primary)' }}>
-                                  {tip}
+                                  {renderTextWithChampLinks(simplifyChampionTip(tip, lang), undefined, abilitiesList)}
                                 </p>
                               ))}
                             </div>
@@ -5917,11 +6036,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   {(lang !== 'en' ? selectedBuildCard.tipsAr : selectedBuildCard.tipsEn).length > 0 && (
                     <div className="space-y-2">
                       <div className="text-xs font-extrabold text-emerald-400">
-                        {lang !== 'en' ? 'نصايح اللعب بالبيلد:' : 'Build Gameplay Tips:'}
+                        {lang !== 'en' ? 'نصائح اللعب بهذا البناء:' : 'Build Gameplay Tips:'}
                       </div>
                       <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                         {(lang !== 'en' ? selectedBuildCard.tipsAr : selectedBuildCard.tipsEn).map((tip, idx) => (
-                          <li key={idx}>• {tip}</li>
+                          <li key={idx}>• {renderTextWithChampLinks(simplifyChampionTip(tip, lang))}</li>
                         ))}
                       </ul>
                     </div>
