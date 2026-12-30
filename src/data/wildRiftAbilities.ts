@@ -819,47 +819,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Chogath": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "علاج آكل اللحوم (Carnivore) يتضاعف من الأبطال والأبراج والوحوش الخارقة، والمهارة الثالثة تطور أولا وأرقام أشواكها وصرخة المهارة الثانية وانتظاراتها مختلفة، والمهارة الخارقة من المستوى 5 و9 و13 وانتظارها أقصر، والطبقات لا تضيع عند الموت وحد غير الأبطال والوحوش الخارقة 6.",
+    "wrDiffEn": "Carnivore healing doubles from champions, turrets and epic monsters, Skill 3 is maxed first with different spike and Skill 2 scream numbers and cooldowns, the ultimate arrives at levels 5, 9 and 13 with a shorter cooldown, and stacks are never lost on death with at most 6 from non-champions and non-epic monsters.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "CARNIVORE",
         "nameAr": "آكل اللحوم",
-        "descAr": "كلما قتل تشوغاث وحدة معادية، يسترد الصحة والمانا. يتضاعف التأثير إذا كان العدو بطلاً أو برج حماية أو وحشاً خارقاً.",
-        "descEn": "Whenever Cho'Gath kills an enemy unit, it recovers health and mana. The effect is doubled if the enemy is a champion, turret, or epic monster.",
+        "descAr": "شرح مبسط: كل قتلة تستعيد صحة قدرها 16 زائد ضعف مستواك ومانا قدرها 4 زائد 0.35 من مستواك، ويتضاعف التأثير من الأبطال والأبراج والوحوش الخارقة، فأنه التوابع بنفسك لتبقى في الخط.",
+        "descEn": "Simple: every kill restores health equal to 16 plus twice your level and mana equal to 4 plus 0.35 of your level, doubled from champions, turrets and epic monsters, so finish minions yourself to stay in lane.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/cc79ca54535607f30edf4c21395b81e918120ccd-800x800.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "RUPTURE",
         "nameAr": "التصدع",
-        "descAr": "يتسبب تشوغاث في تصدع الأرض في الموقع المستهدف، مما يطيح بوحدات العدو في الهواء، ويلحق الضرر بهم ويبطئهم.",
-        "descEn": "Cho’Gath ruptures the ground at target location, knocking enemy units into the air, dealing damage and slowing them.",
+        "descAr": "شرح مبسط: انفجار بعد تأخير قصير يرفع الأعداء ثانية ويبطئهم بنسبة 60% مدة 1.5 ثانية وضرره يبدأ من 80، فضعه على طريق الهروب أو فوق مبطأ لا على مكان الهدف الحالي.",
+        "descEn": "Simple: an eruption after a short delay knocks enemies up for 1 second and slows them by 60% for 1.5 seconds with damage starting at 80, so place it on the retreat path or over a slowed target, not his current spot.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b52ec0d5f211df0a8a550d5f883ef1e02cbdaa77-800x800.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "FERAL SCREAM",
         "nameAr": "الصرخة المتوحشة",
-        "descAr": "يطلق تشوغاث صرخة مرعبة على الأعداء ضمن مخروط، فيلحق ضرر سحر بالأعداء ويسكتهم لبضع ثوان.",
-        "descEn": "Cho'Gath unleashes a terrible scream at enemies in a cone, dealing magic damage and Silencing enemies for a few seconds.",
+        "descAr": "شرح مبسط: صرخة مخروطية بضرر سحري قدره 80 / 130 / 180 / 230 وإسكات مدته 1.4 / 1.6 / 1.8 / 2 ثانية، فأسكت الهدف قبل خارقتك حتى لا يهرب ولا يدرع نفسه.",
+        "descEn": "Simple: a cone scream for 80 / 130 / 180 / 230 magic damage and a 1.4 / 1.6 / 1.8 / 2 second silence, so silence the target before your ultimate so he cannot escape or shield.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/94181b4966a60ba4ed63bdde1953cf012f81a0c5-800x800.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "VORPAL SPIKES",
         "nameAr": "الأشواك الحادة",
-        "descAr": "تطلق هجمات تشوغاث أشواكًا مميتة، فتلحق الضرر بكل الوحدات المعادية أمامه وتبطئها.",
-        "descEn": "Cho'Gath's attacks release deadly spikes, dealing damage and slowing all enemy units in front of it.",
+        "descAr": "شرح مبسط: ثلاث ضربات أشواك خلال 6 ثوان بضرر 20 / 45 / 70 / 95 زائد نسبة من صحة الهدف القصوى وإبطاء 30% / 35% / 40% / 45%، فعلها قبل ضربتك الأولى وطورها أولا.",
+        "descEn": "Simple: three spike attacks within 6 seconds dealing 20 / 45 / 70 / 95 plus a percent of target maximum health and slowing by 30% / 35% / 40% / 45%, so activate before your first attack and max it first.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1faf41fbb304bf963a67f86de0f24b984bf29f54-800x800.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "FEAST",
         "nameAr": "الوليمة",
-        "descAr": "يلتهم تشوغاث وحدة معادية، فيلحق قدرًا كبيرًا من الضرر الحقيقي. إذا تم قتل الهدف، ينمو حجم تشوغاث، ويكسب صحةً قصوى. يتكدس هذا التأثير مع كل عدو يتم التهامه.",
-        "descEn": "Cho’Gath devours an enemy unit, dealing a high amount of true damage. If the target is killed, Cho'Gath grows in size, gaining maximum health. This effect stacks with each enemy devoured.",
+        "descAr": "شرح مبسط: عضة بضرر حقيقي قدره 300 / 475 / 650 على الأبطال و1200 على غيرهم، وقتلتها تمنح طبقة دائمة صحة وحجما ومدى لا تضيع عند الموت، فاحسب العتبة قبل إلقائها.",
+        "descEn": "Simple: a bite for 300 / 475 / 650 true damage to champions and 1200 to others, and a kill grants a permanent stack of health, size and range never lost on death, so learn the threshold before casting.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/51cefa20574dfdd403cdf1d5bc44ce0a9f88feb8-800x800.jpg?accountingTag=WR"
       }
     ]

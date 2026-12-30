@@ -480,23 +480,53 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Chogath: {
-    lol: {
-      titleAr: 'تبطيء E ثم Q المضمونة وحساب ضرر R الحقيقي',
-      titleEn: 'Cho’Gath E-Slow into Q Knockup & True Damage R',
-      level: 'أساسي',
-      levelEn: 'Basic',
-      tipsAr: [
-        'اضرب E (Vorpal Spikes) على مينيون أو على الخصم الأول عشان تبطئه، وبعدين حط Q تحت رجله وهو بطيء.',
-        'اسكت خصمك بـ W (Silence) قبل ما يضغط Flash أو Dash عشان تضمن إصابة Q والـ R.',
-        'استخدم R على التنين والبارون (1200+ True Damage) — أقوى من الـ Smite في منتصف ونهاية الجيم!'
+    "lol": {
+      "titleAr": "إبطاء الأشواك وتصدع مضمون وعضة عند العتبة",
+      "titleEn": "Spike Slow, Guaranteed Rupture and Threshold Bite",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "فعل الأشواك الحادة (Vorpal Spikes) واضرب الهدف أولا فيبطأ، ثم ضع التصدع (Rupture) على طريق رجوعه وهو بطيء، فتصيب الدائرة التي كانت تخطئ الهدف السريع.",
+        "أسكت الهدف بالصرخة المتوحشة (Feral Scream) قبل الوليمة (Feast) مباشرة، فلا يستطيع الوميض (Flash) ولا درع نفسه ولا العلاج لحظة العضة.",
+        "على التنين والبارون اجمع الوليمة (Feast) مع العقاب (Smite) في اللحظة نفسها، فضررها الحقيقي على غير الأبطال مع العقاب أكبر تأمين عندك، ولا تصرفها على تابع قبل الهدف إن اكتملت طبقات التوابع الست.",
+        "خذ طبقات الوليمة (Feast) الست الأولى من التوابع والوحوش غير الخارقة مبكرا كلما عادت، ثم احفظها بعد ذلك للأبطال والوحوش الخارقة وحدها فلا نمو من غيرهم.",
+        "ضع التصدع (Rupture) تحت قدميك ضد من يندفع عليك أو على صفك الخلفي، فإصابته عندها أسهل بكثير من إلقائه هجوميا من أقصى مدى على هدف منتبه.",
+        "اضرب ضربة عادية ثم فعل الأشواك الحادة (Vorpal Spikes) فورا، فتفعيلها يصفر مؤقت ضربتك فتأتي ضربة الأشواك الأولى بلا انتظار وتكمل وابل النصال (Hail of Blades) ضرباته السريعة الثلاث."
       ],
-      tipsEn: [
-        'Apply E slow first so landing Q knock-up becomes nearly guaranteed.',
-        'Silence targets with W before casting R so they cannot Flash or shield.',
-        'Use R on Dragon/Baron — its True Damage out-smites enemy junglers.'
+      "tipsEn": [
+        "Activate Vorpal Spikes and hit the target first so he is slowed, then place Rupture on his retreat path while he is slow; the circle that misses a fast target now lands.",
+        "Silence the target with Feral Scream right before Feast, so he cannot Flash, shield himself or heal at the moment of the bite.",
+        "On Dragon and Baron combine Feast with Smite in the same moment; its true damage against non-champions plus Smite is your biggest secure, and do not spend it on a minion before the objective once your six minion stacks are capped.",
+        "Take your first six Feast stacks from minions and non-epic monsters early whenever it returns, then save it strictly for champions and epic monsters, the only growth left.",
+        "Drop Rupture at your own feet against divers heading for you or your backline; landing it there is far easier than a maximum range offensive cast on an alert target.",
+        "Basic attack first, then activate Vorpal Spikes immediately; activation resets your attack timer so the first spike attack comes with no wait and completes your Hail of Blades rapid three hits."
       ],
-      summaryAr: 'الـ True Damage من R على الأهداف والأبطال يجعل Cho’Gath عملاقاً في الفايت.',
-      summaryEn: 'W-silence setups and objective-securing R True Damage win games.'
+      "summaryAr": "إبطاء يجعل الرفع يصيب، وإسكات يلغي النجاة، ووليمة تختم بطبقة دائمة.",
+      "summaryEn": "Slow makes the knockup land, silence removes survival, and Feast ends it with a permanent stack."
+    },
+    "wr": {
+      "titleAr": "إبطاء الأشواك وتصدع مضمون وخارقة عند العتبة",
+      "titleEn": "Spike Slow, Guaranteed Rupture and Threshold Ultimate",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "فعل المهارة الثالثة الأشواك الحادة (Vorpal Spikes) قبل ضربتك الأولى لا بعدها، فيبدأ الإبطاء من أول لمسة وتضع المهارة الأولى التصدع (Rupture) على طريق هروب الهدف وهو بطيء.",
+        "المهارة الأولى التصدع (Rupture) وحدها تتفادى، فألقها من عشب أو بعد إبطاء أشواك مهارتك الثالثة أو فوق تحكم حليف، ولا ترمها من بعيد على بطل منتبه.",
+        "أسكت الهدف بالمهارة الثانية الصرخة المتوحشة (Feral Scream) بعد رفع مهارتك الأولى وقبل خارقتك، فلا يندفع ولا يومض ولا يدرع نفسه لحظة العضة.",
+        "تعلم عتبة قتل مهارتك الخارقة الوليمة (Feast) بدقة قبل إلقائها، فإلقاؤها بلا قتل يضيع نموك وأقوى أداة تأمين أهداف عندك معا.",
+        "على التنين والبارون اجمع مهارتك الخارقة مع العقاب (Smite) في اللحظة نفسها لتأمين بضرر حقيقي ينافس عقاب غابة العدو، ولا تصرفها على موجة قبل هدف قريب إن اكتملت طبقات التوابع الست.",
+        "خذ طبقات مهارتك الخارقة الست الأولى من التوابع والوحوش غير الخارقة مبكرا من المستوى 5، ثم احفظها للأبطال والوحوش الخارقة، فتأخير النمو يتركك أصغر من خصمك طوال منتصف المباراة."
+      ],
+      "tipsEn": [
+        "Activate Skill 3 Vorpal Spikes before your first attack, not after, so the slow starts from the first touch and Skill 1 Rupture lands on the slowed target retreat path.",
+        "Skill 1 Rupture alone gets dodged, so cast it from brush, after your Skill 3 spike slow, or over allied control, never from range at an alert champion.",
+        "Silence the target with Skill 2 Feral Scream after your Skill 1 knockup and before your ultimate, so he cannot dash, Flash or shield at the moment of the bite.",
+        "Learn your ultimate Feast kill threshold exactly before casting; casting without a kill wastes your growth and your best objective secure together.",
+        "On Dragon and Baron combine your ultimate with Smite in the same moment for a true damage secure that rivals the enemy jungler Smite, and do not spend it on a wave before a nearby objective once your six minion stacks are capped.",
+        "Take your first six ultimate stacks from minions and non-epic monsters early from level 5, then save it for champions and epic monsters; delaying growth leaves you smaller than your opponent through the mid game."
+      ],
+      "summaryAr": "نمو أبكر من المستوى 5، وعلاج يتضاعف من الأبطال والأبراج والوحوش الخارقة، وطبقات لا تضيع.",
+      "summaryEn": "Earlier growth from level 5, doubled healing from champions, turrets and epic monsters, and stacks that never fade."
     }
   },
   Corki: {

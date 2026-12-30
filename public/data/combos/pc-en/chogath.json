@@ -1,1 +1,61 @@
-[{"t":"Core Combo — Cho'Gath (W → AA → E → AA → Q → AA → AA)","k":["W","AA","E","AA","Q","AA","AA"],"s":["W silence up close so they cannot answer with an escape or trade spell.","One basic attack.","E instantly after the attack to reset your attack timer and ready 3 spike attacks.","First spike attack to slow them.","Q on the slowed target or their retreat path; it erupts after a short delay, knocks up, then slows.","Second spike attack while they are knocked up or slowed.","Third spike attack, then step back into your wave and let unit kills restore health and mana."],"w":"A melee trade: silence blocks the escape, the spike slow makes the delayed Q easier, and E resets an attack for extra damage.","m":"No R and no Flash needed; you must already be in melee range for W and the attacks.","f":"If W misses or they walk out, do not throw Q at a freely moving target from range; spend E on the wave and back off."},{"t":"Full Combo — Cho'Gath (Q → W → E → AA → AA → R)","k":["Q","W","E","AA","AA","R"],"s":["Q where the target is going, or layered on ally crowd control, not on their current spot while they move.","W right after the knock-up so the silence stops a dash or Flash before the bite.","E to ready spike attacks as you close in.","First spike attack to slow them and deal percent max-health damage.","Second spike attack to bring them into bite range.","R only if their health is truly in kill range; a kill grants a permanent stack of health, size and range, with minion and normal-monster stacks capped at 6 while champion and epic-monster stacks are uncapped."],"w":"Knock-up into silence into spikes into Feast: each step locks down the next, and R comes last so the stack is not wasted on a survivor.","m":"Needs R from level 6, no Flash; Q must land or an ally must hold the target.","f":"If Q misses, do not walk in alone with W and E; keep W to peel divers off your allies and wait for Q."},{"t":"Extra Combo — Cho'Gath (W → F → Q → E → AA → R)","k":["W","F","Q","E","AA","R"],"s":["W while still outside bite range; the silence starts before you close in.","Flash instantly after W to arrive before the silence ends; Flash is essential here because Cho'Gath has no dash and R is short-ranged, and silencing first stops them Flashing or escaping with a spell.","Q at their feet or on their exit path while silenced.","E to ready a spike attack.","Spike attack to slow them and lower their health.","R to finish if they are in kill range, and take the stack."],"w":"The surprise engage: silence before Flash closes the escape, then knock-up and spikes set up Feast.","m":"Needs R and Flash ready and a target near kill range or your team ready to follow; do not spend it alone on a full-health target.","f":"If W misses, do not Flash after it; without the silence they escape and you are left Flash-less inside the enemy team."}]
+[
+  {
+    "t": "Spike slow into guaranteed Rupture — core combo",
+    "q": "Vorpal Spikes, basic attack, Rupture, Feral Scream, two attacks",
+    "k": [
+      "E",
+      "AA",
+      "Q",
+      "W",
+      "AA",
+      "AA"
+    ],
+    "s": [
+      "Activate Vorpal Spikes while close to the target and land your first attack with it, slowing him by 30% rising with rank.",
+      "Place Rupture on his retreat path while he is slowed, not on his current spot; it erupts after its short delay, knocks him up for 1 second, then slows him by 60%.",
+      "Cast Feral Scream while he is airborne or the moment he lands, silencing him so he cannot dash or Flash away from your attacks.",
+      "Finish the two remaining spike attacks while he is silenced and slowed, then return to your wave and heal by killing minions with Carnivore."
+    ],
+    "w": "A guaranteed trade because the first slow makes Rupture land and the silence removes his escape; the secret is starting close instead of throwing Rupture from range.",
+    "m": "From level 3 with all three abilities, without Flash. Best when the target steps near your wave or hits a minion close to you.",
+    "f": "If your first attack does not reach or he leaves before the slow, do not throw Rupture after him in vain; clear the wave with spikes and wait for his next approach."
+  },
+  {
+    "t": "Knockup, silence and Feast at the threshold — full combo",
+    "q": "Rupture, Feral Scream, Vorpal Spikes, two attacks, Feast",
+    "k": [
+      "Q",
+      "W",
+      "E",
+      "AA",
+      "AA",
+      "R"
+    ],
+    "s": [
+      "Cast Rupture on a busy target, one held by an ally, or on his escape path; it knocks him up for 1 second and slows him by 60% after he lands.",
+      "Walk in during the knockup and cast Feral Scream the moment he lands, silencing him for up to 2 seconds so he cannot Flash or shield himself.",
+      "Activate Vorpal Spikes and land at least two attacks while he is silenced and slowed, watching his health approach the Feast kill threshold.",
+      "Once his health enters the true damage threshold, finish with Feast before the silence ends, killing him and gaining a permanent stack of health, size and range."
+    ],
+    "w": "Your full kill: knockup holds, silence removes survival, spikes lower health to the threshold, and Feast ends it with a stack that never fades.",
+    "m": "From level 6 with Feast, best with your health and mana fairly full and the target away from his tower or alone in the jungle.",
+    "f": "If Rupture misses, do not chase without control and do not spend Feast on health above the threshold; return to your wave and stacks and wait for cooldowns."
+  },
+  {
+    "t": "Flash, silence and surprise bite — finishing combo",
+    "q": "Flash beside the target, Feral Scream, Feast immediately",
+    "k": [
+      "F",
+      "W",
+      "R"
+    ],
+    "s": [
+      "First confirm the target health is inside the Feast kill threshold, counting its true damage with your ability power and bonus health; this combo allows no miscalculation.",
+      "Flash beside the target, not in front of him, and cast Feral Scream the moment you arrive, silencing him so he cannot Flash back or shield himself.",
+      "Finish with Feast immediately before he moves out of its short range, killing him, gaining your stack, and walking out with your huge body and health."
+    ],
+    "w": "A surprise finish on a carry standing safe behind his team; Flash is essential here because it is your only instant way into the short bite range.",
+    "m": "When Flash and Feast are ready and target health is at or below the threshold, best in an epic objective fight or on a lone carry.",
+    "f": "If target health is above the threshold even slightly, do not Flash; a bite without a kill wastes Flash and Feast together and leaves you inside the enemy team with no exit."
+  }
+]
