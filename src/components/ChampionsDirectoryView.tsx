@@ -1730,7 +1730,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               : undefined,
           }
         : baseBuild;
-    const noBootsNeeded = game === 'lol-pc' && (activeChamp.id === 'Yuumi' || activeChamp.id === 'Cassiopeia');
+    const noBootsNeeded = game === 'lol-pc' && (activeChamp.id === 'Yuumi');
     const currentBoots =
       'boots' in currentBuild && currentBuild.boots
         ? currentBuild.boots

@@ -455,22 +455,28 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Cassiopeia: {
     lol: {
-      titleAr: 'إخفاء R-Flash وربط W لمنع الـ Flash والداشات',
-      titleEn: 'Cassiopeia W Grounding & Reverse R-Flash',
+      titleAr: 'حبس الاندفاع بغيوم السم ومفاجأة نظرة التحجير مع الوميض',
+      titleEn: 'Ground the Dive with Miasma and Surprise with Petrifying Gaze Flash',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'حط W (Miasma) تحت الخصوم عشان تمنعهم من استخدام Flash أو أي Dash (Grounded) وبعدين اضرب Q وE.',
-        'تقدر تضرب R (Petrifying Gaze) لورا وتعمل Flash للأمام في آخر 0.1 ثانية (R-Flash) عشان تثبت الخصم قبل ما يلف ضهره!',
-        'اضرب E فقط لما الخصم يكون مسموم بـ Q أو W عشان تقلل Cooldown الـ E وتسترجع صحة.'
+              "ضع غيوم السم (Miasma) تحت قدمي من سيندفع أو في طريق هروبه، فداخلها لا اندفاع ولا وميض (Flash)، ثم أصبه بانفجار السم (Noxious Blast) وكرر الناب المزدوج (Twin Fang) وهو محبوس في السم.",
+              "أطلق نظرة التحجير (Petrifying Gaze) ثم اومض بالوميض (Flash) إلى الأمام فورا قبل خروجها، فيصلك المخروط إلى خصوم وجههم إليك قبل أن يديروا ظهورهم، واتجاه المخروط لا يتغير بالوميض (Flash).",
+              "لا تكرر الناب المزدوج (Twin Fang) على غير المسموم إلا لإنهاء قتلة، فبلا سم لا ضرر إضافي ولا علاج وتفرغ المانا.",
+              "تحرك بسرعة انفجار السم (Noxious Blast) بين كل ناب مزدوج (Twin Fang) وآخر، فسرعتك تقويها رشاقة الأفعى (Serpentine Grace) وهي دفاعك بدل الوقوف مكانك.",
+              "احفظ غيوم السم (Miasma) لصد الغواصين في القتال الجماعي إن لم يكن معك من يحميك، فمنع اندفاعهم أهم من ضررها.",
+              "أنه التابعين بالناب المزدوج (Twin Fang) لتعود إليك تكلفته من المانا، فتستطيع مواصلة الضغط بانفجار السم (Noxious Blast) دون أن تجف ماناك مبكرا."
       ],
       tipsEn: [
-        'Drop W under mobile enemies to Ground them (disabling Flash and dashes) before Q-E spam.',
-        'Cast R facing away then Flash forward right before it fires to catch enemies off guard.',
-        'Only spam E on poisoned targets for bonus damage and healing.'
+              "Place Miasma under whoever will dash or on his retreat path, because inside it there is no dash and no Flash, then hit Noxious Blast and repeat Twin Fang while he is trapped in poison.",
+              "Cast Petrifying Gaze then Flash forward at once before it fires, so the cone reaches enemies facing you before they turn away, and Flash does not change the cone direction.",
+              "Never repeat Twin Fang on an unpoisoned target except to finish a kill, because without poison there is no bonus damage, no healing, and your mana empties.",
+              "Move with Noxious Blast speed between every Twin Fang, because Serpentine Grace strengthens that speed and it is your defense instead of standing still.",
+              "Hold Miasma to stop divers in teamfights when nobody peels for you, because blocking their dash matters more than its damage.",
+              "Finish minions with Twin Fang to refund its mana cost, so you can keep pressuring with Noxious Blast without running dry early."
       ],
-      summaryAr: 'تثبيت الحركة بـ W ومفاجأة R-Flash يحسمان أصعب المواجهات.',
-      summaryEn: 'W Grounding and reverse R-Flash petrifies shred teamfights.'
+      summaryAr: 'سم يفتح أنيابا تعالجك، وغيوم تمنع الاندفاع والهروب، ونظرة تصعق من وجهه إليك.',
+      summaryEn: 'Poison opens healing fangs, clouds deny dashes and escape, and the gaze stuns whoever faces you.'
     }
   },
   Chogath: {

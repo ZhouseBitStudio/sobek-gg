@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Every movement speed bonus is amplified by a level-scaling percentage, including boots and Q speed. Movement is your defense."},{"k":"Q","d":"Delayed poison lasting 3s that grants move speed if it hits a champion. Starts every trade."},{"k":"W","d":"Poison clouds for 5s that slow and Ground enemies inside, blocking dashes, blinks, and Flash. Anti-engage and anti-escape."},{"k":"E","d":"Targeted fang on a 0.75s cooldown; bonus damage and healing vs poisoned targets, mana refunded on kill."},{"k":"R","d":"Cone forward: enemies facing you are stunned, enemies facing away only slowed. Facing at cast completion decides."}],"tricks":["Drop W under moving targets to Ground them out of dashes and Flash, then land Q and spam E.","Start R then Flash forward instantly (R-Flash) to reach enemies before they turn away from the stun.","Never spam E on unpoisoned targets except to finish a kill; without poison you lose damage and healing.","Hit Q and kite with its move speed between every E instead of standing still.","Hold W to shut down divers jumping onto you when you lack peel."],"tips":["Max E, then Q, then W; R at 6, 11, and 16.","Mana-hungry and short-ranged early, scaling with time and items into a teamfight monster.","Stay backline hitting the closest poisoned target rather than overextending for carries."],"with":["Lock enemies inside her Q or W poison so rapid E casts keep full damage and healing.","Follow up immediately on a multi-man R stun or slow on divers.","Peel divers off her; she is sustained AP damage needing space and time."],"against":["Strafe sideways vs Q; without poison her E damage and healing drop sharply.","Never face her when R is up; turn away on the cast or bait it first.","Walk out of W immediately; Grounded locks out dashes and Flash inside."]}
+{
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Serpentine Grace: no cost and no cooldown. Simple explanation: every movement speed bonus on you is stronger by a percentage that grows with your level, from 5% early to about 36% at the last levels, and you buy boots like everyone else. Detailed explanation: how it works in detail: the increase covers Boots of Swiftness speed, the Noxious Blast speed on champion hit, Cosmic Drive speed and more, so every movement speed bonus you collect counts for more on you than on others, and your base movement speed is 335. When to use it and why: movement is your first defense because you have no dash or leap to escape, so buy Boots of Swiftness early and move between every Twin Fang instead of standing still. Common mistake: thinking you cannot buy boots as in the old days, losing the boot speed this very passive strengthens."
+    },
+    {
+      "k": "Q",
+      "d": "Noxious Blast: costs 50 / 55 / 60 / 65 / 70 mana, cooldown 3.5 seconds, range 850. Simple explanation: a poison blast at a chosen spot after a short delay, poisoning enemies hit for 3 seconds for total magic damage of 65 / 100 / 135 / 170 / 205 plus 75% ability power, and if it hits a champion you gain 30 / 35 / 40 / 45 / 50% movement speed decaying over 3 seconds. Detailed explanation: how it works in detail: the delay before it explodes is 0.4 seconds, so place it where the enemy will be, not where he stands, and the poison alone is not the point; it opens Twin Fang bonus damage and healing, while the champion-hit speed is strengthened by Serpentine Grace so it carries you farther than it looks. When to use it and why: it starts every trade and refreshes poison whenever it returns, so do not start Twin Fang before landing it except to finish a kill. Common mistake: throwing it at the enemy's current spot so he walks out before it explodes, or chasing after a miss with unpoisoned fangs."
+    },
+    {
+      "k": "W",
+      "d": "Miasma: costs 70 / 75 / 80 / 85 / 90 mana, cooldown 24 / 22 / 20 / 18 / 16 seconds, range 700. Simple explanation: poison clouds that linger 5 seconds; enemies inside are poisoned, slowed by 40 / 50 / 60 / 70 / 80% decaying over time, and cannot dash, leap or Flash while inside, taking magic damage of 20 / 25 / 30 / 35 / 40 per second plus 10% ability power. Detailed explanation: how it works in detail: the movement block is its real value, because an enemy inside can only walk, with no dash onto you and no Flash escape, and its poison keeps Twin Fang at full damage and healing while he stands in it, but the cooldown is long so never waste it. When to use it and why: place it under whoever will dash in, on the enemy retreat path, or over targets stunned by Petrifying Gaze, and hold it for divers when nobody peels for you. Common mistake: throwing it far away for damage alone so the enemy steps out, leaving you with nothing to stop his dash onto you."
+    },
+    {
+      "k": "E",
+      "d": "Twin Fang: costs 45 mana, cooldown 0.75 seconds, range 700. Simple explanation: a targeted strike dealing magic damage that grows with your level plus 20% ability power; against a poisoned target it adds magic damage of 20 / 45 / 70 / 95 / 120 plus 45% ability power and heals you for 10 / 11.5 / 13 / 14.5 / 16% ability power, and if it kills the target its mana cost is refunded. Detailed explanation: how it works in detail: against poisoned targets the total ability power ratio is 65% with healing on top, making it your damage and your survival together, the heal is greatly reduced against minions and small monsters so do not rely on the wave to restore health, and casting every 0.75 seconds drains mana fast, so finish minions with it to refund the cost. When to use it and why: hit only poisoned targets and repeat it while moving between casts, and max it first because it is the heart of your damage. Common mistake: repeating it on unpoisoned targets, losing the bonus damage and healing and emptying your mana before the real fight."
+    },
+    {
+      "k": "R",
+      "d": "Petrifying Gaze: costs 100 mana, cooldown 120 / 100 / 80 seconds, range 850. Simple explanation: a cone in front of you dealing magic damage of 125 / 225 / 325 plus 75% ability power; enemies facing you are stunned for 2 seconds, and enemies with their backs turned are slowed by 40% for 2 seconds. Detailed explanation: how it works in detail: the enemy facing direction when hit decides, not his movement direction, and the cast needs a short moment before it fires in which enemies can turn away, while Flash during the cast does not change the cone direction but moves you forward with it, which is why casting then Flashing forward surprises enemies before they turn. When to use it and why: fire it at enemies advancing toward you with faces turned your way in a narrow path or at a major objective, or to stop a diver who reached you, then drop Miasma over them and continue with Twin Fang. Common mistake: firing it from far at enemies who can turn their backs or leave the cone, wasting your strongest teamfight tool."
+    }
+  ],
+  "tricks": [
+    "Place Miasma under whoever will dash or on his retreat path, because inside it there is no dash and no Flash, then hit Noxious Blast and repeat Twin Fang while he is trapped in poison.",
+    "Cast Petrifying Gaze then Flash forward at once before it fires, so the cone reaches enemies facing you before they turn away, and Flash does not change the cone direction.",
+    "Never repeat Twin Fang on an unpoisoned target except to finish a kill, because without poison there is no bonus damage, no healing, and your mana empties.",
+    "Move with Noxious Blast speed between every Twin Fang, because Serpentine Grace strengthens that speed and it is your defense instead of standing still.",
+    "Hold Miasma to stop divers in teamfights when nobody peels for you, because blocking their dash matters more than its damage.",
+    "Finish minions with Twin Fang to refund its mana cost, so you can keep pressuring with Noxious Blast without running dry early."
+  ],
+  "tips": [
+    "How to play her: max Twin Fang, then Noxious Blast, then Miasma, taking Petrifying Gaze at levels 6, 11 and 16, and start Doran's Ring and a Health Potion with Flash and Teleport.",
+    "How to play her: your strength is the long fight on a poisoned target you strike repeatedly with Twin Fang while healing and moving, and your weakness is early mana that empties fast, short range, and anyone who stuns or bursts you before your healing starts.",
+    "How to play her: buy Rod of Ages, then Archangel's Staff, then Rylai's Crystal Scepter with Boots of Swiftness, because health, mana and slow keep you near the poisoned target hitting and healing."
+  ],
+  "with": [
+    "How to play with her: lock down or slow enemies inside Noxious Blast or Miasma poison so her Twin Fang keeps full damage and healing.",
+    "How to play with her: go in at once when she stuns or slows several enemies with Petrifying Gaze or stops divers with Miasma.",
+    "How to play with her: protect her from divers and give her space and time, because she is sustained magic damage and her healing needs strikes landing on a poisoned target."
+  ],
+  "against": [
+    "How to play against her: strafe sideways against Noxious Blast, because without poison Twin Fang damage and healing drop sharply.",
+    "How to play against her: never stand facing her while Petrifying Gaze is ready; turn your back as she casts or stay outside its range until she wastes it.",
+    "How to play against her: walk out of Miasma at once, because inside it there is no dash and no Flash and its poison feeds her Twin Fang and healing."
+  ]
+}

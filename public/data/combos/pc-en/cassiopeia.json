@@ -1,1 +1,77 @@
-[{"t":"Poison Trade - Cassiopeia (Q → E → E → E → E → Q)","q":"Q → E → E → E → E → Q (no Flash)","k":["Q","E","E","E","E","Q"],"s":["Land Q to poison for 3s and gain move speed on champion hit.","E the poisoned target: bonus damage and healing, 0.75s cooldown.","Keep casting E while moving between casts.","Last E before poison ends; stop if it expires.","One more E only if still poisoned and safe.","Q again as it returns to refresh poison."],"w":"Poison first is the whole condition: only E on poisoned targets hurts and heals.","m":"From level 2 with Q and E, no Flash. Watch mana; repeated E drains it fast.","f":"If Q misses, do not waste E; wait for Q and step behind your wave."},{"t":"Extended Trade, Escape Denied - Cassiopeia (Q → E → E → W → E → E → Q → E)","q":"Q → E → E → W → E → E → Q → E (no Flash)","k":["Q","E","E","W","E","E","Q","E"],"s":["Land Q for poison and move speed.","E the poisoned target.","Second E while repositioning.","Place W on their retreat path: inside it they are slowed, poisoned, and cannot dash, blink, or Flash.","E while they are trapped and poisoned.","Second E, moving between casts.","Fresh Q to refresh poison.","Final E if still poisoned and in range."],"w":"W shuts down dashes and escape, keeping them poisoned for full E damage.","m":"When W is ready, especially vs dash champions. No Flash, but W has a long cooldown.","f":"If they leave W or poison ends, stop chasing; unpoisoned E is weak up close."},{"t":"Full R-Flash Combo - Cassiopeia (R → F → W → E → E → Q → E → E)","q":"R → F (Flash instantly after R) → W → E → E → Q → E → E","k":["R","F","W","E","E","Q","E","E"],"s":["Start R toward enemies facing you to stun them; those facing away are only slowed.","Flash instantly after R to reach them before they turn; essential to this combo.","Drop W on the stunned targets: poison, slow, no dash or Flash inside.","E the poisoned target.","Second E while moving.","Q to refresh poison and move speed.","E the poisoned target.","Final E if still poisoned and safe."],"w":"R-Flash stuns those facing you and W holds them in poison for full E damage.","m":"From level 6 and Flash must be ready; this is the surprise engage, skip it without Flash.","f":"If they turn away and only get slowed, do not dive alone; continue from range or retreat."}]
+[
+  {
+    "t": "Poison Trade - Cassiopeia (Q → E → E → E → Q)",
+    "q": "Q → E → E → E → Q (no Flash)",
+    "k": [
+      "Q",
+      "E",
+      "E",
+      "E",
+      "Q"
+    ],
+    "s": [
+      "Land Noxious Blast where the enemy will move, poisoning him for 3 seconds and gaining movement speed on champion hit.",
+      "Twin Fang the poisoned target for bonus damage and healing; its cooldown is only 0.75 seconds.",
+      "Repeat Twin Fang while moving with your speed between casts instead of standing still.",
+      "One last fang before poison ends; if poison expires, stop instead of wasting casts.",
+      "Noxious Blast again as it returns to refresh poison and continue the trade."
+    ],
+    "w": "Poison first is the whole condition, because only Twin Fang on a poisoned target hurts and heals.",
+    "m": "From level 2 with Noxious Blast and Twin Fang, no Flash. Watch mana, because repeated fangs drain it fast.",
+    "f": "If Noxious Blast misses, do not waste Twin Fang; wait for it to return and step behind your wave."
+  },
+  {
+    "t": "Extended Trade, Escape Denied - Cassiopeia (Q → E → E → W → E → E → Q → E)",
+    "q": "Q → E → E → W → E → E → Q → E (no Flash)",
+    "k": [
+      "Q",
+      "E",
+      "E",
+      "W",
+      "E",
+      "E",
+      "Q",
+      "E"
+    ],
+    "s": [
+      "Land Noxious Blast for poison and movement speed.",
+      "Twin Fang the poisoned target for bonus damage and healing.",
+      "Second fang while repositioning closer or farther as danger demands, moving not standing.",
+      "Place Miasma on his retreat path; inside it he is slowed, poisoned, and cannot dash or Flash.",
+      "Twin Fang while he is trapped in the clouds and poisoned.",
+      "Second fang, moving between casts with your speed.",
+      "Fresh Noxious Blast to refresh poison before it ends.",
+      "Final fang on the poisoned target if he stays in range and closing in is safe."
+    ],
+    "w": "Miasma shuts down escape and dashes, keeping him poisoned so Twin Fang stays at full damage.",
+    "m": "When Miasma is ready, especially against dash champions. No Flash, but Miasma has a long cooldown, so do not waste it.",
+    "f": "If he leaves the clouds or poison ends, stop chasing; unpoisoned fangs are weak and you are too close."
+  },
+  {
+    "t": "Full Petrifying Gaze Flash Combo - Cassiopeia (R → F → W → E → E → Q → E → E)",
+    "q": "R → F (Flash instantly after Petrifying Gaze) → W → E → E → Q → E → E",
+    "k": [
+      "R",
+      "F",
+      "W",
+      "E",
+      "E",
+      "Q",
+      "E",
+      "E"
+    ],
+    "s": [
+      "Start Petrifying Gaze toward enemies facing you so they are stunned for 2 seconds; those with backs turned are only slowed.",
+      "Flash forward instantly before the cone fires to reach them before they turn, because Flash does not change the cone direction and this step is essential to the combo.",
+      "Drop Miasma over them while stunned: poison, slow, and no dash or Flash inside.",
+      "Twin Fang the poisoned target for bonus damage and healing.",
+      "Second fang while moving between casts.",
+      "Noxious Blast to refresh poison and movement speed.",
+      "Twin Fang the poisoned target again.",
+      "Final fang if he stays poisoned and your position is safe."
+    ],
+    "w": "Petrifying Gaze with Flash stuns those facing you, and Miasma holds them in poison so Twin Fang stays at full damage.",
+    "m": "From level 6 and Flash must be ready; this is the surprise engage, so never use it without Flash or into enemies with backs turned.",
+    "f": "If they turn away and only take the slow, do not dive alone into them; continue from range with Noxious Blast and Twin Fang or retreat."
+  }
+]
