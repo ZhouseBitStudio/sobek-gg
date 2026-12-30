@@ -1087,4 +1087,42 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Slow from the shadow first makes both shurikens land, and three shurikens inside the mark are your full kill.'
     }
   },
+  Zeri: {
+    lol: {
+      titleAr: 'ليزر الجدار والشحن الزائد والطلقات المخترقة',
+      titleEn: 'Wall Laser, Overcharge and Piercing Rounds',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'أطلق الليزر على جدار خلف الخصم وصوّب على مكان هروبه، فالليزر يتأخر 0.85 ثانية ثم يبطئ ويضرب ضربة حرجة.',
+        'افتح المهارة الخارقة حين تصيب موجتها بطلا وواصل إصابة الأبطال، فسرعتك تتكدس وحالتك تستمر.',
+        'اندفع بزاوية على جدار سميك لتنزلق طوله، ثم أطلق نارك المخترق عبر الخط الأمامي 5 ثواني.'
+      ],
+      tipsEn: [
+        'Fire the laser at a wall behind the enemy and aim at their escape path; it waits 0.85 seconds, then slows and crits.',
+        'Open your ultimate when its nova hits a champion and keep hitting champions, so your speed stacks and the state continues.',
+        'Dash at an angle into a thick wall to grind its length, then fire piercing Burst Fire through the front line for 5 seconds.'
+      ],
+      summaryAr: 'ليزر الجدار أولا، ثم شحن زائد يصيب بطلا، وطلقات مخترقة من زاوية آمنة.',
+      summaryEn: 'Wall laser first, then an Overcharge that hits a champion, and piercing rounds from a safe angle.'
+    },
+    wr: {
+      titleAr: 'ليزر الجدار والشحن الزائد والهجمات المخترقة',
+      titleEn: 'Wall Laser, Overcharge and Piercing Attacks',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'أصب جدارا بالمهارة الثانية من جانب المسار لتحصل على ليزر أطول وإبطاء يسهل هجماتك والمهارة الأولى.',
+        'افتح المهارة الخارقة حين تصيب موجتها بطلا وواصل ضرب الأبطال لتمديد شحنك وتكديس سرعتك.',
+        'اندفع بالمهارة الثالثة فوق جدار ثم اضرب بهجماتك الثلاث المخترقة عبر الخط الأمامي.'
+      ],
+      tipsEn: [
+        'Hit a lane-side wall with ability 2 for a longer laser and a slow that sets up your attacks and ability 1.',
+        'Open your ultimate when its nova hits a champion and keep hitting champions to extend Overcharge and stack speed.',
+        'Dash with ability 3 over a wall, then fire your 3 piercing attacks through the front line.'
+      ],
+      summaryAr: 'ليزر الجدار أولا، ثم شحن زائد يصيب بطلا، وهجمات مخترقة من زاوية آمنة.',
+      summaryEn: 'Wall laser first, then an Overcharge that hits a champion, and piercing attacks from a safe angle.'
+    }
+  },
 };
