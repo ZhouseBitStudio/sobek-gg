@@ -163,22 +163,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Azir: {
     lol: {
-      titleAr: 'تريكة Shurima Shuffle (W-E-Q-R) وتوجيه الجنود',
-      titleEn: 'Azir Shurima Shuffle (W-E-Q-R) & Soldier Spacing',
+      titleAr: 'انزلاق شوريما وتوزيع الجنود على خطوط الطعن',
+      titleEn: 'Shurima Shuffle and Soldier Stab Lines',
       level: 'احترافي',
       levelEn: 'Pro',
       tipsAr: [
-        'لعمل Shurima Shuffle: حط جندي W، اندفع بـ E، وفي نص الطريق اضغط Q عشان تطير مسافة أطول ثم R — وافتكر إن E لو خبطت في بطل بتقف وتديك شحنة W جاهزة.',
-        'مفيش بونص سرعة هجوم من 3 جنود (اتشال من 13.5) — قيمة وجود أكتر من جندي هي تغطية مساحة أكبر وضرر أعلى من بعيد.',
-        'جدار R بيزق الأعداء أثناء اندفاعه بس؛ بعد ما يثبت بيمنع المشي لكن الداش الطويل والبلينك يقدروا يعدوه زي أي حيط.'
+              "أخر رمال قاهرة (Conquering Sands) إلى قرب نهاية اندفاع رمال متبدلة (Shifting Sands) في الانزلاق، فالإلقاء المبكر يقصر مسافتك والمتأخر يوقفك عند الجندي قبل أن تتحرك الجنود.",
+              "ضع الجندي بجانب الموجة لا في قلبها، فيمر خط طعنته بالتوابع والخصم الواقف خلفهم في الضربة نفسها وتصعب عليه الزراعة بأمان.",
+              "وزع الجنود على زوايا مختلفة بدل تكديسهم، فالجندي الثاني على الهدف نفسه يسبب 25% فقط، والتوزيع يغطي طريق هروب الخصم ويجبره على عبور خط طعنة أينما تحرك."
       ],
       tipsEn: [
-        'Shurima Shuffle: W → E → Q mid-dash to extend flight range → R. Hitting a champion with E stops your dash and refunds a W charge.',
-        'The 3-soldier attack speed bonus was removed in patch 13.5 — multiple soldiers mainly expand coverage and zone control.',
-        'Azir R only knocks back while moving; once stationary, long dashes and blinks can cross it like a normal wall.'
+              "Delay Conquering Sands until near the end of the Shifting Sands dash in the shuffle; casting early shortens your travel and casting late stops you at the soldier before the soldiers move.",
+              "Place the soldier beside the wave rather than in its center, so one stab line crosses the minions and the enemy standing behind them and makes safe farming hard.",
+              "Spread soldiers at different angles instead of stacking them, because a second soldier on the same target deals only 25% while spread soldiers cover the retreat path and force a stab line crossing wherever they move."
       ],
-      summaryAr: 'التوازن بين Shurima Shuffle والضرب الآمن بالجنود (بدون بونص سرعة 3 جنود القديم) هو مفتاح احتراف Azir.',
-      summaryEn: 'Balancing safe soldier spacing with well-timed Shurima Shuffles wins games.'
+      summaryAr: 'أخر رمال قاهرة (Conquering Sands) في الانزلاق، ووزع الجنود على خطوط طعن مختلفة، فلا سرعة هجوم إضافية من ثلاثة جنود.',
+      summaryEn: 'Delay Conquering Sands in the shuffle and spread soldiers on different stab lines; three soldiers grant no bonus attack speed.'
     }
   },
   Bard: {
