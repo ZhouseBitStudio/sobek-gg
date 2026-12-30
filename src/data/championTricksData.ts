@@ -1209,6 +1209,56 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       "summaryEn": "Full stacks on one target, then an ultimate kill that resets its cooldown."
     }
   },
+  Diana: {
+    "lol": {
+      "titleAr": "علامة واندفاع معاد وسحب متعدد",
+      "titleEn": "Moonlight, Reset Dash and Multi Pull",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "حضّر ضربتين من نصل ضوء القمر (Moonsilver Blade) على التوابع أو الوحوش قبل الدخول، فتكون أول ضربة داخل الاشتباك هي ضربة الكنس الجماعية لا ضربة عادية.",
+        "ضربة الهلال (Crescent Strike) ثم الاندفاع القمري (Lunar Rush) على المعلّم يعيد الاندفاع بعد 0.25 ثانية، لكن العلامة تستهلك من كل الأعداء فلا اندفاع ثالث من الضربة نفسها؛ الثاني للملاحقة أو الخروج فقط.",
+        "فعّل الشلال الشاحب (Pale Cascade) أثناء الاندفاع أو فور الوصول حتى تنفجر الكرات الثلاث على الهدف ويمتص الدرع المتجدد الرد طوال الاشتباك.",
+        "في القتال الجماعي: ضربة الهلال (Crescent Strike) على المتجمعين ثم الاندفاع إلى الوسط ثم سقوط القمر (Moonfall)، وإن كان التركيز عليك فعّل ساعة زونيا الرملية (Zhonya's Hourglass) بعد السحب لتعيش حتى ينزل الضرر بعد ثانية.",
+        "سقوط القمر (Moonfall) ثم الوميض (Flash) فورا يضع السحب في قلب تجمع أبعد من مدى الخارقة العادي، وبعده ضربة الهلال (Crescent Strike) تمنحك علامة واندفاعا معادا؛ لا تصرفه إلا لسحب حاسم لأن انتظاره طويل.",
+        "إن علّمت ضربة الهلال (Crescent Strike) أكثر من عدو فاختر هدف الاندفاع بموقعه لا بقربه، واحفظ الاندفاع الثاني للخروج إن لم يكن القتل مضمونا بدل مطاردة هدف ثان في وسط فريقهم."
+      ],
+      "tipsEn": [
+        "Prime two Moonsilver Blade attacks on minions or monsters before going in, so your first attack inside the fight is the cleaving strike rather than a plain basic attack.",
+        "Crescent Strike into Lunar Rush on a Moonlit target resets the dash after 0.25 seconds, but Moonlight is consumed from every enemy, so there is no third dash from the same cast; the second is for chasing or leaving only.",
+        "Activate Pale Cascade during the dash or the moment you arrive so all three orbs detonate on the target and the refreshed shield absorbs the answer throughout the trade.",
+        "In a team fight: Crescent Strike the grouped enemies, Lunar Rush into the middle, then Moonfall, and if the focus is on you activate Zhonya's Hourglass after the pull to live until the damage falls after 1 second.",
+        "Moonfall into Flash immediately places the pull in the middle of a group beyond the ultimate's normal reach, and Crescent Strike afterward grants Moonlight and a reset dash; spend it only for a decisive pull because its cooldown is long.",
+        "If Crescent Strike marks several enemies, choose your dash target by position rather than proximity, and keep the second dash for leaving if the kill is not guaranteed instead of chasing a second target inside their team."
+      ],
+      "summaryAr": "علّم بضربة الهلال ثم اندفع واخرج بالاندفاع المعاد، وفي التجمع اسحب بسقوط القمر وابق حيا حتى ينزل ضرره.",
+      "summaryEn": "Mark with Crescent Strike, dash in and leave on the reset; in a group, pull with Moonfall and stay alive until its damage falls."
+    },
+    "wr": {
+      "titleAr": "علامة واندفاع معاد وخارقة مشحونة متحركة",
+      "titleEn": "Moonlight, Reset Dash and a Moving Charged Ultimate",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "حضّر ضربتين من نصل ضوء القمر (Moonsilver Blade) على التوابع أو الوحوش قبل الدخول، فتكون أول ضربة داخل الاشتباك هي ضربة الكنس الجماعية.",
+        "المهارة الأولى ضربة الهلال (Crescent Strike) ثم المهارة الثالثة على المعلّم يعيد الاندفاع بعد 0.5 ثانية، فاحفظ الاندفاع الثاني للخروج إلى تابع أو لملاحقة الهارب لا لهدف ثان في وسط فريقهم.",
+        "فعّل المهارة الثانية الشلال الشاحب (Pale Cascade) أثناء الاندفاع أو فور الوصول حتى تنفجر الكرات الثلاث ويتجدد درعك أثناء الاشتباك لا بعده.",
+        "لا تشحن المهارة الخارقة سقوط القمر (Moonfall) كاملا دائما؛ نحو ثلثي الشحن غالبا يكفي ضررا وبطأ وعلامة قبل أن يخرج الأعداء من المنطقة المتسعة.",
+        "ابدأ شحن مهارتك الخارقة من زاوية أو خلف تضاريس ثم تحرك أو اندفع بالمهارة الثالثة أو الوميض (Flash) أثناء الشحن، فوضع المنطقة على الصف الخلفي أهم من الشحن الكامل.",
+        "علامة مهارتك الخارقة تعيد فتح المهارة الثالثة بعد الهبوط، فاستعمل الاندفاع المعاد لتنظيف هارب معلّم أو للخروج إن انقلب القتال عليك."
+      ],
+      "tipsEn": [
+        "Prime two Moonsilver Blade attacks on minions or monsters before going in, so your first attack inside the fight is the cleaving strike.",
+        "Skill 1 Crescent Strike into skill 3 on a Moonlit target resets the dash after 0.5 seconds; keep the second dash for leaving to a minion or chasing a runner, not for a second target inside their team.",
+        "Activate skill 2 Pale Cascade during the dash or the moment you arrive so all three orbs detonate and your shield refreshes during the trade, not after it.",
+        "Do not always charge your ultimate Moonfall fully; around two thirds of the charge usually gives enough damage, slow and Moonlight before enemies leave the expanding area.",
+        "Start charging your ultimate from an angle or behind terrain, then move, dash with skill 3 or Flash during the charge; placing the area on the back line matters more than a full charge.",
+        "Your ultimate's Moonlight reopens skill 3 after it falls, so spend the reset dash cleaning up a marked runner or leaving if the fight turns on you."
+      ],
+      "summaryAr": "علّم بالمهارة الأولى ثم اندفع واخرج بالاندفاع المعاد، واشحن مهارتك الخارقة وأنت تتحرك نحو الصف الخلفي.",
+      "summaryEn": "Mark with skill 1, dash in and leave on the reset; charge your ultimate while moving toward the back line."
+    }
+  },
   LeeSin: {
     lol: {
       titleAr: 'تريكات الجنجل: Insec Kick (Q2+Ward+W+R) و R+Flash',

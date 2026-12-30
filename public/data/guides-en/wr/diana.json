@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Basic attacks stack up to twice for 4s and the next attack cleaves nearby enemies for magic damage. Casting any ability grants attack speed for 4s. Prep two hits before engaging so the passive cleave lands immediately."},{"k":"1","d":"A curved bolt marking enemies it passes through with Moonlight for 3s and revealing them. The mark enables the Skill 3 reset, so landing it before going in is essential."},{"k":"2","d":"A shield plus 3 orbiting spheres that detonate on enemy contact. If all three detonate, the shield is reapplied and stacks. Cast as you go in to absorb the reply."},{"k":"3","d":"Dash to an enemy, dealing magic damage around the arrival point. Consuming Moonlight drops its cooldown to 0.5s for a second dash to chase or exit. Without a mark, dashing in strands her."},{"k":"Ult","d":"Charge for up to 1s while moving and casting, with a growing slowing area around her. Release spirals enemies toward her, slows them, marks those hit with Moonlight, and damage rises with charge up to double. It cannot be cast with no enemy champion nearby, unlike PC where R is an instant pull."}],"tricks":["Skill 1 before Skill 3 always: the mark gives a reset dash to exit or chase, without it the dash goes on full cooldown.","Skill 1 can mark several targets, so choose which marked target to dash to instead of the first one hit.","Cast Skill 2 as you dash in with Skill 3 so spheres detonate and the shield refreshes during the fight.","Release Ult around two-thirds charge; full charge usually gives enemies time to leave the area.","Flash into the group then Ult immediately puts the pull on the carries, and Ult's mark resets Skill 3 for cleanup or exit."],"tips":["Skill order Skill 1 then 2 then 3, with Ult at 5, 9 and 13.","She spikes at level 5, so play around Ult and the first objective.","Do not dash without a Moonlight mark unless the kill is certain, and Ulting a lone tank wastes teamfight power."],"with":["When she marks several targets with Skill 1 and dashes in with Skill 3, follow the Ult pull immediately.","Give her a flank angle; walking in head-on melts her before the charge finishes.","Help her reach the priority target if Skill 1 misses and her dash is on full cooldown."],"against":["Sidestep the Skill 1 arc sideways; if it misses, do not stand close and give a free engage.","Spread out while she charges Ult because pull and damage grow with charge and nearby targets.","Lock her down after she dashes in with Skill 3; her exit depends on the reset."]}
+{
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Moonsilver Blade: no cost and no cooldown. Simple: every third basic attack cleaves enemies near your target for bonus magic damage that grows with your level and ability power, and casting an ability grants attack speed starting at 30% and scaling with level for 4 seconds. Detailed: How it works: prime two attacks on minions or monsters before going in so your first attack inside the fight is the cleave, and spread your casts during a fight so the attack speed stays up. When and why: in every short trade and while clearing the jungle, because it is extra damage at no mana cost. Common mistake: going in without two primed attacks and wasting the cleave on a minion before you reach the champion."
+    },
+    {
+      "k": "1",
+      "d": "Skill 1 Crescent Strike: costs 50 / 55 / 60 / 65 mana, cooldown 8 / 7 / 6 / 5 seconds. Simple: you hurl lunar energy in an arc that explodes at the target location, dealing 60 / 105 / 150 / 195 plus 70% ability power magic damage and afflicting enemies hit with Moonlight for 3 seconds, revealing them. Detailed: How it works: the arc does not travel in a straight line, so aim its tip across a target strafing sideways; Moonlight is what resets skill 3 Lunar Rush instantly. When and why: before almost every engage, and for safe poke before your ultimate opens at level 5. Common mistake: dashing before Moonlight lands, losing the reset and stranding yourself inside."
+    },
+    {
+      "k": "2",
+      "d": "Skill 2 Pale Cascade: costs 70 mana, and its cooldown falls as you rank it up. Simple: you gain a shield of 50 / 80 / 110 / 140 plus 40% ability power, and three orbs orbit you for 5 seconds, exploding on enemy contact for magic damage; when the third orb detonates you gain another shield of the same value, stacking with what remains of the first. Detailed: How it works: the skill's value is both shields together, so activate it where the orbs truly touch enemies and all three detonate, refreshing your shield during the trade rather than after it. When and why: during your skill 3 dash or the moment you arrive, so the shield absorbs the answer and the orbs burst on the target. Common mistake: activating it far from enemies so the orbs expire untouched and you lose both the damage and the second shield."
+    },
+    {
+      "k": "3",
+      "d": "Skill 3 Lunar Rush: costs 20 mana, cooldown 18 / 16 / 14 / 12 seconds. Simple: you dash to an enemy dealing magic damage that grows with rank and ability power and consume Moonlight from enemies; if you consume it from your target itself, the current cooldown drops to 0.5 seconds so you can dash again at once. Detailed: How it works: Moonlight is the reset condition, so the second dash is for chasing or leaving to a minion or another target, and there is no third dash from the same mark. When and why: onto a target marked by skill 1 or your ultimate, choosing among marked enemies by position. Common mistake: dashing without Moonlight and no guaranteed kill, leaving you inside on a long cooldown."
+    },
+    {
+      "k": "Ult",
+      "d": "Ultimate Moonfall: costs 100 mana, cooldown 70 / 65 / 60 seconds, opening at levels 5, 9 and 13. Simple: you call down the moon in an expanding area around you for a charge of up to 1 second, slowing enemies inside by 20% and afflicting them with Moonlight, and you can move and cast abilities and spells while charging; it cannot be cast with no enemy champion nearby. Detailed: How it works: on release or full charge the moon crashes down, dragging enemies toward you, marking them and slowing them by 20% for 2 seconds, with magic damage growing with charge time up to roughly double; its Moonlight reopens skill 3 for cleanup or escape. When and why: start the charge from an angle or behind terrain, then move or dash during it to place the area on the back line, and do not always charge fully or enemies simply walk out. Common mistake: charging fully in the open against a spread team so everyone leaves the area before it falls."
+    }
+  ],
+  "tricks": [
+    "Prime two Moonsilver Blade attacks on minions or monsters before going in, so your first attack inside the fight is the cleaving strike.",
+    "Skill 1 Crescent Strike into skill 3 on a Moonlit target resets the dash after 0.5 seconds; keep the second dash for leaving to a minion or chasing a runner, not for a second target inside their team.",
+    "Activate skill 2 Pale Cascade during the dash or the moment you arrive so all three orbs detonate and your shield refreshes during the trade, not after it.",
+    "Do not always charge your ultimate Moonfall fully; around two thirds of the charge usually gives enough damage, slow and Moonlight before enemies leave the expanding area.",
+    "Start charging your ultimate from an angle or behind terrain, then move, dash with skill 3 or Flash during the charge; placing the area on the back line matters more than a full charge.",
+    "Your ultimate's Moonlight reopens skill 3 after it falls, so spend the reset dash cleaning up a marked runner or leaving if the fight turns on you."
+  ],
+  "tips": [
+    "How to play her: max skill 1 first, then skill 2, then skill 3, taking your ultimate at levels 5, 9 and 13; your power jumps at level 5 and your first ability power item.",
+    "How to play her: before level 5 play for safe farm and skill 1 poke, and never dash with skill 3 without Moonlight except for a guaranteed kill.",
+    "How to play her: your ultimate charges while you move and applies Moonlight, so start it before reaching the group rather than standing exposed in its middle."
+  ],
+  "with": [
+    "How to play with her: follow up at once when Diana starts charging her ultimate and moves the area toward their team, because the slow, Moonlight and drag open a short-lived fight.",
+    "How to play with her: give her a safe flank angle to start the charge so ready control does not stop her, and cover her after it falls because her reset dash may be her only way out.",
+    "How to play with her: help her reach the priority target if skill 1 missed and skill 3 is on a long cooldown, and do not leave her alone after her ultimate drag."
+  ],
+  "against": [
+    "How to play against her: strafe sideways against the curved skill 1 arc, and if it misses step away so she does not get a free reset dash.",
+    "How to play against her: leave the expanding area of her charging ultimate at once and spread out, because its fall drags and slows marked enemies and reopens her dash onto them.",
+    "How to play against her: lock her down the moment she dashes in with skill 3; her entry is a full commitment and leaving is hard without Moonlight to reset her dash."
+  ]
+}

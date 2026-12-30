@@ -1,1 +1,69 @@
-[{"t":"Core Combo - Diana (Q → E → W → AA → E)","k":["Q","E","W","AA","E"],"s":["Q: Land the curved bolt so the target is marked with Moonlight for 3s and revealed. Do not go in without the mark.","E: Dash to the marked target at once. Moonlight is consumed from all enemies and E's cooldown drops to 0.25s, readying a second dash.","W: Activate the three spheres as you arrive so the shield absorbs the reply; if all three detonate, the shield is reapplied and stacks.","AA: Basic attack; if you hit twice before going in, this is the passive cleave.","Second E: Spend the reset to chase an enemy or dash out to a nearby enemy/minion. It grants no new reset, so E then goes on full cooldown."],"w":"Q before E is Diana's core: the mark turns one dash into two, while W and the attack make the trade winning instead of a one-way dive.","m":"Works before R from level 3 with Q, W and E ready, no Flash needed. Prep two passive hits on minions or monsters first when you can.","f":"If Q misses, do not E an unmarked target unless the kill is certain: E goes on a long cooldown and you are stranded inside. Wait for Q."},{"t":"Full Combo - Diana (Q → E → W → AA → R → AA → E → AA)","k":["Q","E","W","AA","R","AA","E","AA"],"s":["Q: Mark the target with Moonlight, ideally clipping several enemies so you can choose your dash.","E: Dash to the marked target and consume Moonlight so E returns after 0.25s for the follow-up.","W: Cast during the dash or on arrival so shield and spheres work through the fight.","AA: Basic attack before R; a prepped passive cleaves here.","R: Pull and slow everyone around you. The crash lands after a short delay and grows per extra champion pulled; pulling no champion means no crash damage. With Zhonya's and focus on you, use it after R to survive until the crash.","AA: Keep hitting while the crash is pending, using the attack speed from casting.","E: Spend the reset dash to chase a runner or switch targets.","AA: Final attack to finish or set up the next passive cleave."],"w":"The level-6 all-in: mark and reset, shield, group pull, then a follow-up dash instead of standing still after R.","m":"Needs R from level 6, no Flash. It gains most value pulling two or more champions with your team ready, not on a lone tank.","f":"If Q misses or the target dashes out of R range, do not waste R. If you pulled only one healthy target, keep E to get out instead of chasing deep."},{"t":"Flash Engage - Diana (R → F → Q → W → AA → E → AA → E → AA)","k":["R","F","Q","W","AA","E","AA","E","AA"],"s":["R: Start R near the edge of the group so the pull begins.","F: Flash instantly after R into the middle or behind the carries. Flash is essential because R's range is short and you are repositioning the pull onto targets you could not reach on foot.","Q: Mark the pulled, slowed enemies with Moonlight.","W: Shield and spheres up while you are in the middle.","AA: Basic attack inside the group.","E: Dash to a Q-marked target to consume Moonlight and bring E back after 0.25s.","AA: Follow-up attack on the lowest target.","Second E: Reset dash to chase a runner or exit to an enemy on the edge.","AA: Finishing attack."],"w":"R into instant Flash makes the pull appear farther than expected, and Q afterwards gives a mark and dash reset for cleanup instead of a one-way engage.","m":"Needs R and Flash ready with your team close enough to follow. Do not spend it on one isolated target unless that kill wins a fight or objective.","f":"If Flash does not land you in the group or your team is far, do not stay alone in the middle; use E to exit after Q instead of chasing carries."}]
+[
+  {
+    "t": "Short Marked Trade — Cleave Strike, Then Out",
+    "q": "Two primed attacks, Crescent Strike, Lunar Rush, Pale Cascade, cleave attack, second Lunar Rush",
+    "k": [
+      "AA",
+      "AA",
+      "Q",
+      "E",
+      "W",
+      "AA",
+      "E"
+    ],
+    "s": [
+      "Basic attack minions or monsters twice before approaching so the Moonsilver Blade cleave is primed.",
+      "Throw Crescent Strike so its arc tip crosses the target, afflicting them with Moonlight for 3 seconds.",
+      "Lunar Rush onto the marked target, consuming Moonlight and dropping the dash cooldown to 0.25 seconds.",
+      "Activate Pale Cascade the moment you arrive so the orbs detonate on the target and your shield absorbs the answer.",
+      "Land the primed cleave attack, striking enemies near the target too, then take the reset second dash to a minion or away from danger."
+    ],
+    "w": "A short trade with cleave and orb damage behind a refreshing shield, leaving on the reset dash before their full control answers.",
+    "m": "Once Crescent Strike and Lunar Rush are open, with no Flash. It requires Moonlight to land, two primed attacks, and a safe target or minion for the second dash.",
+    "f": "If Crescent Strike misses, do not dash at all and wait for it to return; if the cleave is spent on a minion, settle for arc poke and do not go in."
+  },
+  {
+    "t": "Full Team Fight — Multi Pull into Falling Damage",
+    "q": "Crescent Strike the group, Lunar Rush to the middle, Pale Cascade, Moonfall, basic attack, second Lunar Rush",
+    "k": [
+      "Q",
+      "E",
+      "W",
+      "R",
+      "AA",
+      "E"
+    ],
+    "s": [
+      "Throw Crescent Strike into the grouped enemies, afflicting several champions with Moonlight for 3 seconds.",
+      "Lunar Rush to the marked target who places you in their middle, consuming Moonlight from everyone and resetting your dash after 0.25 seconds.",
+      "Activate Pale Cascade on arrival so the orbs detonate and your refreshing shield absorbs their first hits.",
+      "Cast Moonfall to pull nearby enemies toward you and slow them by 40 / 50 / 60% for 2 seconds; if the focus is on you, activate Zhonya's Hourglass now to live until the damage falls after 1 second, growing with each champion pulled.",
+      "Basic attack the nearest survivor, then take the reset second dash after a runner or out if the fight turns."
+    ],
+    "w": "Diana's highest value: a multi-champion pull and slow with falling damage that grows per champion pulled, behind a shield and Zhonya's Hourglass until the damage lands.",
+    "m": "Requires Moonfall from level 6 and a real grouping around a marked target. Do not start if ready control will stop you before the pull or your team is too far to follow up.",
+    "f": "If Crescent Strike misses the group, do not dash unmarked into the middle; hold Moonfall for a fight where you truly reach more than one champion."
+  },
+  {
+    "t": "Flash Pull Surprise — Placing the Ultimate in Their Middle",
+    "q": "Moonfall, Flash at once, Crescent Strike, Lunar Rush, Pale Cascade, basic attack",
+    "k": [
+      "R",
+      "Flash",
+      "Q",
+      "E",
+      "W",
+      "AA"
+    ],
+    "s": [
+      "Start Moonfall at the edge of the group rather than in its middle.",
+      "Flash immediately during the pull, moving into a group beyond the ultimate's normal reach so the pull and slow land on them.",
+      "Throw Crescent Strike onto the pulled enemies, afflicting them with Moonlight while they are slowed.",
+      "Lunar Rush to an important marked target, consuming Moonlight and resetting your dash after 0.25 seconds for chasing or leaving.",
+      "Activate Pale Cascade, then basic attack; surviving the full second is what lets the falling damage arrive."
+    ],
+    "w": "Surprises a back line that believes itself outside pull range and turns the ultimate into a full fight start for your team's follow-up.",
+    "m": "Requires Moonfall and Flash together, a grouping worth both long cooldowns, and your team close enough to follow up. Never spend it on one fleeing target.",
+    "f": "If they spread before the pull or you pull no champion, there is no falling damage; leave on the reset dash after a Crescent Strike mark and do not chase inside their team."
+  }
+]

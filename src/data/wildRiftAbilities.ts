@@ -963,41 +963,41 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
       {
         "slot": "Passive",
         "nameEn": "MOONSILVER BLADE",
-        "nameAr": "نصل القمر الفضي",
-        "descAr": "تقسم كل ثالث ضربة الأعداء المحيطين لإلحاق ضرر سحر إضافي. وبعد استخدام قدرة، تكسب ديانا سرعة هجوم في هجماتها الثلاث التالية.",
-        "descEn": "Every third strike cleaves nearby enemies for an additional magic damage. After using an ability, Diana gains attack speed for her next 3 attacks.",
+        "nameAr": "نصل ضوء القمر",
+        "descAr": "شرح مبسط: كل ضربة عادية ثالثة تكنس القريبين من هدفك بضرر سحري إضافي يزيد مع مستواك وقوة سحرك، وإلقاء مهارة يمنحك سرعة هجوم تبدأ من 30% وتتدرج مع مستواك مدة 4 ثوان. حضّر ضربتين قبل الدخول فتكون أول ضربة داخل الاشتباك هي ضربة الكنس.",
+        "descEn": "Simple: every third basic attack cleaves enemies near your target for bonus magic damage growing with level and ability power, and casting an ability grants attack speed starting at 30% and scaling with level for 4 seconds. Prime two attacks before going in so your first attack inside is the cleave.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/48e1919a464e9999719470a28095018d9de21ec8-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "CRESCENT STRIKE",
         "nameAr": "ضربة الهلال",
-        "descAr": "تطلق عنان صاعقة من الطاقة القمرية ضمن قوس، فتلحق ضرر السحر وتطبق تأثير ضوء القمر.",
-        "descEn": "Unleashes a bolt of lunar energy in an arc dealing magic damage, and applying Moonlight.",
+        "descAr": "شرح مبسط: تكلفتها 50 / 55 / 60 / 65 مانا وانتظارها 8 / 7 / 6 / 5 ثوان. قوس قمري يلحق ضررا سحريا قدره 60 / 105 / 150 / 195 زائد 70% من قوة سحرك ويضع علامة ضوء القمر مدة 3 ثوان ويكشف المصابين، والعلامة شرط إعادة ضبط المهارة الثالثة.",
+        "descEn": "Simple: costs 50 / 55 / 60 / 65 mana, cooldown 8 / 7 / 6 / 5 seconds. A lunar arc dealing 60 / 105 / 150 / 195 plus 70% ability power magic damage, afflicting enemies with Moonlight for 3 seconds and revealing them; Moonlight is what resets skill 3.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/e90909bd2fd64569415e5a5d72444fb8913cc71e-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "PALE CASCADE",
         "nameAr": "الشلال الشاحب",
-        "descAr": "تنشر ديانا ثلاث كرات في مدار تنفجر عند ملامسة الأعداء لإلحاق ضرر في منطقة معينة. كما تكسب درعًا مؤقتًا يمتص الضرر. وإن انفجرت كرتها الثالثة، يكسب الدرع قوة إضافية.",
-        "descEn": "Diana creates three orbiting spheres that detonate on contact with enemies to deal damage in an area. She also gains a temporary shield that absorbs damage. If her third sphere detonates, the shield gains additional strength.",
+        "descAr": "شرح مبسط: تكلفتها 70 مانا. درع قدره 50 / 80 / 110 / 140 زائد 40% من قوة سحرك وثلاث كرات تدور حولك مدة 5 ثوان وتنفجر عند لمس عدو، وإن انفجرت الثالثة حصلت على درع آخر بالمقدار نفسه يتكدس مع ما تبقى.",
+        "descEn": "Simple: costs 70 mana. A shield of 50 / 80 / 110 / 140 plus 40% ability power and three orbs orbiting you for 5 seconds, exploding on enemy contact; when the third detonates you gain another shield of the same value, stacking with what remains.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/eeb23febb42ad327244fbb7473159ee0b9964535-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "LUNAR RUSH",
-        "nameAr": "اندفاع قمري",
-        "descAr": "تندفع ديانا باتجاه عدو وتلحق به ضرر السحر. ولا يملك الاندفاع القمري فترة تبريد عند استخدامه للاندفاع نحو عدو تحت تأثير ضوء القمر، مع إزالة تأثير ضوء القمر في منطقة معينة.",
-        "descEn": "Diana dashes to an enemy and deals magic damage. Lunar Rush has no cooldown when used to dash to an enemy afflicted with Moonlight, removing Moonlight in an area.",
+        "nameAr": "الاندفاع القمري",
+        "descAr": "شرح مبسط: تكلفته 20 مانا وانتظاره 18 / 16 / 14 / 12 ثانية. تندفع إلى عدو بضرر سحري وتستهلك علامة ضوء القمر، وإن استهلكتها من هدفك نفسه نزل الانتظار إلى 0.5 ثانية فتندفع مرة ثانية فورا للملاحقة أو الخروج.",
+        "descEn": "Simple: costs 20 mana, cooldown 18 / 16 / 14 / 12 seconds. Dash to an enemy for magic damage and consume Moonlight; consuming it from your target drops the cooldown to 0.5 seconds so you can dash again at once to chase or leave.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/f2693fb876e179cd0cd8ab7a63eb7a3d296d2480-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "MOONFALL",
         "nameAr": "سقوط القمر",
-        "descAr": "تستدعي ديانا القمر في منطقة معينة، فتبطئ الأعداء في الجوار وتطبق تأثير ضوء القمر في منطقة يتسع نطاقها. ويؤدي تحرير الزر إلى هبوط القمر بقوة، مما يتسبب بجذب الأعداء ضمن لولب إليها، مع إلحاق ضرر يتناسب مع فترة الشحن.",
-        "descEn": "Diana summons the moon in an area, slowing enemies nearby and applying Moonlight in a growing area. Releasing the button slams the moon down, spiraling enemies toward her and dealing damage scaling with the charge time.",
+        "descAr": "شرح مبسط: تكلفته 100 مانا وانتظاره 70 / 65 / 60 ثانية. منطقة تتسع حولك مدة شحن تصل إلى ثانية تبطئ من فيها بنسبة 20% وتعلّمهم، وتتحرك وتلقي مهاراتك أثناء الشحن، والهبوط يشد الأعداء ويبطئهم بنسبة 20% مدة ثانيتين وضرره يزيد مع الشحن حتى الضعف تقريبا.",
+        "descEn": "Simple: costs 100 mana, cooldown 70 / 65 / 60 seconds. An expanding area around you charges for up to 1 second, slowing enemies inside by 20% and marking them while you move and cast; the fall drags enemies, slows them by 20% for 2 seconds, and its damage grows with charge up to roughly double.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b455286831732745e1840396fb3afbbf5c2f388e-96x96.jpg?accountingTag=WR"
       }
     ]

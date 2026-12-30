@@ -1,1 +1,69 @@
-[{"t":"Core Combo - Diana (1 → 3 → 2 → AA → 3)","k":["1","3","2","AA","3"],"s":["Skill 1: Land the curved bolt and mark the target with Moonlight for 3s. Do not go in without the mark.","Skill 3: Dash to the marked target; Moonlight is consumed and Skill 3's cooldown drops to 0.5s, readying a second dash.","Skill 2: Spheres and shield as you arrive; if all three spheres detonate, the shield is reapplied and stacks.","AA: Basic attack; with two hits prepped this is the passive cleave.","Second Skill 3: Reset dash to chase or exit to a nearby enemy/minion, after which Skill 3 goes on full cooldown."],"w":"Skill 1 before Skill 3 is the core: the mark turns one dash into two, and Skill 2 protects you inside.","m":"Works before Ult from level 3, no Flash. Prep two passive hits before engaging when you can.","f":"If Skill 1 misses, do not Skill 3 an unmarked target unless the kill is certain, or you are stranded with no dash out."},{"t":"Full Combo - Diana (1 → 3 → AA → 2 → AA → Ult → 3 → AA)","k":["1","3","AA","2","AA","4","3","AA"],"s":["Skill 1: Mark the target with Moonlight.","Skill 3: Dash to the marked target and consume Moonlight so Skill 3 returns after 0.5s.","AA: Basic attack on arrival.","Skill 2: Shield and spheres during the fight; all three detonating reapplies and stacks the shield.","AA: Second attack; a prepped passive cleaves here.","Ult: Start charging among enemies; you can move and cast during the up-to-1s charge, then release before they leave the area - about two-thirds charge is usually enough, as full charge gives them time to escape. Release spirals enemies toward you, slows them, marks those hit with Moonlight, and damage rises with charge up to double. Ult cannot be cast at all with no enemy champion nearby.","Skill 3: Dash to a target marked by Ult to consume Moonlight and bring Skill 3 back after 0.5s to chase or exit.","AA: Finishing attack."],"w":"The level-5 all-in: mark, reset and passive attacks, then a charged Ult that pulls and re-marks for another dash to clean up.","m":"Needs Ult from level 5 and an enemy champion nearby to cast it, no Flash. Strongest on groups around objectives or in choke points.","f":"If Skill 1 misses, wait instead of dashing unmarked. If enemies leave the Ult area during the charge, release early for the pull and mark instead of waiting for full charge."},{"t":"Flash Teamfight Engage - Diana (F → Ult → 3 → 2 → AA)","k":["F","4","3","2","AA"],"s":["F: Flash into the middle of the group or behind the carries. Flash is essential because Ult needs an enemy champion nearby to cast and its pull is centered on Diana, so walking in warns them and they leave before the charge.","Ult: Start charging immediately after Flash among them, move with them during the charge, and release around two-thirds charge before they exit; the pull, slow and Moonlight on those hit open the follow-up.","Skill 3: Dash to an Ult-marked target so the reset returns it after 0.5s to chase or exit.","Skill 2: Shield and spheres while you are in the middle.","AA: Basic attack to finish or set up the passive."],"w":"Flash puts you in the right pull position without warning, and Ult groups, slows and marks so Skill 3 resets and you are not trapped after engaging.","m":"Needs Ult, Flash and your team close to follow the pull. Do not spend it on a lone tank.","f":"If Flash falls short or your team is far, release Ult early for slow and mark and exit with Skill 3 instead of staying alone in the middle."}]
+[
+  {
+    "t": "Short Marked Trade — Orbs and Shield, Then Out",
+    "q": "Skill 1, skill 3, skill 2, basic attack, second skill 3",
+    "k": [
+      "1",
+      "3",
+      "2",
+      "AA",
+      "3"
+    ],
+    "s": [
+      "Throw skill 1 Crescent Strike so its arc tip crosses the target, afflicting them with Moonlight for 3 seconds.",
+      "Dash with skill 3 Lunar Rush onto the marked target, consuming Moonlight and dropping the dash cooldown to 0.5 seconds.",
+      "Activate skill 2 Pale Cascade the moment you arrive so the orbs detonate on the target and your shield refreshes when the third bursts.",
+      "Basic attack, ideally the cleave primed by two attacks before going in.",
+      "Take the reset second skill 3 to a minion or away from danger before their full control answers."
+    ],
+    "w": "A short trade with orb damage behind two shields in a row, leaving on the reset dash before the trade becomes a long fight against you.",
+    "m": "Once skill 1 and skill 3 are open, with no Flash. It requires Moonlight to land and a safe target or minion for the second dash.",
+    "f": "If skill 1 misses, do not dash at all and wait for it to return; dashing without Moonlight strands you inside on a long cooldown."
+  },
+  {
+    "t": "Full Level 5 Fight — Charged Ultimate into Cleanup",
+    "q": "Skill 1, skill 3, basic attack, skill 2, basic attack, ultimate, skill 3, basic attack",
+    "k": [
+      "1",
+      "3",
+      "AA",
+      "2",
+      "AA",
+      "Ult",
+      "3",
+      "AA"
+    ],
+    "s": [
+      "Throw skill 1 Crescent Strike into the group, afflicting several champions with Moonlight.",
+      "Dash with skill 3 to the marked target who places you near their middle, consuming Moonlight and resetting your dash after 0.5 seconds.",
+      "Basic attack, then activate skill 2 Pale Cascade so the orbs detonate and your shield refreshes during the fight.",
+      "Basic attack again, then start charging your ultimate Moonfall while moving its expanding area toward their back line.",
+      "Release the ultimate at around two thirds charge in most cases, dragging marked enemies, slowing them by 20% for 2 seconds and marking them again.",
+      "Dash with the reset skill 3 on the ultimate's Moonlight after a marked runner and basic attack once more, or leave with it if the fight turns."
+    ],
+    "w": "A full fight behind a refreshing shield with a moving ultimate that applies a fresh mark, leaving you a dash for cleanup or escape after it falls.",
+    "m": "Requires your ultimate from level 5, a grouping, and an enemy champion nearby to start the charge. Do not charge fully while enemies are leaving the area.",
+    "f": "If skill 1 misses the group, do not dash unmarked into the middle; hold your ultimate for a fight where you start the charge from a better angle."
+  },
+  {
+    "t": "Charge from an Angle, Then Flash — Area on the Back Line",
+    "q": "Ultimate from an angle, Flash during the charge, skill 1, skill 3, basic attack",
+    "k": [
+      "Ult",
+      "Flash",
+      "1",
+      "3",
+      "AA"
+    ],
+    "s": [
+      "Start charging your ultimate Moonfall from an angle or behind terrain, with an enemy champion nearby to allow the cast.",
+      "Flash during the charge, moving the expanding area onto their back line before they react to its growth.",
+      "Let it fall, dragging enemies, slowing them by 20% for 2 seconds and afflicting them with Moonlight.",
+      "Throw skill 1 Crescent Strike onto the dragged enemies, refreshing Moonlight on whoever you need.",
+      "Dash with skill 3 to an important marked target, consuming Moonlight and resetting your dash after 0.5 seconds, then basic attack and keep the second dash for leaving or cleanup."
+    ],
+    "w": "Places a moving ultimate on the back line without walking exposed through the front line, because you can move and use spells while charging.",
+    "m": "Requires your ultimate and Flash together, your team close enough to follow up, and an enemy champion nearby to start the charge. Never spend it on one fleeing target.",
+    "f": "If they leave the area during the charge, release early on whoever remains or leave on the reset dash; do not chase inside their team after a failed fall."
+  }
+]
