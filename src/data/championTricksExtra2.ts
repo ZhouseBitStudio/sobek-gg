@@ -102,26 +102,7 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   }
 },
   Annie: {"lol":{"titleAr":"صعق مفاجئ بالدرع أثناء طيران الانهيار","titleEn":"Hidden Stun: Shield Mid-Flight","level":"متوسط","levelEn":"Intermediate","tipsAr":["قف عند 3 شحنات من هوس الحرائق (Pyromania)، وارم الانهيار (Disintegrate) ثم ألق الدرع المنصهر (Molten Shield) وهي طائرة فيكتمل الصعق قبل وصولها من دون إنذار.","إن شككت أن منطقة استدعاء تيبرز (Summon: Tibbers) ستصيب، اصعق بالانهيار (Disintegrate) المضمون أولا ثم أنزل تيبرز على الهدف الثابت.","وجّه تيبرز بإعادة إلقاء استدعاء تيبرز (Summon: Tibbers) على الهارب أو حامل الضرر، واصعق بطلا وهو قائم فيهيج من جديد."],"tipsEn":["Sit at 3 Pyromania stacks, throw Disintegrate, then cast Molten Shield mid-flight so the stun completes before it lands with no warning.","If the Summon: Tibbers area might miss, stun first with guaranteed Disintegrate, then drop Tibbers on the stationary target.","Direct Tibbers by recasting Summon: Tibbers onto the fleeing carry, and stun a champion while he is out to enrage him again."],"summaryAr":"شحنة رابعة مخفية أثناء الطيران، وصعق مضمون قبل تيبرز، وتوجيه دائم للدب.","summaryEn":"A hidden fourth stack mid-flight, a guaranteed stun before Tibbers, and constant bear direction."},"wr":{"titleAr":"انقضاض تيبرز بعد انتهاء الصعق لا فوقه","titleEn":"Pounce After the Stun, Not Over It","level":"متوسط","levelEn":"Intermediate","tipsAr":["لا تتداخل بإعادة إلقاء استدعاء تيبرز (Summon: Tibbers) مع صعق هوس الحرائق (Pyromania)، وانتظر انتهاءه أو هروب الهدف ثم انقض عليه فترفعه ثانية إضافية.","قف عند 3 شحنات ثم ألق الدرع المنصهر (Molten Shield) وأنت تتقدم، فيكتمل الصعق مع سرعة ودرع لك ولتيبرز فقط.","انقضاض تيبرز لا يتوقف، فاحفظه لمن صرف الوميض (Flash) أو اندفاعه بدل صرفه على هدف ما زال مصعقا."],"tipsEn":["Do not overlap the Summon: Tibbers recast with the Pyromania stun; wait for it to end or the target to flee, then pounce for an extra second of knockup.","Sit at 3 stacks and cast Molten Shield while advancing; the stun completes with speed and a shield for you and Tibbers only.","The Tibbers pounce is unstoppable, so save it for targets that already spent Flash or their dash."],"summaryAr":"صعق ثم انفجار ثم انقضاض محفوظ للهارب، بلا تداخل يضيع التحكم.","summaryEn":"Stun, burst, then a saved pounce for the fleeing target with no wasted overlap."}},
-  Aphelios: {
-    lol: {
-      titleAr: 'ترتيب الأسلحة المثالي (Red-White / Green-White) وكومبو R',
-      titleEn: 'Aphelios Optimal Gun Rotation & Chakram Stacking',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'حافظ على الترتيب الذهبي للأسلحة: اخلص Red (Severum) الأول، ثم Green، ثم Purple، ثم Blue، لتجمع Red+White وGreen+White في التيم فايت.',
-        'بـ White (Crescendum) + Green (Calibrum): حط برج Q واضرب علامات Green من بعيد لتفجير ضرر جنوني.',
-        'اضرب Blue R (Infernum) وسط 4-5 خصوم متجمعين لتفجير موجة ضرر AoE تقضي على الفريق.'
-      ],
-      tipsEn: [
-        'Keep the standard gun rotation (consume Red → Green → Purple → Blue) to pair Red+White and Green+White.',
-        'Drop White turrets with Green off-hand to snipe marked targets from massive range.',
-        'Save Blue R for clustered enemies to unleash devastating splash damage.'
-      ],
-      summaryAr: 'ترتيب دورة الأسلحة وشحن Chakrams بـ Red-White هو سر ضرر Aphelios.',
-      summaryEn: 'Clean weapon rotation and stacked Chakrams unlock Aphelios’ hypercarry DPS.'
-    }
-  },
+  Aphelios: {"lol":{"titleAr":"إفراغ الأقدم دائما وجمع الشاكرامات بالأحمر والأبيض","titleEn":"Empty the Older Weapon and Stack Chakrams with Red and White","level":"احترافي","levelEn":"Pro","tipsAr":["أفرغ سيفيروم (Severum) أولا ثم كاليبروم (Calibrum) ثم غرافيتم (Gravitum) ثم إنفيرنوم (Infernum)، وبعدها أفرغ الأقدم دائما، فتأتيك أزواج الأحمر والأبيض والأبيض والأخضر والأزرق والأحمر بترتيب معروف.","بزوج سيفيروم (Severum) وكريسيندوم (Crescendum) ألق الهجوم الكاسح (Onslaught) قريبا من بطل عدو لتجمع الشاكرامات وتتعالج، ثم بدّل إلى الأبيض واضرب من أقرب مسافة آمنة.","بزوج كريسيندوم (Crescendum) وكاليبروم (Calibrum) ضع الحارس (Sentry) في مدخل أو عشب فيعلّم بالأخضر، ثم بدّل واضرب العلامة من بعيد فتضرب بالأبيض وتجمع شاكراما، واحتفظ بانفجار إنفيرنوم (Infernum) الخارق للفريق المتجمع."],"tipsEn":["Empty Severum first, then Calibrum, Gravitum and Infernum, and from then on always empty the older weapon, so red with white, white with green and blue with red arrive in a known order.","With Severum and Crescendum, cast Onslaught close to an enemy champion to stack chakrams and heal, then swap to white and attack from the closest safe distance.","With Crescendum and Calibrum, place the Sentry in an entrance or brush so it marks with green, then swap and strike the mark from range to hit with white and gain a chakram, and save the Infernum ultimate burst for a grouped team."],"summaryAr":"ترتيب إفراغ ثابت، وشاكرامات تجمع بالأحمر، وبرج يعلّم بالأخضر.","summaryEn":"A fixed emptying order, chakrams stacked with red, and a sentry marking with green."}},
   AurelionSol: {
     lol: {
       titleAr: 'سحب المينيونز بـ E ثم حرقهم بـ Q لجمع Stardust بسرعة',
