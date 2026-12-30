@@ -523,8 +523,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [enItemDesc, setEnItemDesc] = useState<EnItemDesc | null>(null);
-  const [openItemDetail, setOpenItemDetail] = useState<boolean>(false);
-  React.useEffect(() => { setOpenItemDetail(false); }, [selectedItem?.id]);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
   const [fullTree, setFullTree] = useState<boolean>(false);
   const scrollBeforeItemRef = React.useRef<number>(0);
@@ -1105,19 +1103,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   )}
                 </div>
 
-                {/* 3. Collapsible Detailed Guide */}
-                <div className="pt-1 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() => setOpenItemDetail(!openItemDetail)}
-                    aria-expanded={openItemDetail}
-                    className="text-xs font-extrabold text-[#cdae6e] border border-[#cdae6e]/40 rounded-lg px-3.5 py-2 hover:bg-[#cdae6e]/10 transition-colors cursor-pointer inline-flex items-center gap-2"
-                  >
-                    <span>{lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}</span>
-                    <span>{openItemDetail ? '▲' : '▼'}</span>
-                  </button>
-                  {openItemDetail && (
-                    <div className="space-y-5 pt-2">
+                {/* 3. Always-open Detailed Guide */}
+                {(simpleGuide || (lang === 'en' && enItemDesc && (enItemDesc.p || enItemDesc.w))) && (
+                  <div className="pt-1 space-y-3">
+                    <div
+                      className="inline-flex items-center text-xs font-extrabold text-[#cdae6e] border-b border-[#cdae6e]/40 pb-1.5"
+                    >
+                      <span>{lang !== 'en' ? 'الشرح المفصل ومتى تشتريها' : 'Detailed Guide'}</span>
+                    </div>
+                    <div className="space-y-5 pt-1">
                       {simpleGuide && (
                         <SimpleGuideCard
                           entry={simpleGuide}
@@ -1159,8 +1153,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         </div>
                       )}
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             );
           })()}
