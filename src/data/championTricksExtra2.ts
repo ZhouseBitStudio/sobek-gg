@@ -329,22 +329,52 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Braum: {
     lol: {
-      titleAr: 'فتح E بالاتجاه الصح وقفزة W-R لحماية الرامي',
-      titleEn: 'Braum Passive Tagging & W-E Shield Angles',
-      level: 'أساسي',
-      levelEn: 'Basic',
+      titleAr: "علامة على هدف حامل الضرر ودرع في وجه أخطر مقذوف",
+      titleEn: "Mark the Carry Target and Shield the Worst Projectile",
+      level: "أساسي",
+      levelEn: "Basic",
       tipsAr: [
-        'اضرب Q أو ضربة عادية على كل أعداء التيم فايت عشان راميك يفجر Stun الـ Passive على أكتر من هدف.',
-        'نط على راميك بـ W وافتح E (Unbreakable) في اتجاه أقوى مهارة جاية لصد أول ضرر بنسبة 100%.',
-        'استخدم R للـ Disengage أو إيقاف دخول القتلة على خطك الخلفي.'
+              "ضع علامة أولى بعضة الشتاء (Winter's Bite) على الهدف الذي يضربه حامل ضررك الآن، لا على أقرب عدو إليك، فالصعق يحتاج ضربات الحلفاء بعد علامتك.",
+              "بعد صعق هدف بدل علامتك إلى عدو ثان فورا، فالأول لا يقبل علامات جديدة ثواني، وضرباتك عليه في هذه المدة بضرر إضافي إن بقي قريبا.",
+              "اقفز بقف خلفي (Stand Behind Me) إلى حامل ضررك وارفع الذي لا ينكسر (Unbreakable) أثناء القفزة، فيصل الدرع مرفوعا قبل أول مقذوف لا بعد وصولك.",
+              "اقفز إلى تابع حليف أمامي في الخط لتقترب فجأة، ثم ضربة عادية أو عضة الشتاء (Winter's Bite) تبدأ العلامات وحامل ضررك خلفك يضرب.",
+              "ارفع درعك في وجه أخطر مقذوف فقط واحفظ إلغاء أول ضرر له، فرفعه على وخز خفيف يتركك بلا حماية حين تأتي المهارة الحاسمة.",
+              "حين يغوص عدو على حامل ضررك ضع علامة عليه أولا ثم الشق الجليدي (Glacial Fissure)، فيجتمع الرفع والإبطاء وصعق العلامات على الغواص نفسه."
       ],
       tipsEn: [
-        'Spread Passive stacks across multiple enemies so your team procs multiple stuns.',
-        'W onto your carry and raise E toward incoming burst to block the first hit 100%.',
-        'Hold R primarily to peel divers off your backline.'
+              "Put the first Winter's Bite mark on the target your carry is hitting now, not the enemy closest to you, because the stun needs allied attacks after your mark.",
+              "After stunning one target, switch your mark to a second enemy at once, because the first cannot gain new marks for a few seconds and your attacks on them deal bonus damage if they stay close.",
+              "Leap to your carry with Stand Behind Me and raise Unbreakable during the leap, so the shield arrives already up before the first projectile.",
+              "Leap to a forward allied minion in lane to suddenly close distance, then a basic attack or Winter's Bite starts the marks while your carry hits from behind you.",
+              "Raise your shield into the most dangerous projectile only and save the full first-hit negation for it, because spending it on light poke leaves you with no protection when the decisive ability comes.",
+              "When an enemy dives your carry, mark them first and then cast Glacial Fissure, so the knock-up, the slow and the mark stun all land on the same diver."
       ],
-      summaryAr: 'توزيع علامات الـ Passive وصد أول ضربة بـ E يحمي فريقك بالكامل.',
-      summaryEn: 'Multi-target Passive tagging and W-E peel make Braum an iron wall.'
+      summaryAr: "علم الهدف الذي يضربه فريقك، واقفز لحامل ضررك وارفع درعك في وجه أخطر مقذوف.",
+      summaryEn: "Mark the target your team is hitting, leap to your carry and raise your shield into the most dangerous projectile."
+    },
+    wr: {
+      titleAr: "علامة على هدف حامل الضرر ودرع في وجه أخطر مقذوف",
+      titleEn: "Mark the Carry Target and Shield the Worst Projectile",
+      level: "أساسي",
+      levelEn: "Basic",
+      tipsAr: [
+              "ضع علامة أولى بالمهارة الأولى على الهدف الذي يضربه حامل ضررك الآن، لا على أقرب عدو إليك، فالصعق يحتاج ضربات الحلفاء بعد علامتك.",
+              "بعد صعق هدف بدل علامتك إلى عدو ثان فورا، فالأول لا يقبل علامات جديدة ثواني، وضرباتك عليه في هذه المدة بضرر إضافي إن بقي قريبا.",
+              "اقفز بالمهارة الثانية إلى حامل ضررك وارفع المهارة الثالثة أثناء القفزة، فيصل الدرع مرفوعا قبل أول مقذوف لا بعد وصولك.",
+              "اقفز بالمهارة الثانية إلى تابع حليف أمامي في الخط لتقترب فجأة، ثم المهارة الأولى تبدأ العلامات وحامل ضررك خلفك يضرب.",
+              "ارفع درعك في وجه أخطر مقذوف فقط واحفظ إلغاء أول ضرر له، فرفعه على وخز خفيف يتركك بلا حماية حين تأتي المهارة الحاسمة.",
+              "عند التنين قف عند مدخل الحفرة وضع علامة على أول وجه يدخل ونسق ضربات فريقك عليه، ولا توزع العلامات على الداخلين كلهم."
+      ],
+      tipsEn: [
+              "Put the first Skill 1 mark on the target your carry is hitting now, not the enemy closest to you, because the stun needs allied attacks after your mark.",
+              "After stunning one target, switch your mark to a second enemy at once, because the first cannot gain new marks for a few seconds and your attacks on them deal bonus damage if they stay close.",
+              "Leap to your carry with Skill 2 and raise Skill 3 during the leap, so the shield arrives already up before the first projectile.",
+              "Leap with Skill 2 to a forward allied minion in lane to suddenly close distance, then Skill 1 starts the marks while your carry hits from behind you.",
+              "Raise your shield into the most dangerous projectile only and save the full first-hit negation for it, because spending it on light poke leaves you with no protection when the decisive ability comes.",
+              "At dragon, stand at the pit entrance, mark the first enemy who walks in and focus your team's attacks on them instead of spreading marks across everyone entering."
+      ],
+      summaryAr: "علم الهدف الذي يضربه فريقك، واقفز لحامل ضررك وارفع درعك في وجه أخطر مقذوف.",
+      summaryEn: "Mark the target your team is hitting, leap to your carry and raise your shield into the most dangerous projectile."
     }
   },
   Briar: {

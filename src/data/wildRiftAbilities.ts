@@ -681,47 +681,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Braum": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت أربع رتب للمهارات الأساسية والمهارة الخارقة في المستويات 5 و9 و13 وانتظارها 75 / 70 / 65 ثانية، والمهارة الأولى أرخص مانا وأقصر انتظارا، ومقاومات القفزة أقل، وتقليل ضرر الدرع يصل إلى 50% لا 55%.",
+    "wrDiffEn": "In Wild Rift basic abilities have four ranks, the ultimate comes at levels 5, 9 and 13 with a 75 / 70 / 65 second cooldown, Skill 1 costs less mana and cools down faster, the leap grants fewer resistances, and shield damage reduction reaches 50% instead of 55%.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "Concussive Blows",
         "nameAr": "ضربات ارتجاجية",
-        "descAr": "تطبق هجمات بروم الأساسية تأثير الضربات الارتجاجية. وعند تطبيق الرزمة المتكدسة الأولى، تكدس هجمات الحلفاء الأساسية الضربات الارتجاجية أيضًا. وعند بلوغ 4 رزم متكدسة، يتم صعق الهدف ويتلقى ضرر السحر. وخلال الثواني القليلة التالية، لا يمكنه تلقي رزم متكدسة جديدة، ولكنه يتلقى ضرر سحر إضافي من هجمات بروم.",
-        "descEn": "Braum's basic attacks apply Concussive Blows. Once the first stack is applied, ally basic attacks also stack Concussive Blows. Upon reaching 4 stacks, the target is stunned and takes magic damage. For the next few seconds they cannot receive new stacks, but take bonus magic damage from Braum's attacks.",
+        "descAr": "تضع ضربات براوم العادية والمهارة الأولى علامة على العدو 4 ثوان، وبعد العلامة الأولى تضيف ضربات الحلفاء العادية علامات أيضا، وعند العلامة الرابعة يصعق الهدف 1.25 ثانية ويتلقى ضررا سحريا، وبعدها لا يقبل علامات جديدة ثواني لكن ضربات براوم عليه بضرر سحري إضافي.",
+        "descEn": "Braum's basic attacks and Skill 1 mark an enemy for 4 seconds, and after the first mark allied basic attacks add marks too; at the fourth mark the target is stunned for 1.25 seconds and takes magic damage, and afterwards cannot gain new marks for a few seconds but takes bonus magic damage from Braum's attacks.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a02ed9496ecb2abea5a5f6155adad3d364c8d881-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Winter's Bite",
         "nameAr": "عضة الشتاء",
-        "descAr": "يطلق بروم جليدًا متجمدًا من درعه، حيث يبطئ ويلحق ضرر السحر.يطبق رزمة من الضربات الارتجاجية.",
-        "descEn": "Braum propels freezing ice from his shield, slowing and dealing magic damage. Applies a stack of Concussive Blows.",
+        "descAr": "يرمي براوم جليدا في خط يصيب أول عدو بضرر سحري قدره 60 / 120 / 180 / 240 ويبطئه بنسبة 70% مدة 2 ثانية ويضع عليه علامة أولى، وتكلفتها 40 / 45 / 50 / 55 من المانا وانتظارها 9 / 8 / 7 / 6 ثوان.",
+        "descEn": "Braum throws ice in a line hitting the first enemy for 60 / 120 / 180 / 240 magic damage, slowing them by 70% for 2 seconds and applying the first mark; costs 40 / 45 / 50 / 55 mana with a 9 / 8 / 7 / 6 second cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/4dbb7e9d62e639780af93f4fd99860b2caae2658-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "Stand Behind Me",
         "nameAr": "قف خلفي",
-        "descAr": "يقفز بروم نحو البطل أو التابع الحليف المنشود. ولدى وصوله، يكسب بروم والحليف الدروع ومقاومة السحر لبضع ثوان.",
-        "descEn": "Braum leaps to a target allied champion or minion. On arrival, Braum and the ally gain Armor and Magic Resist for a few seconds.",
+        "descAr": "يقفز براوم إلى حليف أو تابع حليف، وعند الوصول يكسب هو والحليف درعا ومقاومة سحر إضافيين 10 / 15 / 20 / 25 مدة 3 ثوان، وتكلفتها 55 / 60 / 65 / 70 من المانا وانتظارها 11 / 10 / 9 / 8 ثوان، ويمكن رفع المهارة الثالثة أثناء القفزة.",
+        "descEn": "Braum leaps to an ally or allied minion, and on arrival both gain 10 / 15 / 20 / 25 bonus armor and magic resist for 3 seconds; costs 55 / 60 / 65 / 70 mana with an 11 / 10 / 9 / 8 second cooldown, and Skill 3 can be raised during the leap.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/bd950a1381808356e13876f290c1542d2b7d2cf8-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "Unbreakable",
         "nameAr": "مضاد للكسر",
-        "descAr": "يرفع بروم درعه في اتجاه معين لبضع ثوان، حيث يؤدي اعتراض كل المقذوفات إلى إصابته وتدميرها. ويبطل ضرر أول هجوم تمامًا، كما يقلص ضرر كل الهجمات اللاحقة من ذلك الاتجاه.",
-        "descEn": "Braum raises his shield in a direction for several seconds, intercepting all projectiles causing them to hit him and be destroyed. He negates the damage of the first attack completely and reduces the damage of all subsequent attacks from this direction.",
+        "descAr": "يرفع براوم درعه في اتجاه يختاره فيعترض المقذوفات ويدمرها، ويلغي أول ضرر من الأمام تماما ويقلل ما بعده بنسبة 35 / 40 / 45 / 50% ويكسب سرعة حركة إضافية 10%، وتكلفتها 35 / 40 / 45 / 50 من المانا وانتظارها 16 / 14 / 12 / 10 ثوان.",
+        "descEn": "Braum raises his shield in a chosen direction, intercepting and destroying projectiles, negating the first damage from the front and reducing later damage by 35 / 40 / 45 / 50% while gaining 10% bonus movement speed; costs 35 / 40 / 45 / 50 mana with a 16 / 14 / 12 / 10 second cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/45e02e412c681b26f4a170f022e5f4c4346c782d-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "Glacial Fissure",
         "nameAr": "الصدع الجليدي",
-        "descAr": "يضرب بروم الأرض، فيطيح بالأعداء المحيطين عاليًا وفي خط مستقيم أمامه. ويخلف صدعًا على طول الخط يبطئ الأعداء.",
-        "descEn": "Braum slams the ground, knocking up enemies nearby and in a line in front of him. A fissure is left along the line that slows enemies.",
+        "descAr": "يضرب براوم الأرض فيمتد شق جليدي أمامه يسبب ضررا سحريا قدره 150 / 250 / 350 ويرفع أول عدو في الهواء 1 / 1.25 / 1.5 ثانية ويترك جليدا 4 ثوان يبطئ بنسبة 40 / 50 / 60%، وتكلفتها 100 من المانا وانتظارها 75 / 70 / 65 ثانية.",
+        "descEn": "Braum slams the ground and a fissure travels ahead dealing 150 / 250 / 350 magic damage, knocking the first enemy up for 1 / 1.25 / 1.5 seconds and leaving ice for 4 seconds that slows by 40 / 50 / 60%; costs 100 mana with a 75 / 70 / 65 second cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/ddcc54008d13e59d8d8596395a712f95ecfdc629-96x96.jpg?accountingTag=WR"
       }
     ]

@@ -1,1 +1,59 @@
-[{"t":"Core Combo - Braum (Q → AA → AA → AA)","k":["Q","AA","AA","AA"],"s":["Q through a clear line: slows the first enemy hit and applies the first Passive stack.","Basic attack the same target: second stack, and any ally basic attack after the first stack counts in place of yours and speeds up the stun.","Another basic attack from you or your ally: third stack, so keep your team focused on that target.","The fourth hit in total: the fourth stack stuns the target and deals magic damage, then it cannot take new stacks for a few seconds while your attacks on it deal bonus damage."],"w":"Q starts the stacks with a slow, then your and your allies' attacks on the same target complete all four for the stun, so it lands far faster with an ally hitting alongside you.","m":"From level 1 with Q, no Flash needed. Needs a clear Q line since it stops on the first enemy, and an ally in attack range or you close enough to land the attacks yourself.","f":"If Q hits a minion or misses, do not walk in alone to start stacks away from your ally; fall back beside them and wait for Q, because stacking solo is slow."},{"t":"Full Combo - Braum (Q → AA → R → AA → AA)","k":["Q","AA","R","AA","AA"],"s":["Q through a clear line: slow and the first Passive stack.","Basic attack at once: the second stack before the target gets away.","R immediately: knocks up nearby enemies and those in a line ahead and leaves a slowing fissure, but R itself adds no Passive stack.","Basic attack as they land or crawl through the fissure: the third stack, with ally attacks counting too.","One last basic attack in total: the fourth stack and the stun, while your team finishes them standing still."],"w":"The slow and two stacks set the target up, and R holds them with the knock-up and slowing fissure so the last two hits reach the stun before they escape.","m":"From level 6 when R unlocks, no Flash needed. Best when enemies line up or a diver jumps your ally, with your team ready to hit the same target.","f":"If Q misses, save R to stop their engage on your team instead of throwing it at a freely moving target, and if R misses do not chase away from your carry."},{"t":"Extra Combo - Braum (W → E → Q → AA)","k":["W","E","Q","AA"],"s":["W to your threatened ally: leap beside them and both of you gain Armor and Magic Resist; a forward allied minion also works to advance.","E during the leap or as you land, facing the deadliest incoming projectile: the first champion damage from that direction is negated and later hits are reduced, and the shield angle stays fixed from cast.","Q at the nearest threat through a clear line: slow and the first Passive stack.","Basic attack: the second stack, and your ally adds two more hits on the same target to stun it."],"w":"The leap puts you between danger and your ally with bonus resistances, the shield eats the key projectile, and Q plus the attack start the stun stacks on whoever is diving you.","m":"For protecting an ally threatened by projectiles or a dive, no Flash needed. Needs an ally or allied minion in W range and a clear Q line.","f":"With no ally in W range, do not spend E early on light poke; stay beside your carry and save the shield for the decisive ability, since the full negation happens only once."}]
+[
+ {
+  "t": "Mark then team attacks into the stun — core combo",
+  "q": "Winter's Bite first mark, then basic attacks to the fourth",
+  "k": [
+   "Q",
+   "AA",
+   "AA",
+   "AA"
+  ],
+  "s": [
+   "Throw Winter's Bite through a line with no minions, slowing the first enemy hit by 70% and applying the first Concussive Blows mark.",
+   "Basic attack the target if you are close, and any allied basic attack after the first mark also counts as a mark and speeds up the stun.",
+   "Keep basic attacking the same target with your allies up to the third mark while it is slowed and cannot walk away quickly.",
+   "The attack that completes the fourth mark stuns the target and deals magic damage, so your team focuses its damage on them while they stand still."
+  ],
+  "w": "The slow and first mark set the target up, and your attacks plus your allies' attacks on the same target complete the four marks, so the combo works far faster with your carry hitting alongside you.",
+  "m": "From level 1 with Winter's Bite and without Flash; it needs a clear line because the ice stops on the first enemy, and an ally in attack range or you close enough to finish the attacks yourself.",
+  "f": "If Winter's Bite hits a minion or misses, do not walk in alone to attack far from your carry; return beside them and wait for it, because marks alone are slow."
+ },
+ {
+  "t": "Protection leap then shield into the answer — peel combo",
+  "q": "Stand Behind Me, Unbreakable, then mark the diver",
+  "k": [
+   "W",
+   "E",
+   "Q",
+   "AA"
+  ],
+  "s": [
+   "Leap with Stand Behind Me to your carry or the ally being dived, so you both gain armor and magic resist on arrival.",
+   "Raise Unbreakable during the leap toward the most dangerous incoming projectile, negating its first damage and reducing the rest while you stand between it and your ally.",
+   "Throw Winter's Bite at the diver himself, slowing him and applying the first mark while he is beside your carry.",
+   "Basic attack the diver with your carry until the four marks complete and he is stunned before reaching his target."
+  ],
+  "w": "The leap puts you in the right place and the shield negates the most dangerous damage, then marks on the diver turn your defense into a stun that stops him in front of your team.",
+  "m": "From level 3 once your basic abilities are complete; it needs an ally in leap range, a diver or decisive projectile coming in, and the correct shield direction toward the danger.",
+  "f": "If you raised the shield in the wrong direction, do not stand still; move your body between the enemy and your ally, mark the diver until he is stunned, and save Flash to leave if their team collapses on you."
+ },
+ {
+  "t": "Glacial Fissure on the group, then marks into stun — full combo",
+  "q": "Ultimate knock-up and slow, then Winter's Bite and attacks",
+  "k": [
+   "R",
+   "Q",
+   "AA",
+   "AA"
+  ],
+  "s": [
+   "Cast Glacial Fissure on enemies grouped in a line or choke, or on whoever dived your backline, knocking them up and leaving slowing ice for 4 seconds.",
+   "Throw Winter's Bite at the most important target as they land or while slowed on the ice, applying the first mark and more slow.",
+   "Basic attack the target with your allies, because every attack after the first mark is a new mark while they cannot leave the ice quickly.",
+   "Complete the fourth mark so the target is stunned after the knock-up and slow, staying under your team's damage for a long time."
+  ],
+  "w": "The knock-up and slow hold the enemies still, and the marks afterwards turn that hold into a second stun on the most important target, so they do not escape between the two controls.",
+  "m": "From level 6 when the ultimate opens; best on grouped enemies or a diver who reached your carry with your team ready to hit the same target, and Flash before it only if it puts the fissure on several decisive enemies or saves your carry.",
+  "f": "If Glacial Fissure misses, do not chase alone; return beside your carry and rely on marks and shield until it comes back."
+ }
+]
