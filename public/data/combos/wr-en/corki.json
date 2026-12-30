@@ -1,1 +1,61 @@
-[{"t":"Short poke trade (1 → Ult → AA)","k":["1","4","AA"],"s":["Throw Skill 1 onto the target; it reveals them and deals area damage.","Fire Ult immediately through a clear line, since the missile explodes on the first enemy hit.","Step in for one AA only if the range is safe."],"w":"Skill 1 and Ult land back to back before the target can answer, and the AA adds damage without a long fight.","m":"Needs level 5, a stored Ult missile, and a line clear of minions. No Flash; keep Skill 2 for escape.","f":"If Skill 1 misses or the missile hits a minion, stop and back off; do not dive in with Skill 2."},{"t":"All-in for the kill (2 → 3 → AA → 1 → Ult → AA)","k":["2","3","AA","1","4","AA"],"s":["Use Skill 2 to go in only when the target is low and their escape or crowd control is down.","Turn on Skill 3 as soon as you land and keep facing the target to shred resistances.","Land an AA.","Throw Skill 1 onto the target.","Fire Ult through a clear line, ideally a Big One.","Finish with AA if it is still safe."],"w":"Skill 2 closes into AA and Skill 3 range, and the resistance shred sets the target up for Skill 1 and the missile.","m":"Needs level 5, a stored missile, and a near-certain kill. No Flash. Skill 2 is your only escape, and the Package does not empower it.","f":"If the target survives or their team collapses, stop chasing and return to your team; Skill 2 is already spent."},{"t":"Package big-missile barrage (Ult → Ult → Ult → Ult)","k":["4","4","4","4"],"s":["After picking up the Package, fire the first Big One from range at a clear target or group.","Fire the second Big One while keeping your distance.","Fire the third Big One before the enemy team spreads out.","Fire the fourth Big One at the weakest target or around the objective."],"w":"The Package gives four Big One missiles in a row, your strongest window to pressure the enemy before Dragon or Baron without diving in yourself.","m":"Land Ult on enemy champions six times to drop the Package, then pick it up before it expires. No Flash, and do not waste the big missiles on minions.","f":"If the Package drops somewhere dangerous or is about to expire, do not die for it; play with normal missiles and keep Skill 2 for escape."}]
+[
+  {
+    "t": "Bomb, attack and Big One — core poke combo",
+    "q": "Phosphorus Bomb, basic attack, Big One, basic attack",
+    "k": [
+      "1",
+      "AA",
+      "Ult",
+      "AA"
+    ],
+    "s": [
+      "Set your missile count first so the next missile is the Big One, and wait for a line clear of minions or a target held by an ally.",
+      "Land Skill 1 Phosphorus Bomb on the target for its magic damage and reveal, then basic attack with Hextech Munitions and Spellblade.",
+      "Fire your ultimate's Big One immediately down the clear line, finish with a basic attack if still in safe range, and step back behind your line."
+    ],
+    "w": "Safe ranged poke stacking magic, true and physical damage in one moment; its secret is preparing the Big One before you start, and the ultimate hit also moves you toward The Package.",
+    "m": "From level 5 when your ultimate unlocks, without Flash. Best before Dragon and Baron or on a damage dealer standing behind a busy frontline.",
+    "f": "If a minion blocks the missile line, do not fire the Big One into the wave; settle for bomb and attack and wait for a clear line or a blast on a minion hugging the target."
+  },
+  {
+    "t": "Gatling, bomb and woven missiles — full combo",
+    "q": "Gatling Gun, Phosphorus Bomb, basic attack, missile, basic attack, missile",
+    "k": [
+      "3",
+      "1",
+      "AA",
+      "Ult",
+      "AA",
+      "Ult"
+    ],
+    "s": [
+      "Start Skill 3 Gatling Gun close to the frontline and facing it, so armor and magic resist shred begins.",
+      "Land Skill 1 Phosphorus Bomb on the same shredded target, then basic attack with Spellblade and your true damage.",
+      "Fire an ultimate Missile Barrage missile, basic attack to shorten the next missile's wait, then another missile, staying close through the Gatling Gun's 4 seconds."
+    ],
+    "w": "Your highest sustained damage against tanks, because the shred raises every attack, bomb and missile after it while your true damage ignores defenses, and ultimate hits bring The Package closer.",
+    "m": "When the teamfight starts and their frontline sticks to yours, provided your flight skill Valkyrie stays ready to escape if a diver jumps you.",
+    "f": "If the target leaves the Gatling cone, do not chase him into his team; settle for missiles from range until the fight comes back to you."
+  },
+  {
+    "t": "Package before the objective and four Big Ones — Package combo",
+    "q": "Six ultimate hits, take The Package, four Big One missiles woven with basic attacks",
+    "k": [
+      "Ult",
+      "AA",
+      "Ult",
+      "AA",
+      "Ult",
+      "AA",
+      "Ult"
+    ],
+    "s": [
+      "Before Dragon or Baron, hit enemy champions with your ultimate Missile Barrage until you complete 6 hits and The Package is delivered; do not die before taking it.",
+      "Take The Package before it disappears after 15 seconds, and stand behind your frontline within Big One range, not within their divers' reach.",
+      "Fire the 4 Big One missiles into the group or the damage dealer, weaving a basic attack between them if in safe range, and save your flight skill Valkyrie for escape."
+    ],
+    "w": "Your strongest moment in this game, because 4 Big One missiles in a row weaken the whole enemy team before the real objective fight begins.",
+    "m": "When an important objective approaches and you can safely complete the 6 hits before it, provided your team starts the fight around your missiles, not before you take The Package.",
+    "f": "If the objective is delayed or The Package disappears, do not fight as if you still have it; return to normal missile poke and gather your hits again."
+  }
+]

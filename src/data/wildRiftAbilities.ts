@@ -865,47 +865,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Corki": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "الضرر الحقيقي 16% لا 20%، والحزمة (The Package) موجودة هنا فقط: ست إصابات بالمهارة الخارقة على الأبطال تنزلها وأخذها يمنح 4 صواريخ كبيرة ولا يقوي مهارة الطيران، والمهارة الخارقة من المستوى 5 و9 و13 وصاروخها يجهز كل 16 ثانية وتقصره الضربات العادية على الأبطال.",
+    "wrDiffEn": "True damage is 16% not 20%, and The Package exists only here: 6 ultimate hits on champions deliver it and picking it up grants 4 Big One missiles without empowering the flight skill; the ultimate arrives at levels 5, 9 and 13, its missile readies every 16 seconds and basic attacks on champions shorten that wait.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "HEXTECH MUNITIONS",
         "nameAr": "ذخائر الهيكستيك",
-        "descAr": "يتم تحويل نسبة مئوية من ضرر هجوم كوركي الأساسي إلى ضرر سحر. ويستطيع كوركي أحيانًا استعادة \"الحزمة\" داخل قاعدته، مما يمنحه سرعة الحركة وتعزيزًا لإلقاء قدرة فالكيري.",
-        "descEn": "A percentage of Corki's basic attack damage is converted into magic damage. Corki can occasionally retrieve The Package inside his base, granting him movement speed and an empowered cast of Valkyrie.",
+        "descAr": "شرح مبسط: ضرباتك العادية وتأثيرات نصل التعويذة (Spellblade) تلحق ضررا حقيقيا إضافيا قدره 16%، ويكبر مع ضرباتك الحرجة، فلا يوقفه درع ولا مقاومة سحر.",
+        "descEn": "Simple: your basic attacks and Spellblade effects deal 16% bonus true damage, growing with critical strikes, so neither armor nor magic resist stops it.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d09485518c31e0d585787136ad28c9d60a8498c5-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "PHOSPHORUS BOMB",
         "nameAr": "القنبلة الفسفورية",
-        "descAr": "يطلق كوركي قنبلة ضوئية على موقع معين، حيث يلحق ضرر السحر بالأعداء في المنطقة. كما يكشف هذا الهجوم الوحدات في المنطقة لفترة من الزمن.",
-        "descEn": "Corki fires a flash bomb at a target location, dealing magic damage to enemies in the area. This attack additionally reveals units in the area for a duration.",
+        "descAr": "شرح مبسط: قنبلة تنفجر في منطقة فتلحق ضررا سحريا قدره 60 / 120 / 185 / 240 زائد 110% من قوة هجومك الإضافية زائد 100% من قوة قدرتك، وتكشف المنطقة والأبطال المصابين.",
+        "descEn": "Simple: a bomb explodes in an area for 60 / 120 / 185 / 240 plus 110% bonus attack damage plus 100% ability power magic damage, revealing the area and champions hit.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/af69511c411057a1243622198ab68b2d61130fe1-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "VALKYRIE",
         "nameAr": "فالكيري",
-        "descAr": "يطير كوركي لمسافة قصيرة، حيث يلقي القنابل التي تترك خيطًا من النار يلحق الضرر بالخصوم الباقين فيه. طرد خاص: إذا كانت \"الحزمة\" بحوزة كوركي، يطير لمسافة أطول، وتتم الإطاحة بالأعداء جانبًا، كما يمتلك النطاق تأثير إبطاء ويلحق الضرر.",
-        "descEn": "Corki flies a short distance, dropping bombs that create a trail of fire that damages opponents who remain in it. Special Delivery: If Corki has The Package, the flight is longer, enemies are knocked aside and the zone slows and deals damage.",
+        "descAr": "شرح مبسط: تطير مسافة قصيرة فوق الجدران وتترك خط نار يدوم 2.5 ثانية يلحق ضررا سحريا مجموعه 150 / 250 / 350 / 450 زائد 60% من قوة هجومك الإضافية زائد 60% من قوة قدرتك لمن يبقى فيه.",
+        "descEn": "Simple: you fly a short distance over walls, leaving a fire trail for 2.5 seconds dealing 150 / 250 / 350 / 450 plus 60% bonus attack damage plus 60% ability power magic damage in total to enemies who stay inside.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/b40c6c22d5a2f0f2b90b0056e4629ca8503daa94-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "GATLING GUN",
-        "nameAr": "بندقية غاتلينغ",
-        "descAr": "يطلق كوركي النار بسرعة باستخدام بندقية غاتلينغ ضمن مخروط يتجه نحو هدفه الحالي، فيلحق الضرر ويقلص دروع ومقاومة سحر العدو.",
-        "descEn": "Corki's gatling gun rapidly fires in a cone towards his current target, dealing damage and reducing enemy Armor and Magic Resist.",
+        "nameAr": "رشاش غاتلينغ",
+        "descAr": "شرح مبسط: رشاش في مخروط أمامك مدة 4 ثوان يلحق ضررا فيزيائيا مجموعه 80 / 140 / 200 / 260 زائد 55% من قوة هجومك الإضافية، ويقلل درع الأعداء المصابين ومقاومة سحرهم بمقدار 12 / 14 / 16 / 18 مدة ثانيتين.",
+        "descEn": "Simple: a cone in front of you for 4 seconds deals 80 / 140 / 200 / 260 plus 55% bonus attack damage physical damage in total and reduces hit enemies' armor and magic resist by 12 / 14 / 16 / 18 for 2 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1c0f3cd441f305f77ba211595a796db7cab3e990-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "MISSILE BARRAGE",
         "nameAr": "وابل الصواريخ",
-        "descAr": "يطلق كوركي صاروخًا نحو موقع هدفه لينفجر لدى الارتطام، فيلحق الضرر بالأعداء في منطقة معينة. ويخزن كوركي الصواريخ بمرور الوقت، مع وجود حد أقصى. ويتحول كل ثالث صاروخ يتم إطلاقه إلى صاروخ ضخم، حيث يلحق ضررًا إضافيًا.",
-        "descEn": "Corki fires a missile toward his target location that explodes on impact, dealing damage to enemies in an area. Corki stores missiles over time, up to a maximum. Every third missile fired will be a Big One, dealing extra damage.",
+        "descAr": "شرح مبسط: تخزن حتى 4 صواريخ، وكل صاروخ يلحق ضررا فيزيائيا قدره 70 / 140 / 210 زائد 65% من قوة هجومك الإضافية وينفجر في أول عدو يصيبه، وكل صاروخ ثالث هو الصاروخ الكبير (Big One) بضرر قدره 140 / 210 / 280 زائد 130% من قوة هجومك الإضافية ومدى وانفجار أكبر.",
+        "descEn": "Simple: you store up to 4 missiles; each deals 70 / 140 / 210 plus 65% bonus attack damage physical damage and explodes on the first enemy hit, and every third is a Big One dealing 140 / 210 / 280 plus 130% bonus attack damage with more range and a wider blast.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1ed44a286e69cccbea36d38fd19fa24c6d077768-96x96.jpg?accountingTag=WR"
       }
     ]

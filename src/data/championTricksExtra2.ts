@@ -530,23 +530,53 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Corki: {
-    lol: {
-      titleAr: 'ضرب الرشاش E مع Q وتفعيل الـ True Damage Passive',
-      titleEn: 'Corki E Armor Shred & Sheen Rocket Weaving',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'فعل E (Gatling Gun) أثناء القتال لتكسير دروع الخصم قبل ما تضرب Q والـ Rockets.',
-        'اضرب AA بين كل صاروخ R لتفعيل Sheen / Trinity Force والـ Passive (Hextech Munitions True Damage).',
-        'احتفظ بـ W (Valkyrie) للهروب للخلف فوق الجدار وليس للدخول وسط الأعداء.'
+    "lol": {
+      "titleAr": "صاروخ كبير جاهز ورشاش يقلل المقاومة وضرر حقيقي",
+      "titleEn": "Ready Big One, Gatling Shred and True Damage",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "احسب صواريخ وابل الصواريخ (Missile Barrage) وادخل القتال والصاروخ الكبير (Big One) جاهز أو يفصله صاروخ واحد، ولا تفرغه على التوابع قبل هدف مهم.",
+        "شغل رشاش غاتلينغ (Gatling Gun) وأنت مواجه الصف الأمامي، ثم ناوب بين الضربة العادية والقنبلة الفسفورية (Phosphorus Bomb) والصواريخ حتى يبقى تقليل المقاومة عاملا.",
+        "كل ضربة عادية بين الصواريخ تستفيد من ذخائر الهيكستيك (Hextech Munitions) ومن نصل التعويذة (Spellblade) وتقصر انتظار الصاروخ التالي، فلا ترم الصواريخ وحدها وأنت في مدى ضرب آمن.",
+        "استخدم القنبلة الفسفورية (Phosphorus Bomb) لكشف العشب ومداخل النهر قبل عبورها، فكشفها يدوم 6 ثوان ويحميك من كمين.",
+        "ألق رشاش غاتلينغ (Gatling Gun) أثناء طيران فالكيري (Valkyrie) حين تهرب من غائص، فيلحقه تقليل المقاومة والنار وأنت تبتعد فوق الجدار.",
+        "صوب الصاروخ على تابع ملاصق للبطل حين يختبئ خلف موجته، فيصيبه انفجار المنطقة، واختر خطا خاليا من التوابع حين تريد الصاروخ نفسه على البطل."
       ],
-      tipsEn: [
-        'Keep E facing enemies during trades to shred armor/MR continuously.',
-        'Weave auto-attacks between R rockets to maximize Sheen + Passive True Damage.',
-        'Hold W defensively for wall escapes.'
+      "tipsEn": [
+        "Count your Missile Barrage stock and enter fights with a Big One ready or one missile away; do not spend it on minions before an important objective.",
+        "Start Gatling Gun while facing the frontline, then weave basic attack, Phosphorus Bomb and missiles so the resistance shred stays active.",
+        "Every basic attack between missiles uses Hextech Munitions and Spellblade and shortens the next missile's wait, so do not fire missiles alone while in safe attack range.",
+        "Use Phosphorus Bomb to reveal brush and river entrances before crossing them; the reveal lasts 6 seconds and guards you from ambushes.",
+        "Cast Gatling Gun during Valkyrie flight when escaping a diver, so shred and fire follow him while you leave over the wall.",
+        "Aim a missile at a minion hugging the champion when he hides behind his wave so the blast touches him, and pick a clear line when you want the missile itself on the champion."
       ],
-      summaryAr: 'تكسير الدروع بـ E وربط الضربات العادية بالصواريخ يضاعف ضرر Corki.',
-      summaryEn: 'E shred plus Sheen-woven R rockets melt frontline and carries alike.'
+      "summaryAr": "ذخيرة محسوبة وتقليل مقاومة يجعل كل ضربة وصاروخ أثقل.",
+      "summaryEn": "Counted ammunition and shred make every attack and missile heavier."
+    },
+    "wr": {
+      "titleAr": "حزمة قبل الهدف وصواريخ كبيرة وضرر حقيقي",
+      "titleEn": "Package Before the Objective, Big Ones and True Damage",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "أصب أبطال العدو بمهارتك الخارقة وابل الصواريخ (Missile Barrage) ست مرات قبل التنين أو البارون، ثم خذ الحزمة (The Package) قبل اختفائها واضرب صواريخها الكبيرة الأربعة من بعيد.",
+        "احسب صواريخك وادخل القتال والصاروخ الكبير (Big One) جاهز أو يفصله صاروخ واحد، ولا تفرغه على التوابع قبل هدف مهم.",
+        "شغل رشاش غاتلينغ (Gatling Gun) وأنت قريب ومواجه الصف الأمامي، ثم ناوب بين الضربة العادية والقنبلة الفسفورية (Phosphorus Bomb) والصواريخ حتى يبقى تقليل المقاومة عاملا.",
+        "كل ضربة عادية بين الصواريخ تستفيد من ذخائر الهيكستيك (Hextech Munitions) ومن نصل التعويذة (Spellblade) وتقصر انتظار الصاروخ التالي، فلا ترم الصواريخ وحدها وأنت في مدى ضرب آمن.",
+        "استخدم القنبلة الفسفورية (Phosphorus Bomb) لكشف العشب ومداخل النهر قبل عبورها، فتكشف المنطقة والأبطال المصابين وتحميك من كمين.",
+        "صوب الصاروخ على تابع ملاصق للبطل حين يختبئ خلف موجته، فيصيبه انفجار المنطقة، واختر خطا خاليا من التوابع حين تريد الصاروخ نفسه على البطل."
+      ],
+      "tipsEn": [
+        "Hit enemy champions with your ultimate, Missile Barrage, 6 times before Dragon or Baron, then take The Package before it disappears and fire its 4 Big One missiles from range.",
+        "Count your missiles and enter fights with a Big One ready or one missile away; do not spend it on minions before an important objective.",
+        "Start Gatling Gun close and facing the frontline, then weave basic attack, Phosphorus Bomb and missiles so the resistance shred stays active.",
+        "Every basic attack between missiles uses Hextech Munitions and Spellblade and shortens the next missile's wait, so do not fire missiles alone while in safe attack range.",
+        "Use Phosphorus Bomb to reveal brush and river entrances before crossing them; it reveals the area and champions hit and guards you from ambushes.",
+        "Aim a missile at a minion hugging the champion when he hides behind his wave so the blast touches him, and pick a clear line when you want the missile itself on the champion."
+      ],
+      "summaryAr": "ست إصابات تنزل الحزمة، وأربعة صواريخ كبيرة تقلب قتال الهدف.",
+      "summaryEn": "Six hits deliver The Package, and four Big One missiles flip the objective fight."
     }
   },
   Elise: {

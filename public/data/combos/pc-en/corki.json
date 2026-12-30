@@ -1,1 +1,58 @@
-[{"t":"Quick long-range burst (Q → R → AA)","k":["Q","R","AA"],"s":["Throw Q onto the target; it reveals them and deals area damage.","Fire R immediately through a clear line, since the missile explodes on the first enemy hit; a ready Big One is best.","Step in for one AA only if the range is safe, to add Passive true damage."],"w":"Q and R land back to back before the target can answer, and the AA adds damage without committing to a long fight.","m":"Needs level 6, a stored R missile, and a missile line clear of minions. No Flash. PC Corki has no Package.","f":"If Q misses or the missile hits a minion, stop and back off; do not spend W to force it."},{"t":"Extended shred fight (E → Q → R → AA → AA → R → AA → AA → R)","k":["E","Q","R","AA","AA","R","AA","AA","R"],"s":["Turn on E as you enter fighting range and keep facing the target to shred Armor and Magic Resist.","Throw Q immediately while still facing them.","Fire R through a clear line.","Land an AA.","Land a second AA while keeping E pointed at them.","Fire the second R.","Land an AA.","Land a second AA.","Finish with R, ideally the Big One if your missile count is set up."],"w":"E weakens the target's resistances first, then alternating AAs and missiles keeps damage flowing and uses Passive on every hit.","m":"Needs level 6, stored missiles, and safe range to keep facing the target. No Flash; keep W for escape.","f":"If the target leaves the E cone or danger closes in, break off or use W to escape instead of chasing."},{"t":"All-in for the kill (W → E → AA → R → AA → Q → AA → R → AA)","k":["W","E","AA","R","AA","Q","AA","R","AA"],"s":["Use W to go in only when the kill is nearly certain and the enemy's dangerous crowd control is down.","Turn on E as soon as you land and keep facing the target.","Land an AA.","Fire R through a clear line.","Land an AA.","Throw Q onto the target.","Land an AA.","Fire the second R, ideally a Big One.","Finish with AA if it is still safe."],"w":"W closes into AA and E range, and the resistance shred sets the target up for the missiles and hits that follow.","m":"Needs level 6, stored missiles, and a low or team-locked target. No Flash. There is no Package on PC, and W is your only escape.","f":"If the target survives or their team collapses, stop chasing; W is spent, so return to your team at once."}]
+[
+  {
+    "t": "Bomb, attack and Big One — core poke combo",
+    "q": "Phosphorus Bomb, basic attack, Big One, basic attack",
+    "k": [
+      "Q",
+      "AA",
+      "R",
+      "AA"
+    ],
+    "s": [
+      "Set your missile count first so the next missile is the Big One, and wait for a line clear of minions or a target held by an ally.",
+      "Land Phosphorus Bomb on the target for its magic damage and reveal, then basic attack with Hextech Munitions and Spellblade.",
+      "Fire the Big One immediately down the clear line for its doubled damage, finish with a basic attack if still in safe range, and step back behind your line."
+    ],
+    "w": "Safe ranged poke stacking magic, true and physical damage in one moment; its secret is preparing the Big One before you start, not after.",
+    "m": "From level 6 when missiles unlock, without Flash. Best before Dragon and Baron or on a damage dealer standing behind a busy frontline.",
+    "f": "If a minion blocks the missile line, do not fire the Big One into the wave; settle for bomb and attack and wait for a clear line or a blast on a minion hugging the target."
+  },
+  {
+    "t": "Gatling, bomb and woven missiles — full combo",
+    "q": "Gatling Gun, Phosphorus Bomb, basic attack, missile, basic attack, missile",
+    "k": [
+      "E",
+      "Q",
+      "AA",
+      "R",
+      "AA",
+      "R"
+    ],
+    "s": [
+      "Start Gatling Gun facing the frontline and close to it, so armor and magic resist shred begins and stacks quickly.",
+      "Land Phosphorus Bomb on the same shredded target, then basic attack with Spellblade and your true damage.",
+      "Fire a Missile Barrage missile, basic attack to shorten the next missile's wait, then another missile, keeping your facing through the Gatling Gun's 4 seconds."
+    ],
+    "w": "Your highest sustained damage against tanks, because the shred raises every attack, bomb and missile after it while your true damage ignores defenses.",
+    "m": "When the teamfight starts and their frontline sticks to yours, provided Valkyrie stays ready to escape if a diver jumps you.",
+    "f": "If the target turns and leaves the Gatling cone, do not chase him into his team; settle for missiles from range until the fight comes back to you."
+  },
+  {
+    "t": "Escape flight, Gatling and last missile — survival counter",
+    "q": "Valkyrie backward over a wall with Gatling Gun, Phosphorus Bomb, Big One",
+    "k": [
+      "W",
+      "E",
+      "Q",
+      "R"
+    ],
+    "s": [
+      "When a diver jumps you, start Gatling Gun and fly backward over a wall with Valkyrie while it runs, so shred and the fire trail follow him as you leave.",
+      "Land behind your line and drop Phosphorus Bomb on the same diver, shredded and revealed in front of your whole team.",
+      "Finish with the Big One if it is ready and its line is clear, then keep basic attacking from your safe spot and do not walk forward again."
+    ],
+    "w": "It turns your only escape into a painful answer, because Gatling Gun runs during the flight and the diver finds himself shredded before your whole team.",
+    "m": "Against one diver who spends his dash on you, provided a wall or allied line waits behind you and you have mana for all three abilities.",
+    "f": "If the Big One is not ready, do not wait for it in a dangerous spot; settle for the bomb and basic attacks until your missiles return."
+  }
+]

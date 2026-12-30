@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"AAs deal bonus true damage equal to 20% AD, including Sheen procs and scaling with critical strikes. PC Corki has no Package."},{"k":"Q","d":"Area bomb that reveals enemies hit. Use it to poke, clear waves, and check brush before walking up."},{"k":"W","d":"Short flight over walls that leaves a fire trail. It is your only escape, so go in with it only for a near-certain kill."},{"k":"E","d":"Frontal gatling cone that damages and shreds Armor and Magic Resist while you face the target. Keep facing them as you move and attack."},{"k":"R","d":"Stores up to 4 missiles, with every third a bigger, stronger Big One. Missiles explode on the first enemy hit, so pick a line clear of minions."}],"tricks":["Track your missiles and enter fights with Big One ready or one shot away; do not waste it on minions before an important fight.","Turn on E as you enter a fight, keep facing the target, then alternate AAs, Q, and missiles.","Every AA between missiles uses Passive, so do not only fire missiles when safe attack range is available.","Use Q to check brush and dark areas before walking toward them.","Save W to escape over walls or dodge a lethal ability; going in without a certain kill puts you in danger."],"tips":["The usual skill order is Q, then E, then W, taking R whenever available.","Play from the safest long range and keep moving between missiles instead of standing still.","Your power rises sharply with first items and stored missiles, so do not risk early dives without team support."],"with":["Lock targets down so Q and missiles land easily, and peel divers off him.","Play around his missile poke before objectives instead of starting fights while he has no missiles stored.","Follow the E resistance shred and focus damage on the same target."],"against":["Pressure him early, strafe against his missiles, and do not stand in a line behind each other.","Stay out of the E cone, and punish him at once if he spends W to engage or escape.","Keep minions between you and his missiles so they explode on the wave instead of reaching you."]}
+{
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Hextech Munitions: no cost and no cooldown. Simple: every basic attack deals bonus true damage equal to 20% of your attack damage, and critical strikes grow it, so neither armor nor magic resist stops it. Detailed: How it works: Spellblade effects and Runaan's Hurricane bolts also deal bonus true damage equal to 20% of their pre-mitigation damage, so weaving an ability and a basic attack doubles its value. When and why: land a basic attack between every ability and missile whenever you are in safe range; it is a large share of your damage against tanks. Common mistake: firing missiles alone from range while you could attack safely, throwing away all the true damage."
+    },
+    {
+      "k": "Q",
+      "d": "Phosphorus Bomb: costs 60 / 65 / 70 / 75 / 80 mana, cooldown 9 / 8.5 / 8 / 7.5 / 7 seconds, range 825. Simple: a bomb explodes at the target location for 60 / 105 / 150 / 195 / 240 plus 125% bonus attack damage plus 100% ability power magic damage, revealing the area and champions hit for 6 seconds. Detailed: How it works: it is your main magic hit and your scouting tool, checking brush and river entrances and hitting enemies hiding behind minions because it is an area, not a first-hit skillshot. When and why: poke in lane while clearing the wave, and open with it before a Big One when an ally holds the target. Common mistake: spending it on minions alone every time, draining mana and losing both reveal and champion pressure."
+    },
+    {
+      "k": "W",
+      "d": "Valkyrie: costs 80 / 85 / 90 / 95 / 100 mana, cooldown 20 / 18 / 16 / 14 / 12 seconds, range up to 600. Simple: you fly a short distance over walls, leaving fire patches for 2.5 seconds dealing up to 150 / 225 / 300 / 375 / 450 plus 200% bonus attack damage plus 150% ability power magic damage to enemies who stay inside. Detailed: How it works: it is your only escape; Gatling Gun can be cast during the flight, and Phosphorus Bomb and Missile Barrage can be buffered during it too. When and why: escape over a wall, dodge a lethal ability or reposition behind your line, and only go in for a near-certain kill with a safe exit. Common mistake: flying forward to chase, then standing with no escape in front of divers."
+    },
+    {
+      "k": "E",
+      "d": "Gatling Gun: costs 50 / 55 / 60 / 65 / 70 mana, cooldown 12 seconds. Simple: a cone in front of you for 4 seconds deals 80 / 130 / 180 / 230 / 280 plus 240% bonus attack damage physical damage in total and reduces hit enemies' armor and magic resist by up to 12 / 14 / 16 / 18 / 20. Detailed: How it works: the reduction stacks to four quickly, lasts 2 seconds after the last hit and refreshes while the fire continues; you can move, attack and fire missiles during it as long as you keep facing the target. When and why: start it when the real fight begins and on the frontline, since the shred raises your whole team's physical and magic damage. Common mistake: starting it with your back turned or out of range, wasting its whole duration and shred."
+    },
+    {
+      "k": "R",
+      "d": "Missile Barrage: each missile costs 35 mana, 2 second cast cooldown, range 1300. Simple: you store up to 4 missiles; each deals 100 / 190 / 280 plus 90% bonus attack damage physical damage and explodes on the first enemy hit, and every third is a Big One dealing double, 200 / 380 / 560 plus 180% bonus attack damage, with more range and a wider blast. Detailed: How it works: a new missile readies every 20 seconds, basic attacks on champions cut that wait by 2 to 6 seconds based on critical strike chance, you gain 2 charges on learning it and a full stock on respawn, and there is no Package in this game. When and why: poke before important objectives and finish runners, counting your stock so you enter fights with a Big One ready or close. Common mistake: emptying all 4 missiles on minions before an important fight, then entering with no ammunition."
+    }
+  ],
+  "tricks": [
+    "Count your Missile Barrage stock and enter fights with a Big One ready or one missile away; do not spend it on minions before an important objective.",
+    "Start Gatling Gun while facing the frontline, then weave basic attack, Phosphorus Bomb and missiles so the resistance shred stays active.",
+    "Every basic attack between missiles uses Hextech Munitions and Spellblade and shortens the next missile's wait, so do not fire missiles alone while in safe attack range.",
+    "Use Phosphorus Bomb to reveal brush and river entrances before crossing them; the reveal lasts 6 seconds and guards you from ambushes.",
+    "Cast Gatling Gun during Valkyrie flight when escaping a diver, so shred and fire follow him while you leave over the wall.",
+    "Aim a missile at a minion hugging the champion when he hides behind his wave so the blast touches him, and pick a clear line when you want the missile itself on the champion."
+  ],
+  "tips": [
+    "How to play as him: max Phosphorus Bomb, then Gatling Gun, then Valkyrie, with Missile Barrage at levels 6, 11 and 16; usually start Gatling Gun for a strong first trade, then Phosphorus Bomb.",
+    "How to play as him: play at the longest safe range and poke with missiles before the fight, step into attack range when the enemy is busy with your frontline, and save Valkyrie for escape, not entry.",
+    "How to play as him: your power grows with Essence Reaver and critical strikes because they grow your true damage and speed your missile recharge, so do not force a losing fight before your items."
+  ],
+  "with": [
+    "How to play with him: hold or slow the target so his bomb and missiles land, and peel divers off him since he has no control and no escape except Valkyrie.",
+    "How to play with him: let him weaken the enemy team with missiles before Dragon and Baron, and do not start while he has no missiles stored.",
+    "How to play with him: focus whoever Gatling Gun has shredded, since its armor and magic resist reduction raises the whole team's damage."
+  ],
+  "against": [
+    "How to play against him: move side to side between missiles and never stand in one line; keep minions between you and him when you want to block the missile itself.",
+    "How to play against him: do not stand in the Gatling Gun cone, and punish him immediately if he spends Valkyrie to enter or escape, since it is his only way out.",
+    "How to play against him: pressure him early before his items and missiles, and buy health with mixed defenses because his damage is physical, magic and true together, so one defense type is not enough."
+  ]
+}

@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Basic attacks and Spellblade procs deal 16% bonus true damage. Landing Ult on enemy champions six times drops the Package; picking it up grants 4 Big One missiles. It does not empower Skill 2."},{"k":"1","d":"Area bomb that reveals enemies hit. Use it to poke from range and check brush safely."},{"k":"2","d":"Short flight that leaves a fire trail. It is only an escape and repositioning tool, with no stronger Package version."},{"k":"3","d":"Frontal gatling cone that deals damage and shreds Armor and Magic Resist while you face the target."},{"k":"Ult","d":"Stores up to 4 missiles, with every third a bigger, stronger Big One. Missiles explode on the first enemy hit, and attacking champions speeds up recharge."}],"tricks":["Prepare a Big One before Dragon or Baron by firing small missiles early, and watch the missile counter.","Land Ult on enemy champions six times before an objective so the Package drops, pick it up before it expires, and fire all 4 big missiles from range.","Use Skill 1 to check brush and river entrances without walking into fog.","Turn on Skill 3 and keep facing the target for its full duration so the resistance shred is not wasted.","Hit enemies standing beside minions so the missile splash clips them, but pick a clear line when the missile must reach the champion."],"tips":["Play for long-range poke and do not enter AA range unless Skill 2 is ready for escape.","Your power spikes at level 5, with the Package, and after items, so do not risk early dives.","The usual skill order is Skill 1, then 3, then 2, taking Ult whenever available."],"with":["When he picks up the Package, start the fight around his big missiles and protect him while he fires from range.","Let him weaken enemies with Ult before objectives, and lock targets down so his missiles land.","Follow the Skill 3 resistance shred and focus damage on the same target."],"against":["Pressure him early, strafe against his missiles, and do not group when Big One or the Package is ready.","Punish him at once if he spends Skill 2, because he has no other escape.","Do not let him land Ult on champions six times for free before Dragon or Baron, because the Package gives him 4 big missiles."]}
+{
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Hextech Munitions: no cost and no cooldown. Simple: your basic attacks and Spellblade effects deal 16% bonus true damage, growing with critical strikes, so neither armor nor magic resist stops it. Detailed: How it works: hitting enemy champions with your ultimate, Missile Barrage, 6 times delivers The Package to you; picking it up grants 4 Big One missiles, it lasts 15 seconds, and it does not empower your flight skill here. When and why: land a basic attack between every ability and missile, and gather the 6 ultimate hits before Dragon or Baron so you take The Package and fight with its big missiles. Common mistake: leaving The Package until it disappears, or dying before picking it up and losing your progress toward it."
+    },
+    {
+      "k": "1",
+      "d": "Phosphorus Bomb: costs 60 / 65 / 70 / 75 mana, cooldown 9 / 8 / 7 / 6 seconds. Simple: a bomb explodes in an area for 60 / 120 / 185 / 240 plus 110% bonus attack damage plus 100% ability power magic damage, revealing the area and champions hit. Detailed: How it works: it is your main magic hit and your scouting tool, checking brush and river entrances and hitting enemies hiding behind minions because it is an area, not a first-hit skillshot. When and why: poke in lane while clearing the wave, and open with it before a Big One when an ally holds the target. Common mistake: spending it on minions alone every time, draining mana and losing both reveal and champion pressure."
+    },
+    {
+      "k": "2",
+      "d": "Valkyrie: costs 80 / 85 / 90 / 95 mana, cooldown 18 / 16 / 14 / 12 seconds. Simple: you fly a short distance over walls, leaving a fire trail for 2.5 seconds dealing 150 / 250 / 350 / 450 plus 60% bonus attack damage plus 60% ability power magic damage in total to enemies who stay inside. Detailed: How it works: it is your escape and repositioning tool, and The Package grants it no longer flight, knock-aside or slow in this game, so expect nothing beyond the flight and the fire trail. When and why: escape over a wall, dodge a lethal ability or reposition behind your line, and only go in for a near-certain kill with a safe exit. Common mistake: flying forward to chase, then standing with no escape in front of divers."
+    },
+    {
+      "k": "3",
+      "d": "Gatling Gun: costs 50 / 60 / 70 / 80 mana, cooldown 12 seconds. Simple: a cone in front of you for 4 seconds deals 80 / 140 / 200 / 260 plus 55% bonus attack damage physical damage in total and reduces hit enemies' armor and magic resist by 12 / 14 / 16 / 18 for 2 seconds. Detailed: How it works: you can move, attack and fire missiles during it, and it keeps facing a nearby target, so stay close and facing him to avoid wasting its duration. When and why: start it when the real fight begins and on the frontline, since the shred raises your whole team's physical and magic damage. Common mistake: starting it from far away or while fleeing with your back to the enemy, wasting both fire and shred."
+    },
+    {
+      "k": "Ult",
+      "d": "Missile Barrage: each missile costs 20 mana, 2 second cast cooldown. Simple: you store up to 4 missiles; each deals 70 / 140 / 210 plus 65% bonus attack damage physical damage and explodes on the first enemy hit, and every third is a Big One dealing 140 / 210 / 280 plus 130% bonus attack damage with more range and a wider blast. Detailed: How it works: a new missile readies every 16 seconds, every basic attack on a champion cuts that wait by 2 seconds, and 6 ultimate hits on champions deliver The Package, granting 4 Big One missiles when picked up. When and why: poke before important objectives, gather The Package and finish runners, counting your stock so you enter fights with a Big One ready. Common mistake: emptying missiles on minions before an important fight, then entering with no ammunition and no Package close."
+    }
+  ],
+  "tricks": [
+    "Hit enemy champions with your ultimate, Missile Barrage, 6 times before Dragon or Baron, then take The Package before it disappears and fire its 4 Big One missiles from range.",
+    "Count your missiles and enter fights with a Big One ready or one missile away; do not spend it on minions before an important objective.",
+    "Start Gatling Gun close and facing the frontline, then weave basic attack, Phosphorus Bomb and missiles so the resistance shred stays active.",
+    "Every basic attack between missiles uses Hextech Munitions and Spellblade and shortens the next missile's wait, so do not fire missiles alone while in safe attack range.",
+    "Use Phosphorus Bomb to reveal brush and river entrances before crossing them; it reveals the area and champions hit and guards you from ambushes.",
+    "Aim a missile at a minion hugging the champion when he hides behind his wave so the blast touches him, and pick a clear line when you want the missile itself on the champion."
+  ],
+  "tips": [
+    "How to play as him: max Skill 1 Phosphorus Bomb, then Skill 3 Gatling Gun, then Skill 2 Valkyrie, with the ultimate at levels 5, 9 and 13.",
+    "How to play as him: play at the longest safe range and poke with missiles before the fight, gather the 6 ultimate hits to take The Package before the important objective, and save your flight skill for escape, not entry.",
+    "How to play as him: your power grows at level 5, with The Package, and after Essence Reaver and critical strikes, so do not force a losing early fight with no ammunition."
+  ],
+  "with": [
+    "How to play with him: when he takes The Package, start the fight around his 4 Big One missiles and protect him while he fires from range.",
+    "How to play with him: hold the target so his bomb and missiles land, let him weaken the enemy team before Dragon and Baron, and do not start while he has no missiles stored.",
+    "How to play with him: focus whoever Gatling Gun has shredded, since its armor and magic resist reduction raises the whole team's damage."
+  ],
+  "against": [
+    "How to play against him: move side to side between missiles and do not group while a Big One or The Package is ready; keep minions between you and him to block the missile itself.",
+    "How to play against him: do not give him 6 free ultimate hits before Dragon or Baron, since The Package grants him 4 Big One missiles that can flip the fight.",
+    "How to play against him: punish him immediately if he spends Valkyrie, pressure him early before his items, and buy health with mixed defenses because his damage is physical, magic and true together."
+  ]
+}
