@@ -917,41 +917,41 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
       {
         "slot": "Passive",
         "nameEn": "HEMORRHAGE",
-        "nameAr": "نزيف",
-        "descAr": "تتسبب هجمات داريوس وقدرات ضرره بنزيف الأعداء مع إلحاق الضرر المادي بمرور الوقت، مع وجود حد أقصى للتكدس. ولدى بلوغ كامل رزم التكدس، يكسب داريوس \"جبروت نوكسوس\" لبضعة ثوانٍ، حيث يكسب ضرر الهجوم ويطبق كامل رزم النزيف المتكدسة بدلًا من تطبيق واحدة فقط.",
-        "descEn": "Darius's attacks and damaging abilities cause enemies to bleed for physical damage over time, stacking up to a cap. Upon reaching full stacks, Darius gains Noxian Might for a few seconds, gaining Attack Damage and applying full stacks of Hemorrhage instead of 1.",
+        "nameAr": "النزيف",
+        "descAr": "شرح مبسط: ضرباتك ومهاراتك المؤذية تضع طبقة نزيف مدة 5 ثوان تتراكم حتى 5 طبقات، وكل طبقة تلحق ضررا فيزيائيا مجموعه 18 إلى 46 بحسب مستواك زائد 40% من قوة هجومك الإضافية حتى 90 إلى 230 زائد 200% عند خمس طبقات، وحين تكملها على بطل أو تقتل بمهارتك الخارقة تدخل جبروت نوكسوس (Noxian Might) مدة 5 ثوان بقوة هجوم إضافية قدرها 32 إلى 236 وتضع كل إصابة خمس طبقات فورا.",
+        "descEn": "Simple: your attacks and damaging abilities apply a bleed stack for 5 seconds, stacking up to 5 times; each stack deals 18 to 46 by level plus 40% bonus attack damage physical damage in total, up to 90 to 230 plus 200% at five stacks, and completing them on a champion or killing with your ultimate grants Noxian Might for 5 seconds with 32 to 236 bonus attack damage and five stacks applied at once per hit.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/269560c41111ef1c8af80713e311d295a0f936a2-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "DECIMATE",
-        "nameAr": "الهلاك الكبير",
-        "descAr": "يتحضر داريوس ثم يطوح بفأسه في دائرة واسعة. ويتلقى الأعداء المصابون بالنصل ضررًا أكبر ممن يصابون بقبضته. ويعالج داريوس حسب أبطال العدو المصابين بالنصل، كما يطبق تأثير النزيف.",
-        "descEn": "Darius winds up and swings his axe in a wide circle. Enemies struck by the blade take more damage than those struck by the handle. Darius heals based on enemy champions hit by the blade, and applies Hemorrhage.",
+        "nameAr": "الإبادة",
+        "descAr": "شرح مبسط: تجهز فأسك 0.75 ثانية ثم تكنس حولك، فيلحق النصل الخارجي ضررا فيزيائيا قدره 50 / 90 / 130 / 170 زائد 100 / 115 / 130 / 145% من قوة هجومك ويضع طبقة نزيف ويعالجك بنسبة 15% من صحتك الناقصة عن كل بطل أو وحش كبير يصيبه حتى 45%، والمقبض الداخلي يلحق 35% فقط من الضرر بلا طبقة ولا علاج.",
+        "descEn": "Simple: you heft your axe for 0.75 seconds and swing around you; the outer blade deals 50 / 90 / 130 / 170 plus 100 / 115 / 130 / 145% attack damage physical damage, applies a bleed stack and heals you for 15% of your missing health per champion or large monster hit, up to 45%, while the inner handle deals only 35% damage with no stack or heal.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/330afd292d27e0292d00436f070e91b3fe47c251-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "CRIPPLING STRIKE",
-        "nameAr": "ضربة الإعاقة",
-        "descAr": "يعزز داريوس هجومه التالي لإلحاق ضرر إضافي مع تأثير إبطاء كبير.",
-        "descEn": "Darius empowers his next attack to deal additional damage with a large slow.",
+        "nameAr": "الضربة المعيقة",
+        "descAr": "شرح مبسط: ضربتك العادية التالية خلال 4 ثوان يزيد مداها 25 وتلحق ضررا فيزيائيا إضافيا قدره 30 / 40 / 50 / 60% من قوة هجومك وتبطئ الهدف بنسبة 90% مدة ثانية وتعيد ضبط مؤقت ضربتك، وإن قتلت هدفها ردت إليك كل المانا ونصف انتظارها.",
+        "descEn": "Simple: your next basic attack within 4 seconds gains 25 range, deals 30 / 40 / 50 / 60% attack damage bonus physical damage, slows by 90% for 1 second and resets your attack timer, and killing the target refunds all the mana and half the cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/51f4e334929de95f79d1c6642a6e2773abde0c3f-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "APPREHEND",
-        "nameAr": "الاعتقال",
-        "descAr": "يشحذ داريوس فأسه، فيجعل تأثيره الكامن ضرره المادي يتجاهل نسبة مئوية من دروع هدفه. ولدى تفعيله، يكتسح داريوس أعداءه بخطاف فأسه ويسحبهم إليه.",
-        "descEn": "Darius hones his axe, passively causing his physical damage to ignore a percentage of his target's Armor. When activated, Darius sweeps up his enemies with his axe's hook and pulls them to him.",
+        "nameAr": "القبض",
+        "descAr": "شرح مبسط: سلبيا يمنحك اختراق درع قدره 15 / 22 / 29 / 36% في كل وقت، وتفعيله يسحب الأعداء في مخروط أمامك إليك فيرتدون عنك 150 وحدة ويبطؤون بنسبة 40% مدة 1.5 ثانية ويكشف المنطقة مدة ثانية، ولا ضرر له ولا يضع طبقة نزيف.",
+        "descEn": "Simple: passively it grants 15 / 22 / 29 / 36% armor penetration at all times, and activating it pulls enemies in a cone in front of you toward you so they rebound 150 units off you and are slowed by 40% for 1.5 seconds, revealing the area for 1 second; it deals no damage and applies no bleed stack.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/cd279d88756f7525b2cc6ef82a12a22a5cc0d629-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "NOXIAN GUILLOTINE",
         "nameAr": "مقصلة نوكسوس",
-        "descAr": "يقفز داريوس باتجاه بطل معاد، ويكيل له ضربة مميتة، حيث يلحق به الضرر الحقيقي. ويزداد هذا الضرر لكل تكدس رزمة من النزيف على الهدف. إن كانت الضربة القاضية عبر مقصلة النوكسوس، يتم تجديد فترة تبريدها لفترة وجيزة، مما يمنح \"جبروت نوكسوس\" ويتسبب بهرب الأتباع والوحوش الموجودة في الجوار.",
-        "descEn": "Darius leaps to an enemy champion and strikes a lethal blow, dealing true damage. This damage is increased for each stack of Hemorrhage on the target. If Noxian Guillotine is a killing blow, its cooldown is refreshed, granting Noxian Might and causing nearby minions and monsters to flee.",
+        "descAr": "شرح مبسط: تقفز على بطل عدو فتلحق به ضررا حقيقيا قدره 125 / 250 / 375 زائد 75% من قوة هجومك الإضافية يزيد بنسبة 20% مع كل طبقة نزيف عليه حتى 250 / 500 / 750 زائد 150% عند خمس طبقات، وإن مات خلال 0.15 ثانية بعد الضربة تجدد انتظار مهارتك الخارقة كاملا وردت ماناها ودخلت جبروت نوكسوس (Noxian Might).",
+        "descEn": "Simple: you leap to an enemy champion for 125 / 250 / 375 plus 75% bonus attack damage true damage, increased by 20% for each bleed stack on them, up to 250 / 500 / 750 plus 150% at five stacks, and if they die within 0.15 seconds after the hit your ultimate cooldown resets completely, its mana is refunded and you gain Noxian Might.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/23d9a7331e9019364dc22163676e858206a8fb18-96x96.jpg?accountingTag=WR"
       }
     ]

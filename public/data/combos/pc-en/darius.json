@@ -1,1 +1,65 @@
-[{"t":"Lane Trade — Darius (Q → AA → W)","q":"Q blade → AA → W","k":["Q","AA","W"],"s":["Cast Q at outer-blade distance, not point-blank: only the blade applies a Hemorrhage stack and heals you; the inner handle gives neither.","Basic attack the same target while he is still close: second stack.","W immediately after the attack: it resets your swing, lands the third stack, and slows him by 90% for 1 second."],"w":"A short three-stack trade with Q healing, without spending E, your only pull.","m":"Works once Q and W are unlocked, no Flash needed. The blade must connect; if he is hugging you, step back during the Q windup.","f":"If Q hits with the handle or misses, do not take a long trade on stacks you do not have; back off, wait for Q, and save E for his escape or dash."},{"t":"Full Combo — Darius (E → AA → W → Q → AA → AA → R)","q":"E pull → AA → W → Q blade → AA → AA (5 stacks) → R","k":["E","AA","W","Q","AA","AA","R"],"s":["E pulls the target to you and slows him, but E itself applies no Hemorrhage stack.","AA as soon as he arrives: first stack.","W right after: a reset attack for the second stack and a 90% slow that keeps him inside Q range.","Q while stepping back so he lands on the outer blade: third stack and healing; the handle applies no stack.","AA for the fourth stack on the same target.","AA for the fifth: Hemorrhage is full and Noxian Might grants a large AD boost.","Only now R: its true damage rises 20% per stack and doubles at five, and a kill opens a recast within 20 seconds."],"w":"The most reliable route to five stacks into an R execute; after the kill, your next attack or Q blade instantly applies five stacks to a new target to chain on.","m":"Requires R from level 6, no Flash needed. Do not start if E is down or he has a dash ready to leave the Q blade after the pull.","f":"If E misses, do not spend R or chase into his team; if Q lands with the handle you will only have four stacks after both attacks, so add one more attack before R or disengage at low health."},{"t":"Extra Combo — Darius (AA → W → Q → AA → E → AA → R)","q":"AA → W → Q blade → AA → E pull-back → AA (5 stacks) → R","k":["AA","W","Q","AA","E","AA","R"],"s":["AA while already in melee range: first stack.","W immediately: reset attack, second stack, 90% slow.","Q right away while stepping back so the outer blade connects: third stack and healing, and the fast sequence hides the W animation.","AA for the fourth stack while he is slowed.","E as he starts to get away: pull him back to you; E applies no stack.","AA for the fifth stack, completing Hemorrhage and triggering Noxian Might.","R to execute at five stacks; a kill opens the recast onto the next target."],"w":"When you are already in attack range, saving E for last pulls back a fleeing target instead of spending it to open.","m":"Requires R from level 6, no Flash needed. You must start in melee range; from distance, use the E-first combo instead.","f":"If he gets away before the stacks finish and E misses, do not spend R early; disengage and wait for cooldowns, because R without stacks hits weakly and will not open a recast."}]
+[
+  {
+    "t": "Short Blade Trade — Three Stacks and a Heal",
+    "q": "Decimate blade, basic attack, Crippling Strike",
+    "k": [
+      "Q",
+      "AA",
+      "W"
+    ],
+    "s": [
+      "Stand at Decimate outer blade distance, not glued to the target, and swing so the blade lands the first bleed stack and heals you for 17% of your missing health if it hits a champion.",
+      "Basic attack the same target while it is close for the second bleed stack.",
+      "Activate Crippling Strike immediately after it, resetting your attack for a third stack and a 90% slow for 1 second, then step back before they answer with control."
+    ],
+    "w": "A short trade with three bleed stacks and a blade heal without spending Apprehend, so your pull stays ready to cut off an escape or start the full fight.",
+    "m": "Once Decimate and Crippling Strike are open, with no Flash. It requires the Decimate blade to land, so step back during the windup if the target is glued to you.",
+    "f": "If the handle hits or the swing misses, do not continue a long trade on stacks that do not exist; back off, wait for Decimate, and hold Apprehend for their escape."
+  },
+  {
+    "t": "Full Pull — Five Stacks into the Guillotine",
+    "q": "Apprehend, basic attack, Crippling Strike, Decimate blade, two basic attacks, Noxian Guillotine",
+    "k": [
+      "E",
+      "AA",
+      "W",
+      "Q",
+      "AA",
+      "AA",
+      "R"
+    ],
+    "s": [
+      "Pull the target in with Apprehend so it is slowed by 40% for 1 second, remembering the pull itself applies no bleed stack.",
+      "Basic attack the moment it arrives for the first stack, then Crippling Strike at once for a second stack and a 90% slow that keeps it in swing range.",
+      "Swing Decimate while stepping back so it lands on the outer blade for a third stack and the heal; a handle hit gives no stack.",
+      "Basic attack twice more on the same target to complete the fourth and fifth stacks and enter Noxian Might with its large bonus attack damage.",
+      "Only now cast Noxian Guillotine, whose true damage is doubled at five stacks; its kill opens a free recast within 20 seconds and carries your Might to the next target."
+    ],
+    "w": "The surest path to five stacks and an execution, and after the kill your next hit or Decimate blade applies five stacks at once to a new target so the chain continues.",
+    "m": "Needs Noxian Guillotine from level 6, with no Flash. Do not start if Apprehend is not ready or the target has a dash that leaves the Decimate blade after the pull.",
+    "f": "If Apprehend misses, do not spend the Guillotine or chase into their team, and if the handle hits you have four stacks after the two attacks, so land one more hit before the Guillotine or leave if your health is low."
+  },
+  {
+    "t": "Hold the Pull for the Runner — Glued Fight into Execution",
+    "q": "Basic attack, Crippling Strike, Decimate blade, basic attack, Apprehend, basic attack, Noxian Guillotine",
+    "k": [
+      "AA",
+      "W",
+      "Q",
+      "AA",
+      "E",
+      "AA",
+      "R"
+    ],
+    "s": [
+      "Start with a basic attack already glued to the target for the first stack, then Crippling Strike at once for a second stack and a 90% slow.",
+      "Swing Decimate immediately while stepping back so the outer blade lands for a third stack and the heal, with the fast sequence hiding the Crippling Strike motion.",
+      "Basic attack a fourth time while it is slowed, holding Apprehend until it starts moving away from you.",
+      "Pull it back with Apprehend as it flees, then land a fifth basic attack to complete the bleed and trigger Noxian Might.",
+      "Finish with Noxian Guillotine at five stacks for its doubled damage, and its kill opens a recast on the next target."
+    ],
+    "w": "When you are already in attack range, holding Apprehend for the escape moment instead of spending it to open means the target cannot slip away before your stacks complete.",
+    "m": "Needs Noxian Guillotine from level 6, with no Flash. It requires starting glued to the target; from range, use the full pull combo instead.",
+    "f": "If it gets away before your stacks complete and Apprehend misses, do not spend the Guillotine early; leave and wait for your abilities, because its damage without stacks is small and opens no recast."
+  }
+]

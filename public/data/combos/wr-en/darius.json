@@ -1,1 +1,65 @@
-[{"t":"Short Trade — Darius (3 → AA → 2 → 1)","q":"3 pull → AA → 2 → 1 edge","k":["3","AA","2","1"],"s":["Skill 3 pulls the target to you and slows him by 40%, but applies no Hemorrhage stack itself.","Basic attack as soon as he arrives: first stack.","Skill 2 right away: a reset attack for the second stack and a 90% slow that keeps him inside Skill 1 range.","Skill 1 while stepping back so the outer edge connects: third stack and healing; the inner handle gives neither."],"w":"A short three-stack trade with Skill 1 healing, then walk out before he answers with more damage.","m":"Works once all three basic skills are unlocked, no Flash needed. Skill 1 must hit with the edge; step back during its windup if he is hugging you.","f":"If Skill 3 misses, do not chase or swing Skill 1 at air; back off and save the pull to interrupt his dash or drag him back as he flees."},{"t":"Full Combo — Darius (3 → AA → 2 → AA → 1 → AA → Ult)","q":"3 pull → AA → 2 → AA → 1 edge → AA (5 stacks) → Ult","k":["3","AA","2","AA","1","AA","4"],"s":["Skill 3 pulls him to you and slows him by 40%, with no Hemorrhage stack from the pull itself.","AA on arrival: first stack.","Skill 2: reset attack, second stack, 90% slow.","AA for the third stack while he is slowed and cannot get away.","Skill 1 with the outer edge while stepping back: fourth stack and healing.","AA for the fifth: Hemorrhage is full and Noxian Might grants bonus AD.","Only now Ult: its true damage rises 20% per stack, and a kill fully refreshes it, refunds the mana, and fears nearby minions and monsters."],"w":"A full five stacks before Ult for the execute and refresh; after the kill, every hit you land instantly applies five stacks to a new target.","m":"Requires Ult from level 5, no Flash needed. Do not start if Skill 3 is down or he has a dash ready to leave the Skill 1 edge.","f":"If the pull misses, do not spend Ult; if Skill 1 lands with the handle you only have four stacks, so add one more attack before Ult or disengage at low health."},{"t":"Extra Combo — Darius (Flash → 3 → AA → 2 → AA → 1 → Ult)","q":"Flash → 3 pull → AA → 2 → AA → 1 edge → Ult","k":["F","3","AA","2","AA","1","4"],"s":["Flash forward suddenly to enter pull range; Flash is essential here because Darius has no dash and the target is standing outside Skill 3 range.","Skill 3 immediately pulls and slows him by 40%, applying no Hemorrhage stack itself.","AA: first stack.","Skill 2: reset attack, second stack, 90% slow.","AA for the third stack while he is slowed.","Skill 1 with the outer edge while stepping back: fourth stack and healing.","Ult only if it truly kills: its damage rises 20% per stack and four stacks is not maximum damage, so land a fifth-stack attack first if it would not kill."],"w":"A surprise engage on a target standing safely at range; if Ult kills it fully refreshes and you continue onto the next target with instant five stacks.","m":"Requires Ult from level 5 and Flash ready, with your team close to follow up because after Flash you have no way out.","f":"If Skill 3 misses after Flash, do not spend Ult; get back to your team at once, since you spent your only way in and out."}]
+[
+  {
+    "t": "Short Blade Trade — Three Stacks and a Heal",
+    "q": "Skill 1 blade, basic attack, skill 2",
+    "k": [
+      "1",
+      "AA",
+      "2"
+    ],
+    "s": [
+      "Stand at skill 1 Decimate outer blade distance, not glued to the target, and swing so the blade lands the first bleed stack and heals you for 15% of your missing health if it hits a champion.",
+      "Basic attack the same target while it is close for the second bleed stack.",
+      "Activate skill 2 Crippling Strike immediately after it, resetting your attack for a third stack and a 90% slow for 1 second, then step back before they answer with control."
+    ],
+    "w": "A short trade with three bleed stacks and a blade heal without spending skill 3 Apprehend, so your pull stays ready to cut off an escape or start the full fight.",
+    "m": "Once skill 1 and skill 2 are open, with no Flash. It requires the skill 1 blade to land, so step back during the windup if the target is glued to you.",
+    "f": "If the handle hits or the swing misses, do not continue a long trade on stacks that do not exist; back off, wait for skill 1, and hold skill 3 for their escape."
+  },
+  {
+    "t": "Full Pull — Five Stacks into the Ultimate",
+    "q": "Skill 3, basic attack, skill 2, skill 1 blade, two basic attacks, ultimate",
+    "k": [
+      "3",
+      "AA",
+      "2",
+      "1",
+      "AA",
+      "AA",
+      "Ult"
+    ],
+    "s": [
+      "Pull the target in with skill 3 Apprehend so it is slowed by 40% for 1.5 seconds, remembering the pull itself applies no bleed stack.",
+      "Basic attack the moment it arrives for the first stack, then skill 2 Crippling Strike at once for a second stack and a 90% slow that keeps it in swing range.",
+      "Swing skill 1 Decimate while stepping back so it lands on the outer blade for a third stack and the heal; a handle hit gives no stack.",
+      "Basic attack twice more on the same target to complete the fourth and fifth stacks and enter Noxian Might with its large bonus attack damage.",
+      "Only now cast your ultimate Noxian Guillotine, whose true damage is doubled at five stacks; its kill resets its cooldown completely, refunds its mana and carries your Might to the next target."
+    ],
+    "w": "The surest path to five stacks and an execution, and after the kill your next hit or skill 1 blade applies five stacks at once to a new target so the chain continues.",
+    "m": "Needs your ultimate from level 5, with no Flash. Do not start if skill 3 is not ready or the target has a dash that leaves the skill 1 blade after the pull.",
+    "f": "If skill 3 misses, do not spend your ultimate or chase into their team, and if the handle hits you have four stacks after the two attacks, so land one more hit before the ultimate or leave if your health is low."
+  },
+  {
+    "t": "Hold the Pull for the Runner — Glued Fight into Execution",
+    "q": "Basic attack, skill 2, skill 1 blade, basic attack, skill 3, basic attack, ultimate",
+    "k": [
+      "AA",
+      "2",
+      "1",
+      "AA",
+      "3",
+      "AA",
+      "Ult"
+    ],
+    "s": [
+      "Start with a basic attack already glued to the target for the first stack, then skill 2 Crippling Strike at once for a second stack and a 90% slow.",
+      "Swing skill 1 Decimate immediately while stepping back so the outer blade lands for a third stack and the heal, with the fast sequence hiding the skill 2 motion.",
+      "Basic attack a fourth time while it is slowed, holding skill 3 Apprehend until it starts moving away from you.",
+      "Pull it back with skill 3 as it flees, then land a fifth basic attack to complete the bleed and trigger Noxian Might.",
+      "Finish with your ultimate Noxian Guillotine at five stacks for its doubled damage, and its kill resets its cooldown completely for the next target."
+    ],
+    "w": "When you are already in attack range, holding skill 3 for the escape moment instead of spending it to open means the target cannot slip away before your stacks complete.",
+    "m": "Needs your ultimate from level 5, with no Flash. It requires starting glued to the target; from range, use the full pull combo instead.",
+    "f": "If it gets away before your stacks complete and skill 3 misses, do not spend your ultimate early; leave and wait for your abilities, because its damage without stacks is small and resets nothing."
+  }
+]

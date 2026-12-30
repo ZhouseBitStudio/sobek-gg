@@ -579,6 +579,56 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       "summaryEn": "Six hits deliver The Package, and four Big One missiles flip the objective fight."
     }
   },
+  Darius: {
+    "lol": {
+      "titleAr": "خمس طبقات ونصل خارجي وسلسلة مقصلة",
+      "titleEn": "Five Stacks, Outer Blade and Guillotine Chain",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اضرب ضربة عادية ثم الضربة المعيقة (Crippling Strike) فورا فتضيف طبقتين بسرعة، ثم اخط خطوة إلى الخلف والكنس بالإبادة (Decimate) ليصيب النصل الخارجي فتكمل ثلاث طبقات مع العلاج.",
+        "بعد سحب القبض (Apprehend) لا تكنس وأنت ملتصق بالهدف، بل اضرب ضربة عادية والضربة المعيقة (Crippling Strike) ثم اخط إلى الخلف حتى يقع الهدف على النصل الخارجي لا على المقبض.",
+        "احفظ القبض (Apprehend) لقطع اندفاع الخصم أو سحبه وهو يهرب، فانتظاره 26 إلى 16 ثانية وخيبته تتركك بلا وسيلة وصول وهدفك يبتعد عنك بأمان.",
+        "اقتل تابعا بالضربة المعيقة (Crippling Strike) قبل التبادل فتسترد المانا ونصف انتظارها، ثم ادخل على البطل وبطؤها جاهز تقريبا من جديد.",
+        "حين يعمل جبروت نوكسوس (Noxian Might) انقل خمس طبقات إلى هدف جديد بضربة واحدة أو بنصل الإبادة (Decimate) وجدد الجبروت قبل انتهاء ثوانيه الخمس، ولا تطارد هدفا بعيدا فتفقده في الطريق.",
+        "أعد وضع نصل الإبادة (Decimate) بالوميض (Flash) أثناء تجهيزها حين يهرب الهدف من حافتها أو يتجمع فريقهم، بشرط أن يكون العلاج أو القتل حاسما لأن الوميض انتظار طويل لا يصرف للزينة."
+      ],
+      "tipsEn": [
+        "Basic attack, then Crippling Strike at once for two fast stacks, then step back and swing Decimate so the outer blade lands for a third stack and the heal.",
+        "After an Apprehend pull do not swing glued to the target; basic attack, Crippling Strike, then step back so the target stands on the outer blade, not the handle.",
+        "Hold Apprehend to cut off a dash or drag back a fleeing enemy; its 26 to 16 second cooldown means a miss leaves you with no way in while they walk away safely.",
+        "Kill a minion with Crippling Strike before trading to refund its mana and half its cooldown, then engage the champion with the slow nearly ready again.",
+        "When Noxian Might is active, pass five stacks to a new target with one hit or a Decimate blade and refresh it before its 5 seconds end; do not chase a distant target and lose it on the way.",
+        "Reposition the Decimate blade with Flash during its windup when a target escapes its edge or their team groups, only when the heal or kill is decisive, because Flash is a long cooldown not spent for show."
+      ],
+      "summaryAr": "طبقات كاملة على هدف واحد ثم مقصلة تقتل وتفتح التي بعدها.",
+      "summaryEn": "Full stacks on one target, then a Guillotine kill that opens the next."
+    },
+    "wr": {
+      "titleAr": "خمس طبقات ونصل خارجي وتجديد خارقة",
+      "titleEn": "Five Stacks, Outer Blade and Ultimate Reset",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اضرب ضربة عادية ثم المهارة الثانية الضربة المعيقة (Crippling Strike) فورا فتضيف طبقتين بسرعة، ثم اخط خطوة إلى الخلف والكنس بالمهارة الأولى الإبادة (Decimate) ليصيب النصل الخارجي فتكمل ثلاث طبقات مع العلاج.",
+        "بعد سحب المهارة الثالثة القبض (Apprehend) لا تكنس وأنت ملتصق بالهدف، بل اضرب ضربة عادية والمهارة الثانية ثم اخط إلى الخلف حتى يقع الهدف على النصل الخارجي لا على المقبض، وبطء السحب هنا يدوم 1.5 ثانية فيمنحك الوقت.",
+        "احفظ المهارة الثالثة لقطع اندفاع الخصم أو سحبه وهو يهرب، فانتظارها 18 إلى 12 ثانية وخيبتها تتركك بلا وسيلة وصول وهدفك يبتعد عنك بأمان.",
+        "اقتل تابعا بالمهارة الثانية قبل التبادل فتسترد كل المانا ونصف انتظارها، ثم ادخل على البطل وبطؤها جاهز تقريبا من جديد.",
+        "لا تصرف مهارتك الخارقة قبل خمس طبقات إلا إن حسبت قتلها مؤكدا، فقتلها يجدد انتظارها كاملا ويرد ماناها ويدخلك جبروت نوكسوس (Noxian Might) لسلسلة الإعدام.",
+        "فعّل كاسر الخطى (Stridebreaker) بعد سحب المهارة الثالثة فيندفع بك وبطؤه يبقي الهدف داخل نصل المهارة الأولى، فتكمل طبقاتك وعلاجك بدل أن يخرج من الحافة."
+      ],
+      "tipsEn": [
+        "Basic attack, then skill 2 Crippling Strike at once for two fast stacks, then step back and swing skill 1 Decimate so the outer blade lands for a third stack and the heal.",
+        "After a skill 3 Apprehend pull do not swing glued to the target; basic attack, skill 2, then step back so the target stands on the outer blade, not the handle, and the pull slow here lasts 1.5 seconds, giving you the time.",
+        "Hold skill 3 to cut off a dash or drag back a fleeing enemy; its 18 to 12 second cooldown means a miss leaves you with no way in while they walk away safely.",
+        "Kill a minion with skill 2 before trading to refund all its mana and half its cooldown, then engage the champion with the slow nearly ready again.",
+        "Do not spend your ultimate before five stacks unless you have counted a certain kill, because its kill resets the cooldown completely, refunds the mana and grants Noxian Might for the execution chain.",
+        "Activate Stridebreaker after a skill 3 pull so its dash and slow keep the target inside your skill 1 blade, completing your stacks and heal instead of letting them leave the edge."
+      ],
+      "summaryAr": "طبقات كاملة على هدف واحد ثم خارقة تقتل وتجدد انتظارها.",
+      "summaryEn": "Full stacks on one target, then an ultimate kill that resets its cooldown."
+    }
+  },
   Elise: {
     lol: {
       titleAr: 'كومبو Human E-W-Q → Spider Q-W-E للـ Dive تحت البرج',
