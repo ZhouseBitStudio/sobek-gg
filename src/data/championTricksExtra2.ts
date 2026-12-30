@@ -2511,22 +2511,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Zaahen: {
     lol: {
-      titleAr: 'إتقان إيقاع المهارات والسيطرة على اللين في الاشتباكات',
-      titleEn: 'Zaahen Skirmish Windows & Cooldown Discipline',
+      titleAr: 'تجميع التكدسات وحافة E وعلاج R الجماعي',
+      titleEn: 'Stack Determination, E Edge and Multi-Champion R Healing',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'استغل أفضليتك في التبادلات القصيرة (Short Trades) عند جاهزية الـ Passive والمهارة الأساسية.',
-        'ادفع المينيونز بذكاء في وقت الأهداف الكبيرة لتجبر الخصم على الاختيار بين الـ Farm والفايت.',
-        'احفظ الـ Ultimate للحظة الحسم في التيم فايت أو لقلب القتالات 1v2.'
+        'العب على التريدات الطويلة وانت بتضرب أبطال عشان تكدسات Determination تكمل، والتريد القصير والبوك من بعيد بيمنعوك توصل للإحياء.',
+        'ادخل بـ E بحيث الخصم على الحافة الخارجية لضرر أكبر ونسبة من صحته القصوى، واحتفظ بإعادة Q للتطيير لحظة هروبه.',
+        'اجمع الأعداء بسحب W وافتح R وصحتك ناقصة وسط أكتر من بطل، العلاج بيتحسب عن كل بطل تصيبه.'
       ],
       tipsEn: [
-        'Play around short trades whenever your Passive and primary cooldowns are up.',
-        'Establish wave priority before major objective spawns.',
-        'Hold your Ultimate for decisive multi-target impact or 1v2 turnarounds.'
+        'Play extended trades while hitting champions so Determination completes; short trades and ranged poke deny your revive.',
+        'Dash with E so the enemy is on the outer edge for higher percent-health damage, and hold the Q recast knock-up for their escape.',
+        'Group enemies with the W pull and open R at missing health among several champions; healing is per champion hit.'
       ],
-      summaryAr: 'الربط بين التبادلات القصيرة وتوقيت الـ Ultimate يمنح Zaahen سيطرة كاملة.',
-      summaryEn: 'Disciplined short trades and decisive Ultimates control lane and fights.'
+      summaryAr: 'التكدسات الكاملة وحافة E وR وسط الفريق بيخلوا Zaahen يعيش ويكسب الخناقة الطويلة.',
+      summaryEn: 'Full stacks, the E edge and R inside the team keep Zaahen alive through long fights.'
     }
   },
   Zeri: {
