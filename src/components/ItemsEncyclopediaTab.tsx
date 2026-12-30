@@ -1533,9 +1533,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             <div className="min-w-0">
                               <div className="text-xs sm:text-sm font-black truncate">
                                 {lang !== 'en' && inspectedComponent.nameAr
-                                  ? `${inspectedComponent.nameAr} • ${inspectedComponent.name}`
+                                  ? inspectedComponent.nameAr
                                   : inspectedComponent.name}
                               </div>
+                              {lang !== 'en' && inspectedComponent.nameAr && (
+                                <div className="text-[10.5px] font-semibold uppercase tracking-wide truncate" style={{ color: 'var(--text-secondary)' }}>
+                                  {inspectedComponent.name}
+                                </div>
+                              )}
                               <div className="flex items-center gap-2 mt-0.5">
                                 <span dir="ltr" className="text-[11px] font-extrabold tabular-nums" style={{ color: 'var(--amber-text)' }}>
                                   {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
