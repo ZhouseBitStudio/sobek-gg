@@ -612,8 +612,8 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
         "slot": "2",
         "nameEn": "Overdrive",
         "nameAr": "تسارع",
-        "descAr": "يشحن بليتزكرانك نفسه بشكل كبير ليحصل على سرعة حركة وهجوم أكبر بشكل واضح. ويتم إبطاؤه بشكل مؤقت بعد انتهاء التأثير.",
-        "descEn": "Blitzcrank super charges himself to get dramatically increased Movement and Attack Speed. He is temporarily slowed after the effect ends.",
+        "descAr": "يشحن بليتزكرانك نفسه ليحصل على سرعة حركة كبيرة، ويستطيع إعادة التفعيل لاندفاعة أسرع، ثم يبطئ نفسه مؤقتا بعد انتهاء التأثير.",
+        "descEn": "Blitzcrank super charges himself for greatly increased Movement Speed, can recast for a faster burst, and is temporarily slowed after the effect ends.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/9d9aee1c960fc63b0ff813a90d9286c8d6544bc1-96x96.jpg?accountingTag=WR"
       },
       {

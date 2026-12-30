@@ -181,6 +181,44 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Delay Conquering Sands in the shuffle and spread soldiers on different stab lines; three soldiers grant no bonus attack speed.'
     }
   },
+  Blitzcrank: {
+    "lol": {
+      "titleAr": "رفع مجهز أثناء السحب وإسكات يزيل الدروع",
+      "titleEn": "Preloaded Knockup During the Pull and a Shield-Breaking Silence",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "فعّل قبضة القوة (Power Fist) أثناء طيران القبضة الصاروخية (Rocket Grab) فتخرج الضربة الرافعة لحظة وصول الهدف، ولا يجد وقتا للوميض (Flash) بين السحب والرفع.",
+        "احتفظ بحقل ساكن (Static Field) لمن يعتمد على درع حماية مثل الحاجز (Barrier) أو قلادة سولاري الحديدية (Locket of the Iron Solari)، فإزالة الدرع قبل ضرر فريقك أقوى من ضرر المهارة نفسه.",
+        "اجر بتسارع (Overdrive) نحو الخصم دون رمي الخطاف حتى يصرف الوميض (Flash) خوفا من الرفع، ثم اسحبه بالقبضة الصاروخية (Rocket Grab) وهو بلا وميض."
+      ],
+      "tipsEn": [
+        "Activate Power Fist while Rocket Grab is in flight so the knockup attack fires the moment the target arrives, leaving no window to Flash between pull and knockup.",
+        "Save Static Field for enemies who rely on a shield such as Barrier or Locket of the Iron Solari, because removing the shield before your team's damage is worth more than the ability's own damage.",
+        "Run at the enemy with Overdrive without throwing the hook until they spend Flash fearing the knockup, then pull them with Rocket Grab while Flash is down."
+      ],
+      "summaryAr": "رفع مجهز أثناء السحب، وإسكات يزيل الدروع قبل ضرر الفريق، وسرعة تجبر الخصم على صرف الوميض.",
+      "summaryEn": "A knockup preloaded during the pull, a silence that breaks shields before team damage, and speed that forces Flash."
+    },
+    "wr": {
+      "titleAr": "رفع مجهز أثناء السحب وإسكات فوري ضد الهروب",
+      "titleEn": "Preloaded Knockup During the Pull and Instant Silence Against Escapes",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "فعّل قبضة القوة (Power Fist) أثناء سحب الهدف بالقبضة الصاروخية (Rocket Grab) فتخرج الضربة الرافعة لحظة وصوله، ولا يجد وقتا للوميض (Flash) بين السحب والرفع.",
+        "ضد هدف له اندفاع أو الوميض (Flash) جاهز فعّل المهارة الخارقة فور وصوله للإسكات ثم ارفعه بقبضة القوة (Power Fist)، فالمهارة الخارقة لا تعمل أثناء طيران اليد ولا تزيل الدروع هنا.",
+        "لا تعيد تفعيل تسارع (Overdrive) إلا إن ضمنت الوصول أو النجاة، فإبطاؤك الذاتي بعدها 99% ويتركك واقفا ثانية كاملة أمام العدو."
+      ],
+      "tipsEn": [
+        "Activate Power Fist while the target is being pulled by Rocket Grab so the knockup attack fires the moment they arrive, leaving no window to Flash between pull and knockup.",
+        "Against a target with a dash or Flash ready, cast your ultimate immediately on arrival for the silence and then knock them up with Power Fist, because the ultimate cannot be cast while the hand is in flight and does not remove shields here.",
+        "Do not recast Overdrive unless arrival or survival is guaranteed, because your self-slow afterwards is 99% and leaves you standing still for a full second in front of the enemy."
+      ],
+      "summaryAr": "رفع مجهز أثناء السحب، وإسكات فوري يغلق الاندفاع والوميض، وإعادة تفعيل سرعة لا تستعمل إلا مضمونة.",
+      "summaryEn": "A knockup preloaded during the pull, an instant silence that closes dashes and Flash, and a speed recast used only when guaranteed."
+    }
+  },
   Bard: {
     "lol": {
       "titleAr": "صعق التكبيل الكوني نحو الجدران وتجميد البرج والهدف",

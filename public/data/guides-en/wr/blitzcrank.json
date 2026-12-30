@@ -1,46 +1,47 @@
 {
-    "skills":  [
-                   {
-                       "k":  "Passive",
-                       "d":  "Dropping below 35% HP grants a shield scaling with your max mana."
-                   },
-                   {
-                       "k":  "1",
-                       "d":  "Rocket Grab that pulls the first enemy hit to you for damage; blocked by minions and units, and the threat alone zones enemies off farm."
-                   },
-                   {
-                       "k":  "2",
-                       "d":  "Decaying move speed plus attack speed, with an optional recast for extra speed followed by a brief self-slow afterward; use it to find hook angles, not for long sprints."
-                   },
-                   {
-                       "k":  "3",
-                       "d":  "Empowers your next attack to crit and knock the target airborne; buffer it during Skill 1 pull so it lands the instant they arrive."
-                   },
-                   {
-                       "k":  "Ult",
-                       "d":  "Passive: attacks mark enemies to take lightning damage after 1s while Ult is ready. Active: AoE damage, brief silence, and shield destruction—prevents escapes after a hook and disables the passive while on cooldown."
-                   }
-               ],
-    "tricks":  [
-                   "Activate Skill 3 while your hook is mid-flight so the target gets knocked up the moment they arrive before they can flash or dash.",
-                   "Against targets with dashes or Flash: hook -\u003e Ult immediately for silence and shield break -\u003e Skill 3; against immobile targets, knock up first then silence.",
-                   "Hook threat is stronger than throwing it blindly; hold it until enemies step past minions or into brush, as missing concedes lane.",
-                   "Pre-arming Skill 3 as you step up lets you interrupt an incoming enemy dash onto you or your carry.",
-                   "Before tower diving, make sure Passive is up and you have mana for spells—though the shield itself scales off max mana, not remaining mana."
-               ],
-    "tips":  [
-                 "From level 1, contest brush control and threaten hooks without mindlessly shoving into fog; one hook under your turret is nearly a guaranteed kill.",
-                 "If you miss hook, back up and protect your carry with Skill 3 and Ult instead of walking forward without your main threat.",
-                 "Max Skill 1 first so the hook comes back sooner, and take Ult at levels 5, 9 and 13."
-             ],
-    "with":  [
-                 "Give him clean hook angles clear of minions, and burst immediately when he pulls someone before they escape.",
-                 "Stay behind him around brush—his Skill 1 threat alone zones enemies off the wave and objectives.",
-                 "Cover him after a hook; he stands frontline and pops a shield when his HP drops low."
-             ],
-    "against":  [
-                    "Always stay behind minions and sidestep whenever he moves up for a hook angle.",
-                    "Punish him hard when Skill 1 misses—that\u0027s a long window with no real pick threat.",
-                    "Don\u0027t linger at low HP in hook range, and build magic resist shields or keep CC cleanse ready."
-                ]
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Mana Barrier: no cost, 50 second internal cooldown. When your health drops to 35% of maximum health you gain a shield equal to 30% of your maximum mana for up to 10 seconds. How it works in detail: the shield absorbs the part of the damage that would take you below the 35% health threshold, and its size comes from maximum mana, not remaining mana, so the extra mana from Frozen Heart makes the shield bigger, while spending mana before a fight does not shrink it but leaves you without abilities. When and why: it is a survival margin, not a button you press, so take catches and turret dives while it is ready and play more carefully while it is down. Common mistake: assuming the shield is ready in every fight, because after it triggers it needs a full 50 seconds before it returns."
+    },
+    {
+      "k": "1",
+      "d": "Rocket Grab: costs 80 mana, cooldown 18 / 17 / 16 / 15 seconds, range 920. Fire your right hand to hit the first enemy in its path for 110 / 175 / 240 / 305 magic damage plus 100% of your ability power, stunning them for 0.65 seconds and pulling them to you, revealed during the pull. How it works in detail: the first unit hit stops the hand so a minion in front of your target protects them, and you cannot move, attack or cast your ultimate while the hand is in flight, so the silence comes after the target arrives, not during the pull. When and why: throw it from brush or at an angle past minions or the moment the last minion in front of the enemy dies, and threaten without throwing when the enemy is trapped behind their wave because the threat alone zones them off gold. Common mistake: throwing on cooldown in a clear line, or pulling a champion who wants to enter your team such as Leona or Alistar."
+    },
+    {
+      "k": "2",
+      "d": "Overdrive: costs 75 mana, cooldown 10 seconds. Gain 35 / 40 / 45 / 50% movement speed for 2.5 seconds decaying to 10% over 1.5 seconds, and you may recast it after 1 second to gain 140 / 150 / 160 / 170% movement speed for 1.5 seconds, decaying after 0.5 seconds down to 50%. When the effect ends you slow yourself by 33% for 1 second, or by 99% for 1 second if you recast. How it works in detail: this version is movement speed only and grants no attack speed, and the recast is a short huge burst whose price is a near full stop afterwards, so use it only when it guarantees reaching the target or escaping danger. When and why: to close into Power Fist range, to roam toward the river, to stick to a target you pulled, or to escape early. Common mistake: recasting to arrive and then standing slowed by 99% in the middle of the enemy team, or spending all the speed before the angle even starts."
+    },
+    {
+      "k": "3",
+      "d": "Power Fist: costs 25 mana, cooldown 8 / 7 / 6 / 5 seconds. Your next basic attack within 5 seconds gains 50 bonus range, critically strikes for 180 / 200 / 220 / 240% damage and knocks the target up for 1 second, and it resets your basic attack timer. How it works in detail: the empowered attack cannot be cancelled once it starts, you can activate it while the target is being pulled by Rocket Grab so the knockup attack fires the moment they arrive, and the bonus range helps you knock up a diver before they reach your carry. When and why: immediately on the target you pulled to deny their escape, to protect your carry, or to interrupt an enemy dashing toward you. Common mistake: activating it early while walking so the 5 seconds expire or you hit a minion, or spending it on the pulled target and leaving your carry unprotected."
+    },
+    {
+      "k": "Ult",
+      "d": "Static Field: costs 100 mana, cooldown 55 / 35 / 15 seconds, radius 600. While it is ready your basic attacks mark enemies, and the mark detonates after 1 second for 40 / 80 / 120 magic damage plus 15% of your ability power. Activating it deals 275 / 400 / 525 magic damage plus 80% of your ability power and silences nearby enemies for 0.5 seconds. How it works in detail: this version does not remove shields, so the silence denies escape abilities and Flash at the moment you cast it but does not break a shield that is already up, and activating it stops the mark lightning until the ability returns. When and why: after the pulled target arrives and is knocked up so the silence chains from the knockup, or immediately on arrival against a target with a dash or Flash ready before they slip away, then knock them up with Power Fist. Common mistake: trying to cast it while the hand is in flight, when it cannot be cast, or spending it on a target who dies without it and losing the mark lightning in a long fight."
+    }
+  ],
+  "tricks": [
+    "Activate Power Fist while the target is being pulled by Rocket Grab, so the knockup attack fires the moment they arrive and they get no window to Flash between pull and knockup.",
+    "Against a target with a dash or Flash ready, pull and cast your ultimate immediately on arrival for the silence, then knock them up with Power Fist, and against a target with no escape knock up first and silence after so the control chains fully.",
+    "Do not recast Overdrive unless the burst guarantees reaching the target or surviving, because the self-slow afterwards is 99% and leaves you standing still for a full second in front of the enemy.",
+    "Throw Rocket Grab the moment the last minion in front of the enemy dies or from brush without vision, and threaten without throwing while the enemy hides behind their wave because the threat costs them gold.",
+    "When your hook misses, fall back and stick to your carry with Power Fist ready to peel, because all your threat is in Rocket Grab and its cooldown is long.",
+    "Do not pull Leona, Alistar or Braum into your team, because they punish or intercept the pull, and pull their carry or enchanter behind them instead."
+  ],
+  "tips": [
+    "How to play him: max Rocket Grab, then Power Fist, then Overdrive, and take Static Field at levels 5, 9 and 13, and if you need roam speed and angles more than a shorter knockup cooldown, max Overdrive second. Your value is one catch before the fight, so create brush angles instead of throwing in a clear line on cooldown.",
+    "How to play him: contest the lane brush from level 1 and threaten the pull without pushing the wave blindly, because one pull under your turret is a near certain kill, and after your first recall roam toward the river with Overdrive only when the wave is pushed and your carry is safe.",
+    "How to play him: before Dragon or Baron clear vision and wait in brush on the enemy path, because one pull means a five against four fight, and if you miss stay to peel with Power Fist and your ultimate instead of recasting Overdrive to chase into the enemy team."
+  ],
+  "with": [
+    "How to play with him: stand in your damage range when he throws Rocket Grab, because the target arrives stunned, then knocked up, then silenced, and that is your full damage window, but do not spend abilities before the pull actually lands.",
+    "How to play with him: do not push the wave quickly without a reason, because a thin enemy wave opens hook angles, and every time the enemy steps up for a last hit their line opens.",
+    "How to play with him: when his hook misses, fall back with him and do not fight until Rocket Grab returns, and when he charges with Overdrive move up behind him because the knockup is coming or the enemy will spend Flash."
+  ],
+  "against": [
+    "How to play against him: stand behind your minions and move without a fixed rhythm, because Rocket Grab hits the first unit in its path, and if it misses step up and pressure him until it returns.",
+    "How to play against him: do not rush to finish him at low health, because Mana Barrier gives him a large shield, so prepare sustained damage to break it or wait for it to end, and remember it needs time to return.",
+    "How to play against him: pick champions who punish the pull such as Leona and Braum and Morgana who protects her carry, and if he pulls you wait for the knockup and silence to end before Flash so it is not wasted."
+  ]
 }
