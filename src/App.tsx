@@ -2,11 +2,7 @@ import { BRAND_MARK } from './components/brandMark';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { AppShell } from './components/AppShell';
-import { MaintenanceGate } from './components/MaintenanceGate';
 import { HomeOverview } from './components/HomeOverview';
-
-// Toggle to `false` when reopening the site to the public.
-const MAINTENANCE_MODE = true;
 import type { SearchSuggestion } from './components/GlobalSearchView';
 import { INITIAL_CREATORS } from './data/creatorsData';
 import { CROSSHAIR_PRESETS, VALORANT_SETUPS, VALORANT_TRICKS } from './data/valorantData';
@@ -329,7 +325,6 @@ export function App() {
 
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [authChecked, setAuthChecked] = useState(false);
   const [adminCreators, setAdminCreators] = useState<CreatorProfile[]>([]);
   const cloudSyncReadyRef = useRef(false);
   const coachThreadsDirtyRef = useRef(false);
@@ -492,25 +487,21 @@ export function App() {
   useEffect(() => {
     let active = true;
     loadOverrides();
-    void fetchAuthMe()
-      .then((res) => {
-        if (!active) return;
-        if (res.ok && res.user) {
-          setAuthUser(res.user);
-          setIsAdmin(Boolean(res.isAdmin));
-          try {
-            if (res.coachThreadsDeferred) sessionStorage.setItem('sobek_coach_threads_deferred', '1');
-            else sessionStorage.removeItem('sobek_coach_threads_deferred');
-          } catch {
-            // ignore
-          }
-          applyCloudData(res.data, res.user.id);
+    void fetchAuthMe().then((res) => {
+      if (!active) return;
+      if (res.ok && res.user) {
+        setAuthUser(res.user);
+        setIsAdmin(Boolean(res.isAdmin));
+        try {
+          if (res.coachThreadsDeferred) sessionStorage.setItem('sobek_coach_threads_deferred', '1');
+          else sessionStorage.removeItem('sobek_coach_threads_deferred');
+        } catch {
+          // ignore
         }
-        cloudSyncReadyRef.current = true;
-      })
-      .finally(() => {
-        if (active) setAuthChecked(true);
-      });
+        applyCloudData(res.data, res.user.id);
+      }
+      cloudSyncReadyRef.current = true;
+    });
     return () => {
       active = false;
     };
@@ -1463,11 +1454,6 @@ export function App() {
         setAuthUser(user);
         applyCloudData(data, user.id);
         cloudSyncReadyRef.current = true;
-        void fetchAuthMe().then((res) => {
-          if (res.ok && res.user) {
-            setIsAdmin(Boolean(res.isAdmin));
-          }
-        });
       }}
       onLogout={async () => {
         const prevId = authUser?.id || null;
@@ -1482,24 +1468,6 @@ export function App() {
       getLocalSyncSnapshot={() => buildCloudSnapshot()}
       isAppInstalled={isAppInstalled}
     >
-      {MAINTENANCE_MODE && !isAdmin ? (
-        <MaintenanceGate
-          lang={lang}
-          checking={!authChecked}
-          authUser={authUser}
-          onOpenAuth={() => window.dispatchEvent(new Event('horus:open-auth-modal'))}
-          onLogout={async () => {
-            const prevId = authUser?.id || null;
-            await logoutAccount();
-            if (prevId) {
-              saveUserGeminiKey('', prevId);
-              window.dispatchEvent(new CustomEvent('horus:gemini-key-synced', { detail: { accountId: null, key: '' } }));
-            }
-            setAuthUser(null);
-            setIsAdmin(false);
-          }}
-        />
-      ) : (
       <Suspense
         fallback={
           <div className="min-h-[70vh] py-24 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -2062,7 +2030,6 @@ export function App() {
           />
         )}
       </Suspense>
-      )}
 
       {isAppInstalled && showAppPushBanner && (
         <div
