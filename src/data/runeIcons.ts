@@ -198,7 +198,7 @@ export const RUNE_DESCRIPTIONS: Record<string, { ar: string; en: string }> = {
   "cutdown": {"en": "Deal more damage to high health enemy champions.", "ar": "تلحق المزيد من الضرر بأبطال العدو ذوي الصحة المرتفعة."},
   "darkharvest": {"en": "Damaging a low health champion inflicts adaptive damage and harvests a soul from the victim.", "ar": "يؤدي إلحاق الضرر ببطل ذي صحة منخفضة إلى إلحاق ضرر متكيف ويحصد روحًا من الضحية."},
   "deathfiretouch": {"en": "Damaging a champion with an ability burns them over time.", "ar": "يؤدي إلحاق الضرر ببطل باستخدام قدرة إلى حرقه بمرور الوقت."},
-  "deepward": {"en": "Your wards in the enemy jungle are Deep , gaining Health and Duration. Level 9: Wards in the river are also Deep .", "ar": "تصبح كواشفك في أدغال العدو عميقة ، فتكسب الصحة والمدة. المستوى 9: تصبح الكواشف في النهر أيضًا عميقة ."},
+  "deepward": {"en": "Your wards in the enemy jungle are Deep , gaining Health and Duration. Level 9: Wards in the river are also Deep .", "ar": "تصبح علامات رؤيتك في أدغال العدو عميقة، فتكسب صحة ومدة أطول. المستوى 9: تصبح علامات الرؤية في النهر أيضًا عميقة."},
   "demolish": {"en": "Your third attack against turrets deals bonus damage.", "ar": "يلحق هجومك الثالث على أبراج الحماية ضررًا إضافيًا."},
   "electrocute": {"en": "Hitting a champion with 3 separate attacks or abilities in 3s deals bonus adaptive damage .", "ar": "تؤدي إصابة بطل بـ 3 هجمات أو قدرات منفصلة خلال 3ث إلى إلحاق زيادة ضرر متكيف ."},
   "empoweredattack": {"en": "Empowers the next attack periodically, causing it to deal bonus damage.", "ar": "تعزز هجمتك العادية القادمة بشكل دوري لتسبب ضرراً إضافياً للخصم."},
@@ -256,7 +256,7 @@ export const RUNE_DESCRIPTIONS: Record<string, { ar: string; en: string }> = {
   "unflinching": {"en": "Gain Armor and Magic Resist when receiving crowd control.", "ar": "اكسب دروعًا ومقاومة سحر عند استلام إعاقة التحكم."},
   "unshakeable": {"en": "Gain stacking Armor and Magic Resist; at full stacks, gain Slow Resist.", "ar": "تمنحك دروعاً ومقاومة سحر تتراكم، وعند اكتمال التراكم تمنحك مقاومة للتباطؤ."},
   "waterwalking": {"en": "Gain MS and AP or AD, adaptive in the river.", "ar": "تكسب سرعة حركة وقوة قدرة أو ضرر هجوم، متكيفة في النهر."},
-  "zombieward": {"en": "Takedowns on enemy wards spawn a Zombie Ward that grants vision and Adaptive Force.", "ar": "تدمير كواشف العدو يولّد جناح زومبي يمنح رؤية إضافية وقوة متكيفة."},
+  "zombieward": {"en": "Takedowns on enemy wards spawn a Zombie Ward that grants vision and Adaptive Force.", "ar": "تدمير علامات رؤية العدو يولّد علامة رؤية زومبي تمنح رؤية إضافية وقوة متكيفة."},
 };
 
 function normRune(s: string): string {

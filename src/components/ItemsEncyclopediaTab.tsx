@@ -7,6 +7,7 @@ import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import { getItemProTip } from '../data/itemProTips';
 import { getSimpleItemGuide } from '../data/simpleItemsGuide';
+import { getRealBuyersForItem } from '../data/itemRealBuyers';
 import { loadEnItemDesc, type EnItemDesc } from '../utils/verifiedBuildsLoader';
 import { ColoredGuideText, SimpleGuideCard } from './ColoredGuideText';
 import { colorizeSkillText } from '../utils/abilityExplainer';
@@ -79,23 +80,23 @@ const isSkippedLolItem = (id: string, name: string, allItemsMap: Record<string, 
 };
 
 const STAT_COLORS: Array<[RegExp, string]> = [
-  [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
+  [/قوة قدرة|القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
   [/اختراق السحر|magic pen/i, 'var(--stat-mpen)'],
   [/مقاومة السحر|مقاومة سحر|magic resist/i, 'var(--stat-mr)'],
-  [/ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, 'var(--stat-ad)'],
-  [/اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, 'var(--stat-arpen)'],
+  [/قوة الهجوم|ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, 'var(--stat-ad)'],
+  [/اختراق الدرع الثابت|اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, 'var(--stat-arpen)'],
   [/سرعة الهجوم|attack speed/i, 'var(--stat-as)'],
-  [/الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
+  [/فرصة الضربة الحرجة|الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
   [/الصحة|صحة|health|\bhp\b/i, 'var(--stat-hp)'],
-  [/استعادة المانا|استعادة مانا|mana regen/i, 'var(--stat-manaregen)'],
-  [/المانا|مانا|mana/i, 'var(--stat-mana)'],
+  [/استعادة الطاقة السحرية|استعادة المانا|استعادة مانا|mana regen/i, 'var(--stat-manaregen)'],
+  [/طاقة سحرية|المانا|مانا|mana/i, 'var(--stat-mana)'],
   [/الدروع|دروع|armor/i, 'var(--stat-armor)'],
   [/تسريع المهارات|تسارع|ability haste/i, 'var(--stat-haste)'],
   [/سرعة الحركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
-  [/سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
-  [/الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--stat-tenacity)'],
-  [/درع حماية|شيلد|حاجز|shield/i, 'var(--stat-shield)'],
-  [/علاج|تجديد|يعالج|شفاء|heal|regen/i, 'var(--stat-heal)'],
+  [/سرقة حياة شاملة|سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
+  [/مقاومة التثبيت|الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--stat-tenacity)'],
+  [/حاجز مؤقت|درع حماية|شيلد|حاجز|shield/i, 'var(--stat-shield)'],
+  [/علاج|تجديد|يعالج|شفاء|قوة العلاج والحواجز|heal|regen/i, 'var(--stat-heal)'],
   [/ذهب|gold/i, 'var(--stat-gold)'],
 ];
 
@@ -110,31 +111,31 @@ function normalizeStatLabel(raw: string, lang: Lang): string {
   const s = raw.trim();
   if (lang === 'en') return s;
   const low = s.toLowerCase();
-  if (/ability power|قوة المهارات|قوى سحرية|\bap\b/.test(low)) return 'القوى السحرية';
+  if (/ability power|قوة المهارات|قوى سحرية|قوة قدرة|قوة قدرات|\bap\b/.test(low)) return 'قوة قدرة';
   if (/magic pen|اختراق السحر|اختراق سحر/.test(low)) return 'اختراق السحر';
   if (/magic resist|مقاومة السحر|مقاومة سحر/.test(low)) return 'مقاومة السحر';
-  if (/armor pen|lethality|اختراق الدروع|اختراق دروع|فتك/.test(low)) return 'اختراق الدروع';
-  if (/attack damage|ضرر الهجوم|ضرر هجوم|\bad\b/.test(low)) return 'ضرر الهجوم';
+  if (/lethality|flat\s*armor\s*pen|فتك|اختراق الدرع الثابت/.test(low)) return 'اختراق الدرع الثابت';
+  if (/armor pen|اختراق الدروع|اختراق دروع/.test(low)) return 'اختراق الدروع';
+  if (/base\s*ad|هجوم\s*أساسي/.test(low)) return 'قوة الهجوم الأساسية';
+  if (/attack damage|ضرر الهجوم|ضرر هجوم|قوة الهجوم|\bad\b/.test(low)) return 'قوة الهجوم';
   if (/attack speed|سرعة الهجوم/.test(low)) return 'سرعة الهجوم';
   if (/crit(?:ical)?\s*(?:strike\s*)?damage|ضرر الضربة الحرجة|ضرر ضربة حرجة/.test(low)) return 'ضرر الضربة الحرجة';
-  if (/crit|نسبة الضربة الحرجة|الضربة الحرجة|ضربة حرجة/.test(low)) return 'نسبة الضربة الحرجة';
+  if (/crit|نسبة الضربة الحرجة|فرصة الضربة الحرجة|الضربة الحرجة|ضربة حرجة/.test(low)) return 'فرصة الضربة الحرجة';
   if (/health regen|استعادة الصحة/.test(low)) return 'استعادة الصحة';
+  if (/max\s*health|أقصى\s*صحة/.test(low)) return 'الصحة القصوى';
   if (/health|\bhp\b|الصحة|صحة/.test(low)) return 'الصحة';
-  if (/mana regen|استعادة المانا|استعادة مانا/.test(low)) return 'استعادة المانا';
-  if (/mana|المانا|مانا/.test(low)) return 'المانا';
-  if (/armor|الدروع|دروع/.test(low)) return 'الدروع';
-  if (/ability haste|تسريع المهارات|تسارع/.test(low)) return 'تسريع المهارات';
+  if (/base\s*mana\s*regen/.test(low)) return 'استعادة الطاقة السحرية الأساسية';
+  if (/mana regen|استعادة المانا|استعادة مانا/.test(low)) return 'استعادة الطاقة السحرية';
+  if (/mana|المانا|مانا|طاقة سحرية/.test(low)) return 'الطاقة السحرية';
+  if (/armor|الدروع|دروع|الدرع الجسدي/.test(low)) return 'الدروع';
+  if (/ability haste|تسريع المهارات|تسارع/.test(low)) return 'تسريع القدرات';
   if (/move|سرعة الحركة/.test(low)) return 'سرعة الحركة';
   if (/physical\s*vamp|سرقة\s*حياة\s*جسدية|مصاص\s*دم\s*جسدي/.test(low)) return 'سرقة الحياة الجسدية';
-  if (/omnivamp|الامتصاص الشامل|سرقة\s*حياة\s*شاملة|مصاص\s*دم\s*شامل/.test(low)) return 'الامتصاص الشامل';
+  if (/omnivamp|الامتصاص الشامل|سرقة\s*حياة\s*شاملة|مصاص\s*دم\s*شامل|مصاصية/.test(low)) return 'سرقة حياة شاملة';
   if (/life ?steal|سرقة الحياة|سرقة\s*حياة/.test(low)) return 'سرقة الحياة';
-  if (/heal and shield|قوة العلاج والدرع/.test(low)) return 'قوة العلاج والدرع';
-  if (/tenacity|الصلابة|صلابة/.test(low)) return 'الصلابة';
-  if (/base\s*ad|هجوم\s*أساسي/.test(low)) return 'ضرر الهجوم الأساسي';
+  if (/heal and shield|قوة العلاج والدرع|قوة العلاج والحواجز/.test(low)) return 'قوة العلاج والحواجز';
+  if (/tenacity|الصلابة|صلابة|مقاومة التثبيت/.test(low)) return 'مقاومة التثبيت';
   if (/adaptive/.test(low)) return 'قوة متكيفة';
-  if (/flat\s*armor\s*pen|lethality/.test(low)) return 'اختراق الدروع الثابت';
-  if (/max\s*health|أقصى\s*صحة/.test(low)) return 'الصحة القصوى';
-  if (/base\s*mana\s*regen/.test(low)) return 'استعادة المانا الأساسية';
   if (/base\s*health\s*regen/.test(low)) return 'استعادة الصحة الأساسية';
   if (/slow\s*resist/.test(low)) return 'مقاومة الإبطاء';
   return s;
@@ -281,9 +282,9 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('locket')
   ) {
     return {
-      rolesAr: 'الداعمون ومساعدو الفريق بالعلاج والدروع',
+      rolesAr: 'المساندون الذين يعززون الفريق بالعلاج والحواجز',
       rolesEn: 'Enchanter & Utility Supports',
-      champs: ['Lulu', 'Janna', 'Nami', 'Soraka', 'Milio', 'Karma'],
+      champs: [],
     };
   }
   if (
@@ -312,9 +313,9 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('lich bane')
   ) {
     return {
-      rolesAr: 'السحرة ومغتالو ضرر السحر',
+      rolesAr: 'السحرة وأبطال الاغتيال السحري',
       rolesEn: 'Mages & AP Assassins',
-      champs: ['Ahri', 'Lux', 'Syndra', 'Viktor', 'Aurora', 'Akali'],
+      champs: [],
     };
   }
   if (
@@ -333,9 +334,9 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes("brawler's gloves")
   ) {
     return {
-      rolesAr: 'الرماة وأبطال الضربات الحرجة',
+      rolesAr: 'حاملو الضرر الأساسي وأبطال الضربات الحرجة',
       rolesEn: 'Marksmen (ADC) & Crit Melee Carries',
-      champs: ['Jinx', "Kai'Sa", 'Caitlyn', 'Yasuo', 'Yone', 'Tristana'],
+      champs: [],
     };
   }
   if (
@@ -349,9 +350,30 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('dagger')
   ) {
     return {
-      rolesAr: 'أبطال سرعة الهجوم والضربات المتلاحقة (رماة ومقاتلون)',
+      rolesAr: 'أبطال سرعة الهجوم والضربات المتلاحقة',
       rolesEn: 'Attack Speed & On-Hit Carries / Fighters',
-      champs: ["Kai'Sa", 'Vayne', 'Irelia', 'Master Yi', 'Viego', 'Jax'],
+      champs: [],
+    };
+  }
+  if (
+    n.includes('sterak') ||
+    n.includes('phage') ||
+    n.includes('black cleaver') ||
+    n.includes('trinity') ||
+    n.includes("death's dance") ||
+    n.includes('sunderer') ||
+    n.includes('shojin') ||
+    n.includes('sundered sky') ||
+    n.includes('hullbreaker') ||
+    n.includes('stridebreaker') ||
+    n.includes('goredrinker') ||
+    n.includes('titanic hydra') ||
+    n.includes('bloodmail')
+  ) {
+    return {
+      rolesAr: 'المقاتلون ذوو الضرر الجسدي الذين يدخلون وسط القتال',
+      rolesEn: 'AD Fighters, Bruisers & Frontline Duelists',
+      champs: [],
     };
   }
   if (
@@ -375,9 +397,9 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('null-magic')
   ) {
     return {
-      rolesAr: 'الأبطال المدرّعون (التانك) وخط المواجهة والداعمون الصلبون',
+      rolesAr: 'الأبطال المدرّعون والصف الأمامي والمساندون المدافعون',
       rolesEn: 'Tanks, Frontline Fighters & Tank Supports',
-      champs: ['Ornn', 'Leona', 'Thresh', 'Mordekaiser', 'Darius', "K'Sante"],
+      champs: [],
     };
   }
   if (
@@ -393,9 +415,9 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes('last whisper')
   ) {
     return {
-      rolesAr: 'مغتالو الهجوم الجسدي والفتك بالدروع',
+      rolesAr: 'أبطال الاغتيال بالضرر الجسدي واختراق الدروع',
       rolesEn: 'AD Assassins & Lethality Carries',
-      champs: ['Zed', 'Talon', 'Kayn', "Kha'Zix", 'Pyke', 'Qiyana'],
+      champs: [],
     };
   }
   if (
@@ -403,27 +425,18 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     tags.includes('Damage') ||
     n.includes('long sword') ||
     n.includes('pickaxe') ||
-    n.includes('b.f. sword') ||
-    n.includes('black cleaver') ||
-    n.includes('trinity') ||
-    n.includes("death's dance") ||
-    n.includes('sterak') ||
-    n.includes('sunderer') ||
-    n.includes('shojin') ||
-    n.includes('sundered sky') ||
-    n.includes('hullbreaker') ||
-    n.includes('phage')
+    n.includes('b.f. sword')
   ) {
     return {
-      rolesAr: 'المقاتلون وأبطال الأدغال بهجوم جسدي',
+      rolesAr: 'المقاتلون وأبطال الغابة ذوو الضرر الجسدي',
       rolesEn: 'AD Fighters, Bruisers & Junglers',
-      champs: ['Lee Sin', 'Aatrox', 'Darius', 'Vi', 'Jax', 'Riven'],
+      champs: [],
     };
   }
   return {
-    rolesAr: 'متعدد الاستخدامات حسب الموقف وبناء البطل',
+    rolesAr: 'متعددة الاستخدام حسب الموقف وتجهيز البطل',
     rolesEn: 'Situational / Utility across multiple roles',
-    champs: ['All Champions'],
+    champs: [],
   };
 }
 
@@ -670,7 +683,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         const guideFallback = lang !== 'en' ? getSimpleItemGuide('lol-pc', canonicalName, id)?.nameAr : undefined;
         const localizedName =
           lang !== 'en'
-            ? (it.name && it.name !== canonicalName ? it.name : guideFallback || it.name)
+            ? (guideFallback || (it.name && it.name !== canonicalName ? it.name : it.name))
             : undefined;
         map.set(id, {
           id,
@@ -874,6 +887,39 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     }
 
     const rec = getBestForMeta(selectedItem.tags, selectedItem.name, selectedItem.stats);
+    const realBuyers = getRealBuyersForItem(game, selectedItem.id, selectedItem.into, 16);
+    const slotCategoryLabel = (() => {
+      if (game === 'lol-pc' && isModeOnlyLolItem(selectedItem.id)) return lang !== 'en' ? 'أدوات الأنماط الخاصة' : 'Special Modes';
+      const rawTags = game === 'lol-pc' ? allItems[selectedItem.id]?.tags || [] : [];
+      const joined = `${selectedItem.tags.join(' ')} ${selectedItem.stats.join(' ')}`.toLowerCase();
+      if (game === 'lol-pc') {
+        if (['1101', '1102', '1103'].includes(selectedItem.id) || (rawTags.includes('Jungle') && !rawTags.includes('Consumable') && !rawTags.includes('Trinket'))) return lang !== 'en' ? 'أدوات الغابة' : 'Jungle';
+        if (['2055', '3340'].includes(selectedItem.id)) return lang !== 'en' ? 'علامات الرؤية' : 'Wards';
+        if (['3363', '3364'].includes(selectedItem.id) || rawTags.includes('Trinket')) return lang !== 'en' ? 'عدسات الكشف' : 'Trinkets';
+        if (rawTags.includes('Consumable')) return lang !== 'en' ? 'المستهلكات والجرعات' : 'Consumables';
+      }
+      if (rawTags.includes('Boots') || /\b(boots|greaves|steelcaps|treads|lucidity|shoes|crushers|advance)\b/i.test(selectedItem.name)) return lang !== 'en' ? 'الأحذية' : 'Boots';
+      if (rawTags.includes('GoldPer') || /قوة العلاج|heal and shield|ardent|flowing water|mikael|redemption|moonstone|shurelya|locket|mandate|dawncore/i.test(joined)) return lang !== 'en' ? 'أدوات الدعم' : 'Support';
+      if (rawTags.includes('SpellDamage') || /قوة قدرة|القوى السحرية|ability power|magic pen/i.test(joined)) return lang !== 'en' ? 'السحر والقدرات' : 'Magic (AP)';
+      if (rawTags.some((t) => ['Damage', 'CriticalStrike', 'AttackSpeed', 'ArmorPenetration', 'LifeSteal'].includes(t)) || /قوة الهجوم|ضرر الهجوم|attack damage|attack speed|critical|ضربة حرجة|lethality|اختراق الدرع/i.test(joined)) return lang !== 'en' ? 'الهجوم الجسدي' : 'Physical (AD)';
+      if (rawTags.some((t) => ['Armor', 'SpellBlock', 'Health', 'HealthRegen', 'Tenacity'].includes(t)) || /دروع|armor|مقاومة السحر|magic resist|صحة|health/i.test(joined)) return lang !== 'en' ? 'الدفاع والصحة' : 'Defense';
+      return lang !== 'en' ? 'أداة متنوعة' : 'Utility';
+    })();
+    const slotModeLabel = (() => {
+      if (game === 'wild-rift') return lang !== 'en' ? 'Wild Rift' : 'Wild Rift';
+      const mm = getLolModeMeta(selectedItem.id);
+      if (mm) return lang !== 'en' ? mm.ar : mm.en;
+      return lang !== 'en' ? 'وادي الاستدعاء' : "Summoner's Rift";
+    })();
+    const slotFromNames = selectedItem.from
+      .filter((id) => id !== selectedItem.id)
+      .map((id) => allItemsLookup.get(id))
+      .filter((x): x is UnifiedItem => Boolean(x))
+      .map((x) => (lang !== 'en' ? x.nameAr || x.name : x.name));
+    const slotIntoNames = selectedItem.into
+      .map((id) => allItemsLookup.get(id))
+      .filter((x): x is UnifiedItem => Boolean(x))
+      .map((x) => (lang !== 'en' ? x.nameAr || x.name : x.name));
 
     return (
       <div className="w-full space-y-6">
@@ -990,7 +1036,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           }}
                         >
                           <Coins className="w-3 h-3" />
-                          <span>{selectedItem.gold}</span>
+                          <span>{lang !== 'en' ? `${selectedItem.gold} قطعة ذهب` : `${selectedItem.gold}g`}</span>
                         </span>
                       </div>
                       <h1 className="text-xl sm:text-2xl font-black leading-snug">
@@ -1003,6 +1049,35 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           {selectedItem.name}
                         </div>
                       )}
+                      <div
+                        className="pt-1.5 text-[11.5px] sm:text-xs leading-relaxed flex flex-wrap gap-x-2 gap-y-1"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <span className="font-extrabold" style={{ color: 'var(--brand-gold)' }}>
+                          {lang !== 'en' ? 'الخانة:' : 'Slot:'}
+                        </span>
+                        <span>{slotModeLabel}</span>
+                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
+                        <span>{slotCategoryLabel}</span>
+                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
+                        <span>
+                          {lang !== 'en' ? 'تتكوّن من: ' : 'From: '}
+                          <span style={{ color: 'var(--text-primary)' }}>
+                            {slotFromNames.length > 0
+                              ? slotFromNames.join('، ')
+                              : lang !== 'en' ? 'مكوّن أساسي / مستقلة' : 'Base item'}
+                          </span>
+                        </span>
+                        <span aria-hidden style={{ color: 'var(--border-subtle)' }}>•</span>
+                        <span>
+                          {lang !== 'en' ? 'تتطور إلى: ' : 'Into: '}
+                          <span style={{ color: 'var(--text-primary)' }}>
+                            {slotIntoNames.length > 0
+                              ? slotIntoNames.slice(0, 4).join('، ') + (slotIntoNames.length > 4 ? ` (+${slotIntoNames.length - 4})` : '')
+                              : lang !== 'en' ? 'أداة نهائية' : 'Final tier'}
+                          </span>
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -1258,15 +1333,26 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       {lang !== 'en' ? node.nameAr || node.name : node.name}
                     </bdi>
                     <span
-                      dir="ltr"
+                      dir="auto"
                       className="inline-flex items-center gap-0.5 text-[10px] font-extrabold tabular-nums px-1.5 py-0.5 rounded"
                       style={{
                         color: 'var(--amber-text)',
                         backgroundColor: 'color-mix(in srgb, var(--brand-gold) 10%, transparent)',
                       }}
                     >
-                      {node.gold}g
+                      {lang !== 'en' ? `${node.gold} قطعة ذهب` : `${node.gold}g`}
                     </span>
+                    {isRoot && (
+                      <span
+                        className="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded"
+                        style={{
+                          color: treeAccent,
+                          backgroundColor: `color-mix(in srgb, ${treeAccent} 14%, transparent)`,
+                        }}
+                      >
+                        {lang !== 'en' ? 'الأداة الحالية' : 'Current item'}
+                      </span>
+                    )}
                   </button>
 
                   {/* Downward stem into children */}
@@ -1358,9 +1444,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         }`}
                       >
                         {lang !== 'en' ? node.nameAr || node.name : node.name}
+                        {isRoot ? (lang !== 'en' ? ' (الأداة الحالية)' : ' (Current)') : ''}
                       </bdi>
-                      <span dir="ltr" className="text-[10.5px] font-extrabold tabular-nums shrink-0" style={{ color: 'var(--amber-text)' }}>
-                        {node.gold}g
+                      <span dir="auto" className="text-[10.5px] font-extrabold tabular-nums shrink-0" style={{ color: 'var(--amber-text)' }}>
+                        {lang !== 'en' ? `${node.gold} قطعة ذهب` : `${node.gold}g`}
                       </span>
                     </span>
                   </button>
@@ -1382,7 +1469,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--border-subtle)' }}>
                   <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold" style={{ color: treeAccent }}>
                     <GitBranch className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? 'شجرة الأدوات والتطويرات' : 'Crafting Tree & Upgrades'}</span>
+                    <span>{lang !== 'en' ? 'شجرة الأدوات وترقياتها' : 'Crafting Tree & Upgrades'}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {combineCost > 0 && (
@@ -1396,7 +1483,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       >
                         <Coins className="w-3 h-3" />
                         <span>
-                          {lang !== 'en' ? `تكلفة التجميع: +${combineCost} ذهب` : `Combine: +${combineCost}g`}
+                          {lang !== 'en' ? `تكلفة الدمج: +${combineCost} قطعة ذهب` : `Combine: +${combineCost}g`}
                         </span>
                       </span>
                     )}
@@ -1454,8 +1541,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                               <div className="text-[11.5px] font-bold leading-tight truncate">
                                 {lang !== 'en' ? up.nameAr || up.name : up.name}
                               </div>
-                              <div dir="ltr" className="text-[10px] font-extrabold tabular-nums mt-0.5" style={{ color: 'var(--amber-text)' }}>
-                                {up.gold}g
+                              <div dir="auto" className="text-[10px] font-extrabold tabular-nums mt-0.5" style={{ color: 'var(--amber-text)' }}>
+                                {lang !== 'en' ? `${up.gold} قطعة ذهب` : `${up.gold}g`}
                               </div>
                             </div>
                           </button>
@@ -1468,7 +1555,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 {selectedItem.from.length > 0 && (
                   <div className={`space-y-3 ${selectedItem.into.length > 0 ? 'pt-4 border-t' : ''}`} style={selectedItem.into.length > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}>
                     <div className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
-                      {lang !== 'en' ? 'تتكوّن من (اضغط على أي قطعة للتفاصيل)' : 'Recipe (click any component)'}
+                      {lang !== 'en' ? 'مسار الصنع والمكوّنات (اضغط على أي قطعة فرعية للتفاصيل)' : 'Recipe (click any component)'}
                     </div>
 
                     {/* Desktop centered tree */}
@@ -1518,8 +1605,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 </div>
                               )}
                               <div className="flex items-center gap-2 mt-0.5">
-                                <span dir="ltr" className="text-[11px] font-extrabold tabular-nums" style={{ color: 'var(--amber-text)' }}>
-                                  {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
+                                <span dir="auto" className="text-[11px] font-extrabold tabular-nums" style={{ color: 'var(--amber-text)' }}>
+                                  {inspectedComponent.gold} {lang !== 'en' ? 'قطعة ذهب' : 'Gold'}
                                 </span>
                                 <button
                                   type="button"
@@ -1574,26 +1661,43 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             );
           })()}
 
-          {/* Best With (Who uses it) — clean open section */}
+          {/* Best With (Verified real buyers from current patch data) */}
           <div className="pt-5 border-t space-y-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
               <Users className="w-4 h-4" />
-              <span>{lang !== 'en' ? 'الأبطال والأدوار المناسبة' : 'Best Used By'}</span>
+              <span>{lang !== 'en' ? 'تنفع مع مين؟ (مشترون فعليون)' : 'Best Used By (Verified Buyers)'}</span>
             </div>
             <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
               {lang !== 'en' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
             </div>
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {rec.champs.map((ch) => (
-                <span
-                  key={ch}
-                  className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold"
-                  style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
-                >
-                  {ch}
-                </span>
-              ))}
-            </div>
+            {realBuyers.champs.length > 0 ? (
+              <div className="space-y-1.5">
+                {realBuyers.fromUpgrades && (
+                  <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en'
+                      ? 'أبطال يشترون الأدوات التي تُرقَّى إليها هذه القطعة فعلًا:'
+                      : 'Champions who build upgrades made from this component:'}
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {realBuyers.champs.map((ch) => (
+                    <span
+                      key={ch}
+                      className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold"
+                      style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                    >
+                      {ch}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en'
+                  ? 'لا توجد بيانات شراء ثابتة لها ضمن التجهيزات الأساسية للأبطال (تُشترى حسب الموقف أو النمط).'
+                  : 'No core-build champion buyers recorded (situational or mode-specific item).'}
+              </p>
+            )}
           </div>
 
         </div>
@@ -1699,7 +1803,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 : [
                     { id: 'Boots', ar: 'أحذية', en: 'Boots' },
                     { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
-                    { id: 'Consumable', ar: 'الجرعات والكاشفات', en: 'Potions & Wards' },
+                    { id: 'Consumable', ar: 'الجرعات وعلامات الرؤية', en: 'Potions & Wards' },
                     { id: 'Modes', ar: 'ARAM و Arena', en: 'ARAM & Arena' },
                   ]),
             ].map((cat) => {
@@ -2000,12 +2104,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 </div>
               </div>
               <div
-                dir="ltr"
+                dir="auto"
                 className="inline-flex items-center gap-1 text-xs font-bold tabular-nums shrink-0"
                 style={{ color: 'var(--brand-gold)' }}
               >
                 <Coins className="w-3.5 h-3.5" />
-                <span>{it.gold}</span>
+                <span>{lang !== 'en' ? `${it.gold} قطعة ذهب` : `${it.gold}g`}</span>
               </div>
             </button>
           );
@@ -2100,9 +2204,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           { key: 'defense', ar: 'الدفاع والصحة', en: 'Defense & Health', color: 'var(--stat-hp)' },
           { key: 'support', ar: 'أدوات الدعم', en: 'Support Items', color: 'var(--emerald-text)' },
           { key: 'boots', ar: game === 'wild-rift' ? 'الأحذية والتطويرات' : 'الأحذية', en: game === 'wild-rift' ? 'Boots & Enchantments' : 'Boots', color: 'var(--brand-gold)' },
-          { key: 'jungle', ar: 'أدوات الجنجل (الأحمر والأزرق والأخضر)', en: 'Jungle Companions', color: '#22c55e' },
-          { key: 'wards', ar: 'الووردز', en: 'Wards', color: '#eab308' },
-          { key: 'scanners', ar: 'الكاشفات', en: 'Scanners & Trinkets', color: '#38bdf8' },
+          { key: 'jungle', ar: 'أدوات الغابة', en: 'Jungle Companions', color: '#22c55e' },
+          { key: 'wards', ar: 'علامات الرؤية', en: 'Wards', color: '#eab308' },
+          { key: 'scanners', ar: 'عدسات الكشف', en: 'Scanners & Trinkets', color: '#38bdf8' },
           { key: 'consumables', ar: 'المستهلكات والجرعات', en: 'Consumables & Potions', color: '#f472b6' },
           { key: 'modes', ar: 'أدوات ARAM و Arena والأنماط الخاصة', en: 'ARAM, Arena & Special Mode Items', color: '#a855f7' },
         ];

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const SHELL_CACHE = `sobek-shell-${CACHE_VERSION}`;
 const PAGES_CACHE = `sobek-pages-${CACHE_VERSION}`;
 const ASSETS_CACHE = `sobek-assets-${CACHE_VERSION}`;

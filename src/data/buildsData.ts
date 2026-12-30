@@ -79,7 +79,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     coreItems: [
       { name: 'Blade of the Ruined King', nameAr: 'نصل الملك المحطَم', itemId: '3153', tag: '1st' },
       { name: 'Immortal Shieldbow', nameAr: 'القوس المدرع الخالد', itemId: '6673', tag: '2nd' },
-      { name: 'Infinity Edge', nameAr: 'السيف الأبدي', itemId: '3031', tag: '3rd' },
+      { name: 'Infinity Edge', nameAr: 'نصل اللانهاية', itemId: '3031', tag: '3rd' },
       { name: 'Bloodthirster', nameAr: 'المتعطش للدماء', itemId: '3072', tag: '4th' },
       { name: 'Guardian Angel', nameAr: 'الملاك الحارس', itemId: '3026', tag: '5th' },
     ],
@@ -135,7 +135,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     coreItems: [
       { name: 'Stormrazor', nameAr: 'السيف العاصف', itemId: '3095', tag: '1st' },
       { name: 'Runaan\'s Hurricane', nameAr: 'إعصار رونان', itemId: '3085', tag: '2nd' },
-      { name: 'Infinity Edge', nameAr: 'السيف الأبدي', itemId: '3031', tag: '3rd' },
+      { name: 'Infinity Edge', nameAr: 'نصل اللانهاية', itemId: '3031', tag: '3rd' },
       { name: 'Nashor\'s Tooth', nameAr: 'سن ناشور', itemId: '3115', tag: '4th' },
       { name: 'Guardian Angel', nameAr: 'الملاك الحارس', itemId: '3026', tag: '5th' },
     ],
@@ -302,7 +302,7 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     coreItems: [
       { name: 'Bulwark of the Mountain', nameAr: 'درع الجبل', itemId: 'bulwark-of-the-mountain', tag: '1st' },
       { name: 'Radiant Virtue', nameAr: 'الفضيلة المشعة', itemId: 'radiant-virtue', tag: '2nd' },
-      { name: 'Mantle of the Twelfth Hour', nameAr: 'عباءة الساعة الثانية عشرة', itemId: 'mantle-of-the-twelfth-hour', tag: '3rd' },
+      { name: 'Mantle of the Twelfth Hour', nameAr: 'عباءة منتصف الليل', itemId: 'mantle-of-the-twelfth-hour', tag: '3rd' },
       { name: 'Frozen Heart', nameAr: 'القلب المتجمد', itemId: 'frozen-heart', tag: '4th' },
       { name: "Amaranth's Twinguard", nameAr: 'حارس أمارانث المزدوج', itemId: 'amaranths-twinguard', tag: '5th' },
     ],
@@ -359,9 +359,9 @@ const MOBA_BUILDS_SOURCE: MobaBuild[] = [
     ],
     coreItems: [
       { name: 'Yun Tal Wildarrows', nameAr: 'سهام اليون تال البرية', itemId: '3032', tag: '1st' },
-      { name: 'Infinity Edge', nameAr: 'السيف الأبدي', itemId: '3031', tag: '2nd' },
+      { name: 'Infinity Edge', nameAr: 'نصل اللانهاية', itemId: '3031', tag: '2nd' },
       { name: 'Runaan\'s Hurricane', nameAr: 'إعصار رونان', itemId: '3085', tag: '3rd' },
-      { name: 'Lord Dominik\'s Regards', nameAr: 'تحية اللورد دومينيك', itemId: '3036', tag: '4th' },
+      { name: 'Lord Dominik\'s Regards', nameAr: 'تقدير اللورد دومينيك', itemId: '3036', tag: '4th' },
       { name: 'Bloodthirster', nameAr: 'المتعطش للدماء', itemId: '3072', tag: '5th' },
     ],
     boots: { name: 'Berserker\'s Greaves', nameAr: 'درع ساق الجامح', itemId: '3006' },
@@ -1758,7 +1758,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     game: 'lol-pc',
     titleAr: 'الكاشف العميق في غابة الخصم (Deep Warding)',
     titleEn: 'Deep Jungle Warding',
-    categoryAr: 'الرؤية والكواشف',
+    categoryAr: 'علامات الرؤية',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'متوسط',
@@ -1780,9 +1780,9 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-wards-control-sweeper',
     game: 'lol-pc',
-    titleAr: 'توقيت كاشف التحكم (Control Ward) وعدسة أوراكل (Oracle Lens) قبل التنين والبارون',
+    titleAr: 'توقيت علامة رؤية للتحكم وعدسة العرّاف قبل التنين والبارون',
     titleEn: 'Control Ward & Sweeper Timing',
-    categoryAr: 'الرؤية والكواشف',
+    categoryAr: 'علامات الرؤية',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'أساسي',
@@ -1790,30 +1790,30 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsAr: [
       'قبل ظهور التنين أو البارون بـ 45 ثانية، ارجع للقاعدة واشترِ كاشف تحكم (Control Ward).',
       'امسح الرؤية داخل حفرة التنين أو البارون باستخدام عدسة أوراكل (Oracle Lens) أولاً.',
-      'ضع كاشف التحكم خلف جدار الحفرة أو في العشب المقابل لإجبار الخصم على الدخول بدون رؤية.'
+      'ضع علامة رؤية للتحكم خلف جدار الحفرة أو في العشب المقابل لإجبار الخصم على الدخول بدون رؤية.'
     ],
     stepsEn: [
       'Recall 45 seconds before Dragon or Baron spawns to pick up a Control Ward.',
       'Sweep the pit and river approaches with Oracle Lens first.',
       'Force enemies to face-check into darkness when contesting.'
     ],
-    proNoteAr: 'لا تهدر وقتك في تدمير كاشف الخصم المكشوف بكاشف التحكم أثناء القتال إذا كان ذلك سيعطيكم موقعًا سيئًا — رؤيته معطّلة بالفعل.',
+    proNoteAr: 'لا تهدر وقتك في تدمير علامة رؤية الخصم المكشوفة بعلامة رؤية للتحكم أثناء القتال إذا كان ذلك سيعطيكم موقعًا سيئًا — رؤيتها معطّلة بالفعل.',
     proNoteEn: 'A disabled ward covered by your Control Ward grants no vision; only clear it when safe.',
     creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-wr-wards-scryers',
     game: 'wild-rift',
-    titleAr: 'استخدام الكواشف وزهرة الكشف (Scryer’s Bloom) في وايلد ريفت',
+    titleAr: 'استخدام علامات الرؤية وزهرة الكشف في وايلد ريفت',
     titleEn: 'Wild Rift Wards & Scryer’s Bloom',
-    categoryAr: 'الرؤية والكواشف',
+    categoryAr: 'علامات الرؤية',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
       'في الدقيقة 0:50 ضع الكاشف الأول على عشب النهر أو عند مدخل غابة الخصم لكشف أول Gank.',
-      'استخدم زهرة الكشف (Scryer’s Bloom) باتجاه التنين أو البارون قبل البدء لمسح كواشف الخصم مجانًا.',
+      'استخدم زهرة الكشف باتجاه التنين أو البارون قبل البدء لمسح علامات رؤية الخصم مجانًا.',
       'بدّل إلى عدسة الكسح (Sweeper Lens) في منتصف المباراة عندما يلعب فريقك في الهجوم أو عند وجود أبطال اختفاء مثل Evelynn وTeemo.'
     ],
     stepsEn: [

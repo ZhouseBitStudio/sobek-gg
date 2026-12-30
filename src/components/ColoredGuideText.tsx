@@ -167,13 +167,6 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
   const detailHtml = hideOneLine
     ? getNonRepeatedDetail(entry.desc, entry.oneLine, entry.stats, true, hideStats)
     : entry.desc;
-  const showStatsRow =
-    !isRune &&
-    !hideStats &&
-    Boolean(entry.stats) &&
-    stripGuideText(entry.stats) !== normDesc &&
-    stripGuideText(entry.stats) !== normOne &&
-    !normDesc.includes(stripGuideText(entry.stats));
 
   return (
     <div
@@ -266,16 +259,6 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
               </p>
             </div>
           )}
-        </div>
-      )}
-
-      {/* Short stats (only when not already shown by parent tooltip or desc) */}
-      {showStatsRow && (
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs sm:text-[13px] leading-relaxed">
-          <span className="font-extrabold shrink-0" style={{ color: 'var(--text-secondary)' }}>
-            الإحصاءات باختصار:
-          </span>
-          <ColoredGuideText text={entry.stats} />
         </div>
       )}
 

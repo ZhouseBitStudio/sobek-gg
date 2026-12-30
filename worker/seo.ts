@@ -19,7 +19,7 @@
  * and the sitemap emit ar/en/x-default hreflang alternates server-side.
  */
 import { SEO_CATALOG, type SeoEntry } from './seoCatalog';
-import { LOL_ITEM_ID_TO_SLUG } from './lolItemSlugs';
+import { LOL_ITEM_ID_TO_SLUG, LOL_ITEM_SLUG_TO_ID } from './lolItemSlugs';
 import { EN_ITEM_DESC } from './enItemDesc';
 
 export const SITE_ORIGIN = 'https://sobekgg.com';
@@ -220,6 +220,13 @@ export function seoEntryFor(pathname: string): SeoEntry | null {
     if (hit) return hit;
     return null;
   }
+  const lolItem = /^\/items\/lol-pc\/([^/]+)\/?$/i.exec(pathname);
+  if (lolItem) {
+    const seg = decodeURIComponent(lolItem[1]).toLowerCase();
+    const canonId = DUPLICATE_ITEM_REDIRECTS[seg] || LOL_ITEM_SLUG_TO_ID[seg] || seg;
+    const hit = byPath.get(`/items/lol-pc/${canonId}`);
+    if (hit) return hit;
+  }
   return null;
 }
 
@@ -317,12 +324,25 @@ const CHANGEFREQ: Record<string, string> = {
 export async function buildSitemapXml(): Promise<string> {
   const urls = new Map<string, string>(); // path -> kind
   for (const e of SEO_CATALOG) {
-    const dupId = /^\/items\/lol-pc\/(\d+)$/.exec(e.p)?.[1];
-    if (dupId && DUPLICATE_ITEM_REDIRECTS[dupId]) continue;
-    urls.set(e.p, e.k);
+    const itemId = /^\/items\/lol-pc\/(\d+)$/.exec(e.p)?.[1];
+    if (itemId && DUPLICATE_ITEM_REDIRECTS[itemId]) continue;
+    const pathKey = itemId && LOL_ITEM_ID_TO_SLUG[itemId] ? `/items/lol-pc/${LOL_ITEM_ID_TO_SLUG[itemId]}` : e.p;
+    urls.set(pathKey, e.k);
   }
   urls.set('/wild-rift/all/Norra', 'wr-champion');
   urls.set('/lore/champion/norra', 'lore-champion');
+  urls.set('/lol-pc/modes', 'hub');
+  urls.set('/lol-pc/modes/arena/guide', 'hub');
+  urls.set('/lol-pc/modes/arena/cards', 'hub');
+  urls.set('/lol-pc/modes/arena/items', 'hub');
+  urls.set('/lol-pc/modes/aram/guide', 'hub');
+  urls.set('/lol-pc/modes/aram/cards', 'hub');
+  urls.set('/lol-pc/modes/aram/items', 'hub');
+  urls.set('/wild-rift/modes', 'hub');
+  urls.set('/wild-rift/modes/arena/guide', 'hub');
+  urls.set('/wild-rift/modes/arena/cards', 'hub');
+  urls.set('/wild-rift/modes/aram/guide', 'hub');
+  urls.set('/wild-rift/modes/aram/cards', 'hub');
   urls.set('/terms', 'page');
   urls.set('/download', 'page');
   // Merge live VALORANT entities so new agents/weapons/maps appear without
@@ -1266,6 +1286,25 @@ export function injectSeoMeta(
         i: 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d51b84ff35733552d0d3e87039a2b2b10895c7c-1280x720.jpg',
         b: 'نورا ساحرة بعيدة المدى حصرية في وايلد ريفت تعتمد على البوابات السحرية والتحف.',
       };
+    } else if (/^\/(lol-pc|wild-rift)\/modes(?:\/(arena|aram)(?:\/(guide|cards|items)(?:\/([^/]+))?)?)?\/?$/i.test(effectivePath)) {
+      const mm = /^\/(lol-pc|wild-rift)\/modes(?:\/(arena|aram)(?:\/(guide|cards|items)(?:\/([^/]+))?)?)?\/?$/i.exec(effectivePath);
+      const gm = mm?.[1].toLowerCase() === 'wild-rift' ? 'wild-rift' : 'lol-pc';
+      const gameLabelAr = gm === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC';
+      const gameLabelEn = gm === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+      const modePart = (mm?.[2] || '').toLowerCase();
+      const modeLabel = modePart === 'aram' ? (gm === 'wild-rift' ? 'ARAM (AAA)' : 'ARAM (Mayhem)') : modePart === 'arena' ? 'Arena' : (en ? 'Modes' : 'الأنماط');
+      entry = {
+        p: effectivePath,
+        k: 'hub',
+        t: en ? `${modeLabel} — ${gameLabelEn} | SOBEK GG` : `${modeLabel} — أنماط ${gameLabelAr} | SOBEK GG`,
+        d: en
+          ? `Explore ${modeLabel} augments, guides and exclusive items for ${gameLabelEn} on SOBEK GG.`
+          : `تصفّح شرح وكروت تعزيزات وأدوات ${modeLabel} في ${gameLabelAr} على سوبك GG.`,
+        i: gm === 'wild-rift' ? '/hero/wild-rift-card.webp' : '/hero/renekton-hero.webp',
+        b: en
+          ? `${modeLabel} guide, augment cards and mode items for ${gameLabelEn}.`
+          : `شرح وكروت تعزيزات وأدوات ${modeLabel} المنفصلة في ${gameLabelAr}.`,
+      };
     } else if (/^\/search(?:\/(.+))?$/i.test(effectivePath)) {
       const m = /^\/search(?:\/(.+))?$/i.exec(effectivePath);
       const q = m?.[1] ? decodeURIComponent(m[1]).trim() : '';
@@ -1302,8 +1341,12 @@ export function injectSeoMeta(
     }
   }
   if (!entry) return html;
-  const arCanonical = SITE_ORIGIN + entry.p;
-  const enCanonical = SITE_ORIGIN + enPath(entry.p);
+  const canonicalPath = (() => {
+    const itemId = /^\/items\/lol-pc\/(\d+)$/.exec(entry.p)?.[1];
+    return itemId && LOL_ITEM_ID_TO_SLUG[itemId] ? `/items/lol-pc/${LOL_ITEM_ID_TO_SLUG[itemId]}` : entry.p;
+  })();
+  const arCanonical = SITE_ORIGIN + canonicalPath;
+  const enCanonical = SITE_ORIGIN + enPath(canonicalPath);
   const canonical = en ? enCanonical : arCanonical;
   const isLogoPlaceholder = !entry.i || /^\/logo\.png$/i.test(entry.i.trim()) || /^data:/i.test(entry.i.trim());
   const hubFallbackImage = (() => {

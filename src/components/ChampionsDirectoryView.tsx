@@ -75,6 +75,9 @@ import { ItemTooltip } from './ItemTooltip';
 const ItemsEncyclopediaTab = lazyWithRetry(() =>
   import('./ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
 );
+const ModesSection = lazyWithRetry(() =>
+  import('./ModesSection').then((m) => ({ default: m.ModesSection }))
+);
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
@@ -829,13 +832,20 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   onToggleSave: _onToggleSave,
   navResetNonce,
 }) => {
-  const [subTab, setSubTab] = useState<'all' | 'builds' | 'runes' | 'items' | 'spells' | 'tricks' | 'patches'>(() => {
+  const [subTab, setSubTab] = useState<'all' | 'builds' | 'runes' | 'items' | 'spells' | 'tricks' | 'patches' | 'modes'>(() => {
     const parts = getRouteParts();
     const tab = parts[1];
-    if (tab === 'builds' || tab === 'runes' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches' || tab === 'all') {
+    if (tab === 'builds' || tab === 'runes' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches' || tab === 'modes' || tab === 'all') {
       return tab;
     }
     return 'all';
+  });
+  const [modeRoute, setModeRoute] = useState<{ mode: 'arena' | 'aram'; part: 'guide' | 'cards' | 'items'; cardSlug?: string }>(() => {
+    const parts = getRouteParts();
+    const m = parts[2] === 'aram' ? 'aram' : 'arena';
+    const p = parts[3] === 'guide' || parts[3] === 'items' || parts[3] === 'cards' ? parts[3] : 'cards';
+    const slug = parts[3] === 'cards' && parts[4] ? decodeURIComponent(parts[4]) : undefined;
+    return { mode: m, part: p, cardSlug: slug };
   });
   const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
   const [patchKindFilter, setPatchKindFilter] = useState<'all' | 'buff' | 'nerf' | 'adjust'>('all');
@@ -852,6 +862,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [wildRiftBaseStats, setWildRiftBaseStats] = useState<Record<string, WildRiftChampionBaseStats>>({});
   const [activeChamp, setActiveChamp] = useState<DDragonChampionSummary | null>(() => {
     const parts = getRouteParts();
+    if (parts[1] === 'modes') return null;
     const champSlug = parts[2];
     if (champSlug && allChampions.length > 0) {
       return allChampions.find((c) => c.id.toLowerCase() === champSlug.toLowerCase()) || null;
@@ -1030,7 +1041,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   useEffect(() => {
     if (allChampions.length === 0) return;
     const parts = getRouteParts();
-    const champSlug = parts[2];
+    const champSlug = parts[1] === 'modes' ? undefined : parts[2];
     const targetId = activeChamp?.id || champSlug;
     if (!targetId) return;
     const found = allChampions.find((c) => c.id.toLowerCase() === targetId.toLowerCase());
@@ -1054,6 +1065,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     if (parts[0] && parts[0] !== game) return;
     const baseRoute = activeChamp
       ? `/${game}/${champReturnTab}/${activeChamp.id}`
+      : subTab === 'modes'
+      ? `/${game}/modes/${modeRoute.mode}/${modeRoute.part}${modeRoute.part === 'cards' && modeRoute.cardSlug ? `/${encodeURIComponent(modeRoute.cardSlug)}` : ''}`
       : `/${game}/${subTab}`;
     const nextHash = lang === 'en' ? `/en${baseRoute}` : baseRoute;
     if (window.location.pathname !== nextHash) {
@@ -1064,7 +1077,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         window.history.pushState(null, '', nextHash);
       }
     }
-  }, [game, subTab, activeChamp, champReturnTab, allChampions.length]);
+  }, [game, subTab, activeChamp, champReturnTab, allChampions.length, modeRoute, lang]);
 
   // Support browser/phone back button cleanly
   useEffect(() => {
@@ -1073,8 +1086,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       if (parts[0] !== game) return;
       const tab = parts[1];
       const champSlug = parts[2];
-      if (tab === 'all' || tab === 'builds' || tab === 'runes' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches') {
+      if (tab === 'all' || tab === 'builds' || tab === 'runes' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches' || tab === 'modes') {
         setSubTab(tab);
+      }
+      if (tab === 'modes') {
+        const m = parts[2] === 'aram' ? 'aram' : 'arena';
+        const p = parts[3] === 'guide' || parts[3] === 'items' || parts[3] === 'cards' ? parts[3] : 'cards';
+        const slug = parts[3] === 'cards' && parts[4] ? decodeURIComponent(parts[4]) : undefined;
+        setModeRoute({ mode: m, part: p, cardSlug: slug });
+        setActiveChamp(null);
+        return;
       }
       const r = getRouteQueryParam('role').trim();
       if (r) {
@@ -5573,6 +5594,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             { id: 'spells', ar: 'التعاويذ', en: 'Spells', icon: <Zap className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'tricks', ar: t3(lang, `حيل ونصائح (${gameTricks.length})`, `تريكات ونصايح (${gameTricks.length})`, `Tricks (${gameTricks.length})`), en: `Tricks (${gameTricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'modes', ar: 'الأنماط', en: 'Modes', icon: <Sparkles className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;
             return (
@@ -6703,6 +6725,33 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             );
           })}
         </div>
+      )}
+      {/* TAB 5: GAME MODES (ARENA & ARAM) */}
+      {subTab === 'modes' && (
+        <Suspense
+          fallback={
+            <div className="py-16 flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              <span>{lang !== 'en' ? 'جاري تحميل الأنماط...' : 'Loading modes...'}</span>
+            </div>
+          }
+        >
+          <ModesSection
+            game={game === 'wild-rift' ? 'wild-rift' : 'lol-pc'}
+            lang={lang}
+            accent={accent}
+            accentText={accentText}
+            liveVersion={liveVersion}
+            allItems={allItems}
+            initialMode={modeRoute.mode}
+            initialPart={modeRoute.part}
+            initialCardSlug={modeRoute.cardSlug}
+            onRouteChange={(nextMode, nextPart, cardSlug) => {
+              setModeRoute({ mode: nextMode, part: nextPart, cardSlug });
+              window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );

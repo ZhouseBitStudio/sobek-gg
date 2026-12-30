@@ -44,8 +44,8 @@ function parseDDragonStats(html: string): { stats: string[]; body: string } {
 
 const DAMAGE_PATTERN = new RegExp(
   '(\\b(?:magic|true|physical) damage\\b|\\bcritical strike\\b|' +
-    'الضرر (?:السحري|الحقيقي|الفيزيائي|النقدي)|ضرر (?:سحري|حقيقي|فيزيائي|نقدي)|' +
-    'ضربة (?:حاسمة|ناقدة))',
+    'الضرر (?:السحري|الحقيقي|الجسدي|الفيزيائي|النقدي)|ضرر(?:ًا|ا)? (?:سحري(?:ًا|ا)?|حقيقي(?:ًا|ا)?|جسدي(?:ًا|ا)?|فيزيائي(?:ًا|ا)?|نقدي(?:ًا|ا)?)|' +
+    'ضربة (?:حرجة|حاسمة|ناقدة))',
   'gi'
 );
 
@@ -53,8 +53,8 @@ function damageClass(token: string): string | null {
   const t = token.toLowerCase();
   if (t.includes('magic') || t.includes('سحري')) return 'dmg-magic';
   if (t.includes('true') || t.includes('حقيقي')) return 'dmg-true';
-  if (t.includes('physical') || t.includes('فيزيائي') || t.includes('نقدي')) return 'dmg-phys';
-  if (t.includes('critical') || t.includes('حاسمة') || t.includes('ناقدة')) return 'dmg-crit';
+  if (t.includes('physical') || t.includes('جسدي') || t.includes('فيزيائي') || t.includes('نقدي')) return 'dmg-phys';
+  if (t.includes('critical') || t.includes('حرجة') || t.includes('حاسمة') || t.includes('ناقدة')) return 'dmg-crit';
   return null;
 }
 
@@ -202,12 +202,10 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
       : undefined;
   const iconSrc = customIconSrc || getItemIcon(itemId);
 
-  const displayTitle =
-    (lang !== 'en'
-      ? [nameAr, officialName && officialName !== nameAr ? officialName : null]
-          .filter(Boolean)
-          .join(' • ')
-      : officialName || name) || name;
+  const primaryTitle = lang !== 'en' ? (nameAr || officialName || name) : (officialName || name);
+  const subTitleEn = lang !== 'en' && nameAr && (officialName || name) && (officialName || name) !== nameAr
+    ? (officialName || name)
+    : undefined;
 
   return (
     <div
@@ -253,7 +251,12 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                 />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-black leading-snug break-words">{displayTitle}</div>
+                <div className="text-xs font-black leading-snug break-words">{primaryTitle}</div>
+                {subTitleEn && (
+                  <div className="text-[10px] font-semibold uppercase tracking-wide truncate" style={{ color: 'var(--text-secondary)' }}>
+                    {subTitleEn}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                   <span
                     className="text-[10px] font-bold uppercase truncate"
@@ -262,9 +265,9 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                     {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
-                    <span dir="ltr" className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-400 tabular-nums shrink-0">
+                    <span dir="auto" className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-400 tabular-nums shrink-0">
                       <Coins className="w-3 h-3" />
-                      {gold}
+                      {lang !== 'en' ? `${gold} قطعة ذهب` : `${gold}g`}
                     </span>
                   ) : null}
                 </div>
