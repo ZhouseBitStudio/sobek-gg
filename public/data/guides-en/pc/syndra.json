@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"At 40 splinters Q stores 2 charges, 60 W deals bonus true damage, 80 E becomes wider and slows after the stun/knockback, 100 R executes if damage drops the target below 15% HP, and 120 grants 15% bonus AP."},{"k":"Q","d":"Spawns a sphere after a 0.6s delay that lasts 6s; you can manipulate it with W and E and empower R."},{"k":"W","d":"Picks up a sphere or minion/monster and throws it for damage and a slow, refreshing the picked-up sphere\u0027s duration."},{"k":"E","d":"Knocks back enemies and spheres; enemies hit by a pushed sphere are stunned for 1.25s."},{"k":"R","d":"Fires the orbiting spheres plus active ground spheres at a target; each extra sphere adds damage, and the spheres remain around the target afterward."}],"tricks":["Place Q slightly behind the enemy, then push the sphere with E through them: it hits on the way back and stuns, and the sphere stun reaches farther than E itself.","Set up spheres before R: Q, pick up an older sphere with W and throw it, then cast a second Q; reaching 6 or 7 spheres isn\u0027t guaranteed every time and depends on active spheres and charges.","After R, push the leftover spheres with E for an AoE stun if your angle lines up with the enemy team approaching.","Trade with two abilities within 4s for Splinters and mana, and don\u0027t miss cannon minions.","Hold E to disengage divers if no offensive stun is guaranteed."],"tips":["You\u0027re vulnerable without E; don\u0027t step up against an assassin while it\u0027s on cooldown.","Play around Q and E range and never walk into enemy auto range just for one extra sphere.","Your power spikes hit hard at 40 and 100 Splinters; farm splinters safely without dropping waves."],"with":["Lock down targets so her spheres and Q land reliably, and give her a moment to stack spheres before a big R.","When she knocks a sphere back and stuns a line, follow up with your damage while they\u0027re locked down.","Peel divers off her — she\u0027s an immobile burst mage whose strength comes from keeping distance."],"against":["Move laterally against Q and sphere pushes, and avoid standing in line with a sphere on the ground.","Dive her right after she uses E — she has no dash and goes down quickly.","Buy Magic Resist or a spell shield, and never linger at low HP against an R loaded with spheres."]}
+{
+ "against": [
+  "How to play against her: move sideways against Dark Sphere and launched spheres, and never stand in line with a sphere on the ground; the stun comes from the sphere, not only the wave.",
+  "Dive her after Scatter the Weak is spent: she has no dash and drops fast, but respect a Flash re-angle if it is ready.",
+  "Buy magic resist or a spell shield, and never linger low against an ultimate loaded with spheres, especially after 100 splinters where it executes below 15% maximum health."
+ ],
+ "skills": [
+  {
+   "d": "Transcendent: no button. Collect up to 120 Splinters of Wrath: 1 / 2 / 3 for damaging an enemy champion with two abilities within 4 seconds (not repeatedly on the same target), 5 for each ability rank beyond level 1 up to 85 from ranks, and 1 for a large minion kill. Splinters from enemies restore mana. How it works in detail: at 40 Dark Sphere stores 2 charges, at 60 Force of Will adds bonus true damage, at 80 Scatter the Weak widens and slows after the stun or knockback, at 100 Unleashed Power executes a target it drops below 15% maximum health, and at 120 you gain 15% bonus ability power. When and why: trade with two abilities within 4 seconds when safe and never miss the cannon, since splinters upgrade you and refund mana together. Common mistake: stepping up for one splinter with Scatter and Flash down.",
+   "k": "Passive"
+  },
+  {
+   "d": "Dark Sphere: costs 40 / 45 / 50 / 55 / 60 mana, 7 second cooldown, 800 range. The sphere appears after 0.6 seconds for 90 / 125 / 160 / 195 / 230 (+70% AP) magic damage and remains 6 seconds. How it works in detail: the lingering sphere is ammunition: Force of Will throws it, Scatter the Weak launches it for the stun, and Unleashed Power adds it. At 40 splinters it stores 2 charges. When and why: poke and clear when it hits champion and wave together, and place it slightly behind the enemy before knocking it through them. Common mistake: aiming at where they stand instead of their next step, or spending both charges on the wave before a fight.",
+   "k": "Q"
+  },
+  {
+   "d": "Force of Will: costs 60 / 70 / 80 / 90 / 100 mana, 13 / 12 / 11 / 10 / 9 second cooldown, 925 range. First cast grabs the nearest Dark Sphere, enemy minion or non-epic monster near the target point and holds it 5 seconds, refreshing a sphere or putting a unit in stasis. Recast throws it for 70 / 100 / 130 / 160 / 190 (+65% AP) magic damage and a 25% slow for 1.5 seconds. How it works in detail: at 60 splinters it adds 12% (+2% per 100 AP) bonus true damage, and the throw reveals around the landing point. When and why: after the sphere stun so the slow cannot be dodged, before it to make the stun easier, or to refresh an old sphere before Unleashed Power. Common mistake: grabbing a distant minion when you needed the nearby sphere, or holding past 5 seconds.",
+   "k": "W"
+  },
+  {
+   "d": "Scatter the Weak: costs 60 mana, 17 / 16.5 / 16 / 15.5 / 15 second cooldown, 700 range. A cone deals 60 / 95 / 130 / 165 / 200 (+60% AP) magic damage and knocks enemies back. How it works in detail: a knocked Dark Sphere travels farther than the wave; enemies it hits are stunned 1.25 seconds, knocked back slightly, revealed, and take this damage if the wave missed them. At 80 splinters the cone widens and slows hit enemies 70% for 1.25 seconds after the knockback or stun. When and why: it is both your stun and your only peel, so launch a sphere to pick, or hold it for the diver. Common mistake: spending it on the wave or for damage, then having nothing for the assassin.",
+   "k": "E"
+  },
+  {
+   "d": "Unleashed Power: costs 100 mana, 120 / 100 / 80 second cooldown, 675 range. Conjure 3 orbiting spheres and gather up to 4 nearby live ones, then barrage one enemy champion; each sphere deals 80 / 120 / 160 (+20% AP) magic damage, from 240 / 360 / 480 (+60% AP) to 560 / 840 / 1120 (+140% AP) by sphere count, and the spheres remain by the target 6 seconds. How it works in detail: ranking it grants Dark Sphere 10 / 20 / 30 ability haste, and at 100 splinters it executes a target it drops below 15% maximum health. When and why: on a stunned or slowed low target after preparing extra spheres, then Scatter the leftover spheres if the angle reaches their team. Common mistake: firing with no extra spheres into a full-health tank, or before the stun.",
+   "k": "R"
+  }
+ ],
+ "tips": [
+  "How to play her: max Dark Sphere, then Force of Will, then Scatter the Weak, taking Unleashed Power at 6, 11 and 16, usually starting sphere, Scatter, Force. Play at ability range behind your frontline, poke with spheres, stun by launching one, and never step up with Scatter on cooldown: you have no dash.",
+  "Hardest matchups: Katarina, Fizz and Irelia reach you and dodge the launched sphere while you are fragile, and Zed after level 6. You are stronger into Vex, Taliyah and Anivia if you poke and force the stun from range. Rush Zhonya's Hourglass into assassins, Void Staff into magic resist, Banshee's Veil into one hook or lock-down.",
+  "In teamfights prepare two spheres, stun the enemy carry by launching one, then Force of Will and Unleashed Power into the locked target and Scatter the leftover spheres at their team. Do not dump the ultimate into a full-health tank when a better target is in range."
+ ],
+ "tricks": [
+  "Place Dark Sphere slightly behind the enemy, then Scatter it through them: it hits on the way back and stuns from farther than the wave itself.",
+  "Prepare spheres before Unleashed Power: sphere, grab and throw an older sphere to refresh it, then a second sphere; six or seven spheres are never guaranteed and depend on live spheres and charges.",
+  "After Unleashed Power the spheres remain by the target, so Scatter them for an area stun if your angle reaches the incoming team.",
+  "Trade with two abilities within 4 seconds for splinters and mana, and never miss the cannon minion.",
+  "Hold Scatter the Weak for the diver when no offensive stun is guaranteed; it is your only peel besides Flash.",
+  "Grab a minion or small monster with Force of Will when no sphere is near, for damage and slow without waiting."
+ ],
+ "with": [
+  "How to play with her: lock down or slow the target so the launched sphere lands, and give her seconds to prepare extra spheres before a big ultimate.",
+  "When she stuns a line by launching a sphere, follow with damage immediately and do not knock enemies out of the sphere line before she finishes.",
+  "Peel divers and ward the entrances: she is a fragile burst mage with no dash whose power is distance and prepared spheres."
+ ]
+}

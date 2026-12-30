@@ -1,1 +1,63 @@
-[{"t": "Lane Combo - Syndra (Q → E → W → W → AA)", "k": ["Q", "E", "W", "W", "AA"], "s": ["Place a sphere with Q slightly behind the enemy or in line with them.", "Push the sphere with E into the enemy to stun them for 1.25s; the stun comes from the pushed sphere, so never cast E without a sphere.", "While they are stunned, press W once to pick the sphere back up.", "Press W again to throw it at them for damage and a 25% slow for 1.5s.", "Auto-attack them while slowed, then step back before the stun ends."], "w": "Her basic lane trade: a guaranteed sphere stun, then damage, a slow and an auto-attack while you back away safely.", "m": "Works from level 3 once Q, W and E are unlocked - no Flash needed. At 40 Splinters Q stores two charges; at 80 Splinters E is wider and slows after the stun.", "f": "If the stun misses, do not keep walking forward; without E you are exposed, so back off and wait for its cooldown."}, {"t": "Kill Combo - Syndra (Q → E → W → W → R)", "k": ["Q", "E", "W", "W", "R"], "s": ["Place a sphere with Q in line with the enemy or slightly behind them.", "Push the sphere with E into the enemy to stun them for 1.25s so they cannot escape.", "Press W once to pick the sphere back up.", "Press W again to throw it at them for damage and a slow while they are still stunned.", "Cast R while they are stunned and slowed; every sphere on the ground adds R damage, and at 100 Splinters R executes targets dropped below 15% HP."], "w": "The same start as the lane combo, but instead of an auto-attack you finish with R while the target is locked in place.", "m": "Requires R from level 6 - no Flash needed. Spheres already on the ground before you start make R hit harder.", "f": "Never cast R before the stun lands; an unstunned enemy can escape or block it and you waste your ultimate."}, {"t": "Slow Before Stun - Syndra (Q → W → W → E)", "k": ["Q", "W", "W", "E"], "s": ["Place a sphere with Q next to the enemy or in their escape path.", "Press W once to pick the sphere up, which refreshes its lifetime.", "Press W again to throw it at the enemy for damage and a 25% slow for 1.5s.", "While they are slowed, push the sphere that landed near them with E through them to stun them for 1.25s."], "w": "Slowing them first makes the stun easier to land, especially against a target running away from you.", "m": "Works from level 3 - no Flash and no R needed. At 60 Splinters W deals bonus true damage.", "f": "If the sphere lands far from the enemy's line, do not waste E; save it for a guaranteed stun or to stop someone diving you."}]
+[
+ {
+  "f": "If the stun misses, do not continue or step up: without Scatter you are exposed, so back off and wait.",
+  "k": [
+   "Q",
+   "E",
+   "W",
+   "W",
+   "AA"
+  ],
+  "m": "From level 3 with all three basic abilities, no Flash needed. At 40 splinters Dark Sphere stores 2 charges; at 80 Scatter widens and slows after the stun.",
+  "q": "",
+  "s": [
+   "Place Dark Sphere slightly behind the enemy or in their line and leave it there.",
+   "Scatter the sphere through them to stun for 1.25 seconds; the stun comes from the launched sphere, not the wave alone.",
+   "While stunned, grab that sphere with the first Force of Will cast.",
+   "Throw it onto them with the recast for damage and a 25% slow for 1.5 seconds.",
+   "Basic-attack while slowed, then step back before the stun ends."
+  ],
+  "t": "Easiest combo — sphere stun into throw (Q, E, W, W, basic attack)",
+  "w": "The basic lane trade: guaranteed sphere stun, then damage, slow and a basic attack while you retreat safely."
+ },
+ {
+  "f": "Never ultimate before the stun: an unlocked target can leave range or block it and waste your finisher.",
+  "k": [
+   "Q",
+   "E",
+   "W",
+   "W",
+   "R"
+  ],
+  "m": "Needs Unleashed Power from level 6, no Flash needed. Prepared spheres raise the total and depend on live spheres and charges.",
+  "q": "",
+  "s": [
+   "Prepare one or two spheres first if you can, then place a sphere in the enemy line.",
+   "Scatter a sphere through them to stun for 1.25 seconds.",
+   "Grab a sphere with the first Force of Will cast while they are stunned.",
+   "Throw it onto them with the recast for damage and slow while still locked down.",
+   "Cast Unleashed Power while stunned and slowed; every nearby live sphere raises it, and at 100 splinters it executes below 15% maximum health."
+  ],
+  "t": "Full combo — stun into loaded ultimate (Q, E, W, W, R)",
+  "w": "Same opening as the lane trade, finished with the ultimate on a locked target, scaled by every prepared sphere."
+ },
+ {
+  "f": "If the sphere lands away from their line, do not waste Scatter; hold it for a guaranteed stun or peel.",
+  "k": [
+   "Q",
+   "W",
+   "W",
+   "E"
+  ],
+  "m": "From level 3, no Flash and no ultimate needed. At 60 splinters the throw adds bonus true damage.",
+  "q": "",
+  "s": [
+   "Place Dark Sphere beside the enemy or in their escape path.",
+   "Grab the sphere with the first Force of Will cast; grabbing refreshes its duration.",
+   "Throw it onto them with the recast for damage and a 25% slow for 1.5 seconds.",
+   "While slowed, Scatter the sphere that landed beside them through their line to stun for 1.25 seconds."
+  ],
+  "t": "Slow-first combo — throw then launch (Q, W, W, E)",
+  "w": "The first slow makes the enemy slower, so the stun after it lands far more easily, chasing or kiting."
+ }
+]

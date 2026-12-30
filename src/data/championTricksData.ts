@@ -419,22 +419,22 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   },
   Syndra: {
     lol: {
-      titleAr: 'دفع الكرة بـ E قبل Q (E-Q Combo) وزيادة كرات R',
-      titleEn: 'E-Q Invisible Stun & Multi-Sphere R Setup',
-      level: 'احترافي',
-      levelEn: 'Pro',
-      tipsAr: [
-        'اضغط (E) أولاً ثم (Q) في أقصى المدى بسرعة فتُدفع الكرة فور ظهورها دون أن يتوقع الخصم زاوية الـ Stun.',
-        'قبل تفعيل (R)، التقط كرة قديمة بـ (W) وألقها ثم (Q) لتصل إلى 6 أو 7 كرات وتضاعف ضرر (R) ثم انفجر بالجميع بـ (E) لعمل Stun جماعي!',
-        'كرات (Q) و(W) تمنحك Stacks للـ (P) عند إصابة الأبطال؛ ركز على جمع 40 و100 Stack مبكراً.'
-      ],
-      tipsEn: [
-        'Cast (E) then immediately (Q) at max range for an almost undodgeable stun.',
-        'Scatter spheres on the ground before (R), then sweep all spheres forward with (E) for an AoE stun.',
-        'Farm (P) splinters aggressively via (Q)+(E) trades in lane.'
-      ],
-      summaryAr: 'تشتيت الكرات بعد (R) باستخدام (E) يثبت كل الفريق المعادي دفعة واحدة.',
-      summaryEn: '(R) into (E) turns single-target burst into a massive teamwide stun.'
+      titleAr: 'جهز الكرات واصعق بالكرة المدفوعة',
+      titleEn: 'Prepare Spheres, Stun With the Launched Sphere',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ضع الكرة المظلمة خلف العدو قليلا ثم ادفعها ببعثرة الضعفاء في خطه، فتصيبه وهي عائدة وتصعقه من مدى أبعد من مدى الموجة نفسها.', 'جهز الكرات قبل القوة المطلقة: كرة، ثم التقط كرة قديمة بقوة الإرادة وارمها لتجديد عمرها، ثم كرة ثانية، ولا تعد بست كرات أو سبع في كل مرة.', 'بعد القوة المطلقة تبقى الكرات قرب الهدف، فادفعها ببعثرة الضعفاء لصعق جماعي إذا وصلت زاويتك إلى فريق العدو.'],
+      tipsEn: ['Place Dark Sphere slightly behind the enemy, then Scatter it through them; it hits on the way back and stuns from farther than the wave itself.', 'Prepare spheres before Unleashed Power: sphere, grab and throw an older sphere to refresh it, then a second sphere; six or seven spheres are never guaranteed.', 'After Unleashed Power the spheres remain by the target, so Scatter them for an area stun if your angle reaches the incoming team.'],
+      summaryAr: 'كرة خلف العدو للصعق، وكرات مجهزة قبل القوة المطلقة، وبعثرة أخيرة بالكرات الباقية.',
+      summaryEn: 'Sphere behind them for the stun, prepared spheres before the ultimate, and a final Scatter of the leftovers.'
+    },
+    wr: {
+      titleAr: 'كرتان مجهزتان ثم صعق وإعدام',
+      titleEn: 'Two Prepared Spheres, Stun, Execute',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ضع الكرة بالمهارة الأولى خلف العدو قليلا ثم ادفعها بالمهارة الثالثة نحوه ليصعق، فالصعق يأتي من الكرة المدفوعة لا من الموجة وحدها.', 'المهارة الثانية بضغطة واحدة ترمي أقرب كرة أو تخلق واحدة بضرر أقل، فلا تنتظر التقاطا كما في الحاسوب، وارمها بعد الصعق للإبطاء.', 'جهز كرة أو كرتين قبل المهارة الخارقة وراع اختفاء الكرة بعد 6 ثوان، وبعد إعدام هدف انتقل فورا إلى هدف ثان منخفض الصحة.'],
+      tipsEn: ['Place the sphere with Skill 1 slightly behind the enemy, then shove it with Skill 3 to stun; the stun comes from the launched sphere, not only the wave.', 'Skill 2 is one tap throwing the nearest sphere or creating a weaker one, with no grab and hold as on PC, so throw it after the stun for the slow.', 'Prepare one or two spheres before the ultimate, remembering the 6 second expiry, and after an execute snap onto a second low target.'],
+      summaryAr: 'صعق بالكرة المدفوعة، ورمي فوري بضغطة واحدة، وكرات مجهزة قبل الإعدام.',
+      summaryEn: 'Launched-sphere stun, instant one-tap throw, and prepared spheres before the execute.'
     }
   },
   Viktor: {

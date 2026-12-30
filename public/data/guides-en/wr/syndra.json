@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Transcendent: hitting champions with abilities and ranking up abilities collect Splinters of Wrath; at thresholds, basic abilities then Ult upgrade, and finally bonus AP increases."},{"k":"1","d":"Dark Sphere: conjures a dark sphere that damages and lingers for a few seconds; after upgrade, holds 2 charges."},{"k":"2","d":"Force of Will: grabs and throws the nearest dark sphere at a target area to damage and slow (or creates a weaker sphere if none exists); after upgrade, adds true damage."},{"k":"3","d":"Scatter the Weak: sends a wave pushing enemies and spheres; enemies hit by a pushed sphere are stunned and damaged; after upgrade, range and cone widen."},{"k":"Ult","d":"Unleashed Power: fires orbiting and nearby spheres at an enemy champion; after upgrade, gains range, executes low-HP targets, and bursts the kill sphere outward."}],"tricks":["Drop a sphere with Skill 1 slightly behind the enemy, then shove it with Skill 3 to stun them.","Prep one or two spheres before a fight for max Ult damage, keeping in mind spheres expire after a few seconds.","Don\u0027t always spend Skill 3 aggressively—it\u0027s your main defense against divers jumping onto you.","Use Skill 2 after a stun to slow the target in place for Ult, or before to make the stun easier to land."],"tips":["You have no escape; stay behind your frontline and hold Flash.","Never dump Ult onto a full-HP tank—it\u0027s an execute tool for low-HP targets.","Track your Splinter count, since each upgrade changes your spell power."],"with":["Lock targets down so her spheres and Skill 1 land, and give her time to stack spheres before a big Ult.","When she pushes a sphere with Skill 3 and stuns enemies in a line, unload your damage while they are locked down.","Protect her from divers—she\u0027s a fragile burst mage who relies on spacing."],"against":["Sidestep Skill 1 and sphere shoves, and don\u0027t stand behind a sphere sitting on the ground.","Dive her right after she spends Scatter the Weak; she has no dash and dies quickly.","Build Magic Resist, and don\u0027t linger at low HP against an Ult loaded with spheres."]}
+{
+ "against": [
+  "How to play against her: move sideways against Dark Sphere and launched spheres, and never stand in line with a sphere on the ground; the stun comes from the sphere, not only the wave.",
+  "Dive her after Scatter the Weak is spent: she has no dash and drops fast, but respect a Flash re-angle if it is ready.",
+  "Buy a spell shield or magic resist, and never linger low against an ultimate loaded with spheres, especially after 125 splinters where it executes at 10% maximum health or below."
+ ],
+ "skills": [
+  {
+   "d": "Transcendent: no button. Ability hits on enemy champions grant a Splinter of Wrath and restore mana scaling with level, each ability rank grants 4, up to 150. How it works in detail: at 50 Dark Sphere stores 2 charges, at 75 Force of Will adds true damage, at 100 Scatter the Weak widens and reaches farther, at 125 the ultimate gains range, executes low targets and bursts the killing sphere outward, and at 150 ability power rises 12%. When and why: hit champions from safe range and take every rank, since each threshold upgrades a whole ability. Common mistake: stepping up for a splinter with Scatter and Flash down, or expecting PC thresholds here.",
+   "k": "Passive"
+  },
+  {
+   "d": "Dark Sphere: costs 50 / 55 / 60 / 65 mana, 7 / 6 / 6 / 5 second cooldown. Conjure a sphere for 70 / 115 / 160 / 205 (+65% AP) magic damage that remains 6 seconds. How it works in detail: the lingering sphere is ammunition for Force of Will, Scatter the Weak and the ultimate. After the 50-splinter upgrade it stores 2 charges, each recharging in 7 seconds. When and why: poke and clear when it hits champion and wave together, and place it slightly behind the enemy before knocking it through them. Common mistake: aiming at where they stand, or spending both charges on the wave before a fight.",
+   "k": "1"
+  },
+  {
+   "d": "Force of Will: costs 70 / 80 / 90 / 100 mana, 12 / 11 / 10 / 9 second cooldown. One tap hurls the nearest Dark Sphere at the target area for 60 / 100 / 140 / 180 (+50% AP) magic damage and a 25% slow for 1.5 seconds; with no sphere nearby it creates one at 80% damage. How it works in detail: unlike PC there is no grab, hold and throw, the throw is instant. After the 75-splinter upgrade it adds true damage equal to 12% (+2% per 100 AP) of the damage. When and why: after the stun to hold the target for the ultimate, or before it to make the stun easier. Common mistake: casting with no sphere when you needed full damage, or throwing your only stun sphere.",
+   "k": "2"
+  },
+  {
+   "d": "Scatter the Weak: costs 50 mana, 15 second cooldown. A wave knocks back enemies and Dark Spheres for 70 / 110 / 150 / 190 (+50% AP) magic damage. How it works in detail: enemies hit by a knocked sphere are stunned 1.25 seconds, damaged and knocked back. After the 100-splinter upgrade the cone is 50% wider and reaches 720 range. When and why: it is both your stun and your main peel, so launch a sphere to pick or hold it for the diver. Common mistake: always spending it offensively, then having nothing for the jump on you.",
+   "k": "3"
+  },
+  {
+   "d": "Unleashed Power: costs 100 mana, 80 / 70 / 60 second cooldown. Hurl your 3 orbiting spheres and up to 4 nearby Dark Spheres at one enemy champion, each for 60 / 110 / 160 (+15% AP) magic damage. How it works in detail: after the 125-splinter upgrade it gains 100 range, executes targets at 10% maximum health or below, and a killing sphere explodes onto nearby enemy champions. When and why: on a stunned or slowed low target after preparing one or two spheres, then snap it onto a second low target after an execute. Common mistake: firing with no spheres prepared into a full-health tank, or before the stun.",
+   "k": "Ult"
+  }
+ ],
+ "tips": [
+  "How to play her: max Dark Sphere, then Force of Will, then Scatter the Weak, taking the ultimate at 5, 9 and 13. Play behind your frontline at ability range, poke with spheres, stun by launching one, and hold Flash: you have no escape.",
+  "Hardest matchups: Kassadin absorbs a sphere with his shield and outscales you, Fizz and Zed reach you after level 5, and Yasuo and Irelia dodge or wall your spheres. You are stronger into Katarina, Twisted Fate, Veigar and Annie if you stun first. Rush Zhonya's Hourglass into divers, Banshee's Veil into one lock-down, Void Staff into magic resist.",
+  "In teamfights prepare spheres at the objective entrance, stun the enemy carry by launching one, then Skill 2 and ultimate into the locked target. Never dump the ultimate into a full-health tank; it is an execute tool for low targets."
+ ],
+ "tricks": [
+  "Place the sphere with Skill 1 slightly behind the enemy, then shove it with Skill 3 to stun; the stun comes from the launched sphere, not only the wave.",
+  "Prepare one or two spheres before a fight for maximum ultimate damage, remembering spheres expire after 6 seconds.",
+  "Do not always spend Skill 3 offensively; it is your main defense against anyone jumping on you.",
+  "Skill 2 after the stun slows the target in place for the ultimate, or before it to make the stun easier; one tap throws the nearest sphere or creates a weaker one.",
+  "After an upgraded ultimate execute, the killing sphere bursts outward, so snap onto a second nearby low target at once.",
+  "Hold Flash, or use it to re-angle the stun; it is your only escape if Skill 3 misses with a diver on you."
+ ],
+ "with": [
+  "How to play with her: lock down or slow the target so the launched sphere lands, and give her seconds to prepare spheres before a big ultimate.",
+  "When she stuns a line by launching a sphere, follow with damage immediately and do not knock enemies out of the sphere line before she finishes.",
+  "Peel divers and ward the entrances: she is a fragile burst mage with no dash whose power is distance and prepared spheres."
+ ]
+}

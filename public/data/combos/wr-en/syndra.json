@@ -1,1 +1,61 @@
-[{"t": "Lane Combo - Syndra (1 → 3 → 2 → AA)", "k": ["1", "3", "2", "AA"], "s": ["Place a sphere with Skill 1 slightly behind the enemy or in line with them.", "Push the sphere with Skill 3 into the enemy to stun them; the stun comes from the pushed sphere, so never cast Skill 3 without a sphere.", "While they are stunned, throw the nearest sphere at them with Skill 2 for damage and a slow.", "Auto-attack them while slowed, then step back."], "w": "Her basic Wild Rift lane trade: sphere stun, then a throw, a slow and an auto-attack.", "m": "Works once Skills 1, 2 and 3 are unlocked - no Flash needed.", "f": "If the stun misses, do not walk forward; Skill 3 is your main defense, so back off and wait for its cooldown."}, {"t": "Full Combo - Syndra (1 → 1 → 3 → 2 → Ult)", "k": ["1", "1", "3", "2", "4"], "s": ["Set up a first sphere with Skill 1 and leave it on the ground.", "Place a second sphere with Skill 1 when the charge or cooldown returns, before the first sphere expires.", "Push one of the spheres with Skill 3 into the enemy to stun them.", "Throw the nearest sphere at them with Skill 2 for damage and a slow while stunned.", "Cast Ult while they are locked down; every sphere on the ground adds Ult damage."], "w": "Two spheres prepared before the stun give Ult its biggest damage, and the stunned, slowed target cannot escape it.", "m": "Requires Ult from level 5 and a second sphere ready before you start - no Flash needed.", "f": "Never cast Ult before the stun, and do not walk into enemy range for one extra sphere; if the second sphere is not ready, wait or use the lane combo."}, {"t": "Finisher Combo - Syndra (1 → 3 → 2 → Ult)", "k": ["1", "3", "2", "4"], "s": ["Place a sphere with Skill 1 in line with the enemy.", "Push the sphere with Skill 3 into the enemy to stun them.", "Throw the nearest sphere at them with Skill 2 for damage and a slow while stunned.", "While they are locked down and low on health, cast Ult to finish them."], "w": "A fast finish on a low-health target with a guaranteed stun before Ult.", "m": "Requires Ult from level 5 - no Flash needed.", "f": "If the stun misses, hold Ult instead of wasting it on a target that will escape."}]
+[
+ {
+  "f": "If the stun misses, do not step up: Skill 3 is your main defense, so back off and wait.",
+  "k": [
+   "1",
+   "3",
+   "2",
+   "AA"
+  ],
+  "m": "Once all three basic skills are open, no Flash needed. Skill 2 is one tap here, with no grab and hold as on PC.",
+  "q": "",
+  "s": [
+   "Place Dark Sphere with Skill 1 slightly behind the enemy or in their line.",
+   "Scatter the sphere through them with Skill 3 to stun; the stun comes from the launched sphere, not the wave alone.",
+   "While stunned, hurl the nearest sphere onto them with one Skill 2 tap for damage and slow.",
+   "Basic-attack while slowed, then step back."
+  ],
+  "t": "Easiest combo — sphere stun into throw (1, 3, 2, basic attack)",
+  "w": "The basic lane trade here: sphere stun, instant throw, slow and a basic attack while you retreat safely."
+ },
+ {
+  "f": "Do not walk into enemy range for one extra sphere; if the second is not ready, wait or play the lane combo.",
+  "k": [
+   "1",
+   "1",
+   "3",
+   "2",
+   "Ult"
+  ],
+  "m": "Needs the ultimate from level 5 and a second sphere ready first, no Flash needed.",
+  "q": "",
+  "s": [
+   "Prepare a first sphere with Skill 1 and leave it on the ground.",
+   "Place a second sphere with Skill 1 when the charge or cooldown returns, before the first expires after 6 seconds.",
+   "Scatter one sphere through the enemy with Skill 3 to stun.",
+   "Hurl the nearest sphere onto them with Skill 2 for damage and slow while stunned.",
+   "Cast the ultimate while locked down; every sphere present raises it, and upgraded it executes at 10% maximum health or below."
+  ],
+  "t": "Full combo — two spheres, stun, execute (1, 1, 3, 2, ultimate)",
+  "w": "Two prepared spheres make the ultimate hit hardest, on a stunned and slowed target that cannot escape it."
+ },
+ {
+  "f": "If the stun misses, hold the ultimate instead of wasting it on a target that will escape.",
+  "k": [
+   "1",
+   "3",
+   "2",
+   "Ult"
+  ],
+  "m": "Needs the ultimate from level 5, no Flash needed.",
+  "q": "",
+  "s": [
+   "Place Dark Sphere with Skill 1 in the enemy line.",
+   "Scatter the sphere through them with Skill 3 to stun.",
+   "Hurl the nearest sphere onto them with Skill 2 for damage and slow while stunned.",
+   "While locked down and low, cast the ultimate to finish."
+  ],
+  "t": "Finisher combo — stun into ultimate (1, 3, 2, ultimate)",
+  "w": "A fast finish on a low target with a guaranteed stun before the ultimate."
+ }
+]
