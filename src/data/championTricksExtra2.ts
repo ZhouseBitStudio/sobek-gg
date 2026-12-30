@@ -378,23 +378,29 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
     }
   },
   Briar: {
-    lol: {
-      titleAr: 'كسر الـ Frenzy بـ E ودفعة Q لتغيير الهدف',
-      titleEn: 'Briar E Frenzy Cancel & Q Target Switch',
-      level: 'متوسط',
-      levelEn: 'Intermediate',
-      tipsAr: [
-        'لو الـ W (Frenzy) سحبتك تحت برج الخصم، اضغط E (Chilling Scream) فوراً عشان تخرج من الـ Frenzy وتدفع العدو في الجدار!',
-        'اضرب Q على مينيون أو Ward أو بطل تاني أثناء W عشان تغير هدف الهجوم أو تعمل Armor Shred.',
-        'اضرب W2 (العضة) لما دم خصمك يبقى قليل عشان تاخد أعلى Execute وهيل.'
+    "lol": {
+      "titleAr": "الخروج من الهياج بالصرخة وتبديل الهدف بالقفزة",
+      "titleEn": "Leave Frenzy with the Scream and Switch Targets with the Leap",
+      "level": "متوسط",
+      "levelEn": "Intermediate",
+      "tipsAr": [
+        "إن سحبك هياج الدم (Blood Frenzy) تحت برج أو وسط الفريق اضغط الصرخة المجمدة (Chilling Scream) فورا وأطلقها مبكرا، ولا تشحنها كاملة إلا وجدار خلف العدو تريد صعقه به.",
+        "أثناء الهياج اقفز باندفاع الرأس (Head Rush) إلى البطل الذي تريده فعلا لتبديل المطاردة إليه، وتجنب القفز إلى تابع أو وحش لأنه يوقف تفضيلك للأبطال.",
+        "اقفز باندفاع الرأس (Head Rush) إلى حليف أو أداة رؤية أو نبتة غابة خلف جدار للهروب، فالقفزة لا تشترط عدوا وتصلح للخروج كما تصلح للدخول.",
+        "احفظ العضة الخاطفة (Snack Attack) حتى تنقص صحة الهدف بضربات الهياج لأكبر ضرر وعلاج، وعض مبكرا فقط إن كان علاجها هو ما يبقيك حيا.",
+        "لا تدخل هياج الدم (Blood Frenzy) بجانب موجة تابعين وهدفك البطل خلفها، فمطاردتك ستذهب لأقرب وحدة، واقترب أولا باندفاع الرأس (Head Rush) أو من جانب الموجة.",
+        "ارم الموت المحقق (Certain Death) في خط خال تماما، فأول بطل في الطريق يصبح فريستك ولو كان المدافع الصلب، وانتظر ابتعاده عن حامل الضرر أو تحركك لزاوية نظيفة."
       ],
-      tipsEn: [
-        'Press E whenever W Frenzy drags you toward danger/turrets to break frenzy and heal.',
-        'Use Q during W to stun, shred armor, or swap targets onto a minion/ward.',
-        'Time W2 bite on low-HP enemies for massive missing-HP healing.'
+      "tipsEn": [
+        "If Blood Frenzy drags you under a turret or into the team, press Chilling Scream at once and release early; only fully charge it with a wall behind the enemy to stun them into.",
+        "During Frenzy, Head Rush onto the champion you truly want to switch the chase to them, and avoid leaping to a minion or monster because it stops your champion priority.",
+        "Head Rush to an ally, ward or jungle plant behind a wall to escape, because the leap does not require an enemy and works for leaving as well as entering.",
+        "Hold Snack Attack until Frenzy attacks have lowered the target health for the most damage and healing, and bite early only if its healing keeps you alive.",
+        "Do not enter Blood Frenzy beside a minion wave when your target champion is behind it, because your chase goes to the nearest unit; get close first with Head Rush or from the side of the wave.",
+        "Fire Certain Death down a completely clear line, because the first champion in the path becomes your prey even if it is the tank, and wait for him to step away from the carry or move to a clean angle."
       ],
-      summaryAr: 'إدارة الخروج من الـ Frenzy بـ E هو الفارق بين Briar محترف وBriar بيموت تحت البرج.',
-      summaryEn: 'Controlling Frenzy exits with E separates great Briars from reckless dives.'
+      "summaryAr": "تحكمك في خروجك من الهياج واختيار هدف مطاردتك هو الفرق بين براير تقتل وبراير تسحب إلى موتها.",
+      "summaryEn": "Controlling your Frenzy exit and choosing your chase target is the difference between a Briar who kills and a Briar dragged to her death."
     }
   },
   Cassiopeia: {

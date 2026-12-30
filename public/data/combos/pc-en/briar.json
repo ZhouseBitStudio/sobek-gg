@@ -1,1 +1,67 @@
-[{"t": "Core Combo - Briar (Q → AA → W → AA → AA → W2)", "k": ["Q", "AA", "W", "AA", "AA", "W2"], "s": ["Q onto the champion: leap in, stun them briefly and reduce their Armor and Magic Resist so everything after hurts more.", "Basic attack at once while they are stunned; Q resets your attack timer so the hit comes out immediately.", "W toward them while you are on top of them: you enter Blood Frenzy and are forced to chase the nearest enemy, prioritizing champions, with bonus attack and move speed and cleaving attacks.", "A Frenzy attack on the same champion, remembering you do not control your movement while frenzied.", "Another Frenzy attack to drop their health further, because the coming bite grows with the target's missing health.", "W2 bite once their health is missing: bonus missing-health damage and heavy healing for you, or bite earlier if your own health is what is running out."], "w": "The stun and resistance shred open the fight and the Frenzy attacks lower their health, so the bite at the end gets full damage and healing instead of being burned early on a full health bar.", "m": "Once Q and W are unlocked, no Flash needed. The champion must be the nearest enemy after W, and keep E ready to break the Frenzy if a turret or their whole team is behind them.", "f": "If Q misses or the target leaves its range, do not W after them from far away and frenzy onto a minion or monster; wait for Q, and tap E at once if the Frenzy drags you somewhere dangerous."}, {"t": "Full Combo - Briar (R → Q → AA → AA → E)", "k": ["R", "Q", "AA", "AA", "E"], "s": ["R down a clear line onto an isolated champion: the hemolith marks the first champion it hits as your prey, you fly to them, nearby enemies flee, and you enter empowered Frenzy until one of you dies.", "Q on the prey as you arrive: stun plus Armor and Magic Resist reduction, and Q does not change your hunt target during the ultimate Frenzy.", "An empowered Frenzy attack on the prey, with bonus resistances, speed and healing from your attacks throughout the hunt.", "Another attack while stuck to them; your low health is fine while your hits land because your bleed healing grows as your health drops.", "E only to finish or leave: fully charge it toward a wall behind them to knock them back and stun them, or tap it early if the hunt drags you under a turret or into their team, since E ends the ultimate Frenzy at once."], "w": "R delivers you to an isolated prey and fears everyone around them, Q pins them and shreds their resistances, the empowered Frenzy attacks finish them, and E is your only exit button if the fight turns.", "m": "From level 6, no Flash needed. The R line must be clear of any other champion in front of the prey and your team should be close to follow, because you are committed to the hunt until death or until you press E.", "f": "If R hits a tank inside their team or the prey escapes to their team, do not keep chasing blindly; press E and leave, and if the hemolith misses entirely do not throw yourself after it with Q and W."}, {"t": "Extra Combo - Briar (Q → E → W → AA → W2)", "k": ["Q", "E", "W", "AA", "W2"], "s": ["Q on a champion standing with a wall close behind them: the stun and Armor and Magic Resist reduction hold them in place.", "E and charge it fully aimed at the wall: while charging you take reduced damage and heal, and the full charge knocks the enemy back.", "W the moment they hit the wall and are stunned: enter Frenzy in their face so your forced chase is on the right champion.", "A Frenzy attack while they are still stunned from the wall hit, lowering their health before the bite.", "W2 bite with their health missing after two stuns and the attack: maximum damage and healing, and if they try to run you are already stuck to them in Frenzy."], "w": "The Q stun sets up the wall angle, the fully charged E scream turns the wall into a second stun with big damage, and then Frenzy plus the bite finish a target that never got to move.", "m": "Before your ultimate, no Flash needed. The key condition is a wall behind the target within knockback distance; with no wall the full charge just pushes them away from you and wastes the combo.", "f": "If the target moves away from the wall before E finishes charging, do not hold the charge for nothing; release early for the slow or back off, and do not W after a target you knocked away from your team."}]
+[
+  {
+    "t": "Leap and stun, then Frenzy and a bite on missing health — core combo",
+    "q": "Head Rush stun, basic attack, Blood Frenzy, two attacks, bite",
+    "k": [
+      "Q",
+      "AA",
+      "W",
+      "AA",
+      "AA",
+      "W2"
+    ],
+    "s": [
+      "Leap with Head Rush onto the champion himself, stunning him for 0.85 seconds and reducing his armor and magic resist so all your following damage hurts more.",
+      "Basic attack at once on arrival while he is stunned, because the leap resets your attack timer and the hit comes out immediately.",
+      "Enter Blood Frenzy while on top of him, so your forced chase is on the right champion with bonus attack speed, movement speed and attacks around the target.",
+      "A Frenzy attack on the same champion, remembering you do not control your movement while frenzied, so watch for another nearer enemy stealing your chase.",
+      "A second Frenzy attack to lower his health further, because the coming bite grows as the target health drops.",
+      "Bite with Snack Attack once his health is missing for the most damage and healing, or bite earlier if your own health is ending and the bite healing saves you."
+    ],
+    "w": "The stun and resistance shred open the fight and the Frenzy attacks lower his health, so the bite at the end gets its full damage and healing instead of being burned early on full health.",
+    "m": "Once Head Rush and Blood Frenzy are unlocked, with no Flash, and the champion must be the nearest enemy after you enter Frenzy; keep Chilling Scream ready to leave if a turret or his whole team is behind him.",
+    "f": "If the target leaves leap range, do not enter Frenzy from far away and frenzy onto a minion or monster; wait for Head Rush, and press Chilling Scream at once if the chase drags you into danger."
+  },
+  {
+    "t": "Long hemolith on an isolated prey, then stun and empowered Frenzy attacks — full combo",
+    "q": "Certain Death on an isolated target, Head Rush stun, two attacks, scream to leave or wall",
+    "k": [
+      "R",
+      "Q",
+      "AA",
+      "AA",
+      "E"
+    ],
+    "s": [
+      "Fire Certain Death down a clear line at an isolated champion; the hemolith marks the first champion in its path as your prey, you fly to them, those around them flee in fear, and you are in empowered Frenzy until one of you dies.",
+      "Leap with Head Rush onto the prey as you arrive to stun them and shred their resistances; the leap does not change your hunt target in the ultimate Frenzy.",
+      "An empowered Frenzy attack on the prey, while you gain resistances, life steal and speed throughout the hunt.",
+      "A second attack while stuck to them; your low health is fine while your hits land because bleed healing grows as your health drops.",
+      "Chilling Scream only to finish or leave: fully charge it toward a wall behind them to knock them back and stun them, or release early if the hunt drags you under a turret or into their team, because it ends the empowered Frenzy at once."
+    ],
+    "w": "The hemolith delivers you to an isolated prey and fears everyone around them, the stun pins them and shreds resistances, the empowered Frenzy attacks finish them, and the scream is your only exit if the fight turns.",
+    "m": "From level 6 with no Flash; the line must be clear of any other champion in front of the prey and your team close to follow, because you are committed to the hunt until death or pressing Chilling Scream.",
+    "f": "If the hemolith hits a tank inside his team or the prey escapes to their team, do not keep chasing blindly; press Chilling Scream and leave, and if the hemolith misses entirely do not throw yourself after it with leap and Frenzy."
+  },
+  {
+    "t": "Stun beside a wall, then charged scream, Frenzy and bite — wall combo",
+    "q": "Head Rush stun near a wall, full scream knockback and wall stun, Frenzy, attack, bite",
+    "k": [
+      "Q",
+      "E",
+      "W",
+      "AA",
+      "W2"
+    ],
+    "s": [
+      "Leap with Head Rush onto a champion with a wall close behind him, so the stun and resistance shred hold him in place in front of the wall.",
+      "Charge Chilling Scream fully aimed at the wall; while charging you take reduced damage and heal, and the full charge knocks the enemy back.",
+      "Enter Blood Frenzy the moment he hits the wall and is stunned, in his face so your forced chase is on the right champion.",
+      "A Frenzy attack while he is still stunned from the wall hit, lowering his health before the bite.",
+      "Bite with Snack Attack with his health missing after two stuns and the attack for the most damage and healing, and if he tries to run you are already stuck to him in Frenzy."
+    ],
+    "w": "The leap stun sets up the wall angle, the fully charged scream turns the wall into a second stun with big damage, then Frenzy and the bite finish a target who never got to move.",
+    "m": "Before your ultimate and with no Flash; its key condition is a wall behind the target within knockback distance, because with no wall the full charge pushes him away from you and wastes the combo.",
+    "f": "If the target moves away from the wall before the charge completes, do not hold the charge for nothing; release the scream early for the slow or back off, and do not enter Frenzy after a target you knocked away from your team."
+  }
+]
