@@ -227,7 +227,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
       {entry.when && (
         <div className="space-y-1">
           <h4 className="text-xs font-extrabold" style={{ color: 'var(--amber-text)' }}>
-            {isRune ? 'متى تختارها ولمن تناسب؟' : 'متى تشتريها ولمن تناسب؟'}
+            {isRune ? 'متى تختاره ولمن يناسب؟' : 'متى تشتريها ولمن تناسب؟'}
           </h4>
           <p
             className={compact ? 'text-[12.5px] leading-7' : 'text-[13.5px] sm:text-sm leading-8'}
@@ -248,7 +248,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: '#2ecc71' }}>
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#2ecc71' }} />
-                <span>كيف تلعب به؟</span>
+                <span>{isRune ? 'كيف تلعب به؟' : 'كيف تلعب بها؟'}</span>
               </div>
               <p className="text-[13px] leading-7" style={{ color: 'var(--text-secondary)' }}>
                 <ColoredGuideText text={entry.howToPlay} />
@@ -259,7 +259,7 @@ export const SimpleGuideCard: React.FC<SimpleGuideCardProps> = ({
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: '#ff6b6b' }}>
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#ff6b6b' }} />
-                <span>كيف تلعب ضده؟</span>
+                <span>{isRune ? 'كيف تلعب ضده؟' : 'كيف تلعب ضدها؟'}</span>
               </div>
               <p className="text-[13px] leading-7" style={{ color: 'var(--text-secondary)' }}>
                 <ColoredGuideText text={entry.counter} />
