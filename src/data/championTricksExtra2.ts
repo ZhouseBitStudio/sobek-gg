@@ -2611,22 +2611,22 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
   },
   Zyra: {
     lol: {
-      titleAr: 'وضع البذور W بعد رمي E أو Q (مش قبلها) لمفاجأة الخصم',
-      titleEn: 'Zyra Cast-First E-W / Q-W & R Plant Enrage',
-      level: 'أساسي',
-      levelEn: 'Basic',
-      tipsAr: [
-        'اضغط E أو Q الأول وبعدين حط بذور W أثناء خروج المهارة! لو حطيت البذور قبل المهارة الخصم هيبعد عنهم بدري.',
-        'استعمل نباتات E (البطيئة) أو Q (بعيدة المدى) لصد مهارات الخصم زي Blitzcrank Q أو Morgana Q (النبتة بتتضرب بدالك!).',
-        'ارمِ R (Stranglethorns) فوق النباتات والخصوم لتكبير سرعة ضربات النباتات +50%.'
-      ],
-      tipsEn: [
-        'Always cast E or Q first, then drop W seeds on top while the spell travels so enemies cannot dodge early.',
-        'Block enemy hooks like Blitzcrank Q or Thresh Q by spawning a plant right in front of you.',
-        'Cast R over your active plants to enrage their attack speed.'
-      ],
-      summaryAr: 'زرع البذور بعد إلقاء المهارة وصد الـ Hooks بالنباتات يسيطر على البوت.',
-      summaryEn: 'Spell-then-seed combos and plant hook-blocks dominate Bot lane.'
+      titleAr: 'ازرع أثناء الإلقاء وألق الأجمة مبكرا',
+      titleEn: 'Plant During the Cast, Thicket Early',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['ازرع البذرة أثناء إلقاء الأشواك أو الجذور لا قبلها، حتى لا ينتبه الخصم ويدوس البذرة أو يبتعد عنها.', 'ألق أشواك الخنق مبكرا فوق المثبتين ونباتاتك، فالرفع يأتي بعد ثانيتين والنباتات التي تنمو أثناء التوسع تتهيج وتضرب وابلًا بمجموع 150% من الضرر.', 'اضرب الهدف الأهم ضربة عادية واحدة حين تكون آمنا، فعلامة الأولوية تجعل نباتاتك تضربه هو لا التوابع.'],
+      tipsEn: ['Plant the seed during Deadly Spines or Grasping Roots, not before, so the enemy cannot step on it or walk away early.', 'Cast Stranglethorns early over rooted enemies and your plants; the knockup comes after 2 seconds and plants growing during expansion enrage and fire a volley worth 150% damage in total.', 'Basic-attack the key target once when safe; the priority mark makes your plants hit them instead of minions.'],
+      summaryAr: 'زرع خفي أثناء الإلقاء، وأجمة مبكرة فوق المثبتين، وضربة عادية توجه النباتات.',
+      summaryEn: 'Hidden planting during the cast, an early thicket over rooted enemies, and one basic attack to aim the plants.'
+    },
+    wr: {
+      titleAr: 'نم النباتات أولا ثم هيجها قريبا منها',
+      titleEn: 'Grow Plants First, Then Enrage Up Close',
+      level: 'متوسط', levelEn: 'Intermediate',
+      tipsAr: ['نم النباتات بالمهارتين الثالثة والأولى أو بالمهارة الخارقة أولا، ثم هيجها بالمهارة الثانية وأنت قريب منها، ولا تهيج أرضا فارغة.', 'المهارة الخارقة لا تهيج النباتات الموجودة هنا، فالتهييج وظيفة المهارة الثانية بعد نمو نباتات الخارقة.', 'تثبيت المهارة الثالثة أقصر من ثانيتي رفع الخارقة، فاطلب متابعة أو إبطاء أو مكانا ضيقا قبل إلقائها.'],
+      tipsEn: ['Grow plants with Skills 3 and 1 or the ultimate first, then enrage with Skill 2 while near them; never enrage empty ground.', 'The ultimate does not enrage existing plants here; enraging is Skill 2 after ultimate plants grow.', 'The Skill 3 root is shorter than the 2 second ultimate delay, so ask for follow-up, a slow or a choke before casting it.'],
+      summaryAr: 'نباتات كثيرة أولا، وتهييج قريب، ورفع يحتاج متابعة.',
+      summaryEn: 'Many plants first, enrage up close, and a knockup that needs follow-up.'
     }
   },
 };

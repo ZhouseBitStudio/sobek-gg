@@ -1,1 +1,62 @@
-[{"t":"Core Combo — Zyra (Q → Q → E → E → AA)","k":["Q","Q","E","E","AA"],"s":["Cast Q cleanly on your target.","Cast Q cleanly on your target.","Cast E to apply its effect, control, or repositioning.","Cast E to apply its effect, control, or repositioning.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (Q → Q → E → E → AA) so your setup step (Q) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Works before your Ultimate once your basic abilities are unlocked — no Flash required. Check your resources and cooldowns before engaging.","f":"If the opening step (Q) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Full Combo — Zyra (E → E → R → Q → Q → AA)","k":["E","E","R","Q","Q","AA"],"s":["Cast E to apply its effect, control, or repositioning.","Cast E to apply its effect, control, or repositioning.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready.","Cast Q cleanly on your target.","Cast Q cleanly on your target.","Weave a basic attack (AA) on the target and wait for it to connect before continuing."],"w":"Follows the verified order (E → E → R → Q → Q → AA) so your setup step (E) prepares the target before finishing with AA. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."},{"t":"Extra Combo — Zyra (E → E → W → R → Q)","k":["E","E","W","R","Q"],"s":["Cast E to apply its effect, control, or repositioning.","Cast E to apply its effect, control, or repositioning.","Cast W next in the sequence.","Cast R (Ultimate) when your target is lined up and follow-up damage is ready.","Cast Q cleanly on your target."],"w":"Follows the verified order (E → E → W → R → Q) so your setup step (E) prepares the target before finishing with Q. Casting the finisher too early wastes damage or crowd control.","m":"Requires your Ultimate (level 6) — no Flash required. Confirm every ability in the sequence is off cooldown before committing.","f":"If the opening step (E) misses or the target dashes away, stop the combo immediately instead of wasting your remaining abilities. Reset safely behind your wave or team and wait for cooldowns."}]
+[
+ {
+  "f": "If Spines misses, do not walk up for the basic attack; keep the second seed and Roots against the dive until Spines returns.",
+  "k": [
+   "Q",
+   "W",
+   "AA"
+  ],
+  "m": "Usually from level 3, without Flash. Deadly Spines costs 55 mana with a 7 second cooldown at rank one.",
+  "q": "",
+  "s": [
+   "Cast Deadly Spines where the enemy will step next, especially as they stop to last-hit.",
+   "Plant the Rampant Growth seed during the cast inside the spines area so the ranged plant grows before they walk away.",
+   "Basic-attack the target once if safe so plants hit the champion, not minions, then step back behind your plant."
+  ],
+  "t": "Easiest sequence — Spines poke with a ranged plant (Q then W then basic attack)",
+  "w": "Planting during the cast hides the seed until the plant grows, and the basic attack aims the plant at the champion."
+ },
+ {
+  "f": "If Roots misses, do not cast the thicket alone on a fast target; poke with Spines and its plant and wait for Roots or team follow-up.",
+  "k": [
+   "E",
+   "W",
+   "R",
+   "Q",
+   "W",
+   "AA"
+  ],
+  "m": "Needs the ultimate from level 6 and two seed charges, without Flash. With a long root and team nearby Spines may come before the thicket, but casting the thicket early is the rule.",
+  "q": "",
+  "s": [
+   "Root the target or clump with Grasping Roots from a side angle or brush.",
+   "Plant the first seed during Roots so the slowing Vine Lasher grows beside the rooted target.",
+   "Cast Stranglethorns early over them while rooted; the knockup comes after 2 seconds and does not wait for both plants.",
+   "Cast Deadly Spines inside the thicket on the same target.",
+   "Plant the second seed during Spines inside the thicket so the ranged plant grows and enrages during expansion.",
+   "Basic-attack the key target if safe so enraged plants focus it."
+  ],
+  "t": "Full sequence — root, thicket, then two enraged plants (E then W then R then Q then W then basic attack)",
+  "w": "The root keeps enemies inside the thicket until the knockup, and plants growing during expansion enrage and fire a volley worth 150% damage in total."
+ },
+ {
+  "f": "If the enemy destroys the seeds or avoids the entrance, do not chase exposed; move your garden to the next entrance and keep Roots for peel.",
+  "k": [
+   "W",
+   "W",
+   "E",
+   "Q",
+   "R"
+  ],
+  "m": "Before an objective fight or at an entrance the enemy must cross, without Flash. Do not plant too early or the enemy steps on the seeds or avoids the entrance.",
+  "q": "",
+  "s": [
+   "Plant two seeds in brush or at an objective entrance before the enemy arrives; a seed lasts up to 60 seconds.",
+   "As the enemy crosses, root them with Grasping Roots through the first seed so the slowing Vine Lasher grows.",
+   "Cast Deadly Spines on the rooted target through the second seed so the ranged plant grows.",
+   "Cast Stranglethorns over both plants and the enemy so they enrage and the enemy stays inside until the knockup after 2 seconds."
+  ],
+  "t": "Important extra sequence — two-seed ambush (W then W then E then Q then R)",
+  "w": "Preparing a choke in advance turns two silent seeds into two enraged plants the moment the root lands, with no waiting for charges mid-fight."
+ }
+]
