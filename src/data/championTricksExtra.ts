@@ -396,23 +396,41 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
     }
   },
   Ashe: {
-    lol: {
-      titleAr: 'كشف الجنجل بـ E وإلغاء أنيميشن W-Q',
-      titleEn: 'Ashe Hawkshot Jungle Tracking & Kiting Spacing',
-      level: 'أساسي',
-      levelEn: 'Basic',
-      tipsAr: [
-        'ارمِ E (Hawkshot) على طول مسار الجنجل في الدقيقة 2:30 لكشف مكان جنجلر الخصم وحماية كل اللينات.',
-        'اضغط Q بعد شحن 4 ضربات واستغل البطء المستمر من الـ Passive لعمل Kite مستحيل الهروب منه.',
-        'احتفظ بـ R لاصطياد هدف بعيد في الميد أو إيقاف دخول قاتل عليك.'
+    "lol": {
+      "titleAr": "شحنات التركيز وكشف الصقر وصعق السهم",
+      "titleEn": "Focus Stacks, Hawkshot Vision and Arrow Picks",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "اجمع 4 شحنات تركيز على التوابع قبل التبادل، ثم وابل الأسهم من جانب الموجة وتركيز الحارس بعد ضربة عادية مباشرة لتصفير مؤقت الضربة.",
+        "أرسل رمية الصقر على مسار صائد غابة العدو أو مدخل الهدف قبل دخوله، ولا تترك الشحنتين ممتلئتين واحتفظ بواحدة قبل التنين أو البارون.",
+        "احتفظ بالسهم الخارق لاصطياد هدف معزول فريقك جاهز لمتابعته أو لصعق الغائص الذي يصلك، فأنت بلا اندفاع."
       ],
-      tipsEn: [
-        'Shoot E across enemy jungle camps early to reveal their jungler’s exact pathing.',
-        'Abuse passive slow + Q attack speed steroid to kite melee divers.',
-        'Look for cross-map R arrows onto overextended enemies.'
+      "tipsEn": [
+        "Stack 4 Focus on minions before trading, then Volley from beside the wave and Ranger's Focus immediately after a basic attack for the timer reset.",
+        "Send Hawkshot across the enemy jungler's path or an objective entrance before entering; do not sit on two full charges and keep one before Dragon or Baron.",
+        "Hold Enchanted Crystal Arrow to pick an isolated target your team can follow or to stun the diver who reaches you, since you have no dash."
       ],
-      summaryAr: 'الرؤية بالـ E والـ Kiting المستمر بالبطء هما سر تفوق Ashe في كل المراحل.',
-      summaryEn: 'Vision control with E and relentless slow-kiting carry games as Ashe.'
+      "summaryAr": "الشحنات الجاهزة وكشف الصقر وتوقيت السهم هي ما يجعل آش تمسك القتال كله من بعيد.",
+      "summaryEn": "Ready stacks, hawk vision and arrow timing let Ashe hold the whole fight from range."
+    },
+    "wr": {
+      "titleAr": "توجيه السهم وكشف الصقر وشحنات التركيز",
+      "titleEn": "Steered Arrow, Hawkshot Vision and Focus Stacks",
+      "level": "أساسي",
+      "levelEn": "Basic",
+      "tipsAr": [
+        "وجه السهم الخارق أثناء الطيران حول تفادي الخصم المعتاد، لكن لا تفرط في التوجيه فيتأخر الوصول وتضيع إصابة مباشرة.",
+        "استعمل رمية الصقر قبل سهم طويل أو مدخل ضبابي، وفجر الصقر فوق المكان المطلوب كشفه، فهي بلا شحنات هنا.",
+        "اجمع 4 شحنات تركيز قبل القتال ولا تفعّل المهارة الأولى وأنت تتراجع بلا هدف آمن، فثوانيها الست تضيع."
+      ],
+      "tipsEn": [
+        "Steer Enchanted Crystal Arrow mid-flight around the enemy's usual dodge, but do not over-steer or it arrives late and a direct hit is ruined.",
+        "Use Hawkshot before a long arrow or a foggy entrance and detonate the hawk over the area you need revealed; it has no charges here.",
+        "Stack 4 Focus before the fight and do not activate Skill 1 while retreating with no safe target, or its 6 seconds are wasted."
+      ],
+      "summaryAr": "السهم الموجه والصقر والشحنات الجاهزة هي أدوات آش للسيطرة على القتال من بعيد.",
+      "summaryEn": "The steered arrow, the hawk and ready stacks are Ashe's tools for controlling fights from range."
     }
   },
   Leona: {
