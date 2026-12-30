@@ -1049,47 +1049,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Draven": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "في وايلد ريفت ذهب الشحنات 60 زائد 3 عن كل شحنة، والمهارة الأولى انتظارها أقصر ونسبتها أعلى، والمهارة الثانية انتظارها 10 ثوان، والمهارة الثالثة ضررها وبطؤها الأساسيان أعلى، والمهارة الخارقة تفتح عند المستوى 5 وانتظارها أقصر وتعدم من هبط دون الشحنات.",
+    "wrDiffEn": "In Wild Rift stacks pay 60 plus 3 gold each, skill 1 has a shorter cooldown and higher ratio, skill 2 cooldown is 10 seconds, skill 3 base damage and slow are higher, and the ultimate unlocks at level 5 with a shorter cooldown and executes champions below the stacks.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "LEAGUE OF DRAVEN",
         "nameAr": "حلف درافن",
-        "descAr": "يحوز درافن على ''توقير'' معجبيه عندما يمسك فأسًا دوارًا، أو عند قتل تابع أو وحش أو تدمير برج حماية. ويمنح قتل أبطال العدو درافن كمية ذهب إضافية حسب مقدار ما لديه من التوقير.",
-        "descEn": "Draven gains his fans' Adoration when he catches a Spinning Axe or kills a minion, monster, or tower. Killing enemy champions grants Draven bonus gold based on how much Adoration he has.",
+        "descAr": "شرح مبسط: إمساك فأس دوار أو قتل وحدة أو تدمير برج يمنحك شحنة إعجاب، وقتل بطل يستهلك الشحنات ويمنحك 60 زائد 3 ذهب عن كل شحنة، والموت يفقدك نصفها.",
+        "descEn": "Simple: catching a Spinning Axe, killing a unit or destroying a turret grants an Adoration stack, a champion kill consumes the stacks for 60 plus 3 gold per stack, and dying loses half.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e7103b14b366e5e0f58a59107e820e8148eaf9c6-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "SPINNING AXE",
         "nameAr": "الفأس الدوار",
-        "descAr": "يلحق هجوم درافن التالي ضررًا ماديًا إضافيًا. ويرتد هذا الفأس عن الهدف عاليًا في الهواء. وإن أمسكه درافن، فهو يجهز بشكل تلقائي فأسًا دوارًا آخر. ويمكن لدرافن امتلاك فأسين دوارين في ذات الوقت.",
-        "descEn": "Draven's next attack will deal bonus physical damage. This axe will ricochet off the target high up into the air. If Draven catches it, he automatically readies another Spinning Axe. Draven can have two Spinning Axes at once.",
+        "descAr": "شرح مبسط: تكلفتها 45 مانا وانتظارها 10 / 9 / 8 / 7 ثوان، وضربتك التالية تلحق ضررا إضافيا قدره 45 / 50 / 55 / 60 زائد 90 / 100 / 110 / 120% من قوة هجومك الإضافية، وإمساك الفأس المرتد يجهز آخر ويمكنك حمل فأسين.",
+        "descEn": "Simple: costs 45 mana, cooldown 10 / 9 / 8 / 7 seconds, your next attack deals bonus damage of 45 / 50 / 55 / 60 plus 90 / 100 / 110 / 120% bonus attack damage, catching the ricochet readies another and you can hold two.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/5c9d5f18922fa553e748d9311685f46613805611-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "BLOOD RUSH",
         "nameAr": "حرارة الدم",
-        "descAr": "يكسب درافن سرعة حركة وسرعة هجوم إضافيتين. وتنخفض زيادة سرعة الحركة بسرعة خلال مدتها. ويؤدي الإمساك بفأس دوار إلى تجديد فترة تبريد حرارة الدم.",
-        "descEn": "Draven gains increased Movement Speed and Attack Speed. The Movement Speed bonus decreases rapidly over its duration. Catching a Spinning Axe will refresh the cooldown of Blood Rush.",
+        "descAr": "شرح مبسط: تكلفتها 40 / 35 / 30 / 25 مانا وانتظارها 10 ثوان، وتمنحك سرعة هجوم 25 / 30 / 35 / 40% مدة 3 ثوان وسرعة حركة 50 / 55 / 60 / 65% تتناقص خلال 1.5 ثانية، وإمساك فأس يعيد ضبطها.",
+        "descEn": "Simple: costs 40 / 35 / 30 / 25 mana, cooldown 10 seconds, grants 25 / 30 / 35 / 40% attack speed for 3 seconds and 50 / 55 / 60 / 65% movement speed decaying over 1.5 seconds, and catching an axe resets it.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/7abde75366de2cc1742acea6432f3abf41697b19-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "STAND ASIDE",
         "nameAr": "قف جانبًا",
-        "descAr": "يرمي درافن فأسيه، فيلحق ضررًا ماديًا بالأهداف المصابة، ويطيح بها جانبًا. كما يتم إبطاء الأهداف المصابة.",
-        "descEn": "Draven throws his axes, dealing physical damage to targets hit and knocking them aside. Targets hit are slowed.",
+        "descAr": "شرح مبسط: تكلفتها 70 مانا وانتظارها 15 / 14 / 13 / 12 ثانية، وتلحق ضررا قدره 75 / 120 / 165 / 210 زائد 50% من قوة هجومك الإضافية وتدفع الأعداء جانبا وتبطئهم بنسبة 25 / 30 / 35 / 40% مدة ثانيتين.",
+        "descEn": "Simple: costs 70 mana, cooldown 15 / 14 / 13 / 12 seconds, deals 75 / 120 / 165 / 210 plus 50% bonus attack damage, knocks enemies aside and slows them by 25 / 30 / 35 / 40% for 2 seconds.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data/7d13c4f940541575b69cb22a06d461f0af96ea43-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "WHIRLING DEATH",
         "nameAr": "زوبعة الموت",
-        "descAr": "يقذف درافن فأسين ضخمين لإلحاق الضرر المادي بكل وحدة مصابة. وينعكس اتجاه \"زوبعة الموت\" ببطء لتعود إلى درافن بعد ضرب بطل معاد. كما يستطيع درافن تفعيل هذه القدرة أثناء وجود الفأسين في الهواء لجعلهما يعودان قبل أوانهما. ويلحق ضررًا أقل بكل وحدة مصابة، ويعاد الضبط عندما يعكس الفأسان اتجاههما.",
-        "descEn": "Draven hurls two massive axes to deal physical damage to each unit struck. Whirling Death slowly reverses direction and returns to Draven after striking an enemy champion. Draven may also activate this ability while the axes are in flight to cause it to return early. Deals less damage for each unit hit and resets when the axes reverse direction.",
+        "descAr": "شرح مبسط: تكلفتها 100 مانا وانتظارها 70 / 65 / 60 ثانية وتفتح عند المستويات 5 و9 و13، وتلحق ضررا قدره 200 / 300 / 400 زائد 150% من قوة هجومك الإضافية ينقص بنسبة 5% مع كل هدف حتى 50% ويعود كاملا عند الانعكاس، وتعدم من هبطت صحته دون شحناتك.",
+        "descEn": "Simple: costs 100 mana, cooldown 70 / 65 / 60 seconds, unlocks at levels 5, 9 and 13, deals 200 / 300 / 400 plus 150% bonus attack damage falling by 5% per target down to 50% and resetting on reversal, and executes champions below your stacks.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9a8400e05e90632cfb60df06188fa731ee2ebc8f-96x96.jpg?accountingTag=WR"
       }
     ]

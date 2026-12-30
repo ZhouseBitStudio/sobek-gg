@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Catching an axe, killing a minion or monster, or destroying a turret grants an Adoration stack. Champion kills cash the stacks in for bonus gold, and dying loses half of them."},{"k":"Q","d":"Readies a spinning axe for your next attack with heavy bonus damage; it ricochets upward and lands near you, and catching it readies it again. You can juggle two spinning axes at once."},{"k":"W","d":"Brief decaying move speed, attack speed, and ghosting. Catching any axe instantly resets its cooldown, making it your chase, kite, and catch-positioning tool."},{"k":"E","d":"Throws axes in a line that damage, knock enemies aside, and slow them. Timed well, it interrupts many dashes mid-flight."},{"k":"R","d":"Two huge axes across the map that return after hitting a champion or on recast; damage drops per unit hit and resets on the return, and it executes champions left below your Adoration stack count."}],"tricks":["Your movement direction the moment the attack lands steers where the axe falls: forward to chase, back to kite, sideways to dodge skillshots.","Enter fights with two axes spinning and press W after every catch instead of walking slowly to the next catch.","Time E on the dash itself to interrupt it mid-flight, such as a Leona engage or a Tristana jump.","Never chase a bad catch into lethal skillshots; dropping an axe beats dying and losing half your stacks.","Track your Adoration count: a fleeing champion below that health number dies to the R execute."],"tips":["Skill order is Q, then W, then E, with R whenever it unlocks.","Draven is one of the strongest early laners; if he fails to cash stacks into kills and gold early, his value falls off.","Press the lane and take early turret plates, and avoid reckless deaths while holding many stacks."],"with":["Guard his axe landing spots, since enemies will aim skillshots exactly there.","Help him secure the kill while he holds many stacks, before he dies and loses half.","Follow up at once when E interrupts a dash or knocks an enemy aside."],"against":["Aim skillshots at his axe landing marker, since he must walk there to keep his damage up.","Lock him down with targeted crowd control and dive him; he has no dash and drops fast when pinned.","Deny him an early cash-in while stacked; killing him first wipes half his bonus gold."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "League of Draven: no cost and no cooldown. Simple: catching a Spinning Axe, killing a non-champion unit or destroying a turret grants one Adoration stack, killing an enemy champion consumes all stacks for 25 plus 2 bonus gold per stack, and dying loses 50% of your stacks. Detailed: How it works: stacks only become gold on your own champion kill, so every death before cashing in erases half of what catching and farming built. When and why: press the lane early, stack on safe attacks, then cash in on a secured kill before you become the hunted target. Common mistake: dying with many stacks chasing a turret plate or a long pursuit, losing half the gold and handing over a lead."
+  },
+  {
+   "k": "Q",
+   "d": "Spinning Axe: costs 45 mana, cooldown 12 / 11 / 10 / 9 / 8 seconds. Simple: your next basic attack within 5.8 seconds deals 40 / 45 / 50 / 55 / 60 plus 75 / 85 / 95 / 105 / 115% bonus attack damage as bonus physical damage, then the axe ricochets and lands after roughly 1.4 seconds toward your movement, catching it readies another, and you can hold two at once. Detailed: How it works: your movement direction as the attack lands steers the drop, so walk forward to chase, back to kite and sideways to dodge, and ready the second axe before a fight, not during it. When and why: on every trade and hit on a champion or turret, because it is your core damage and every catch keeps it ready and resets Blood Rush. Common mistake: chasing a bad catch into a lethal skillshot or turret range; dropping the axe is cheaper than dying and losing half your stacks."
+  },
+  {
+   "k": "W",
+   "d": "Blood Rush: costs 40 / 35 / 30 / 25 / 20 mana, cooldown 12 seconds. Simple: you gain 50 / 55 / 60 / 65 / 70% bonus movement speed decaying over 1.5 seconds with ghosting, and 20 / 25 / 30 / 35 / 40% bonus attack speed for 3 seconds, and catching any Spinning Axe resets its cooldown at once. Detailed: How it works: its value is repeating it after every catch, reaching the next landing spot and staying on or leaving a target, but it is not a dash and does not cross walls. When and why: after every safe catch to chase or kite, and before a decisive hit to close in. Common mistake: spending it before the catch and then walking slowly to the marker, or repeating it until your mana is gone before the real fight."
+  },
+  {
+   "k": "E",
+   "d": "Stand Aside: costs 70 mana, cooldown 16 / 15 / 14 / 13 / 12 seconds. Simple: you throw axes in a line dealing 75 / 110 / 145 / 180 / 215 plus 50% bonus attack damage as physical damage, knocking enemies aside without pushing them through terrain, and slowing them by 20 / 25 / 30 / 35 / 40% for 2 seconds. Detailed: How it works: the sideways knock interrupts many dashes mid-flight if it connects in the moment, and the slow after it buys extra axe hits or escape distance. When and why: to peel a close diver, interrupt a dash coming at you or escaping you, and pin a target for your following hits. Common mistake: throwing it for damage at the start of a trade, leaving no knock or slow when the enemy actually dashes in."
+  },
+  {
+   "k": "R",
+   "d": "Whirling Death: costs 100 mana, cooldown 100 / 90 / 80 seconds, global range. Simple: you hurl two massive axes dealing 200 / 300 / 400 plus 110 / 130 / 150% bonus attack damage as physical damage to each unit hit, damage falls with each target down to 50% and resets on reversal, and a champion left below your Adoration stack count is executed. Detailed: How it works: you may recast after 1 second to return them early, they reverse on their own after hitting an enemy champion or the map edge, an enemy is hit only once per pass, and the return line comes back to you. When and why: to finish a runner below your stacks, through a grouped fight in a straight line, or from range on a locked-down target. Common mistake: sending it through a full minion wave so the damage falls before the champion, or forgetting few stacks mean a small execute threshold."
+  }
+ ],
+ "tricks": [
+  "Your movement direction as Spinning Axe lands steers the drop: forward to chase, back to kite, sideways to dodge skillshots.",
+  "Enter fights with two axes ready and press Blood Rush after every catch, because catching resets it, instead of walking slowly to the next marker.",
+  "Save Stand Aside for the enemy dash itself, since its sideways knock interrupts it mid-flight and its slow buys extra hits.",
+  "Let an axe drop if catching it walks you into crowd control, turret range or their whole team; dying loses 50% of your Adoration.",
+  "Track your stacks before Whirling Death: a runner below that health number is executed, and recast after 1 second if the axes pass the target.",
+  "Cash stacks in on a secured kill before a long chase or greedy plate, because converted gold is an early item and unconverted stacks half-die with you."
+ ],
+ "tips": [
+  "How to play him: max Spinning Axe first, then Blood Rush, then Stand Aside, taking Whirling Death at levels 6, 11 and 16, and press the lane from the first wave.",
+  "How to play him: your power is early axe hits and bonus gold, so convert stacks into kills and items early instead of waiting for an even late fight.",
+  "How to play him: you have no dash, so stand behind your front line, catch axes in safe spots, and save Stand Aside and Flash for the dive."
+ ],
+ "with": [
+  "How to play with him: guard his axe landing spots, because enemies will aim skillshots at the marker he must walk to.",
+  "How to play with him: help him take the kill while he holds many stacks, before he dies and loses half, since his bonus gold is a team lead.",
+  "How to play with him: follow up at once when Stand Aside knocks an enemy aside and slows them, his strongest hitting window."
+ ],
+ "against": [
+  "How to play against him: aim skillshots at his axe landing marker, since he must walk there or his damage falls, and stay out of the Whirling Death line both ways.",
+  "How to play against him: lock him with targeted control and dive him, because he has no dash and drops fast when kept from catching.",
+  "How to play against him: deny his early kill while he holds many stacks, and kill him before the cash-in if you can so death erases half his bonus gold."
+ ]
+}

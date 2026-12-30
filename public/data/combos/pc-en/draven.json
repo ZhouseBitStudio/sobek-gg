@@ -1,1 +1,68 @@
-[{"t":"Two-Axe Chase and Kite (AA > W > Q > AA > AA > W > AA)","k":["AA","W","Q","AA","AA","W","AA"],"s":["AA with a spinning axe ready and move at once so it lands where you can safely catch it.","After the catch, press W: catching resets W, giving move speed and attack speed to chase or kite.","Press Q to ready a second spinning axe while the first is still going.","AA with the ready axe and steer the landing spot with your movement.","AA again and catch the falling axe; every catch keeps your damage up and readies W again.","Press W again after the catch to stay fast and control the distance.","Finish with AA while moving toward the next safe catch, never standing still."],"w":"This is Draven's core: two spinning axes and constant catches reset W, so damage and speed never stop while catches stay safe.","m":"Requires two spinning axes before you start, safe room to catch, and enough mana for repeated W casts. No Flash needed.","f":"If a catch would walk you into crowd control, turret range, or the enemy team, let the axe drop and stop chasing; dying loses half your Adoration stacks."},{"t":"Lane Trade and Pressure (W > AA > E > AA > W > AA > AA)","k":["W","AA","E","AA","W","AA","AA"],"s":["Start with a spinning axe ready and press W to close in with speed and faster attacks.","AA with the axe and steer its landing spot as you move toward the target or safely sideways.","Cast E on the target: it knocks them aside and slows them, and well-timed E interrupts many dashes.","AA again and catch the axe; the catch resets W.","Press W again to keep chasing or to leave safely, depending on both health bars.","AA while keeping the next catch spot safe.","Land a final AA only if the target is still in range and the next catch is not dangerous."],"w":"W closes the gap, E slows and displaces the target, and catching resets W so you keep hitting instead of letting them escape.","m":"Needs a spinning axe ready before W, E available, and the target in AA range. Do not open with E if you need it to stop an incoming dive. No Flash needed.","f":"If E misses or the axe lands somewhere dangerous, do not chase it; step behind your minions and wait for a fresh axe instead of dying and losing half your stacks."},{"t":"Execute the Runner with R (Q > AA > AA > E > R > F > AA)","k":["Q","AA","AA","E","R","F","AA"],"s":["Ready Q before the fight so your first hits carry a spinning axe.","AA and catch the axe safely so your damage does not drop.","AA again to bring the target low before opening R.","Cast E to knock the target aside and slow them, lining R up on their escape path.","Send R at the fleeing low target; the axes travel out and back and execute champions left below your Adoration stack count.","Flash sideways after R: Flash is essential here because moving changes the return path so the axes cross the target again.","Land a final AA if the target survives and is still in range."],"w":"The early hits lower the target, E slows the escape, R hits on the way out and back, and Flash bends the return angle into a second hit.","m":"Requires R at level 6 and Flash ready, with a low target and a clear line. Each unit R passes through first reduces its damage, and the damage resets on the return.","f":"If the line is full of minions or the target still has a dash ready, do not spend R and Flash together; wait for a clearer moment or just keep hitting and catching."}]
+[
+ {
+  "t": "Two Axes and Controlled Chase — Catch Resets Speed",
+  "q": "Spinning Axe, basic attack and catch, Blood Rush, Spinning Axe, basic attack, basic attack and catch, Blood Rush",
+  "k": [
+   "Q",
+   "AA",
+   "W",
+   "Q",
+   "AA",
+   "AA",
+   "W"
+  ],
+  "s": [
+   "Ready Spinning Axe before stepping in, basic attack and move at once in a safe direction so the axe lands ahead and you catch it.",
+   "After the catch press Blood Rush, since catching reset it, taking move and attack speed to chase or kite.",
+   "Ready the second Spinning Axe while one axe is still going, hit with it and steer its drop with your movement.",
+   "Basic attack again and catch the falling axe; every catch keeps damage up and resets Blood Rush.",
+   "Press Blood Rush again after the catch and finish with a hit while moving to the next catch, never standing still."
+  ],
+  "w": "Draven's core: two spinning axes and constant catches reset his speed, so damage and movement never stop while catches stay safe.",
+  "m": "Requires two axes ready before starting, safe catch room and mana for repeated Blood Rush. Without Flash.",
+  "f": "If a catch walks you into crowd control, turret range or their team, let the axe drop and stop chasing; dying loses half your stacks."
+ },
+ {
+  "t": "Lane Trade — Side Knock Into Axe Hits",
+  "q": "Blood Rush, basic attack and catch, Stand Aside, basic attack and catch, Blood Rush, basic attack",
+  "k": [
+   "W",
+   "AA",
+   "E",
+   "AA",
+   "W",
+   "AA"
+  ],
+  "s": [
+   "Start with a spinning axe ready and press Blood Rush to close in and attack faster as the enemy steps up to last-hit.",
+   "Basic attack with the axe, steer its drop to the safe side and catch it, resetting Blood Rush.",
+   "Cast Stand Aside on the target to knock them aside and slow them; timed on a dash, it interrupts the dash itself.",
+   "Basic attack again and catch, then press Blood Rush to keep chasing or leave, by both health bars.",
+   "Finish with one last hit only if the target stays in range and the next catch is safe."
+  ],
+  "w": "Speed gets you in, the knock and slow stop the escape, and the catch resets speed so hits continue instead of the target getting away.",
+  "m": "Requires an axe ready before Blood Rush, Stand Aside ready and a target stepping up to last-hit. Without Flash.",
+  "f": "If Stand Aside misses and the target is still healthy, do not chase into their wave and support; step back on a safe catch and wait for the next step-up."
+ },
+ {
+  "t": "Full Finish — Axe Hits Into Execute Ultimate",
+  "q": "Basic attack and catch, Blood Rush, basic attack, Stand Aside, basic attack, Whirling Death along the escape line",
+  "k": [
+   "AA",
+   "W",
+   "AA",
+   "E",
+   "AA",
+   "R"
+  ],
+  "s": [
+   "Enter with two axes ready, basic attack and catch safely, and press Blood Rush after the catch to stay on the target.",
+   "Basic attack again, and if the target dashes or flees cast Stand Aside to knock and slow them.",
+   "Land another basic attack and watch their health fall below, or near, your Adoration stack count.",
+   "Send Whirling Death along the escape line, not through a unit wave, and recast after 1 second if it passes them so both axes return."
+  ],
+  "w": "Axe hits drop the health, the knock stops the escape, and the ultimate executes whoever fell below your stacks and turns them into gold.",
+  "m": "Requires Whirling Death from level 6, enough stacks and a line clear of units where possible. Without Flash.",
+  "f": "With few stacks and a healthy target, do not send the ultimate through the wave on hope; save it for a locked-down target or a runner below your stacks."
+ }
+]

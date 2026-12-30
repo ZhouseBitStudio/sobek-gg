@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Catching an axe, killing units, or destroying a turret grants Adoration stacks; champion kills cash them in for bonus gold and consume them, and dying loses half."},{"k":"1","d":"Your next attack carries a spinning axe for bonus damage; it bounces up and lands near you, and catching it readies it again. You can juggle two at once."},{"k":"2","d":"A burst of decaying move speed and attack speed. Catching any axe instantly resets its cooldown, so speed chains as long as you keep catching."},{"k":"3","d":"Throws axes that knock enemies aside and slow them; great for interrupting dashes and escapes and peeling divers off yourself."},{"k":"Ult","d":"Two huge axes across the map that return after hitting a champion, on recast, or at the map edge; damage falls 5% per hit down to 50%, resets on the return, and executes champions below your Adoration stack count."}],"tricks":["Your movement direction right after an attack steers the axe landing: forward to chase, back to kite, sideways to dodge skillshots.","Catching an axe resets Skill 2 instantly, letting you chain speed bursts through a chase.","Drop a bad axe if catching it walks you into a stun, turret range, or a gank.","Spin up two axes before a Dragon or Baron fight; building them mid-fight is much harder.","Your axe landing spot is visible to enemies, so vary your movement to avoid predictable hooks."],"tips":["Skill order is Skill 1, then Skill 2, then Skill 3, with Ult whenever it unlocks.","You are a lane bully: win early and convert gold into items, or you will fall behind.","Never take a real trade without a spinning axe ready, and avoid dying while holding a large stack count."],"with":["Protect his axe landing spots, since enemies know where he will step and will aim there.","When his stacks are high, help him cash in a kill before he dies and loses half.","Follow up immediately when Skill 3 knocks an enemy aside and interrupts their engage."],"against":["Aim skillshots at his axe landing marker; he has to walk there to keep his damage going.","Lock him with targeted crowd control and dive him; he has no dash and drops fast once pinned.","Deny him early kills while he holds many stacks; killing him before the cash-in wipes half his gold."]}
+{
+ "skills": [
+  {
+   "k": "Passive",
+   "d": "League of Draven: no cost and no cooldown. Simple: catching a Spinning Axe, killing a unit or destroying a turret grants an Adoration stack, killing an enemy champion consumes all stacks for 60 plus 3 bonus gold per stack, and dying loses half your stacks. Detailed: How it works: the gold per stack is larger than on PC, but it only pays on your own champion kill, and every death before cashing in erases half. When and why: press Dragon lane early, stack on safe attacks, then cash in on a secured kill. Common mistake: dying with many stacks for a turret or a chase, losing half the gold and giving the enemy a way back."
+  },
+  {
+   "k": "1",
+   "d": "Skill 1 Spinning Axe: costs 45 mana, cooldown 10 / 9 / 8 / 7 seconds. Simple: your next basic attack deals 45 / 50 / 55 / 60 plus 90 / 100 / 110 / 120% bonus attack damage as bonus physical damage, then the axe ricochets and lands near you toward your movement, catching it readies another, and you can hold two at once. Detailed: How it works: its cooldown is shorter and its ratio higher than on PC, your movement after the attack steers the drop, so ready the second axe before a Dragon or Baron fight, not during it. When and why: on every trade and hit on a champion or turret, because it is your core damage and every catch resets skill 2. Common mistake: chasing a bad catch into crowd control or turret range; dropping the axe is cheaper than dying and losing half your stacks."
+  },
+  {
+   "k": "2",
+   "d": "Skill 2 Blood Rush: costs 40 / 35 / 30 / 25 mana, cooldown 10 seconds. Simple: you gain 25 / 30 / 35 / 40% bonus attack speed for 3 seconds and 50 / 55 / 60 / 65% bonus movement speed decaying over 1.5 seconds, and catching any Spinning Axe resets its cooldown at once. Detailed: How it works: its cooldown is shorter than on PC, and its value is repeating it after every catch to reach the next marker and stay on or leave a target, but it is not a dash. When and why: after every safe catch to chase or kite, and before a decisive hit to close in. Common mistake: spending it before the catch and walking slowly to the marker, or repeating it until your mana is gone before the fight."
+  },
+  {
+   "k": "3",
+   "d": "Skill 3 Stand Aside: costs 70 mana, cooldown 15 / 14 / 13 / 12 seconds. Simple: you throw your axes dealing 75 / 120 / 165 / 210 plus 50% bonus attack damage as physical damage, knocking enemies aside and slowing them by 25 / 30 / 35 / 40% for 2 seconds. Detailed: How it works: its base damage and slow are higher than on PC, and the sideways knock interrupts many dashes in the moment and buys distance or extra hits. When and why: to peel a close diver and interrupt a dash coming at you or escaping you. Common mistake: throwing it for damage at the start of a trade, leaving no knock or slow when the enemy actually dashes in."
+  },
+  {
+   "k": "Ult",
+   "d": "Ultimate Whirling Death: costs 100 mana, cooldown 70 / 65 / 60 seconds, unlocks at levels 5, 9 and 13, global range. Simple: you hurl two massive axes dealing 200 / 300 / 400 plus 150% bonus attack damage as physical damage to each unit hit, damage falls by 5% per target down to 50% and resets on reversal, and a champion left below your stack count is executed. Detailed: How it works: the axes return after hitting an enemy champion, reaching the map edge or on recast, and its cooldown is shorter and unlock earlier than on PC. When and why: from level 5 to finish a runner below your stacks, or through a grouped fight in a straight line. Common mistake: sending it through a full unit wave so the damage falls before the champion, or forgetting few stacks mean a small execute threshold."
+  }
+ ],
+ "tricks": [
+  "Your movement after a skill 1 Spinning Axe attack steers the drop: forward to chase, back to kite, sideways to dodge skillshots.",
+  "Catching an axe resets skill 2 Blood Rush at once, so chain speed bursts after every safe catch instead of spending it before.",
+  "Save skill 3 Stand Aside for the enemy dash itself, since its knock interrupts it and its slow buys extra hits or escape distance.",
+  "Drop an axe if catching it walks you into crowd control, turret range or a gank; your health and stacks are worth more than one stack.",
+  "Ready two spinning axes before a Dragon or Baron fight, and track your stacks: your ultimate executes a runner below that number.",
+  "Cash stacks in on a secured early kill, because the gold is 60 plus 3 per stack and dying before conversion erases half."
+ ],
+ "tips": [
+  "How to play him: max skill 1 first, then skill 2, then skill 3, taking your ultimate at levels 5, 9 and 13, and press Dragon lane from the first wave.",
+  "How to play him: you are an early lane bully, so convert stacks into kills, gold and items early or you fall behind other marksmen.",
+  "How to play him: never take a real trade without a spinning axe ready, and stand behind your front line catching in safe spots because you have no dash."
+ ],
+ "with": [
+  "How to play with him: protect his axe landing spots, because enemies know where he will step and will aim at the marker.",
+  "How to play with him: help him take the kill while he holds many stacks, before he dies and loses half, since his bonus gold is a team lead.",
+  "How to play with him: follow up at once when skill 3 knocks an enemy aside and slows them, his strongest hitting window."
+ ],
+ "against": [
+  "How to play against him: aim skillshots at his axe landing marker, since he must walk there to keep his damage going, and stay out of his ultimate line both ways.",
+  "How to play against him: lock him with targeted control and dive him, because he has no dash and drops fast when kept from catching.",
+  "How to play against him: deny his early kill while he holds many stacks, and kill him before the cash-in if you can so death erases half his gold."
+ ]
+}

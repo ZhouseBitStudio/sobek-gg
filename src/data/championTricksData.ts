@@ -1309,6 +1309,56 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
       "summaryEn": "Land skill 1 and walk in behind its slow, start skill 2 before their damage and detonate it on a champion, and cast your ultimate while missing health in the middle of the fight."
     }
   },
+  Draven: {
+    "lol": {
+      "titleAr": "فأسان وإمساك يعيد السرعة",
+      "titleEn": "Two Axes and Catch-Reset Speed",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اتجاه مشيك لحظة إصابة الفأس الدوار (Spinning Axe) يحدد مكان نزوله: إلى الأمام للمطاردة، وإلى الخلف للتراجع المضبوط، وعلى الجانب لتفادي المهارات.",
+        "ادخل القتال وفأسان دواران جاهزان، واضغط حرارة الدم (Blood Rush) بعد كل إمساك لأن الإمساك يعيد ضبطها، بدل المشي ببطء إلى مكان النزول التالي.",
+        "احفظ قف جانبا (Stand Aside) للحظة اندفاع الخصم، فدفعها الجانبي يقطعه في الهواء وبطؤها يمنحك ضربات إضافية.",
+        "اترك الفأس يسقط إن كان إمساكه سيدخلك في تثبيت أو تحت برج أو وسط فريقهم؛ الموت يفقدك 50% من شحنات الإعجاب.",
+        "تابع عدد شحناتك قبل زوبعة الموت (Whirling Death): البطل الهارب الذي صحته دون العدد يعدم، وأعد الإلقاء بعد ثانية إن تجاوز الفأسان الهدف.",
+        "حول شحناتك بقتل مضمون قبل مطاردة بعيدة أو لوح برج طمعا، فالذهب المحول أداة مبكرة والشحنات غير المحولة تموت معك نصفها."
+      ],
+      "tipsEn": [
+        "Your movement direction as Spinning Axe lands steers the drop: forward to chase, back to kite, sideways to dodge skillshots.",
+        "Enter fights with two axes ready and press Blood Rush after every catch, because catching resets it, instead of walking slowly to the next marker.",
+        "Save Stand Aside for the enemy dash itself, since its sideways knock interrupts it mid-flight and its slow buys extra hits.",
+        "Let an axe drop if catching it walks you into crowd control, turret range or their whole team; dying loses 50% of your Adoration.",
+        "Track your stacks before Whirling Death: a runner below that health number is executed, and recast after 1 second if the axes pass the target.",
+        "Cash stacks in on a secured kill before a long chase or greedy plate, because converted gold is an early item and unconverted stacks half-die with you."
+      ],
+      "summaryAr": "وجه مكان نزول الفأس بمشيك، واضغط حرارة الدم بعد كل إمساك، واحفظ قف جانبا لاندفاعهم وحول شحناتك قبل أن تموت.",
+      "summaryEn": "Steer the axe drop with your movement, press Blood Rush after every catch, save Stand Aside for their dash and cash stacks before you die."
+    },
+    "wr": {
+      "titleAr": "فأسان وخارقة من المستوى 5",
+      "titleEn": "Two Axes and a Level 5 Ultimate",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اتجاه مشيك بعد ضربة المهارة الأولى الفأس الدوار (Spinning Axe) يوجه مكان النزول: إلى الأمام للمطاردة، وإلى الخلف للتراجع المضبوط، وعلى الجانب لتفادي المهارات.",
+        "إمساك الفأس يعيد ضبط المهارة الثانية حرارة الدم (Blood Rush) فورا، فاربط دفعات السرعة بعد كل إمساك آمن بدل صرفها قبله.",
+        "احفظ المهارة الثالثة قف جانبا (Stand Aside) للحظة اندفاع الخصم، فدفعها يقطعه وبطؤها يمنحك ضربات إضافية أو مسافة هروب.",
+        "اترك الفأس يسقط إن كان إمساكه سيمشي بك إلى تثبيت أو تحت برج أو في كمين، فصحتك وشحناتك أهم من شحنة واحدة.",
+        "جهز فأسين دوارين قبل قتال تنين أو بارون، وتابع شحناتك: مهارتك الخارقة تعدم الهارب الذي صحته دون عددها.",
+        "حول شحناتك بقتل مضمون مبكرا، فذهبها هنا 60 زائد 3 عن كل شحنة والموت قبل التحويل يمحو نصفها."
+      ],
+      "tipsEn": [
+        "Your movement after a skill 1 Spinning Axe attack steers the drop: forward to chase, back to kite, sideways to dodge skillshots.",
+        "Catching an axe resets skill 2 Blood Rush at once, so chain speed bursts after every safe catch instead of spending it before.",
+        "Save skill 3 Stand Aside for the enemy dash itself, since its knock interrupts it and its slow buys extra hits or escape distance.",
+        "Drop an axe if catching it walks you into crowd control, turret range or a gank; your health and stacks are worth more than one stack.",
+        "Ready two spinning axes before a Dragon or Baron fight, and track your stacks: your ultimate executes a runner below that number.",
+        "Cash stacks in on a secured early kill, because the gold is 60 plus 3 per stack and dying before conversion erases half."
+      ],
+      "summaryAr": "وجه مكان نزول الفأس بمشيك، واربط سرعة المهارة الثانية بعد كل إمساك، واحفظ الثالثة لاندفاعهم وحول شحناتك مبكرا.",
+      "summaryEn": "Steer the axe drop with your movement, chain skill 2 speed after every catch, save skill 3 for their dash and cash stacks early."
+    }
+  },
   LeeSin: {
     lol: {
       titleAr: 'تريكات الجنجل: Insec Kick (Q2+Ward+W+R) و R+Flash',
