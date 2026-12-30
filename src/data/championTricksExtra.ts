@@ -1163,4 +1163,42 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Empowerment lands, mines slow, and the satchel finishes the turret or saves you.'
     }
   },
+  Zilean: {
+    lol: {
+      titleAr: 'الإبطاء أولا والقنبلتان على الوحدة نفسها',
+      titleEn: 'Slow First, Both Bombs on the Same Unit',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'أبطئ الهدف الحر أولا ثم قنبلة ورجوع وقنبلة على الوحدة نفسها، فالثانية وحدها تصنع الصعق.',
+        'ضع القنبلتين على حليف مقاتل داخل وسط العدو فيحدث الصعق حوله بدل مطاردة بطل سريع.',
+        'لا تنتظر آخر لحظة دائما في البعث، فالانفجار المفاجئ أو التحكم عليك يضيعانه.'
+      ],
+      tipsEn: [
+        'Slow a free target first, then bomb, Rewind, bomb on the same unit; only the second creates the stun.',
+        'Put both bombs on your melee ally inside the enemy team so the stun happens around them instead of chasing a fast champion.',
+        'Do not always wait for the last instant to revive; sudden burst or crowd control on you wastes it.'
+      ],
+      summaryAr: 'إبطاء يثبت الهدف، وقنبلتان على وحدة واحدة تصعقان، وبعث في وقته ينقذ الحامل.',
+      summaryEn: 'Slow holds the target, two bombs on one unit stun, and a timed revive saves the carry.'
+    },
+    wr: {
+      titleAr: 'الحقل أولا والدرع للأقرب والبعث قبل الموت',
+      titleEn: 'Field First, Shield to the Nearest, Revive Before Death',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ضع الحقل في طريق الهروب ثم قنبلتين على الهدف نفسه، واحتفظ بالشحنتين للصعق لا للموجة.',
+        'قف بحيث يكون حاملك أقرب حليف قبل الدرع والسرعة، فهما تلقائيان للأقرب ولا يوجهان يدويا.',
+        'ضع البعث قبل الضرر القاتل مباشرة، وأخر الحقل قليلا على مكان العودة لأنه أقصر من مدة البعث.'
+      ],
+      tipsEn: [
+        'Place the field in the escape path, then two bombs on the same target, and hold both charges for the stun, not the wave.',
+        'Stand so your carry is the nearest ally before shield and speed; they are automatic for the nearest and not aimed.',
+        'Place revive right before lethal damage, and delay the field slightly on the return spot because it is shorter than the resurrection.'
+      ],
+      summaryAr: 'حقل يبطئ، وقنبلتان تصعقان، ودرع يصل للحامل، وبعث يحمي نهوضه.',
+      summaryEn: 'Field slows, two bombs stun, shield reaches the carry, and revive protects the stand-up.'
+    }
+  },
 };
