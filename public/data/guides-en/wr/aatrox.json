@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Periodically, your next basic attack deals bonus damage and heals you based on the target's max health; hitting champions and large monsters reduces its cooldown, so trade when it's ready."},{"k":"1","d":"Three sword slams, each with a different hitbox; the outer edge on the first two and the center circle on the third are the sweet spots for bonus damage and a brief knockup."},{"k":"2","d":"Hits the first enemy and leaves a zone; anyone who doesn't exit quickly is pulled back to the center and takes damage again."},{"k":"3","d":"Passive: heals when dealing damage to enemy champions. Active: short dash that can be used during Skill 1 casts to reposition the strike."},{"k":"Ult","d":"Empowered form: bonus AD, healing, and move speed, plus fears nearby minions; takedowns extend the duration, so activate it before taking damage rather than after."}],"tricks":["Hit with the sweet spot rather than the blade's inner body: the tip of the line on the first cast, the outer edge of the arc on the second, and the center circle on the third.","Start Skill 1 then dash with Skill 3 during its cast animation to shift the hitbox before it lands, instead of dashing first and telegraphing it.","Skill 2 forces the enemy to exit in a predictable direction; aim your next Skill 1 toward their exit path or the center pull.","Third Skill 1 cast with Flash is a strong surprise; for teamfight engages, the documented WR sequence is Flash -> Ult -> Skill 2, rather than claiming Ult -> Flash is faster."],"tips":["In Baron Lane, trade around Passive availability, and don't always spend Skill 3 to gap-close since it's also your only escape.","Around Dragon or Herald, push the side wave first, pop Ult before taking damage, and aim Skill 2 at the carry rather than the tank."],"with":["Lock down or slow enemies so he can land the sweet spots of Skill 1's first two casts and the center of the third, and let him keep healing while hitting.","Follow up quickly when he pops Ult—takedowns extend its duration and keep him fighting in the middle of the brawl.","Don't steal the last hit on a target trapped in his Skill 2; let them get pulled back to the center and eat the next Skill 1."],"against":["Move sideways out of Skill 1's sweet spots, and if he gets on top of you, step inside the hitbox instead of eating the outer edge.","Exit Skill 2's zone quickly or dash out, and punish him if it misses before Skill 1 comes back up.","Cut his healing with Ignite or anti-heal items, and avoid extended fights while his Ult is active and he's healing off his damage."]}
+{
+ "against": [
+  "How to play against him: move sideways out of the Skill 1 edge, and if he sticks to you step inside the swing instead of eating the edge, which deals 60% bonus damage and knocks up.",
+  "Leave the Skill 2 area quickly or dash out before 1.5 seconds, and punish a miss before Skill 1 returns.",
+  "Cut his healing with Ignite or an anti-heal item, and do not fight him long while the ultimate is active and he heals from his damage."
+ ],
+ "skills": [
+  {
+   "d": "Deathbringer Stance: no button. Every 24 seconds your next basic attack is empowered, dealing bonus physical damage equal to 4% of the target maximum health, scaling with level, and healing you for the same amount. How it works in detail: hitting an enemy champion or large monster with an attack or ability cuts the cooldown by 3 seconds, and healing from minions is reduced to 60%. When and why: trade while it is ready and weave it between Skill 1 casts; it is damage and healing that grow against high-health targets. Common mistake: spending it on a small minion before a close trade, wasting the larger champion heal.",
+   "k": "Passive"
+  },
+  {
+   "d": "The Darkin Blade: cooldown 12 / 10 / 8 / 6 seconds. Swing three times for 15 / 45 / 75 / 105 base damage plus 70% / 75% / 80% / 85% attack damage, each later cast dealing 25% more than the previous one, at 65% damage to minions. How it works in detail: the edge of the first two casts and the centre of the third are the strong spots; hitting them deals 60% bonus damage and knocks up for 0.25 seconds. When and why: this is your main damage and healing, so hit the edge not the sword body and slow your rhythm to read the enemy step. Common mistake: rushing all three casts while missing every edge, or throwing the third from range at its rim instead of its centre.",
+   "k": "1"
+  },
+  {
+   "d": "Infernal Chains: cooldown 15 / 14 / 13 / 12 seconds. Throw a chain dealing 25 / 40 / 55 / 70 plus 40% attack damage physical damage to the first enemy hit and slowing them 25% for 1.5 seconds, doubled against minions. How it works in detail: if it hits a champion or large monster and they stay inside the area for 1.5 seconds, they are pulled to the centre and take the damage again. It stops on the first target, so a minion in front blocks it. When and why: after a Skill 1 edge knock-up or with the enemy near a wall, so they cannot leave the pull area. Common mistake: throwing it through a minion wave so it stops on the first minion, or at a free-moving enemy who walks out.",
+   "k": "2"
+  },
+  {
+   "d": "Umbral Dash: cooldown 8 / 7 / 6 / 5 seconds. Passively heal for 19% / 21% / 23% / 25% of your damage to enemy champions by rank, so more damage means more healing. How it works in detail: on activation dash a short distance; the dash resets your basic attack and can be used during your other abilities without cancelling them, moving the Skill 1 edge before it lands. When and why: adjust the edge onto a moving enemy, reset an empowered attack, or leave after a short trade. Common mistake: always spending it to approach, leaving no adjustment and no escape; it is your only movement.",
+   "k": "3"
+  },
+  {
+   "d": "World Ender: cooldown 75 / 65 / 55 seconds, taken at levels 5, 9 and 13. For 10 seconds gain 30% / 40% / 50% attack damage, 25% / 35% / 45% increased healing, and 60% / 80% / 100% decaying move speed; nearby minions and monsters are feared. How it works in detail: each takedown extends the duration by 5 seconds, up to 10 extra seconds, so a fight you start with it lasts in your favour while you keep hitting and healing. When and why: activate before entering the heart of the fight or at an objective, not while dying, and push your side wave first so you do not lose it. Common mistake: diving alone into a full team with no follow-up so the duration ends with you surrounded.",
+   "k": "Ult"
+  }
+ ],
+ "tips": [
+  "How to play him: max Skill 1 first, then Skill 3, then Skill 2, taking the ultimate at levels 5, 9 and 13. In Baron lane trade around Deathbringer Stance and one edge hit, and do not always spend Skill 3 to approach because it is also your only escape.",
+  "Hardest matchups: Irelia, Fiora, Vayne and Jax, because they dash inside your edges, parry your third cast, or hit you from range. You are stronger against Nasus, Sion and Yasuo if you land edges. Into armour Black Cleaver or Serylda's Grudge, into healing Chempunk Chainsword, into magic Maw of Malmortius.",
+  "At dragon or Herald push the side wave first, then enter with the ultimate before taking damage; aim Infernal Chains at the enemy damage carry, not the tank, and hit edges inside the group because healing grows with every hit."
+ ],
+ "tricks": [
+  "Hit the edge, not the sword body: the tip of the first cast, the tip of the wider second, and the centre of the third circle.",
+  "Start Skill 1, then dash with Skill 3 during its wind-up to shift the edge before it lands, instead of dashing first and showing your approach.",
+  "Skill 2 forces a predictable exit direction, so aim the next Skill 1 cast at the exit point or the pull centre.",
+  "Skill 3 dash resets your basic attack, so empowered attack, dash, then attack again in a short trade.",
+  "Third cast with Flash is a strong surprise to finish a kill; spend Flash with it only when the target is guaranteed or the teamfight is decisive.",
+  "Activate the ultimate before the clash, not while dying; each takedown extends it by 5 seconds."
+ ],
+ "with": [
+  "How to play with him: lock down or slow the target so he lands the first two edges and the third centre, and let him keep healing while hitting.",
+  "When he activates the ultimate, follow immediately; a takedown extends its duration and keeps him in the heart of the fight.",
+  "Do not take the last hit on a target trapped in Skill 2; let them get pulled to the centre and eat the next Skill 1 cast."
+ ]
+}

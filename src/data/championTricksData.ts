@@ -103,22 +103,40 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol?: ChampionProTrick; w
   },
   Aatrox: {
     lol: {
-      titleAr: 'تعديل زوايا Q بالـ Dash والـ W القاتل',
-      titleEn: 'Q Sweetspot Spacing with E & W Pull',
+      titleAr: 'اضرب الحافة واندفع أثناء الضربة',
+      titleEn: 'Hit the Edge, Dash During the Cast',
       level: 'متوسط',
       levelEn: 'Intermediate',
       tipsAr: [
-        'استخدم E أثناء أنيميشن Q1 وQ2 وQ3 لتضبط موقع الحافة القاطعة (Sweetspot) على الخصم وهو يتحرك.',
-        'ألقِ W ثم اضرب Q1 أو Q2 مباشرةً لتبطئه وتجبره على الانجذاب لوسط السلاسل.',
-        'الـ R يزيد كل شفاء تأخذه بنسبة ضخمة — ادخل القتال فور تفعيله ولا تخف من الاشتباك.'
+        'اندفع باندفاع الظل أثناء حركة نصل داركين لتنقل الحافة على الخصم وهو يتحرك، ولا تصرف الاندفاع قبل الضربة بلا سبب.',
+        'ارم السلاسل الحارقة بعد رفع الحافة أو والخصم قرب جدار، حتى لا يخرج من منطقة السحب فيرجع إلى مركزها.',
+        'فعل نهاية العالم قبل الاشتباك لا عند الموت، فكل قتلة أو مساعدة تمدها 5 ثوان وتجدد سرعتها.'
       ],
       tipsEn: [
-        'Use E mid-Q animation to reposition sweetspots onto moving targets.',
-        'Hit Q1/Q2 right after W lands so enemies cannot walk out of the pull zone.',
-        'R amplifies all healing — commit aggressively while World Ender is active.'
+        'Dash with Umbral Dash during The Darkin Blade to move the edge onto a moving enemy; do not spend the dash before the cast for no reason.',
+        'Throw Infernal Chains after an edge knock-up or with the enemy near a wall, so they cannot leave the pull area.',
+        'Activate World Ender before the clash, not while dying; each takedown extends it by 5 seconds and refreshes its speed.'
       ],
-      summaryAr: 'إصابة الـ Sweetspot على Q ترفع ضررك وشفاءك أضعافاً مضاعفة.',
-      summaryEn: 'Landing Q sweetspots multiplies both your damage output and Passive/E healing.'
+      summaryAr: 'حافة تصيب، وسلسلة تثبت، ونهاية عالم تبدأ قبل الاشتباك.',
+      summaryEn: 'Edge hits, chains that hold, and World Ender started before the clash.'
+    },
+    wr: {
+      titleAr: 'حافة المهارة الأولى واندفاع أثناء الضربة',
+      titleEn: 'Skill 1 Edge, Dash During the Cast',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ابدأ ضربة المهارة الأولى ثم اندفع بالمهارة الثالثة أثناء تجهيزها لتزحزح مكان الحافة قبل نزولها.',
+        'المهارة الثانية تجبر الخصم على الخروج في اتجاه متوقع، فوجه الضربة التالية لمكان خروجه أو لمركز السحب.',
+        'فعل المهارة الخارقة قبل الاشتباك لا عند الموت، فكل قتلة أو مساعدة تمدها 5 ثوان.'
+      ],
+      tipsEn: [
+        'Start Skill 1, then dash with Skill 3 during its wind-up to shift the edge before it lands.',
+        'Skill 2 forces a predictable exit direction, so aim the next cast at the exit point or the pull centre.',
+        'Activate the ultimate before the clash, not while dying; each takedown extends it by 5 seconds.'
+      ],
+      summaryAr: 'حافة تصيب، ومهارة ثانية تثبت، ومهارة خارقة تبدأ قبل الاشتباك.',
+      summaryEn: 'Edge hits, Skill 2 that holds, and an ultimate started before the clash.'
     }
   },
   Caitlyn: {

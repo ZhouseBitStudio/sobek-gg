@@ -1,1 +1,65 @@
-[{"t": "Full Lane Combo - Aatrox (W → E → Q1 → AA → Q2 → AA → Q3)", "k": ["W", "E", "Q1", "AA", "Q2", "AA", "Q3"], "s": ["Hit the enemy with W; if they stay in the zone they get pulled to the center after about 1.5s.", "Dash in with E immediately to close distance and set your spacing before they leave the W zone.", "Cast Q1 and land the edge of the blade for the bonus damage and knock-up.", "Auto-attack them while slowed inside the W zone.", "Cast Q2 with its edge while they are still near the W center.", "Auto-attack again between swings.", "Finish with Q3 and land the center of the circle on them; it is the strongest of the three swings."], "w": "W holds the enemy in place and E closes the gap, so all three Q swings land on their edges with autos between them.", "m": "Works from level 3 once Q, W and E are unlocked - no Flash needed. If your passive is ready, the first auto heals you and deals bonus damage.", "f": "If W misses or the enemy leaves its zone quickly, do not dash in with E; poke with Q1 from range and back off."}, {"t": "Full Combo - Aatrox (R → Q1 → W → E → AA → Q2 → AA → Q3)", "k": ["R", "Q1", "W", "E", "AA", "Q2", "AA", "Q3"], "s": ["Activate R before going in; it gives bonus damage, move speed and healing for 10s.", "Cast Q1 with its edge as R's speed carries you in.", "Hit the enemy with W so they stay in place or get pulled to the center.", "Dash with E to stay on top of them and line up the next swing.", "Auto-attack them; if your passive is ready it heals you.", "Cast Q2 with its edge while they are trapped in the W zone.", "Auto-attack again.", "Finish with Q3, center of the circle on them; takedowns during R extend its duration."], "w": "R before the engage, not in the middle, so every Q swing and auto benefits from the bonus damage and healing.", "m": "Requires R from level 6 - no Flash needed. Do not pop R unless you are sure you can stick to the enemy and finish the swings.", "f": "If the enemy escapes W and Q1 misses, do not chase alone into their team; save E to get out."}, {"t": "Short Trade - Aatrox (Q1 → AA → E)", "k": ["Q1", "AA", "E"], "s": ["Cast Q1 with the blade's edge when the enemy steps up to last-hit.", "If they are in auto range, hit one auto-attack; with passive ready it heals you and deals bonus damage.", "Use E to adjust your position or step away from their answer, and do not force Q2 and Q3 if the trade is not yours."], "w": "A quick, safe trade: one edge Q, one auto, then reposition or leave with E.", "m": "Works from level 2 once Q and E are unlocked - no Flash needed.", "f": "If Q1 misses its edge, do not walk in for the auto; back off and wait for Q to return."}]
+[
+ {
+  "f": "If the edge misses, do not walk in for the attack; step back and wait for The Darkin Blade.",
+  "k": [
+   "Q1",
+   "AA",
+   "E"
+  ],
+  "m": "Works from level 2 with The Darkin Blade and Umbral Dash, no Flash needed.",
+  "q": "",
+  "s": [
+   "Hit the first cast edge when the enemy steps up for a minion.",
+   "If in attack range, hit one basic attack; with Deathbringer Stance ready it heals you and deals bonus damage.",
+   "Use Umbral Dash to adjust or leave their reply, and do not finish the next casts if the trade is not yours."
+  ],
+  "t": "Short trade - edge, empowered attack, leave (Q1 then AA then E)",
+  "w": "A fast safe trade: edge and basic attack, then leave or reposition with Umbral Dash."
+ },
+ {
+  "f": "If they leave the chain area quickly, do not chase with the third cast alone into their team; keep what remains to leave.",
+  "k": [
+   "Q1",
+   "Q2+E",
+   "W",
+   "AA",
+   "Q3"
+  ],
+  "m": "Needs level 3 for all three abilities, no Flash needed. Do not start it while minions block the chains.",
+  "q": "",
+  "s": [
+   "Hit the first cast edge from a safe distance.",
+   "Hit the wider second cast edge, dashing with Umbral Dash during it if the enemy moves.",
+   "Throw Infernal Chains while they are knocked up or slowed so they cannot leave the pull area.",
+   "Basic attack them while trapped; this is where Deathbringer Stance belongs if ready.",
+   "Finish with the third cast centre on them; it is the strongest of the three."
+  ],
+  "t": "Full lane sequence - three edges with chains in the middle (Q1 then Q2 with E adjust then W then AA then Q3)",
+  "w": "Chains in the middle hold the enemy for a basic attack and the third cast centre, and edges bring Deathbringer Stance back faster."
+ },
+ {
+  "f": "If the target escapes the chains and the first cast misses, do not chase alone into their team; save Umbral Dash to leave.",
+  "k": [
+   "R",
+   "Q1",
+   "W",
+   "E",
+   "AA",
+   "Q2",
+   "Q3"
+  ],
+  "m": "Needs World Ender from level 6, no Flash needed. Do not activate it if you cannot stay attached and finish the casts.",
+  "q": "",
+  "s": [
+   "Activate World Ender before entering, gaining attack damage, healing and speed for 10 seconds.",
+   "Hit the first cast edge as you close with World Ender speed.",
+   "Throw Infernal Chains at the enemy damage carry so they stay or get pulled to the centre.",
+   "Dash in with Umbral Dash to stay attached and set the next cast.",
+   "Basic attack; with Deathbringer Stance ready the heal is amplified.",
+   "Hit the second cast edge while they are trapped in the chain area.",
+   "Finish with the third cast centre; any takedown during World Ender extends it by 5 seconds."
+  ],
+  "t": "World Ender engage - extended full fight (R then Q1 then W then E then AA then Q2 then Q3)",
+  "w": "World Ender before the engage, not in the middle, so every hit benefits from the extra damage and healing."
+ }
+]
