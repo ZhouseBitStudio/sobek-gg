@@ -2781,4 +2781,54 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Many plants first, enrage up close, and a knockup that needs follow-up.'
     }
   },
+  Camille: {
+    "lol": {
+      "titleAr": "ضربة مشحونة على تابع وخطاف من جدار جانبي",
+      "titleEn": "Primed Strike and Side-Wall Hookshot",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اضرب الضربة الأولى من بروتوكول الدقة (Precision Protocol) على تابع قريب ثم ادخل بالخطاف (Hookshot) واضرب البطل بالثانية المشحونة، فيصله الضرر الحقيقي فور وصولك بدل انتظار الشحن أمامه.",
+        "حين يجهز درع دفاعات متكيفة (Adaptive Defenses) تقدم لضربة واحدة واخرج، وكرر ذلك مع كل عودة للدرع، فتبادلاتك القصيرة تربح لأن الخصم يضرب الدرع وأنت تضرب صحته.",
+        "ألق المسح التكتيكي (Tactical Sweep) أثناء طيرانك بالخطاف (Hookshot) بحيث تقع حافته الخارجية على الهدف لحظة هبوطك، فيجتمع الصعق والإبطاء والعلاج في دخول واحد.",
+        "احتفظ بإنذار الهيكستيك الأخير (The Hextech Ultimatum) حتى يصرف الهدف اندفاعه أو وميضه (Flash) في محاولة هروب، ثم احبسه، فلا يبقى له مخرج من المنطقة.",
+        "ادخل بالخطاف (Hookshot) من جدار جانبي لا من الجدار المواجه للخصم، فزاوية الانقضاض الجانبية أصعب في التفادي وتضاعف مداك نحو البطل.",
+        "في الخط الجانبي اضرب برج العدو بالضربتين المعززتين من بروتوكول الدقة (Precision Protocol) مع انتظار الشحن بينهما، فالضرر الإضافي يأكل صحة البرج بسرعة وسرعة الحركة تخرجك قبل وصول المدافع."
+      ],
+      "tipsEn": [
+        "Prime the first Precision Protocol hit on a nearby minion, then Hookshot in and land the charged second hit on the champion, so the true damage arrives with you instead of charging in front of him.",
+        "Step up for one hit whenever Adaptive Defenses is ready and leave before it ends; repeated short trades win because he hits your shield while you hit his health.",
+        "Cast Tactical Sweep during Hookshot flight so its outer edge lands the moment you arrive, combining stun, slow and heal in one entry.",
+        "Hold The Hextech Ultimatum until the target spends his dash or Flash escaping, then trap him with no way out of the zone.",
+        "Hookshot from a side wall rather than the wall facing the enemy; the angled dive is harder to sidestep and doubles in range toward champions.",
+        "In a side lane, hit the tower with both empowered Precision Protocol strikes, waiting for the charge between them, and use the movement speed to leave before the defender arrives."
+      ],
+      "summaryAr": "درع للتبادل القصير، وضربة مشحونة بضرر حقيقي، وحبس لا خروج منه.",
+      "summaryEn": "Shield for short trades, charged true damage, and an inescapable trap."
+    },
+    "wr": {
+      "titleAr": "ضربة مشحونة على تابع وخطاف انتظارها طويل",
+      "titleEn": "Primed Strike and Long-Cooldown Hookshot",
+      "level": "احترافي",
+      "levelEn": "Pro",
+      "tipsAr": [
+        "اضرب الضربة الأولى من المهارة الأولى بروتوكول الدقة (Precision Protocol) على تابع، وانتظر تجهز الثانية، ثم ادخل بالمهارة الثالثة الخطاف (Hookshot) واضرب البطل بها مشحونة فيصله الضرر الحقيقي فور وصولك.",
+        "حين يجهز درع دفاعات متكيفة (Adaptive Defenses) تقدم لضربة واحدة واخرج قبل انتهاء الثانيتين، واختر أول بطل تضربه بحسب نوع الضرر الذي تخشاه أكثر.",
+        "ألق المهارة الثانية المسح التكتيكي (Tactical Sweep) أثناء طيرانك بالمهارة الثالثة الخطاف (Hookshot) بحيث تقع حافتها الخارجية على الهدف لحظة هبوطك، فيجتمع الصعق والإبطاء والعلاج.",
+        "إن أخطأ خطافك التضاريس فانتظاره 3 ثوان فقط، فلا تهرب بعيدا مذعورا، بل أعد التمركز قرب جدار وحاول من زاوية أخرى.",
+        "احتفظ بالمهارة الخارقة إنذار الهيكستيك الأخير (The Hextech Ultimatum) حتى يصرف الهدف اندفاعه، ثم احبسه واضرب ضربتك الثانية المشحونة داخل المنطقة قبل انتهائها.",
+        "في الخط الجانبي اضرب البرج بالضربتين المعززتين مع انتظار الشحن بينهما، وسرعة الحركة من المهارة الأولى تخرجك قبل وصول المدافع."
+      ],
+      "tipsEn": [
+        "Prime the first Skill 1 Precision Protocol hit on a minion, wait for the second to charge, then enter with Skill 3 Hookshot and land it on the champion so the true damage arrives with you.",
+        "Step up for one hit whenever Adaptive Defenses is ready and leave before the 2 seconds end, choosing your first target by the damage type you fear most.",
+        "Cast Skill 2 Tactical Sweep during Skill 3 Hookshot flight so its outer edge lands as you arrive, combining stun, slow and heal.",
+        "If your grapple misses terrain its cooldown is only 3 seconds, so reposition near a wall and try another angle instead of fleeing in panic.",
+        "Hold the ultimate until the target spends his dash, then trap him and land the charged second Skill 1 hit inside the zone before it ends.",
+        "In a side lane, hit the tower with both empowered strikes, waiting for the charge between them, and use the movement speed to leave before the defender arrives."
+      ],
+      "summaryAr": "درع ثابت، وضرر حقيقي يكتمل متأخرا، وحبس قصير ضرره في القفزة.",
+      "summaryEn": "Flat shield, late-completing true damage, and a short trap with leap damage."
+    }
+  },
 };

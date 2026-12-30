@@ -773,47 +773,47 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
     ]
   },
   "Camille": {
-    "wrDiffAr": "",
-    "wrDiffEn": "",
+    "wrDiffAr": "درع ثابت 20% لا يكبر مع المستوى، وضرر حقيقي يكتمل عند المستوى 13، ومهارة ثانية انتظارها أطول وتطور أولا، وخطاف انتظارها طويل وخطؤها 3 ثوان، وخارقة ضررها في القفزة وحبسها أقصر وانتظارها أقصر.",
+    "wrDiffEn": "Flat 20% shield, true damage completing at level 13, longer-cooldown Skill 2 maxed first, long-cooldown hookshot with a 3 second miss, and an ultimate with leap damage, shorter trap and shorter cooldown.",
     "skills": [
       {
         "slot": "Passive",
         "nameEn": "Adaptive Defenses",
         "nameAr": "دفاعات مكيفة",
-        "descAr": "تمنح الهجمات الأساسية على الأبطال درعًا يساوي 20% من الحد الأقصى لصحة كاميل ضد نمط ضررهم (مادي أو سحري) لفترة قصيرة.",
-        "descEn": "Basic attacks on champions grant a shield equal to 20% of Camille's maximum health against their damage type (Physical or Magic) for a brief duration.",
+        "descAr": "شرح مبسط: أول ضربة عادية على بطل تمنح درع حماية 20% من صحتك القصوى مدة ثانيتين ضد نوع ضرره الفيزيائي أو السحري وحده، فبادل وهو جاهز واخرج قبل انتهائه.",
+        "descEn": "Simple: first basic attack on a champion grants a shield for 20% of maximum health for 2 seconds against only his physical or magic damage type; trade while ready and leave before it ends.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b51cc6aaacdd38ee84079be50413dbe0b9f67c57-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "1",
         "nameEn": "Precision Protocol",
         "nameAr": "بروتوكول الدقة",
-        "descAr": "يلحق هجوم كاميل التالي ضررًا إضافيًا، ويؤمن سرعة حركة إضافية. ويمكن إعادة إلقاء هذه التعويذة لفترة قصيرة من الوقت، حيث تلحق ضررًا إضافيًا مرتفعًا بشكل واضح إن تركت كاميل فسحة من الوقت بين الهجومين.",
-        "descEn": "Camille's next attack deals bonus damage and grants bonus movement speed. This spell can be recast for a short period of time, doing significantly increased bonus damage if Camille delays a period of time between the two attacks.",
+        "descAr": "شرح مبسط: أول ضربة عادية على بطل تمنح درع حماية 20% من صحتك القصوى مدة ثانيتين ضد نوع ضرره الفيزيائي أو السحري وحده، فبادل وهو جاهز واخرج قبل انتهائه.",
+        "descEn": "Simple: empowered strike with movement speed, and after 1.6 seconds a second readies converting part of its damage to true damage growing with level to full at 13; never strike before it readies.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/3ef87839c3a4e01f2df0a47cf1d5969c1768a307-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "2",
         "nameEn": "Tactical Sweep",
         "nameAr": "المسح التكتيكي",
-        "descAr": "تفجر كاميل ضمن مخروط بعد فترة انتظار، حيث تلحق الضرر. ويتم إبطاء الأعداء في النصف الخارجي، ويتلقون ضررًا إضافيًا يعالج كاميل في ذات الوقت.",
-        "descEn": "Camille blasts in a cone after a delay, dealing damage. Enemies in the outer half are slowed and take extra damage, while also healing Camille.",
+        "descAr": "شرح مبسط: أول ضربة عادية على بطل تمنح درع حماية 20% من صحتك القصوى مدة ثانيتين ضد نوع ضرره الفيزيائي أو السحري وحده، فبادل وهو جاهز واخرج قبل انتهائه.",
+        "descEn": "Simple: delayed cone whose outer edge slows by 80% and heals you from champion damage, while the inner half is weak with no slow or heal.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/7594e00d2aebe3a0952e8e550530cc7c02f96c79-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "3",
         "nameEn": "Hookshot",
         "nameAr": "الضربة الخطافية",
-        "descAr": "تسحب كاميل نفسها إلى جدار، حيث تقفز فوقه وتطيح بأبطال العدو في الهواء لدى هبوطها.",
-        "descEn": "Camille pulls herself to a wall, leaping off and knocking up enemy champions upon landing.",
+        "descAr": "شرح مبسط: أول ضربة عادية على بطل تمنح درع حماية 20% من صحتك القصوى مدة ثانيتين ضد نوع ضرره الفيزيائي أو السحري وحده، فبادل وهو جاهز واخرج قبل انتهائه.",
+        "descEn": "Simple: grapple to terrain then dive stunning for 0.75 seconds, cutting cooldown on hit and granting attack speed; a missed grapple has only a 3 second cooldown.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/728dc4a57ae6279ed0f3f9660912e57ea2415663-96x96.jpg?accountingTag=WR"
       },
       {
         "slot": "4",
         "nameEn": "The Hextech Ultimatum",
         "nameAr": "إنذار الهيكستيك النهائي",
-        "descAr": "تندفع كاميل نحو البطل المستهدف، حيث تثبته في المنطقة. كما تطيح ببقية الأعداء بعيدًا.",
-        "descEn": "Camille dashes to target champion, anchoring them to the area, and knocking away other enemies.",
+        "descAr": "شرح مبسط: أول ضربة عادية على بطل تمنح درع حماية 20% من صحتك القصوى مدة ثانيتين ضد نوع ضرره الفيزيائي أو السحري وحده، فبادل وهو جاهز واخرج قبل انتهائه.",
+        "descEn": "Simple: untargetable leap dealing magic damage from the target current health and trapping him in a zone he cannot leave by any means, knocking others away.",
         "icon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b52799e214bf49b2cacd9cc09dc1a5f06eeb335d-96x96.jpg?accountingTag=WR"
       }
     ]

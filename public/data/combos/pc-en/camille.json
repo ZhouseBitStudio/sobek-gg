@@ -1,1 +1,59 @@
-[{"t":"Core Combo - Camille (Q1 → AA → W → Q2)","k":["Q1","AA","W","Q2"],"s":["Hit Q1 on the champion while your Passive shield is ready, gaining the shield and move speed with the empowered strike.","Basic attack immediately after, since Q resets your attack timer.","Step back and cast W so the target is caught by the outer half of the cone, slowing them 80% and healing you while its delay fills Q2's charge time.","Cast Q2 at least 1.5 seconds after Q1 so its bonus damage increases and part of it becomes true damage that grows with level."],"w":"A short lane trade that keeps E available for escape or engage. The whole point is never firing Q2 before 1.5 seconds.","m":"Works before R once Q and W are unlocked, no Flash needed. Best with your Passive shield ready and room to step back for W's outer edge.","f":"If Q1 does not connect or the target leaves your range, do not chase with E for nothing; wait for Q and trade again with the shield ready."},{"t":"Full Combo - Camille (E1 → W → E2 → AA → Q1 → R → AA → AA → Q2)","k":["E1","W","E2","AA","Q1","R","AA","AA","Q2"],"s":["Hook E1 onto a wall at an angle that reaches the target instead of an obvious straight line.","Cast W while travelling to the wall, aimed at the target, so its outer edge lands as you arrive with the slow and heal.","Leap in with E2 to stun the champion for 0.75 seconds; the leap range doubles toward champions.","Basic attack while they are stunned, triggering your Passive shield if it is ready.","Hit Q1 immediately after since it resets your attack timer, and start counting 1.5 seconds from when it lands.","Trap them with R before they escape or their team intervenes; you are untargetable during the leap and other enemies are knocked away from the zone.","Basic attack inside the zone, where your attacks on them deal bonus magic damage based on their current health.","A second basic attack fills Q2's charge time while you stay in the zone with them.","Finish with Q2 after 1.5 seconds have passed since Q1 for the increased damage and true-damage portion. If it is not charged yet, take another basic attack instead of rushing it."],"w":"Engage, trap, and finish one target: the stun holds them, R denies escape and their team, and attacks in the zone set up the charged Q2.","m":"Needs R from level 6, no Flash required. Use it on an isolated target or with your team close to follow up, and remember E is both your way in and out, so do not dive into five alone.","f":"If E1 misses the wall or E2 misses the target, do not burn R after it; back out and wait for E. Leaving the R zone ends it immediately, so stay inside."},{"t":"Extra Combo - Camille (Q1 → E1 → E2 → AA → Q2 → W)","k":["Q1","E1","E2","AA","Q2","W"],"s":["Hit Q1 on a minion near a wall and near the target, starting the charge timer before the fight begins.","Hook E1 onto the wall immediately; travel time counts toward the 1.5-second charge.","Leap onto the champion with E2 to stun them for 0.75 seconds before they can walk away.","Basic attack while they are stunned to fill any remaining charge time.","Hit Q2 on the champion after 1.5 seconds since Q1 and before the 3.5-second recast window ends, landing it charged with true damage right away.","Finish with W's outer edge as they try to flee, slowing them 80% and healing you from its damage."],"w":"You prepare Q2 on a minion and arrive with it ready, so the target takes the stun and the charged strike back to back.","m":"Works before R, no Flash needed. It needs a minion and a wall near the target, and you must reach them inside Q's 3.5-second recast window.","f":"With no minion or wall in place, do not force it; play the core trade instead. If you arrive before 1.5 seconds pass, basic attack until Q2 charges rather than rushing it."}]
+[
+  {
+    "t": "Short shield trade with charged hit — core combo",
+    "q": "Precision Protocol first, basic attack, Tactical Sweep edge, charged second hit",
+    "k": [
+      "Q1",
+      "AA",
+      "W",
+      "Q2"
+    ],
+    "s": [
+      "Land the first Precision Protocol hit on the champion while Adaptive Defenses is ready, gaining the shield and movement speed with the empowered strike.",
+      "Basic attack immediately after, because the empowered hit reset your attack timer and fills the charging time.",
+      "Step back and cast Tactical Sweep so the target stands on its outer edge, slowing him by 80% and healing you while your second hit charges.",
+      "Land the second hit at least 1.5 seconds after the first, doubling its bonus damage and converting part of it to true damage that grows with level."
+    ],
+    "w": "A short lane trade without spending Hookshot, keeping it for entry or escape; the whole secret is never firing the second hit before it charges.",
+    "m": "From level 2 with Precision Protocol and Tactical Sweep, no Flash needed. Best with your shield ready and room to step back for the outer edge.",
+    "f": "If the first hit does not connect, do not chase without your shield; poke with Tactical Sweep and wait for the shield to return."
+  },
+  {
+    "t": "Wall entry, trap and charged hit — full combo",
+    "q": "Hookshot to a side wall, dive and stun, Precision Protocol, Tactical Sweep, charged hit, trap on escape",
+    "k": [
+      "E",
+      "AA",
+      "Q1",
+      "W",
+      "Q2",
+      "R"
+    ],
+    "s": [
+      "Hookshot onto a side wall rather than the wall facing the enemy, then dive toward the champion; the dive range doubles toward him and stuns him for 0.75 seconds on hit.",
+      "Basic attack on landing with the post-dive attack speed, then the first Precision Protocol hit for your shield and movement speed.",
+      "Cast Tactical Sweep while stepping back so its outer edge lands, slowing him and healing you while your second hit charges.",
+      "Land the charged second hit after at least 1.5 seconds, and if he then tries to escape with a dash or Flash, trap him with The Hextech Ultimatum and keep attacking inside where your hits gain bonus magic damage from his current health."
+    ],
+    "w": "A full entry combining stun, slow and true damage, with the trap saved to cancel his escape after he spends it instead of wasting its duration while he is stunned.",
+    "m": "From level 6 with The Hextech Ultimatum, no Flash of your own. Needs a nearby side wall and a target away from his team's protection or follow-up ready.",
+    "f": "If the dive misses the champion, do not trap a target inside his team to compensate; leave with Precision Protocol movement speed and wait for Hookshot."
+  },
+  {
+    "t": "Prime on a minion, dive with charged hit — surprise combo",
+    "q": "Precision Protocol first on a minion, Hookshot dive, charged second hit on the champion",
+    "k": [
+      "Q1",
+      "E",
+      "Q2"
+    ],
+    "s": [
+      "Land the first Precision Protocol hit on a minion near a side wall and start counting the charge from that moment.",
+      "Hookshot onto the wall and dive at the champion, stunning him for 0.75 seconds while the flight time completes most of your charge.",
+      "Hit the champion with the second strike on landing if 1.5 seconds have passed, delivering the doubled bonus and its true damage portion before he can answer, then leave with your movement speed or finish him if he is alone."
+    ],
+    "w": "The true damage arrives with your entry instead of charging in front of the enemy, making this your fastest side lane and exposed carry kill.",
+    "m": "When a minion wave sits near a wall and the target is inside your doubled dive range, no Flash needed. Strongest after Trinity Force makes the charged hit truly heavy.",
+    "f": "If you miss the 3.5 second recast window the second hit is gone, so do not dive without damage ready; wait for another wave and wall."
+  }
+]

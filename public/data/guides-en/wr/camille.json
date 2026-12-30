@@ -1,1 +1,47 @@
-{"skills":[{"k":"Passive","d":"Basic attacking a champion grants a shield matching their damage type (physical or magic) for 2s; trade when it's up and pick your first hit carefully to set the shield type."},{"k":"1","d":"Empowered attack plus move speed; 1.6s after hitting the first, a second empowered strike charges up with an increasing portion converted to true damage—wait for it to charge."},{"k":"2","d":"Delayed cone dealing % max-HP damage; the outer half heavily slows and heals you off champion damage."},{"k":"3","d":"Hookshot onto a wall then dash off it, stunning enemies hit for 0.75s, reducing cooldown on hit, and granting attack speed on your next champion hit; missing has a short cooldown. Engage, escape, and wall hop, and Skill 2 can be cast mid-flight."},{"k":"Ult","d":"Leap onto a champion trapping them in a zone they can't dash or Flash out of while knocking others away; you are untargetable during the leap, and the zone ends if you leave it."}],"tricks":["Don't rush the second Skill 1 hit; wait the full 1.6s while weaving autos or kiting until it charges into true damage.","Hit the first Skill 1 on a minion then dash onto the champion with the charged second strike, or hold it inside Ult so they can't escape.","Flashing the moment Hookshot touches a wall extends the dash, catches enemies off guard, and dodges spells.","Cast Skill 2 mid-Hookshot so its outer edge lands right as you arrive for the slow, heal, and jump stun together.","Ult follows the target even if they Flash or dash mid-leap; cast it before they reach a clean escape angle."],"tips":["Freeze the wave near your tower and threaten Hookshot from a side wall; diving in first against ready CC gets you killed.","Max Skill 1 first, then Skill 3, then Skill 2, taking Ult at levels 5, 9, and 13.","At Baron, stay hidden until major CC is spent, then wall-hop onto the carry and lock them in Ult."],"with":["When she Ults to isolate a priority target, hit enemies outside the ring or wait for it to end instead of crowding her.","Follow up on her Skill 3 wall stun—she sets up picks quickly if the team is close.","Give her a side lane to pressure; she excels in 1v1s and can join fights fast with Skill 3."],"against":["Stay away from walls when her Skill 3 is up, and sidestep her initial Hookshot.","Step out of Skill 2's cone or hug inside it—the outer edge heals her and slows you.","Never linger solo at low HP when her Ult is up, and collapse with your team while she's trapped in the zone with you."]}
+{
+  "skills": [
+    {
+      "k": "Passive",
+      "d": "Adaptive Defenses: no cost, with a cooldown between activations. Simple: your first basic attack on an enemy champion grants a shield for 2 seconds equal to 20% of your maximum health, blocking only one damage type, physical or magic, based on the champion you hit. Detailed: how it works: the percentage is flat here and does not grow with level like the PC version, but health items still raise it, and the first champion you hit sets the shield type. When and why: trade while it is ready and leave before the 2 seconds end, choosing your first target carefully when both damage types threaten you. Common mistake: hitting a physical champion first and then eating magic burst, or fighting long while it is on cooldown."
+    },
+    {
+      "k": "1",
+      "d": "Skill 1 Precision Protocol: 25 mana, 9 / 8 / 7 / 6 second cooldown. Simple: your next basic attack is empowered with slightly longer range, deals physical damage equal to 130% / 140% / 150% / 160% of your attack damage and grants 25% movement speed for 1.5 seconds, and 1.6 seconds after the first hit lands a second empowered strike readies. Detailed: how it works: part of the second hit converts to true damage ignoring armor and magic resist, growing with level from 40% to 60%, 80% and a full 100% at level 13. Each empowered hit resets your basic attack timer and cannot critically strike. When and why: prime the first hit on a minion, enter with Skill 3 and land the charged second hit, or fill the wait with a basic attack and Skill 2. Common mistake: striking before it charges, or expecting tanks to melt early before the conversion is complete."
+    },
+    {
+      "k": "2",
+      "d": "Skill 2 Tactical Sweep: 50 mana, 15 / 13 / 11 / 9 second cooldown. Simple: after a short windup you sweep a cone for 100 / 130 / 160 / 190 physical damage plus a percentage of the target's maximum health that grows with rank, and enemies in the outer half are slowed by 80% decaying over 2 seconds while you heal for 80% of the damage dealt to champions. Detailed: how it works: the inner half gives no slow and no heal, so all the value is on the outer edge, and healing comes from champions only. Its cooldown is longer and its cost flat compared with PC. When and why: this is your lane poke and sustain, max it first here, and hit from maximum range as the enemy steps up to last-hit. Common mistake: standing too close so the weak inner half lands, or spending it before engaging and arriving with no slow or heal."
+    },
+    {
+      "k": "3",
+      "d": "Skill 3 Hookshot: 70 mana, 22 / 20 / 18 / 16 second cooldown. Simple: fire a grapple that pulls you to terrain where you perch briefly, then dive off dealing 60 / 110 / 160 / 210 physical damage plus 75% of your bonus attack damage; hitting an enemy champion stuns them for 0.75 seconds and cuts the cooldown by 5 seconds, and your next attack on a champion within 3 seconds grants 50% / 60% / 70% / 80% attack speed for 5 seconds. Detailed: how it works: if the grapple misses terrain the cooldown drops to only 3 seconds, cheaper than PC, but the base cooldown is far longer so it remains both engage and escape. Skill 2 can be cast mid-flight. When and why: enter from a side wall at an unexpected angle and save it to escape over walls when the enemy jungler is missing. Common mistake: diving in without your ultimate to finish, watching the target walk away while you have no exit for a long time."
+    },
+    {
+      "k": "Ult",
+      "d": "Ultimate The Hextech Ultimatum: 100 mana, 90 / 80 / 70 second cooldown. Simple: leap onto an enemy champion while untargetable, dealing magic damage equal to 30 plus 15% / 20% / 25% of their current health, then trap them in a zone for 2 / 2.5 / 3 seconds they cannot leave by any means, knocking other nearby enemies away on landing. Detailed: how it works: the leap itself carries the big current-health damage here, unlike PC where your attacks inside the zone gain bonus damage, and both the trap duration and cooldown are shorter. Dashes and Flash do not free the target, teammates outside can still hit you, and it ends if you leave or die. When and why: trap the carry after he spends his dash, or leap when two enemies stand together to knock one away and trap the other. Common mistake: trapping a target inside his team with no follow-up, or walking out of your own zone and ending the trap yourself."
+    }
+  ],
+  "tricks": [
+    "Prime the first Skill 1 Precision Protocol hit on a minion, wait for the second to charge, then enter with Skill 3 Hookshot and land it on the champion so the true damage arrives with you.",
+    "Step up for one hit whenever Adaptive Defenses is ready and leave before the 2 seconds end, choosing your first target by the damage type you fear most.",
+    "Cast Skill 2 Tactical Sweep during Skill 3 Hookshot flight so its outer edge lands as you arrive, combining stun, slow and heal.",
+    "If your grapple misses terrain its cooldown is only 3 seconds, so reposition near a wall and try another angle instead of fleeing in panic.",
+    "Hold the ultimate until the target spends his dash, then trap him and land the charged second Skill 1 hit inside the zone before it ends.",
+    "In a side lane, hit the tower with both empowered strikes, waiting for the charge between them, and use the movement speed to leave before the defender arrives."
+  ],
+  "tips": [
+    "How to play her: max Skill 2 Tactical Sweep, then Skill 1 Precision Protocol, then Skill 3 Hookshot, taking the ultimate at levels 5, 9 and 13.",
+    "How to play her: you are weak early against lane bullies, so hold the wave near your tower and trade around your shield and Skill 2 edge; after Trinity Force and Hullbreaker you become a side lane and dueling threat, and at level 13 the second hit is fully true damage.",
+    "How to play her: start Long Sword, buy Trinity Force, Hullbreaker, Goredrinker, Death's Dance and Amaranth's Twinguard with Immortal Treads, running Flash and Ignite, with Teleport instead when your lane is losing and you must join the map."
+  ],
+  "with": [
+    "How to play with her: when she traps the enemy carry in her ultimate, hit from outside the zone or keep his teammates away instead of crowding her duel.",
+    "How to play with her: follow the Skill 3 Hookshot stun immediately, because it is short but holds the target for her charged second hit and your damage together.",
+    "How to play with her: leave her a side lane to pressure; she forces the enemy to send two and reaches fights over walls with Hookshot."
+  ],
+  "against": [
+    "How to play against her: stay away from walls while Skill 3 Hookshot is ready and sidestep the grapple, because without terrain she has no entry.",
+    "How to play against her: step inside the inner half of Skill 2 Tactical Sweep or out of its cone so she gets no slow and no heal.",
+    "How to play against her: never stand alone at low health while her ultimate is ready, and if she traps your teammate, hit her from outside because she is not protected inside."
+  ]
+}
