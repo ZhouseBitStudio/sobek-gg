@@ -1125,4 +1125,42 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       summaryEn: 'Wall laser first, then an Overcharge that hits a champion, and piercing attacks from a safe angle.'
     }
   },
+  Ziggs: {
+    lol: {
+      titleAr: 'الألغام أولا والعبوة للنجاة أو الهدم',
+      titleEn: 'Mines First, Satchel to Survive or Demolish',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'ضع حقل الألغام على طريق هروب الخصم أولا، ثم ارم القنبلة المرتدة على المبطأ فتصبح إصابتها شبه مضمونة.',
+        'قف على جهة هروبك من العبوة قبل تفجيرها لتعبر جدارا أو تبتعد عن الغائص، فالوقوف فوق المركز يدفعك إلى أعلى.',
+        'دوّر الفتيل القصير على البرج بين المهارات، فإذا دخل حد التفجير ضع العبوة عليه من مدى آمن.'
+      ],
+      tipsEn: [
+        'Lay Minefield on the enemy escape path first, then throw Bouncing Bomb at the slowed target so it nearly always lands.',
+        'Stand on your escape side of the satchel before detonating to cross a wall or leave a diver; dead center launches you upward.',
+        'Cycle Short Fuse on the turret between abilities, and when it enters demolition range place the satchel from safety.'
+      ],
+      summaryAr: 'ألغام تغلق الطريق، وقنبلة تصيب المبطأ، وعبوة محفوظة للنجاة أو هدم البرج.',
+      summaryEn: 'Mines close the path, the bomb hits the slowed target, and the satchel stays for survival or demolition.'
+    },
+    wr: {
+      titleAr: 'القنبلة المعززة والألغام والعبوة للإنهاء',
+      titleEn: 'Empowered Bomb, Mines and Satchel Finish',
+      level: 'متوسط',
+      levelEn: 'Intermediate',
+      tipsAr: [
+        'اصرف تعزيز الفتيل القصير على مهارة أولى مصيبة أو على برج، فهجومك الأساسي عادي بلا تعزيز هنا.',
+        'ضع المهارة الثالثة في طريق العدو ثم المهارة الأولى أثناء الإبطاء، وادفع الغائص بالثانية داخل الألغام.',
+        'حاصر البرج بمهاراتك فكلها تضره، واحتفظ بالعبوة لإنهائه عند حد التفجير أو للقفز إلى الخلف.'
+      ],
+      tipsEn: [
+        'Spend Short Fuse empowerment on a guaranteed ability 1 hit or a turret; your basic attack is plain here.',
+        'Place ability 3 in the enemy path, then ability 1 during the slow, and knock the diver into mines with ability 2.',
+        'Siege the turret with abilities because they all damage it, and save the satchel to finish it or jump back.'
+      ],
+      summaryAr: 'تعزيز يصيب، وألغام تبطئ، وعبوة تنهي البرج أو تنجيك.',
+      summaryEn: 'Empowerment lands, mines slow, and the satchel finishes the turret or saves you.'
+    }
+  },
 };
